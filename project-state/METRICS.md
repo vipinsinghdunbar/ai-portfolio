@@ -1,0 +1,11 @@
+# Metrics
+
+Only measured values. Anything not measured is `TBD (not yet measured)`. Simulated values are labelled `simulated`.
+
+| Product | Metric | Value | Baseline | Dataset / version | Report | Date |
+|---------|--------|-------|----------|-------------------|--------|------|
+| P1 | Field-mapping accuracy (held-out) | TBD (not yet measured) | TBD | — | — | — |
+| P1 | First-pass Peppol validation rate | TBD (not yet measured) | TBD | — | — | — |
+| P2 | Gate decisions with complete evidence | TBD (not yet measured) | — | — | — | — |
+| P3 | RMSE / NASA score on FD001 test | TBD (not yet measured) | TBD | — | — | — |
+| P3 | Interval coverage at 90% nominal | TBD (not yet measured) | — | — | — | — |

@@ -1,0 +1,43 @@
+[project]
+name = "ai-portfolio"
+version = "0.0.0"
+description = "Workspace root for the AI portfolio monorepo"
+requires-python = ">=3.12,<3.13"
+
+[tool.uv.workspace]
+members = ["packages/*", "apps/onboarding", "apps/gate", "apps/planner"]
+
+[dependency-groups]
+dev = [
+  "ruff>=0.8",
+  "mypy>=1.13",
+  "pytest>=8.3",
+  "pytest-cov>=6.0",
+  "pytest-asyncio>=0.24",
+  "hypothesis>=6.120",
+  "httpx>=0.28",
+  "pre-commit>=4.0",
+  "pip-audit>=2.7",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "N", "SIM", "RUF", "ASYNC", "PT"]
+ignore = ["S101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+markers = [
+  "integration: needs database or services",
+  "e2e: end-to-end against a running stack",
+  "eval: AI evaluation run (slow, may call the gateway)",
+  "security: security tests",
+]

@@ -1,0 +1,13 @@
+# Production overrides: pinned images from the registry, resource limits.
+x-limits: &limits
+  deploy:
+    resources:
+      limits: { cpus: "1.0", memory: 768M }
+
+services:
+  onboarding-api: { <<: *limits, image: "ghcr.io/OWNER/ai-portfolio/onboarding:${IMAGE_TAG}", build: !reset null }
+  onboarding-worker: { <<: *limits, image: "ghcr.io/OWNER/ai-portfolio/onboarding:${IMAGE_TAG}", build: !reset null }
+  gate-api: { <<: *limits, image: "ghcr.io/OWNER/ai-portfolio/gate:${IMAGE_TAG}", build: !reset null }
+  gate-worker: { <<: *limits, image: "ghcr.io/OWNER/ai-portfolio/gate:${IMAGE_TAG}", build: !reset null }
+  planner-api: { <<: *limits, image: "ghcr.io/OWNER/ai-portfolio/planner:${IMAGE_TAG}", build: !reset null }
+  planner-worker: { <<: *limits, image: "ghcr.io/OWNER/ai-portfolio/planner:${IMAGE_TAG}", build: !reset null }

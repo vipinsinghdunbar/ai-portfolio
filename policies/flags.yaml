@@ -1,0 +1,11 @@
+# Feature flags. Changing a flag in production requires a decision-log entry.
+p1:
+  live_llm: false            # replay mode by default for public demo
+  auto_repair_suggestions: true
+  export_reference_converter: true
+p2:
+  judge_gating: false        # advisory until P2-R1 passes
+  incident_auto_open_on_drift: true
+p3:
+  llm_summary: false         # optional narrative; never changes the plan
+  maintenance_grouping: false
