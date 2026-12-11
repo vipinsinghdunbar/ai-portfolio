@@ -1,0 +1,9 @@
+{
+  "name": "ai-portfolio-web",
+  "private": true,
+  "scripts": {
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test"
+  }
+}

@@ -13,7 +13,7 @@ repos:
     rev: v5.0.0
     hooks:
       - id: check-yaml
-        args: [--allow-multiple-documents]
+        args: [--allow-multiple-documents, --unsafe]  # --unsafe: syntax-only, allows Compose tags like !reset
       - id: check-json
       - id: end-of-file-fixer
       - id: trailing-whitespace

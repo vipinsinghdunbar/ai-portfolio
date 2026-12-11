@@ -1,0 +1,13 @@
+[project]
+name = "portfolio-core"
+version = "0.0.0"
+description = "Shared settings, logging, errors, IDs and time helpers."
+requires-python = ">=3.12,<3.13"
+dependencies = ["pydantic>=2.9", "pydantic-settings>=2.6"]
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/portfolio_core"]

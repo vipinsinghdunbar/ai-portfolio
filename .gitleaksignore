@@ -1,0 +1,2 @@
+# Throwaway credentials of the CI-only F0-S2 spike stack (not real secrets).
+7c56dbefcf847a1650764be770bdc7cfb32fd778:spikes/f0-s2-gateway/check.sh:curl-auth-user:49

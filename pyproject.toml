@@ -28,16 +28,32 @@ target-version = "py312"
 select = ["E", "F", "W", "I", "B", "UP", "S", "N", "SIM", "RUF", "ASYNC", "PT"]
 ignore = ["S101"]
 
+[tool.ruff.lint.per-file-ignores]
+# Spikes parse pinned official artefacts and SVRL produced locally, not user uploads.
+"spikes/**" = ["S320"]
+
 [tool.mypy]
 python_version = "3.12"
 strict = true
 plugins = ["pydantic.mypy"]
 
 [tool.pytest.ini_options]
-addopts = "-ra --strict-markers"
+addopts = "-ra --strict-markers --import-mode=importlib"
 markers = [
   "integration: needs database or services",
   "e2e: end-to-end against a running stack",
   "eval: AI evaluation run (slow, may call the gateway)",
   "security: security tests",
 ]
+
+[tool.uv.sources]
+portfolio-core = { workspace = true }
+portfolio-auth = { workspace = true }
+portfolio-audit = { workspace = true }
+portfolio-evidence = { workspace = true }
+portfolio-llm = { workspace = true }
+portfolio-evalkit = { workspace = true }
+
+[tool.coverage.run]
+source = ["packages", "apps"]
+omit = ["*/tests/*"]
