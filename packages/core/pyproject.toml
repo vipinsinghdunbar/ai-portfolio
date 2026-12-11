@@ -3,7 +3,13 @@ name = "portfolio-core"
 version = "0.0.0"
 description = "Shared settings, logging, errors, IDs and time helpers."
 requires-python = ">=3.12,<3.13"
-dependencies = ["pydantic>=2.9", "pydantic-settings>=2.6"]
+dependencies = [
+  "pydantic>=2.9",
+  "pydantic-settings>=2.6",
+  "structlog>=24.4",
+  "fastapi>=0.115",
+  "python-ulid>=3.0",
+]
 
 [build-system]
 requires = ["hatchling>=1.26"]

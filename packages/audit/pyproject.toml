@@ -3,7 +3,11 @@ name = "portfolio-audit"
 version = "0.0.0"
 description = "Append-only audit events."
 requires-python = ">=3.12,<3.13"
-dependencies = ["portfolio-core"]
+dependencies = [
+  "portfolio-core",
+  "sqlalchemy>=2.0.36",
+  "psycopg[binary]>=3.2",
+]
 
 [build-system]
 requires = ["hatchling>=1.26"]
