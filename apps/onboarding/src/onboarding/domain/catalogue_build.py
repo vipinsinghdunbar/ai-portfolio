@@ -1,6 +1,6 @@
 """Build the business-term catalogue and code lists from the pinned Peppol BIS 3.0 sources (P1-D1).
 
-    python -m onboarding.catalogue.build --bis-dir <checkout of OpenPEPPOL/peppol-bis-invoice-3>
+    python -m onboarding.domain.catalogue_build --bis-dir <peppol-bis-invoice-3 checkout>
 
 The source is the BIS repository's machine-readable syntax binding
 (``structure/syntax/ubl-invoice.xml`` and its ``part/`` includes) and code lists

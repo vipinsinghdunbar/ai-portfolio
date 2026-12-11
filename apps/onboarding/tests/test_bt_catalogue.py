@@ -7,8 +7,8 @@ import os
 from pathlib import Path
 
 import pytest
-from onboarding.catalogue import load_catalogue, load_codelist
-from onboarding.catalogue.bt_catalogue import DATA
+from onboarding.domain import load_catalogue, load_codelist
+from onboarding.domain.bt_catalogue import DATA
 
 
 def test_catalogue_covers_bis_terms() -> None:
@@ -91,7 +91,7 @@ def test_codelists_have_provenance_and_resolve() -> None:
 
 @pytest.mark.skipif(not os.environ.get("BIS_DIR"), reason="set BIS_DIR to a BIS checkout")
 def test_generated_files_are_reproducible(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    from onboarding.catalogue import build
+    from onboarding.domain import catalogue_build as build
 
     (tmp_path / "codelists").mkdir()
     monkeypatch.setattr(build, "DATA", tmp_path)

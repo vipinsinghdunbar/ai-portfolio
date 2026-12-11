@@ -1,6 +1,6 @@
-"""Peppol BIS 3.0 business-term catalogue and code lists (P1-D1)."""
+"""P1 domain model: business-term catalogue and code lists (P1-D1)."""
 
-from onboarding.catalogue.bt_catalogue import (
+from onboarding.domain.bt_catalogue import (
     BusinessTerm,
     Catalogue,
     CodeList,
