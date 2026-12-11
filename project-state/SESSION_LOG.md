@@ -21,3 +21,10 @@ Done: spike stack + checks + workflow; all five checks pass with Langfuse v3 (ru
 Evidence: `spikes/f0-s2-gateway/README.md`.
 Problems: Langfuse v2 incompatible with current LiteLLM tracing; minio/minio image gone from Docker Hub; tracing stack ≈ 3.2 GiB RAM → Q-004.
 Next: F0-2, F0-4, F0-7.
+
+## 2026-12-11 · Shared packages
+Goal: F0-2, F0-4, F0-7 on `feat/f0-shared-packages`, aimed at plug-and-play (D-0012).
+Done: core (settings, structlog, problem+json, request IDs, health/readiness, ULIDs, UTC, pagination); audit (append-only via grants + triggers); evalkit (JSONL format, split and label guards, bootstrap CIs, results bundle 1.0, report with sample-data notice).
+Evidence: 63 tests pass against Postgres 16 (CI mode), 100% line coverage; `make lint` clean.
+Problems: loggers bound at import time ignored later structlog config → loggers now created at call time.
+Next: F0-5 llm, F0-6 evidence + aigate check, F0-3 auth.

@@ -24,7 +24,6 @@ REQUEST_ID_HEADER = "X-Request-ID"
 _SAFE_REQUEST_ID = re.compile(r"^[A-Za-z0-9._-]{1,64}$")
 
 ReadinessCheck = Callable[[], Awaitable[bool]]
-log = get_logger("http")
 
 
 class RequestIdMiddleware(BaseHTTPMiddleware):
@@ -92,7 +91,7 @@ def install_error_handlers(app: FastAPI) -> None:
         )
 
     async def crash(request: Request, exc: Exception) -> Response:
-        log.exception("unhandled_error", path=request.url.path)
+        get_logger("http").exception("unhandled_error", path=request.url.path)
         return problem(
             request, 500, "Internal error", "An unexpected error occurred", "internal-error"
         )

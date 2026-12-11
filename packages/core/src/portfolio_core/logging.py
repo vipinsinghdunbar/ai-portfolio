@@ -31,6 +31,10 @@ def configure_logging(level: str = "INFO", json: bool = True, service: str = "po
 
 
 def get_logger(name: str | None = None) -> structlog.typing.FilteringBoundLogger:
-    """Return a structlog logger, optionally bound to a component ``name``."""
+    """Return a structlog logger, optionally bound to a component ``name``.
+
+    Call it where you log, not at import time: a bound logger keeps the configuration that was
+    active when it was created.
+    """
     logger: structlog.typing.FilteringBoundLogger = structlog.get_logger()
     return logger.bind(component=name) if name else logger
