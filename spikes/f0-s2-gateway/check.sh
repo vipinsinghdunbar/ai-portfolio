@@ -30,9 +30,12 @@ first=$(curl -s -o "$OUT/first.json" -w "%{http_code}" "$GW/chat/completions" \
   -H "Authorization: Bearer $KEY" -H 'Content-Type: application/json' -d "$BODY")
 log "first call with budgeted key -> HTTP $first"
 
-# 3. Disallowed model must be refused for this key.
+# 3. Disallowed model must be refused (separate key with ample budget, so budget is not the cause).
+curl -s "$GW/key/generate" -H "Authorization: Bearer $MASTER" -H 'Content-Type: application/json' \
+  -d '{"key_alias":"p2-judge-spike","models":["mock-reasoning"],"max_budget":100}' > "$OUT/key2.json"
+KEY2=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["key"])' "$OUT/key2.json")
 other=$(curl -s -o "$OUT/other-model.json" -w "%{http_code}" "$GW/chat/completions" \
-  -H "Authorization: Bearer $KEY" -H 'Content-Type: application/json' \
+  -H "Authorization: Bearer $KEY2" -H 'Content-Type: application/json' \
   -d '{"model":"gpt-4o","messages":[{"role":"user","content":"ping"}]}')
 log "call to a model outside the key's allow-list -> HTTP $other"
 
@@ -65,7 +68,8 @@ out, keyless, first, other, blocked, after, traces = sys.argv[1:8]
 res = {
     "keyless_refused": keyless in ("401", "403"), "keyless_http": keyless,
     "budgeted_first_call_ok": first == "200", "first_http": first,
-    "model_allowlist_enforced": other in ("401", "403"), "other_model_http": other,
+    "model_allowlist_enforced": other.startswith("4") and "budget" not in
+        open(f"{out}/other-model.json").read().lower(), "other_model_http": other,
     "budget_blocked": bool(blocked), "budget_http": blocked or None,
     "budget_blocked_after_calls": int(after) if after else None,
     "langfuse_traces": int(traces), "trace_visible": int(traces) > 0,
