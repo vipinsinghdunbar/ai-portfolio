@@ -10,6 +10,9 @@ permissions:
 
 jobs:
   build:
+    # Off until F0-10 (staging server) and app Dockerfiles exist. Set the repository
+    # variable DEPLOY_ENABLED=true to turn deployments on (see D-0005).
+    if: vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     strategy:
       matrix:

@@ -26,3 +26,20 @@ Context: Maintenance decisions are safety-relevant.
 Decision: Prediction, risk and optimisation are classical ML and operations research. An optional LLM summary is off by default and cannot change the plan.
 Reversibility: easy (feature flag), but changing it requires a new governance assessment.
 Escalated: no (agreed in planning).
+
+## D-0004 · 2026-12-11 · Portfolio · Workspace package names and toolchain pins
+Status: accepted
+Context: F0-1 needed concrete Python distribution/import names and a working web toolchain.
+Options: A) bare import names (`core`, `auth`, …); B) prefixed names (`portfolio_core`, …).
+Decision: B for shared packages (`portfolio-core` → `portfolio_core`, likewise auth, audit, evidence, llm, evalkit); apps keep `onboarding`, `gate`, `planner` as the docs use. Python pinned to 3.12 via `.python-version`. TypeScript pinned to 6.x because typescript-eslint 8.75 does not support TypeScript 7.
+Rationale: bare names like `core` and `auth` collide with PyPI packages and are ambiguous in tracebacks.
+Consequences: docs that say `packages/core.settings` mean `portfolio_core.settings`. Revisit the TS pin when typescript-eslint supports TS 7.
+Reversibility: easy.
+Escalated: no.
+
+## D-0005 · 2026-12-11 · Portfolio · Deploy workflow off until staging exists
+Status: accepted
+Context: `deploy.yml` builds app images on every push to `main`, but no Dockerfiles or servers exist yet, so every push would fail.
+Decision: the build job runs only when the repository variable `DEPLOY_ENABLED` is `true`. Turn it on in F0-10.
+Reversibility: easy.
+Escalated: no.
