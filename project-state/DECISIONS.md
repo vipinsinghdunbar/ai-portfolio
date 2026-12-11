@@ -62,3 +62,34 @@ Rationale: current LiteLLM exports traces over OTLP, which Langfuse v2 does not 
 Consequences: about 3.2 GiB RAM for gateway + tracing before product services; `infra/compose.base.yml` must be updated in F0-9.
 Reversibility: easy.
 Escalated: yes, hosting size and tracing choice (QUESTIONS.md Q-004).
+
+## D-0008 · 2026-12-11 · All · Hosting: Hetzner Cloud, EU region
+Status: accepted
+Context: Q-001. Vipin delegated the decision on 2026-12-11.
+Decision: Hetzner Cloud in an EU region for staging and production, Docker Compose + Caddy as planned. Server sizes chosen at F0-10 to fit the Q-004 stack (≈ 3.2 GiB for gateway + tracing before apps), with current prices checked then.
+Consequences: Vipin creates the Hetzner account, pays, and registers the domain; Claude does not sign up or spend.
+Reversibility: moderate.
+Escalated: yes (Q-001, delegated by Vipin).
+
+## D-0009 · 2026-12-11 · All · LLM access: two providers, €40/month ceiling
+Status: accepted
+Context: Q-002. Vipin delegated the decision.
+Decision: two hosted providers behind the LiteLLM gateway (primary + fallback), monthly ceiling €40 enforced as gateway budgets; replay mode for public demos. The specific providers are picked in F0-5, preferring EU data processing, and logged then.
+Consequences: Vipin creates the provider accounts and keys; keys live only in `.env` and the gateway.
+Reversibility: easy.
+Escalated: yes (Q-002, delegated by Vipin).
+
+## D-0010 · 2026-12-11 · P3 · Use C-MAPSS now; confirm with NASA before publishing
+Status: accepted
+Context: Q-003. Dataset is public on data.gov but states no licence. Vipin delegated the decision.
+Decision: use C-MAPSS for development with the citation and attribution text in `spikes/f0-s3-cmapss/README.md`; before P3 is published (Phase 4), Vipin emails the NASA contact for written confirmation, recorded here.
+Reversibility: easy (DataAdapter allows another dataset).
+Escalated: yes (Q-003, delegated by Vipin).
+
+## D-0011 · 2026-12-11 · All · Self-host Langfuse v3 in staging and production
+Status: accepted
+Context: Q-004 and D-0007. Vipin delegated the decision.
+Decision: Langfuse v3 self-hosted in both environments, so tracing is tested before release and data stays on our EU servers.
+Consequences: larger servers (D-0008); `infra/compose.base.yml` moves to Langfuse v3 with pinned digests in F0-9.
+Reversibility: easy.
+Escalated: yes (Q-004, delegated by Vipin).
