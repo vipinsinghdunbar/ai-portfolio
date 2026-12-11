@@ -1,0 +1,11 @@
+global:
+  scrape_interval: 30s
+scrape_configs:
+  - job_name: apps
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["onboarding-api:8000", "gate-api:8000", "planner-api:8000"]
+  - job_name: litellm
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["litellm:4000"]
