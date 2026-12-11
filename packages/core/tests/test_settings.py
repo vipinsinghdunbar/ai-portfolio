@@ -30,6 +30,7 @@ def test_rejects_unknown_log_level(monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_deployed_rejects_example_secret(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("ENVIRONMENT", "production")
+    monkeypatch.delenv("APP_SECRET_KEY", raising=False)
     s = BaseServiceSettings(_env_file=None)
     with pytest.raises(ValueError, match="APP_SECRET_KEY"):
         s.check_deployable()
@@ -38,6 +39,7 @@ def test_deployed_rejects_example_secret(monkeypatch: pytest.MonkeyPatch) -> Non
 def test_deployed_rejects_example_db_password(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("ENVIRONMENT", "production")
     monkeypatch.setenv("APP_SECRET_KEY", "x" * 40)
+    monkeypatch.delenv("DATABASE_URL", raising=False)
     s = BaseServiceSettings(_env_file=None)
     with pytest.raises(ValueError, match="DATABASE_URL"):
         s.check_deployable()
