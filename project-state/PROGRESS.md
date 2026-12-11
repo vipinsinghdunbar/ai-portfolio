@@ -34,6 +34,7 @@
 | F0-2 packages/core | done (pending merge) | 32 tests, 100% coverage; problem+json contract tests (404/409/403/429/422/500) |
 | F0-4 packages/audit | done (pending merge) | Postgres integration tests: app role UPDATE/DELETE/TRUNCATE denied, owner blocked by trigger, audit row rolls back with the change |
 | F0-7 packages/evalkit | done (pending merge) | Draft labels excluded from headline (test); held-out guarded and logged; bundle 1.0 + report with sample-data notice; LLM-judge runner deferred to after F0-5 |
+| P1-D1 BT catalogue + code lists | done (pending merge) | 163 business terms (162 from the BIS binding, plus BT-150 marked as a supplement) with cardinality, effective mandatory flag, level, UBL XPaths, rules, code lists and critical flag (A-0101); 17 versioned code lists with source URL and date; generated from the pinned BIS commit and checked for reproducibility in CI; 16 tests |
 | F0-S2 LiteLLM + Langfuse spike | done | `spikes/f0-s2-gateway/`, CI run 48810315308: keyless 401, allow-list 403, budget 422, traces visible with Langfuse v3 only; D-0007, Q-004 |
 
 ## Next

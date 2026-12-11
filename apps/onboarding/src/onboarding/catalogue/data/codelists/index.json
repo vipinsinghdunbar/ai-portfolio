@@ -1,0 +1,172 @@
+[
+ {
+  "file": "ISO3166-1_Alpha2.csv",
+  "identifier": "ISO3166",
+  "title": "ISO 3166-1:Alpha2 Country codes",
+  "version": "2013",
+  "agency": "ISO",
+  "codes": 251,
+  "source_url": "https://github.com/OpenPEPPOL/peppol-bis-invoice-3/blob/35f81dfd97a01043af84e4c546686fd6ff824877/structure/codelist/ISO3166-1_Alpha2.xml",
+  "retrieved": "2026-12-11"
+ },
+ {
+  "file": "ISO4217_2015.csv",
+  "identifier": "ISO4217",
+  "title": "ISO 4217 Currency codes",
+  "version": "2018-01-01",
+  "agency": "ISO",
+  "codes": 178,
+  "source_url": "https://github.com/OpenPEPPOL/peppol-bis-invoice-3/blob/35f81dfd97a01043af84e4c546686fd6ff824877/structure/codelist/ISO4217_2015.xml",
+  "retrieved": "2026-12-11"
+ },
+ {
+  "file": "MimeCode.csv",
+  "identifier": "MimeCode",
+  "title": "Mime code (subset of IANA code list)",
+  "version": "1.0",
+  "agency": "IANA",
+  "codes": 6,
+  "source_url": "https://github.com/OpenPEPPOL/peppol-bis-invoice-3/blob/35f81dfd97a01043af84e4c546686fd6ff824877/structure/codelist/MimeCode.xml",
+  "retrieved": "2026-12-11"
+ },
+ {
+  "file": "SEPA.csv",
+  "identifier": "SEPA",
+  "title": "SEPA indicator",
+  "version": "1.0",
+  "agency": "OpenPEPPOL",
+  "codes": 1,
+  "source_url": "https://github.com/OpenPEPPOL/peppol-bis-invoice-3/blob/35f81dfd97a01043af84e4c546686fd6ff824877/structure/codelist/SEPA.xml",
+  "retrieved": "2026-12-11"
+ },
+ {
+  "file": "UNCL1001-cn.csv",
+  "identifier": "UNCL1001-cn",
+  "title": "Credit note type code (UNCL1001 subset)",
+  "version": "D.16B",
+  "agency": "UN/CEFACT",
+  "codes": 5,
+  "source_url": "https://github.com/OpenPEPPOL/peppol-bis-invoice-3/blob/35f81dfd97a01043af84e4c546686fd6ff824877/structure/codelist/UNCL1001-cn.xml",
+  "retrieved": "2026-12-11"
+ },
+ {
+  "file": "UNCL1001-inv.csv",
+  "identifier": "UNCL1001-inv",
+  "title": "Invoice type code (UNCL1001 subset)",
+  "version": "D.16B",
+  "agency": "UN/CEFACT",
+  "codes": 27,
+  "source_url": "https://github.com/OpenPEPPOL/peppol-bis-invoice-3/blob/35f81dfd97a01043af84e4c546686fd6ff824877/structure/codelist/UNCL1001-inv.xml",
+  "retrieved": "2026-12-11"
+ },
+ {
+  "file": "UNCL1153.csv",
+  "identifier": "UNCL1153",
+  "title": "Invoiced object identifier scheme (UNCL 1153)",
+  "version": "D.16B",
+  "agency": "UN/CEFACT",
+  "codes": 818,
+  "source_url": "https://github.com/OpenPEPPOL/peppol-bis-invoice-3/blob/35f81dfd97a01043af84e4c546686fd6ff824877/structure/codelist/UNCL1153.xml",
+  "retrieved": "2026-12-11"
+ },
+ {
+  "file": "UNCL2005.csv",
+  "identifier": "UNCL2005",
+  "title": "VAT date code (UNCL2005 subset)",
+  "version": "D.16B",
+  "agency": "UN/CEFACT",
+  "codes": 3,
+  "source_url": "https://github.com/OpenPEPPOL/peppol-bis-invoice-3/blob/35f81dfd97a01043af84e4c546686fd6ff824877/structure/codelist/UNCL2005.xml",
+  "retrieved": "2026-12-11"
+ },
+ {
+  "file": "UNCL4461.csv",
+  "identifier": "UNCL4461",
+  "title": "Payment means code (UNCL4461)",
+  "version": "D.16B",
+  "agency": "UN/CEFACT",
+  "codes": 84,
+  "source_url": "https://github.com/OpenPEPPOL/peppol-bis-invoice-3/blob/35f81dfd97a01043af84e4c546686fd6ff824877/structure/codelist/UNCL4461.xml",
+  "retrieved": "2026-12-11"
+ },
+ {
+  "file": "UNCL5189.csv",
+  "identifier": "UNCL5189",
+  "title": "Allowance reason codes (UNCL5189 subset)",
+  "version": "D.16B",
+  "agency": "UN/CEFACT",
+  "codes": 19,
+  "source_url": "https://github.com/OpenPEPPOL/peppol-bis-invoice-3/blob/35f81dfd97a01043af84e4c546686fd6ff824877/structure/codelist/UNCL5189.xml",
+  "retrieved": "2026-12-11"
+ },
+ {
+  "file": "UNCL5305.csv",
+  "identifier": "UNCL5305",
+  "title": "Duty or tax or fee category code (Subset of UNCL5305)",
+  "version": "D.16B",
+  "agency": "UN/CEFACT",
+  "codes": 10,
+  "source_url": "https://github.com/OpenPEPPOL/peppol-bis-invoice-3/blob/35f81dfd97a01043af84e4c546686fd6ff824877/structure/codelist/UNCL5305.xml",
+  "retrieved": "2026-12-11"
+ },
+ {
+  "file": "UNCL7143.csv",
+  "identifier": "UNCL7143",
+  "title": "Item type identification code (UNCL7143)",
+  "version": "D.19A",
+  "agency": "UN/CEFACT",
+  "codes": 185,
+  "source_url": "https://github.com/OpenPEPPOL/peppol-bis-invoice-3/blob/35f81dfd97a01043af84e4c546686fd6ff824877/structure/codelist/UNCL7143.xml",
+  "retrieved": "2026-12-11"
+ },
+ {
+  "file": "UNCL7161.csv",
+  "identifier": "UNCL7161",
+  "title": "Charge reason code (UNCL7161)",
+  "version": "D.16B",
+  "agency": "UN/CEFACT",
+  "codes": 178,
+  "source_url": "https://github.com/OpenPEPPOL/peppol-bis-invoice-3/blob/35f81dfd97a01043af84e4c546686fd6ff824877/structure/codelist/UNCL7161.xml",
+  "retrieved": "2026-12-11"
+ },
+ {
+  "file": "UNECERec20-11e.csv",
+  "identifier": "UNECERec20",
+  "title": "Recommendation 20, including Recommendation 21 codes - prefixed with X (UN/ECE)",
+  "version": "Revision 11e",
+  "agency": "UN/ECE",
+  "codes": 2162,
+  "source_url": "https://github.com/OpenPEPPOL/peppol-bis-invoice-3/blob/35f81dfd97a01043af84e4c546686fd6ff824877/structure/codelist/UNECERec20-11e.xml",
+  "retrieved": "2026-12-11"
+ },
+ {
+  "file": "VATEX.csv",
+  "identifier": "vatex",
+  "title": "VATEX code list",
+  "version": "",
+  "agency": "CEF",
+  "codes": 106,
+  "source_url": "https://github.com/OpenPEPPOL/peppol-bis-invoice-3/blob/35f81dfd97a01043af84e4c546686fd6ff824877/structure/codelist/VATEX.xml",
+  "retrieved": "2026-12-11"
+ },
+ {
+  "file": "eas.csv",
+  "identifier": "eas",
+  "title": "Electronic Address Scheme (EAS)",
+  "version": "",
+  "agency": "CEF",
+  "codes": 83,
+  "source_url": "https://github.com/OpenPEPPOL/peppol-bis-invoice-3/blob/35f81dfd97a01043af84e4c546686fd6ff824877/structure/codelist/eas.xml",
+  "retrieved": "2026-12-11"
+ },
+ {
+  "file": "icd.csv",
+  "identifier": "ICD",
+  "title": "ISO 6523 ICD list",
+  "version": "",
+  "agency": "The International Organization for Standardization (ISO)",
+  "codes": 246,
+  "source_url": "https://github.com/OpenPEPPOL/peppol-bis-invoice-3/blob/35f81dfd97a01043af84e4c546686fd6ff824877/structure/codelist/icd.xml",
+  "retrieved": "2026-12-11"
+ }
+]
