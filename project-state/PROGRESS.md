@@ -27,11 +27,14 @@
 | Item | Status | Evidence |
 |------|--------|----------|
 | F0-1 Monorepo skeleton | done (pending merge) | `make lint` and `make test` pass locally (9 Python + 1 web test); `pip-audit` clean; pre-commit passes on all files |
+| F0-S1 Peppol validation spike | done (Schematron); XSD open | `spikes/f0-s1-peppol-validation/` — 369/369 unit expectations, 10/10 examples; D-0006 |
+| F0-S3 C-MAPSS spike | partly done | Licence not stated → Q-003; download blocked in build env, to run locally or in CI |
+| F0-S2 LiteLLM + Langfuse spike | blocked here | Container images cannot be pulled in the build environment (ghcr blob host not allowed, Docker Hub rate limit); run on Vipin's machine or in a CI job |
 
 ## Next
-1. F0-S3 Spike: NASA C-MAPSS download, licence and attribution check.
-2. F0-S1 Spike: Peppol BIS 3.0 validation (XSD + Schematron) from Python.
-3. F0-S2 Spike: LiteLLM gateway + Langfuse on Docker Compose.
+1. F0-S2 Spike: LiteLLM gateway + Langfuse on Docker Compose (on a machine that can pull images).
+2. F0-2 packages/core.
+3. F0-4 packages/audit.
 
 ## Phase exit criteria status
 | Criterion | Status | Evidence |
@@ -43,6 +46,8 @@
 
 ## Blockers
 - F0-10 waits on Q-001 (hosting provider and domain).
+- F0-S2 needs an environment that can pull container images.
+- F0-S3 download and the UBL XSD check need hosts the build environment cannot reach (data.nasa.gov, docs.oasis-open.org).
 
 ## Debt
 - `deploy.yml` is switched off until F0-10 (D-0005).

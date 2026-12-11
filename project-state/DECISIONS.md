@@ -43,3 +43,13 @@ Context: `deploy.yml` builds app images on every push to `main`, but no Dockerfi
 Decision: the build job runs only when the repository variable `DEPLOY_ENABLED` is `true`. Turn it on in F0-10.
 Reversibility: easy.
 Escalated: no.
+
+## D-0006 · 2026-12-11 · P1 · Peppol validation engine: saxonche + SchXslt, no Java sidecar
+Status: accepted
+Context: F0-S1 had to show whether the official Schematron rules run from Python (R-03).
+Options: A) pyschematron (pure Python); B) saxonche + SchXslt-compiled XSLT; C) Java sidecar (phive or the Peppol testbed).
+Decision: B. Compile the pinned `.sch` files to XSLT with SchXslt 1.10.1 at build time and run them with saxonche in-process.
+Rationale: B matched 369/369 official Peppol unit-test expectations and agreed exactly with the official CEN XSLT; A cannot load the Peppol rules (XSLT functions inside the schema); C adds a container and a JVM.
+Consequences: saxonche (Saxon-HE, MPL-2.0) becomes a P1 dependency; artefact versions are pinned and upgraded deliberately (P1-6). UBL XSD validation via lxml still to be confirmed.
+Reversibility: moderate (validator sits behind `onboarding.validation`).
+Escalated: no.
