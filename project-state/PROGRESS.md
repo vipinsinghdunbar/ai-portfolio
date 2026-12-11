@@ -34,6 +34,7 @@
 | F0-2 packages/core | done (pending merge) | 32 tests, 100% coverage; problem+json contract tests (404/409/403/429/422/500) |
 | F0-4 packages/audit | done (pending merge) | Postgres integration tests: app role UPDATE/DELETE/TRUNCATE denied, owner blocked by trigger, audit row rolls back with the change |
 | F0-7 packages/evalkit | done (pending merge) | Draft labels excluded from headline (test); held-out guarded and logged; bundle 1.0 + report with sample-data notice; LLM-judge runner deferred to after F0-5 |
+| F0-9 Infra + CI hardening | done (pending merge, CI is the evidence) | App Dockerfiles (multi-stage uv, uid 10001, read-only root, cap-drop ALL, image health check); CI `images` job builds each app, asserts non-root, waits for healthy, Trivy blocks fixable criticals; CI `infra` job checks every third-party image is tag@digest pinned and Compose renders; Langfuse v3 stack in `infra/compose.base.yml`; all GitHub Actions pinned to commit SHAs; Trivy action moved off tags compromised in GHSA-69fq-xp46-6x23 (D-0014) |
 | F0-S2 LiteLLM + Langfuse spike | done | `spikes/f0-s2-gateway/`, CI run 48810315308: keyless 401, allow-list 403, budget 422, traces visible with Langfuse v3 only; D-0007, Q-004 |
 
 ## Next
@@ -57,4 +58,5 @@
 - `deploy.yml` is switched off until F0-10 (D-0005).
 - `starlette.testclient` warns that `httpx` is deprecated in favour of `httpx2`; switch when FastAPI's TestClient does.
 - evalkit LLM-judge runner not built yet (needs F0-5).
-- `infra/compose.base.yml` still uses `langfuse/langfuse:2` and moving image tags; move to Langfuse v3 and pinned digests in F0-9 (D-0007).
+- App workers (`--profile workers`) and the web front end (`--profile web`) are off in Compose until each app defines jobs and the first screen exists; `web/Dockerfile` does not exist yet (P1-16).
+- The full stack has not been started with `make up` yet (no Docker in the build environment); first full run is part of F0-10 or a CI smoke job.

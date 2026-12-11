@@ -102,3 +102,11 @@ Rationale: the build is not held up by data collection and labelling, which depe
 Consequences: until the data stage runs, the products can be shown working but make no performance claims; phase exits are judged on engineering criteria only. The P1 problem (A-0002) stays unvalidated until interviews happen.
 Reversibility: easy.
 Escalated: yes (changes success criteria; decided by Vipin).
+
+## D-0014 · 2026-12-11 · All · Pin CI actions to commit SHAs and container images to digests
+Status: accepted
+Context: F0-9. In March 2026 most `aquasecurity/trivy-action` tags (0.0.1 to 0.34.2) were force-pushed to malicious commits (GHSA-69fq-xp46-6x23); `deploy.yml` referenced the affected tag `0.28.0`. Moving tags on actions and images can change what runs without a commit.
+Decision: every GitHub Action is referenced by full commit SHA with the tag in a comment; Trivy action v0.36.0 (commit ed142fd) with the Trivy binary pinned to v0.77.0. Every third-party container image is `tag@sha256` pinned; `infra/scripts/pin_images.py --check` enforces it in CI and `--write` updates pins.
+Consequences: updates are explicit commits (Dependabot or the script). Pinned SHAs were taken from the upstream tags on 2026-12-11.
+Reversibility: easy.
+Escalated: no (security hardening within the standards).

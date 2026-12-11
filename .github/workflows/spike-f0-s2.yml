@@ -19,7 +19,7 @@ jobs:
       run:
         working-directory: spikes/f0-s2-gateway
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Start stack
         run: docker compose up -d
       - name: Record image versions
@@ -40,7 +40,7 @@ jobs:
           echo "== litellm log lines mentioning langfuse"; grep -i -m 40 -E 'langfuse.*(error|reject|fail)' out/litellm.log || true
           echo "== langfuse log tail"; tail -n 40 out/langfuse.log || true
           [ -f out/results.json ] && { echo '```json'; cat out/results.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: f0-s2-results
