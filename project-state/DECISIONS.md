@@ -93,3 +93,12 @@ Decision: Langfuse v3 self-hosted in both environments, so tracing is tested bef
 Consequences: larger servers (D-0008); `infra/compose.base.yml` moves to Langfuse v3 with pinned digests in F0-9.
 Reversibility: easy.
 Escalated: yes (Q-004, delegated by Vipin).
+
+## D-0012 · 2026-12-11 · Portfolio · Plug-and-play first, real data later
+Status: accepted
+Context: Vipin (2026-12-11): "make it ready to use and then upload the data later … as of now we just work on making it plug and play".
+Decision: build every product ready to use with documented import paths, adapters and config, running on labelled synthetic sample data. Exit criteria that need real or human-labelled data (interviews, gold labels, measured metrics, judge calibration, backtests on real data) move to a per-product data stage. Details: `docs/portfolio/04-plug-and-play.md`.
+Rationale: the build is not held up by data collection and labelling, which depend on Vipin's time and outside parties.
+Consequences: until the data stage runs, the products can be shown working but make no performance claims; phase exits are judged on engineering criteria only. The P1 problem (A-0002) stays unvalidated until interviews happen.
+Reversibility: easy.
+Escalated: yes (changes success criteria; decided by Vipin).

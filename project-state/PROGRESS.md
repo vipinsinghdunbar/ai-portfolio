@@ -4,6 +4,8 @@
 **Active product:** shared foundation
 **Last updated:** 2026-12-11
 
+**Mode:** plug-and-play first, data later (D-0012, `docs/portfolio/04-plug-and-play.md`).
+
 ## Phase 0 plan (kickoff, 2026-12-11)
 
 | Order | Item | Depends | Risk / note |
@@ -21,7 +23,7 @@
 | 11 | F0-8 web/ui design system | F0-1 | — |
 | 12 | F0-9 Infra + CI hardening | F0-2 | Dockerfiles, Trivy, non-root images |
 | 13 | F0-10 Staging server | F0-9, Q-001 | Blocked on Q-001 (hosting + domain) |
-| — | F0-D1 Discovery interviews (Vipin) | — | ≥ 5 by end of M2; human-only |
+| — | F0-D1 Discovery interviews (Vipin) | — | Data stage (D-0012); human-only |
 
 ## Now
 | Item | Status | Evidence |
@@ -42,7 +44,7 @@
 | CI green | in progress | F0-1 branch; first CI run pending |
 | Staging reachable over HTTPS | blocked | Q-001 |
 | LLM calls only via gateway | in progress | Gateway controls proven in F0-S2; client package F0-5 not started |
-| ≥ 5 interviews logged | not started | F0-D1 (Vipin) |
+| ≥ 5 interviews logged | moved to data stage (D-0012) | F0-D1 (Vipin), needed before public claims |
 
 ## Blockers
 - F0-10 waits on Q-001 (hosting provider and domain).
