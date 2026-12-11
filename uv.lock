@@ -320,12 +320,14 @@ source = { editable = "apps/gate" }
 dependencies = [
     { name = "portfolio-core" },
     { name = "portfolio-evidence" },
+    { name = "uvicorn", extra = ["standard"] },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "portfolio-core", editable = "packages/core" },
     { name = "portfolio-evidence", editable = "packages/evidence" },
+    { name = "uvicorn", extras = ["standard"], specifier = ">=0.32" },
 ]
 
 [[package]]
