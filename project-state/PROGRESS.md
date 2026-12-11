@@ -34,7 +34,7 @@
 | F0-5 packages/llm | done (pending merge) | 21 tests, 100% coverage: schema repair retries, replay determinism, refusals not retried, backoff, circuit breaker, live mode fails closed without a key |
 | F0-2 packages/core | done (merged #2) | 32 tests, 100% coverage; problem+json contract tests (404/409/403/429/422/500) |
 | F0-4 packages/audit | done (merged #2) | Postgres integration tests: app role UPDATE/DELETE/TRUNCATE denied, owner blocked by trigger, audit row rolls back with the change |
-| F0-7 packages/evalkit | done (merged #2) | Draft labels excluded from headline (test); held-out guarded and logged; bundle 1.0 + report with sample-data notice; LLM-judge runner deferred to after F0-5 |
+| F0-7 packages/evalkit | done (merged #2) | Draft labels excluded from headline (test); held-out guarded and logged; bundle 1.0 + report with sample-data notice; LLM-judge runner (through packages/llm, calibration key, heuristic baseline) and agreement statistics (Cohen's/weighted kappa, bootstrap CI, position bias, verbosity correlation) added, 25 tests against hand-computed values |
 | F0-S2 LiteLLM + Langfuse spike | done | `spikes/f0-s2-gateway/`, CI run 48810315308: keyless 401, allow-list 403, budget 422, traces visible with Langfuse v3 only; D-0007, Q-004 |
 
 ## Next
@@ -57,5 +57,4 @@
 ## Debt
 - `deploy.yml` is switched off until F0-10 (D-0005).
 - `starlette.testclient` warns that `httpx` is deprecated in favour of `httpx2`; switch when FastAPI's TestClient does.
-- evalkit LLM-judge runner not built yet (needs F0-5).
 - `infra/compose.base.yml` still uses `langfuse/langfuse:2` and moving image tags; move to Langfuse v3 and pinned digests in F0-9 (D-0007).
