@@ -6,6 +6,9 @@ mkdir -p "$OUT"
 GW=http://localhost:4000
 LF=http://localhost:3000
 MASTER=sk-spike-master
+# Throwaway Langfuse project keys set in compose.yml (LANGFUSE_INIT_PROJECT_*), CI only.
+LF_PK=pk-lf-spike
+LF_SK=sk-lf-spike
 BODY='{"model":"mock-reasoning","messages":[{"role":"user","content":"ping"}]}'
 log () { echo "[$(date -u +%H:%M:%S)] $*"; }
 
@@ -54,7 +57,7 @@ curl -s "$GW/key/info?key=$KEY" -H "Authorization: Bearer $MASTER" > "$OUT/key-i
 # 4. Trace visible in Langfuse.
 traces=0
 for _ in $(seq 1 40); do
-  curl -s -u pk-lf-spike:sk-lf-spike "$LF/api/public/traces?limit=50" > "$OUT/traces.json"
+  curl -s -u "$LF_PK:$LF_SK" "$LF/api/public/traces?limit=50" > "$OUT/traces.json"
   traces=$(python3 -c 'import json,sys;print(len(json.load(open(sys.argv[1])).get("data",[])))' \
     "$OUT/traces.json" 2>/dev/null || echo 0)
   [ "$traces" -gt 0 ] && break
