@@ -16,7 +16,7 @@ from onboarding.domain import load_catalogue
 from onboarding.synthetic import TEMPLATES, LayoutTemplate, generate_invoices, render
 from onboarding.synthetic.__main__ import write_dataset
 from onboarding.synthetic.model import _CVR_WEIGHTS, CanonicalInvoice
-from onboarding.synthetic.templates import FIELDS, MARKER, _tag
+from onboarding.synthetic.templates import FIELDS, MARKER
 from openpyxl import load_workbook
 
 INVOICES = generate_invoices(seed=42, count=12)
@@ -159,13 +159,14 @@ def _records(t: LayoutTemplate, data: bytes, gold: dict[str, Any]) -> list[dict[
         docs_json = json.loads(data)["documents"]
         return [d for d in docs_json]
     root = SafeET.fromstring(data)
-    tag_to_col = {_tag(c["column"]): c["column"] for c in gold["columns"]}
+    known = {c["column"] for c in gold["columns"]}  # XML gold columns are element names
     out = []
     for doc_el in root.findall("Document"):
-        doc = {tag_to_col[c.tag]: c.text or "" for c in doc_el if c.tag != "Lines"}
+        doc = {c.tag: c.text or "" for c in doc_el if c.tag != "Lines"}
+        assert set(doc) <= known
         lines_el = doc_el.find("Lines")
         assert lines_el is not None
-        doc["lines"] = [{tag_to_col[c.tag]: c.text or "" for c in line} for line in lines_el]
+        doc["lines"] = [{c.tag: c.text or "" for c in line} for line in lines_el]
         out.append(doc)
     return out
 

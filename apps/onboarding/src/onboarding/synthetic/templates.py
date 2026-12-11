@@ -175,7 +175,9 @@ class LayoutTemplate:
         cols = []
         for fname, header in self.columns:
             bt, level, kind = FIELDS[fname]
-            entry: dict[str, Any] = {"column": header, "bt": bt, "level": level, "kind": kind}
+            # what a mapper sees: XML element names are the sanitised header text
+            column = _tag(header) if self.fmt == "xml" else header
+            entry: dict[str, Any] = {"column": column, "bt": bt, "level": level, "kind": kind}
             if kind == "date":
                 entry["transform"] = {"parse_date": self.date_format}
             elif kind in {"amount", "quantity"}:
