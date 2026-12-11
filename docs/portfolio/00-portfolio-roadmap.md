@@ -39,6 +39,8 @@ Every document uses this distinction. No document, README, CV line or demo may c
 
 Calendar time assumes Claude implements and Vipin specifies, reviews, labels evaluation data and runs interviews, at roughly 8–10 hours a week of Vipin's time. Claude's implementation time is not the constraint; human review, labelling and interviews are.
 
+**Plug-and-play first (D-0012):** products are built ready to use with sample data; criteria that need real or human-labelled data move to a per-product data stage. See `04-plug-and-play.md`.
+
 **Rule:** do not start a phase while the previous phase's exit criteria are unmet. If a gate fails, narrow scope; do not move on to escape it.
 
 ## 4. Dependencies

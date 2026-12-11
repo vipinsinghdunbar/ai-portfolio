@@ -1,0 +1,13 @@
+[project]
+name = "portfolio-evidence"
+version = "0.0.0"
+description = "Evidence record schema and client for the Release Gate."
+requires-python = ">=3.12,<3.13"
+dependencies = ["portfolio-core"]
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/portfolio_evidence"]
