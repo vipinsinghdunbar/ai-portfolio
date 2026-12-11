@@ -41,7 +41,7 @@ const COLUMNS: Column<SampleRow>[] = [
 function DialogStory() {
   const [open, setOpen] = useState(true);
   return (
-    <>
+    <div>
       <Button variant="danger" onClick={() => setOpen(true)}>
         Reject mapping
       </Button>
@@ -54,7 +54,7 @@ function DialogStory() {
         destructive
         onConfirm={() => undefined}
       />
-    </>
+    </div>
   );
 }
 
