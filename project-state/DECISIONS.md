@@ -53,3 +53,12 @@ Rationale: B matched 369/369 official Peppol unit-test expectations and agreed e
 Consequences: saxonche (Saxon-HE, MPL-2.0) becomes a P1 dependency; artefact versions are pinned and upgraded deliberately (P1-6). UBL XSD validation via lxml still to be confirmed.
 Reversibility: moderate (validator sits behind `onboarding.validation`).
 Escalated: no.
+
+## D-0007 · 2026-12-11 · Portfolio · LiteLLM gateway confirmed; Langfuse must be v3
+Status: accepted (hosting consequence escalated as Q-004)
+Context: F0-S2 checked keyless refusal, model allow-lists, budgets and tracing in CI.
+Decision: keep LiteLLM as the gateway (all four controls work). Replace `langfuse/langfuse:2` with Langfuse v3 (web, worker, ClickHouse, Redis, S3-compatible storage) wherever tracing is used; pin image digests rather than moving tags.
+Rationale: current LiteLLM exports traces over OTLP, which Langfuse v2 does not serve (HTTP 404).
+Consequences: about 3.2 GiB RAM for gateway + tracing before product services; `infra/compose.base.yml` must be updated in F0-9.
+Reversibility: easy.
+Escalated: yes, hosting size and tracing choice (QUESTIONS.md Q-004).

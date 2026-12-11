@@ -29,25 +29,25 @@
 | F0-1 Monorepo skeleton | done (pending merge) | `make lint` and `make test` pass locally (9 Python + 1 web test); `pip-audit` clean; pre-commit passes on all files |
 | F0-S1 Peppol validation spike | done (Schematron); XSD open | `spikes/f0-s1-peppol-validation/` — 369/369 unit expectations, 10/10 examples; D-0006 |
 | F0-S3 C-MAPSS spike | partly done | Licence not stated → Q-003; download blocked in build env, to run locally or in CI |
-| F0-S2 LiteLLM + Langfuse spike | blocked here | Container images cannot be pulled in the build environment (ghcr blob host not allowed, Docker Hub rate limit); run on Vipin's machine or in a CI job |
+| F0-S2 LiteLLM + Langfuse spike | done | `spikes/f0-s2-gateway/`, CI run 48810315308: keyless 401, allow-list 403, budget 422, traces visible with Langfuse v3 only; D-0007, Q-004 |
 
 ## Next
-1. F0-S2 Spike: LiteLLM gateway + Langfuse on Docker Compose (on a machine that can pull images).
-2. F0-2 packages/core.
-3. F0-4 packages/audit.
+1. F0-2 packages/core.
+2. F0-4 packages/audit.
+3. F0-7 packages/evalkit.
 
 ## Phase exit criteria status
 | Criterion | Status | Evidence |
 |-----------|--------|----------|
 | CI green | in progress | F0-1 branch; first CI run pending |
 | Staging reachable over HTTPS | blocked | Q-001 |
-| LLM calls only via gateway | not started | F0-S2, F0-5 |
+| LLM calls only via gateway | in progress | Gateway controls proven in F0-S2; client package F0-5 not started |
 | ≥ 5 interviews logged | not started | F0-D1 (Vipin) |
 
 ## Blockers
 - F0-10 waits on Q-001 (hosting provider and domain).
-- F0-S2 needs an environment that can pull container images.
 - F0-S3 download and the UBL XSD check need hosts the build environment cannot reach (data.nasa.gov, docs.oasis-open.org).
 
 ## Debt
 - `deploy.yml` is switched off until F0-10 (D-0005).
+- `infra/compose.base.yml` still uses `langfuse/langfuse:2` and moving image tags; move to Langfuse v3 and pinned digests in F0-9 (D-0007).

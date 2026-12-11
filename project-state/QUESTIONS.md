@@ -22,3 +22,10 @@ Options: A) accept as US-government public data, use it with the citation and at
 Recommendation: A for development now, plus B before P3 is published (Phase 4); the reply goes in DECISIONS.md.
 Meanwhile: Claude continues Phase 0; P3 work does not start before Phase 3.
 Answer: _pending_.
+
+## Q-004 · 2026-12-11 · All · Tracing stack size versus the hosting budget
+Context: F0-S2 showed Langfuse v2 cannot receive traces from current LiteLLM. Langfuse v3 works but adds ClickHouse, Redis, MinIO and a worker; gateway + tracing used ≈ 3.2 GiB RAM before any product service (`spikes/f0-s2-gateway/README.md`). This affects server size and so the monthly cost in Q-001.
+Options: A) self-host Langfuse v3 on larger staging and production servers (higher hosting cost, everything stays in the EU on our servers); B) self-host Langfuse v3 only in production and keep staging without tracing (cheaper, but tracing is untested before release); C) drop Langfuse and keep traces in LiteLLM's own spend logs in Postgres with a Grafana dashboard (cheapest and simplest, but loses prompt/trace tooling that the P2 story uses).
+Recommendation: A, choosing server sizes when Q-001 is answered, and checking current prices then.
+Meanwhile: Claude continues with F0-2 and the other packages, which do not depend on this.
+Answer: _pending_.
