@@ -39,6 +39,7 @@ plugins = ["pydantic.mypy"]
 
 [tool.pytest.ini_options]
 addopts = "-ra --strict-markers --import-mode=importlib"
+asyncio_default_fixture_loop_scope = "function"
 markers = [
   "integration: needs database or services",
   "e2e: end-to-end against a running stack",
