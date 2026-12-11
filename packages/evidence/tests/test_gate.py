@@ -256,7 +256,7 @@ def test_cli_eval_needs_registered_evaluator_and_refuses_heldout(tmp_path: Path)
     r = runner.invoke(
         app, ["eval", "--use-case", "p1-mapping", "--split", "dev", "--out", str(tmp_path)]
     )
-    assert r.exit_code == 2
+    assert r.exit_code == 3  # no evaluator registered
     h = runner.invoke(app, ["eval", "--use-case", "p1-mapping", "--split", "heldout"])
     assert h.exit_code == 2
 
