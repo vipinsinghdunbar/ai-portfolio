@@ -7,6 +7,7 @@
 | `portfolio/01-critical-review.md` | Challenges to the original concepts and the changes made |
 | `portfolio/02-shared-components.md` | Repository layout, stack, shared packages, infrastructure, savings |
 | `portfolio/03-professional-value.md` | Market relevance and what each product demonstrates |
+| `portfolio/04-plug-and-play.md` | Plug-and-play first, data later: requirements and which exit criteria move to the data stage (D-0012) |
 
 ## Standards (binding for all products)
 | File | Purpose |

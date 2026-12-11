@@ -26,3 +26,79 @@ Context: Maintenance decisions are safety-relevant.
 Decision: Prediction, risk and optimisation are classical ML and operations research. An optional LLM summary is off by default and cannot change the plan.
 Reversibility: easy (feature flag), but changing it requires a new governance assessment.
 Escalated: no (agreed in planning).
+
+## D-0004 · 2026-12-11 · Portfolio · Workspace package names and toolchain pins
+Status: accepted
+Context: F0-1 needed concrete Python distribution/import names and a working web toolchain.
+Options: A) bare import names (`core`, `auth`, …); B) prefixed names (`portfolio_core`, …).
+Decision: B for shared packages (`portfolio-core` → `portfolio_core`, likewise auth, audit, evidence, llm, evalkit); apps keep `onboarding`, `gate`, `planner` as the docs use. Python pinned to 3.12 via `.python-version`. TypeScript pinned to 6.x because typescript-eslint 8.75 does not support TypeScript 7.
+Rationale: bare names like `core` and `auth` collide with PyPI packages and are ambiguous in tracebacks.
+Consequences: docs that say `packages/core.settings` mean `portfolio_core.settings`. Revisit the TS pin when typescript-eslint supports TS 7.
+Reversibility: easy.
+Escalated: no.
+
+## D-0005 · 2026-12-11 · Portfolio · Deploy workflow off until staging exists
+Status: accepted
+Context: `deploy.yml` builds app images on every push to `main`, but no Dockerfiles or servers exist yet, so every push would fail.
+Decision: the build job runs only when the repository variable `DEPLOY_ENABLED` is `true`. Turn it on in F0-10.
+Reversibility: easy.
+Escalated: no.
+
+## D-0006 · 2026-12-11 · P1 · Peppol validation engine: saxonche + SchXslt, no Java sidecar
+Status: accepted
+Context: F0-S1 had to show whether the official Schematron rules run from Python (R-03).
+Options: A) pyschematron (pure Python); B) saxonche + SchXslt-compiled XSLT; C) Java sidecar (phive or the Peppol testbed).
+Decision: B. Compile the pinned `.sch` files to XSLT with SchXslt 1.10.1 at build time and run them with saxonche in-process.
+Rationale: B matched 369/369 official Peppol unit-test expectations and agreed exactly with the official CEN XSLT; A cannot load the Peppol rules (XSLT functions inside the schema); C adds a container and a JVM.
+Consequences: saxonche (Saxon-HE, MPL-2.0) becomes a P1 dependency; artefact versions are pinned and upgraded deliberately (P1-6). UBL XSD validation via lxml still to be confirmed.
+Reversibility: moderate (validator sits behind `onboarding.validation`).
+Escalated: no.
+
+## D-0007 · 2026-12-11 · Portfolio · LiteLLM gateway confirmed; Langfuse must be v3
+Status: accepted (hosting consequence escalated as Q-004)
+Context: F0-S2 checked keyless refusal, model allow-lists, budgets and tracing in CI.
+Decision: keep LiteLLM as the gateway (all four controls work). Replace `langfuse/langfuse:2` with Langfuse v3 (web, worker, ClickHouse, Redis, S3-compatible storage) wherever tracing is used; pin image digests rather than moving tags.
+Rationale: current LiteLLM exports traces over OTLP, which Langfuse v2 does not serve (HTTP 404).
+Consequences: about 3.2 GiB RAM for gateway + tracing before product services; `infra/compose.base.yml` must be updated in F0-9.
+Reversibility: easy.
+Escalated: yes, hosting size and tracing choice (QUESTIONS.md Q-004).
+
+## D-0008 · 2026-12-11 · All · Hosting: Hetzner Cloud, EU region
+Status: accepted
+Context: Q-001. Vipin delegated the decision on 2026-12-11.
+Decision: Hetzner Cloud in an EU region for staging and production, Docker Compose + Caddy as planned. Server sizes chosen at F0-10 to fit the Q-004 stack (≈ 3.2 GiB for gateway + tracing before apps), with current prices checked then.
+Consequences: Vipin creates the Hetzner account, pays, and registers the domain; Claude does not sign up or spend.
+Reversibility: moderate.
+Escalated: yes (Q-001, delegated by Vipin).
+
+## D-0009 · 2026-12-11 · All · LLM access: two providers, €40/month ceiling
+Status: accepted
+Context: Q-002. Vipin delegated the decision.
+Decision: two hosted providers behind the LiteLLM gateway (primary + fallback), monthly ceiling €40 enforced as gateway budgets; replay mode for public demos. The specific providers are picked in F0-5, preferring EU data processing, and logged then.
+Consequences: Vipin creates the provider accounts and keys; keys live only in `.env` and the gateway.
+Reversibility: easy.
+Escalated: yes (Q-002, delegated by Vipin).
+
+## D-0010 · 2026-12-11 · P3 · Use C-MAPSS now; confirm with NASA before publishing
+Status: accepted
+Context: Q-003. Dataset is public on data.gov but states no licence. Vipin delegated the decision.
+Decision: use C-MAPSS for development with the citation and attribution text in `spikes/f0-s3-cmapss/README.md`; before P3 is published (Phase 4), Vipin emails the NASA contact for written confirmation, recorded here.
+Reversibility: easy (DataAdapter allows another dataset).
+Escalated: yes (Q-003, delegated by Vipin).
+
+## D-0011 · 2026-12-11 · All · Self-host Langfuse v3 in staging and production
+Status: accepted
+Context: Q-004 and D-0007. Vipin delegated the decision.
+Decision: Langfuse v3 self-hosted in both environments, so tracing is tested before release and data stays on our EU servers.
+Consequences: larger servers (D-0008); `infra/compose.base.yml` moves to Langfuse v3 with pinned digests in F0-9.
+Reversibility: easy.
+Escalated: yes (Q-004, delegated by Vipin).
+
+## D-0012 · 2026-12-11 · Portfolio · Plug-and-play first, real data later
+Status: accepted
+Context: Vipin (2026-12-11): "make it ready to use and then upload the data later … as of now we just work on making it plug and play".
+Decision: build every product ready to use with documented import paths, adapters and config, running on labelled synthetic sample data. Exit criteria that need real or human-labelled data (interviews, gold labels, measured metrics, judge calibration, backtests on real data) move to a per-product data stage. Details: `docs/portfolio/04-plug-and-play.md`.
+Rationale: the build is not held up by data collection and labelling, which depend on Vipin's time and outside parties.
+Consequences: until the data stage runs, the products can be shown working but make no performance claims; phase exits are judged on engineering criteria only. The P1 problem (A-0002) stays unvalidated until interviews happen.
+Reversibility: easy.
+Escalated: yes (changes success criteria; decided by Vipin).

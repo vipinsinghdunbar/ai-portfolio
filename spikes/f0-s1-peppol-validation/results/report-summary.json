@@ -1,0 +1,89 @@
+{
+  "compile_seconds": {
+    "peppol": 0.51,
+    "cen": 0.52
+  },
+  "examples": [
+    {
+      "file": "Allowance-example.xml",
+      "fatal": [],
+      "warnings": [],
+      "cen_agree": true,
+      "seconds": 0.043
+    },
+    {
+      "file": "Vat-category-S.xml",
+      "fatal": [],
+      "warnings": [],
+      "cen_agree": true,
+      "seconds": 0.018
+    },
+    {
+      "file": "base-creditnote-correction.xml",
+      "fatal": [],
+      "warnings": [],
+      "cen_agree": true,
+      "seconds": 0.015
+    },
+    {
+      "file": "base-example.xml",
+      "fatal": [],
+      "warnings": [],
+      "cen_agree": true,
+      "seconds": 0.011
+    },
+    {
+      "file": "base-example_profile02.xml",
+      "fatal": [],
+      "warnings": [],
+      "cen_agree": true,
+      "seconds": 0.224
+    },
+    {
+      "file": "base-negative-inv-correction.xml",
+      "fatal": [],
+      "warnings": [],
+      "cen_agree": true,
+      "seconds": 0.009
+    },
+    {
+      "file": "sales-order-example.xml",
+      "fatal": [],
+      "warnings": [],
+      "cen_agree": true,
+      "seconds": 0.011
+    },
+    {
+      "file": "vat-category-E.xml",
+      "fatal": [],
+      "warnings": [],
+      "cen_agree": true,
+      "seconds": 0.008
+    },
+    {
+      "file": "vat-category-O.xml",
+      "fatal": [],
+      "warnings": [],
+      "cen_agree": true,
+      "seconds": 0.01
+    },
+    {
+      "file": "vat-category-Z.xml",
+      "fatal": [],
+      "warnings": [],
+      "cen_agree": true,
+      "seconds": 0.009
+    }
+  ],
+  "unit": {
+    "expectations": 369,
+    "matched": 369,
+    "mismatched": 0,
+    "mismatches": []
+  },
+  "negatives": {
+    "fired_a": 3,
+    "agree": 3,
+    "n": 3
+  }
+}

@@ -1,0 +1,110 @@
+# F0-S2 spike stack: Postgres + LiteLLM gateway + Langfuse v2. CI-only; uses throwaway secrets.
+name: f0-s2
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: spike
+      POSTGRES_PASSWORD: spike
+      POSTGRES_DB: spike
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U spike"]
+      interval: 5s
+      retries: 20
+
+  # Langfuse v3 (web + worker + ClickHouse + Redis + MinIO). v2 cannot receive traces from
+  # current LiteLLM (OTLP route needs server >= 3.63), see README.
+  clickhouse:
+    image: clickhouse/clickhouse-server:25.3
+    environment:
+      CLICKHOUSE_DB: default
+      CLICKHOUSE_USER: clickhouse
+      CLICKHOUSE_PASSWORD: clickhouse
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8123/ping || exit 1"]
+      interval: 5s
+      retries: 30
+
+  redis:
+    image: redis:7
+    command: ["--requirepass", "spike-redis"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "spike-redis", "ping"]
+      interval: 5s
+      retries: 20
+
+  minio:
+    image: cgr.dev/chainguard/minio
+    entrypoint: sh
+    command: -c 'mkdir -p /data/langfuse && minio server --address ":9000" /data'
+    environment:
+      MINIO_ROOT_USER: minio
+      MINIO_ROOT_PASSWORD: spike-minio-secret
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      retries: 20
+
+  langfuse-worker:
+    image: langfuse/langfuse-worker:3
+    environment: &lf_env
+      DATABASE_URL: postgresql://spike:spike@postgres:5432/langfuse
+      SALT: spike-salt-not-for-production
+      ENCRYPTION_KEY: "0000000000000000000000000000000000000000000000000000000000000000"
+      TELEMETRY_ENABLED: "false"
+      CLICKHOUSE_MIGRATION_URL: clickhouse://clickhouse:9000
+      CLICKHOUSE_URL: http://clickhouse:8123
+      CLICKHOUSE_USER: clickhouse
+      CLICKHOUSE_PASSWORD: clickhouse
+      CLICKHOUSE_CLUSTER_ENABLED: "false"
+      LANGFUSE_S3_EVENT_UPLOAD_BUCKET: langfuse
+      LANGFUSE_S3_EVENT_UPLOAD_REGION: auto
+      LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID: minio
+      LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY: spike-minio-secret
+      LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT: http://minio:9000
+      LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE: "true"
+      LANGFUSE_S3_MEDIA_UPLOAD_BUCKET: langfuse
+      LANGFUSE_S3_MEDIA_UPLOAD_REGION: auto
+      LANGFUSE_S3_MEDIA_UPLOAD_ACCESS_KEY_ID: minio
+      LANGFUSE_S3_MEDIA_UPLOAD_SECRET_ACCESS_KEY: spike-minio-secret
+      LANGFUSE_S3_MEDIA_UPLOAD_ENDPOINT: http://minio:9000
+      LANGFUSE_S3_MEDIA_UPLOAD_FORCE_PATH_STYLE: "true"
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_AUTH: spike-redis
+    depends_on: &lf_deps
+      postgres: {condition: service_healthy}
+      clickhouse: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      minio: {condition: service_healthy}
+
+  langfuse:
+    image: langfuse/langfuse:3
+    environment:
+      <<: *lf_env
+      NEXTAUTH_SECRET: spike-secret-not-for-production
+      NEXTAUTH_URL: http://localhost:3000
+      LANGFUSE_INIT_ORG_ID: spike-org
+      LANGFUSE_INIT_PROJECT_ID: spike-project
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: pk-lf-spike
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: sk-lf-spike
+    ports: ["3000:3000"]
+    depends_on: *lf_deps
+
+  litellm:
+    image: ghcr.io/berriai/litellm:main-stable
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    environment:
+      LITELLM_MASTER_KEY: sk-spike-master
+      DATABASE_URL: postgresql://spike:spike@postgres:5432/litellm
+      LANGFUSE_PUBLIC_KEY: pk-lf-spike
+      LANGFUSE_SECRET_KEY: sk-lf-spike
+      LANGFUSE_HOST: http://langfuse:3000
+    volumes:
+      - ./litellm-config.yaml:/app/config.yaml:ro
+    ports: ["4000:4000"]
+    depends_on:
+      postgres:
+        condition: service_healthy
