@@ -1,6 +1,7 @@
 """``aigate`` command line: policy lint, check and eval.
 
-Exit codes: 0 pass (including advisory failures), 1 blocking failure, 2 usage or input error.
+Exit codes: 0 pass (including advisory failures), 1 blocking failure, 2 usage or input error,
+3 no evaluator registered for the use case yet (``aigate eval`` only).
 """
 
 from __future__ import annotations
@@ -16,6 +17,8 @@ from portfolio_core.errors import ValidationFailed
 from portfolio_evidence.models import Outcome
 from portfolio_evidence.policy import evaluate, load_bundle, load_policy
 from portfolio_evidence.report import decision_markdown
+
+NO_EVALUATOR = 3
 
 app = typer.Typer(
     help="AI release gate: evaluate results against policy as code.", no_args_is_help=True
@@ -82,7 +85,7 @@ def run_eval(
     found = [ep for ep in entry_points(group="aigate.evaluators") if ep.name == use_case]
     if not found:
         typer.echo(f"aigate: no evaluator registered for {use_case!r} yet", err=True)
-        raise typer.Exit(2)
+        raise typer.Exit(NO_EVALUATOR)
     evaluator = found[0].load()
     evaluator(split=split, out=out)
     typer.echo(f"wrote {out / 'bundle.json'}")
