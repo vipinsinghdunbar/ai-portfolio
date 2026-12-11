@@ -1,0 +1,41 @@
+name: spike-f0-s2-gateway
+# F0-S2: LiteLLM gateway + Langfuse on Docker Compose. Uses a mock model; no provider keys.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths:
+      - 'spikes/f0-s2-gateway/**'
+      - '.github/workflows/spike-f0-s2.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  gateway:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: spikes/f0-s2-gateway
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start stack
+        run: docker compose up -d
+      - name: Record image versions
+        run: docker compose images | tee images.txt
+      - name: Acceptance checks
+        run: ./check.sh out
+      - name: Collect logs
+        if: always()
+        run: |
+          mkdir -p out
+          cp images.txt out/ 2>/dev/null || true
+          docker compose logs --no-color litellm > out/litellm.log 2>&1 || true
+          docker compose logs --no-color langfuse > out/langfuse.log 2>&1 || true
+          [ -f out/results.json ] && { echo '```json'; cat out/results.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f0-s2-results
+          path: spikes/f0-s2-gateway/out/

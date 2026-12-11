@@ -1,0 +1,48 @@
+# F0-S2 spike stack: Postgres + LiteLLM gateway + Langfuse v2. CI-only; uses throwaway secrets.
+name: f0-s2
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: spike
+      POSTGRES_PASSWORD: spike
+      POSTGRES_DB: spike
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U spike"]
+      interval: 5s
+      retries: 20
+
+  langfuse:
+    image: langfuse/langfuse:2
+    environment:
+      DATABASE_URL: postgresql://spike:spike@postgres:5432/langfuse
+      NEXTAUTH_SECRET: spike-secret-not-for-production
+      NEXTAUTH_URL: http://localhost:3000
+      SALT: spike-salt-not-for-production
+      TELEMETRY_ENABLED: "false"
+      LANGFUSE_INIT_ORG_ID: spike-org
+      LANGFUSE_INIT_PROJECT_ID: spike-project
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: pk-lf-spike
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: sk-lf-spike
+    ports: ["3000:3000"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  litellm:
+    image: ghcr.io/berriai/litellm:main-stable
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    environment:
+      LITELLM_MASTER_KEY: sk-spike-master
+      DATABASE_URL: postgresql://spike:spike@postgres:5432/litellm
+      LANGFUSE_PUBLIC_KEY: pk-lf-spike
+      LANGFUSE_SECRET_KEY: sk-lf-spike
+      LANGFUSE_HOST: http://langfuse:3000
+    volumes:
+      - ./litellm-config.yaml:/app/config.yaml:ro
+    ports: ["4000:4000"]
+    depends_on:
+      postgres:
+        condition: service_healthy
