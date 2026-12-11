@@ -34,12 +34,13 @@
 | F0-2 packages/core | done (pending merge) | 32 tests, 100% coverage; problem+json contract tests (404/409/403/429/422/500) |
 | F0-4 packages/audit | done (pending merge) | Postgres integration tests: app role UPDATE/DELETE/TRUNCATE denied, owner blocked by trigger, audit row rolls back with the change |
 | F0-7 packages/evalkit | done (pending merge) | Draft labels excluded from headline (test); held-out guarded and logged; bundle 1.0 + report with sample-data notice; LLM-judge runner deferred to after F0-5 |
+| F0-3 packages/auth | done (pending merge) | 61 tests incl. every role boundary (25 pairs), token wrong/malformed/revoked, scope denial, bad bearer never falls back, replay-mode guard, GitHub allow-list refusal (faked client), Postgres stores; live GitHub login needs an OAuth app (Vipin) |
 | F0-S2 LiteLLM + Langfuse spike | done | `spikes/f0-s2-gateway/`, CI run 48810315308: keyless 401, allow-list 403, budget 422, traces visible with Langfuse v3 only; D-0007, Q-004 |
 
 ## Next
 1. F0-5 packages/llm (gateway client, structured output, replay mode).
 2. F0-6 packages/evidence + `aigate check`.
-3. F0-3 packages/auth.
+3. F0-8 web/ui design system, then F0-9 infra/CI hardening.
 
 ## Phase exit criteria status
 | Criterion | Status | Evidence |
