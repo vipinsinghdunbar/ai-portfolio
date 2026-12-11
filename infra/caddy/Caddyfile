@@ -1,0 +1,59 @@
+{
+	email {$ACME_EMAIL:admin@example.com}
+}
+
+(security_headers) {
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'"
+		-Server
+	}
+}
+
+onboarding.{$BASE_DOMAIN} {
+	import security_headers
+	handle /api/* {
+		reverse_proxy onboarding-api:8000
+	}
+	handle {
+		reverse_proxy web:80
+	}
+}
+
+gate.{$BASE_DOMAIN} {
+	import security_headers
+	handle /api/* {
+		reverse_proxy gate-api:8000
+	}
+	handle {
+		reverse_proxy web:80
+	}
+}
+
+planner.{$BASE_DOMAIN} {
+	import security_headers
+	handle /api/* {
+		reverse_proxy planner-api:8000
+	}
+	handle {
+		reverse_proxy web:80
+	}
+}
+
+# Internal tools: restrict by IP allow-list in production (set ADMIN_ALLOW_CIDR).
+grafana.{$BASE_DOMAIN} {
+	import security_headers
+	@blocked not remote_ip {$ADMIN_ALLOW_CIDR:127.0.0.1/32}
+	respond @blocked 403
+	reverse_proxy grafana:3000
+}
+
+langfuse.{$BASE_DOMAIN} {
+	import security_headers
+	@blocked not remote_ip {$ADMIN_ALLOW_CIDR:127.0.0.1/32}
+	respond @blocked 403
+	reverse_proxy langfuse:3000
+}

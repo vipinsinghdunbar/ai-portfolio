@@ -1,0 +1,40 @@
+# LiteLLM gateway. Model names below are aliases; map them to the providers chosen in Q-002.
+# Products call aliases only, so a provider change is a config change, not a code change.
+model_list:
+  - model_name: reasoning-primary
+    litellm_params:
+      model: provider-a/REPLACE_WITH_MODEL_ID
+      api_key: os.environ/PROVIDER_A_API_KEY
+  - model_name: reasoning-fallback
+    litellm_params:
+      model: provider-b/REPLACE_WITH_MODEL_ID
+      api_key: os.environ/PROVIDER_B_API_KEY
+  - model_name: fast-cheap
+    litellm_params:
+      model: provider-a/REPLACE_WITH_SMALL_MODEL_ID
+      api_key: os.environ/PROVIDER_A_API_KEY
+  - model_name: embed
+    litellm_params:
+      model: provider-a/REPLACE_WITH_EMBEDDING_MODEL_ID
+      api_key: os.environ/PROVIDER_A_API_KEY
+
+router_settings:
+  fallbacks:
+    - reasoning-primary: [reasoning-fallback]
+  num_retries: 2
+  timeout: 60
+
+litellm_settings:
+  success_callback: ["langfuse"]
+  failure_callback: ["langfuse"]
+  drop_params: true
+  # Do not log prompt or response text by default (GDPR minimisation).
+  turn_off_message_logging: true
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL
+  # Virtual keys per use case are created by `make` targets or the P2 UI with budgets:
+  #   p1-mapping  : models [reasoning-primary, reasoning-fallback, embed], budget from policies
+  #   p2-judge    : models [reasoning-primary], budget from policies
+  #   p3-summary  : models [fast-cheap], disabled by default

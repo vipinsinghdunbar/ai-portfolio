@@ -1,0 +1,65 @@
+# Product services. Each API also runs a procrastinate worker for background jobs.
+x-api: &api
+  restart: unless-stopped
+  env_file: ../.env
+  depends_on:
+    postgres:
+      condition: service_healthy
+  healthcheck:
+    test: ["CMD", "curl", "-fsS", "http://localhost:8000/healthz"]
+    interval: 15s
+    retries: 5
+
+services:
+  onboarding-api:
+    <<: *api
+    build: { context: .., dockerfile: apps/onboarding/Dockerfile }
+    command: ["uvicorn", "onboarding.main:app", "--host", "0.0.0.0", "--port", "8000"]
+  onboarding-worker:
+    <<: *api
+    build: { context: .., dockerfile: apps/onboarding/Dockerfile }
+    command: ["procrastinate", "--app=onboarding.jobs.app", "worker"]
+    healthcheck: { disable: true }
+
+  gate-api:
+    <<: *api
+    build: { context: .., dockerfile: apps/gate/Dockerfile }
+    command: ["uvicorn", "gate.main:app", "--host", "0.0.0.0", "--port", "8000"]
+  gate-worker:
+    <<: *api
+    build: { context: .., dockerfile: apps/gate/Dockerfile }
+    command: ["procrastinate", "--app=gate.jobs.app", "worker"]
+    healthcheck: { disable: true }
+
+  planner-api:
+    <<: *api
+    build: { context: .., dockerfile: apps/planner/Dockerfile }
+    command: ["uvicorn", "planner.main:app", "--host", "0.0.0.0", "--port", "8000"]
+  planner-worker:
+    <<: *api
+    build: { context: .., dockerfile: apps/planner/Dockerfile }
+    command: ["procrastinate", "--app=planner.jobs.app", "worker"]
+    healthcheck: { disable: true }
+
+  web:
+    restart: unless-stopped
+    build: { context: ../web, dockerfile: Dockerfile }
+
+  # P3 only: start with `--profile p3` (or include in production once Phase 3 begins).
+  mlflow:
+    profiles: ["p3"]
+    # The official image may lack a Postgres driver; if so build a thin image adding psycopg2-binary (task P3-M).
+    image: ghcr.io/mlflow/mlflow:v2.19.0
+    restart: unless-stopped
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/mlflow
+      --artifacts-destination /mlartefacts
+    volumes:
+      - mlartefacts:/mlartefacts
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  mlartefacts: {}

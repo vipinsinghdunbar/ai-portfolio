@@ -1,0 +1,50 @@
+use_case_id: p3-rul
+version: 1
+owner: vipin
+mode: enforcing
+requires:
+  - evaluation_report
+  - model_card
+  - data_card
+  - risk_assessment
+  - drift_report
+labels:
+  min_approved_share: 1.0        # ground truth comes from the public dataset; recorded as approved source
+budget:
+  monthly_eur: 0
+rules:
+  - id: P3-R1
+    metric: rmse_reduction_vs_baseline   # baseline RMSE minus model RMSE, FD001 test
+    op: ">="
+    threshold: 0.0
+    split: test
+    severity: blocking
+    description: Model must beat the ridge-regression baseline (same features) on RMSE.
+  - id: P3-R2
+    metric: interval_coverage_90
+    op: ">="
+    threshold: 0.85              # PROVISIONAL; nominal 0.90
+    split: test
+    severity: blocking
+    description: Prediction intervals must achieve near-nominal coverage.
+  - id: P3-R3
+    metric: late_prediction_rate_critical
+    op: "<="
+    threshold: 0.05              # PROVISIONAL
+    split: test
+    severity: blocking
+    description: Share of units where the point prediction exceeds true RUL by more than 15 cycles when true RUL is under 30.
+  - id: P3-R4
+    metric: drift_psi_max
+    op: "<="
+    threshold: 0.25
+    split: monitoring
+    severity: blocking
+    description: Feature drift above threshold blocks promotion and opens an incident.
+  - id: P3-R5
+    metric: plan_constraint_violations
+    op: "=="
+    threshold: 0
+    split: test
+    severity: blocking
+    description: Optimised plans must respect crew, parts and window constraints.
