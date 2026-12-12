@@ -3,7 +3,7 @@ name = "planner"
 version = "0.0.0"
 description = "P3 Risk Planner."
 requires-python = ">=3.12,<3.13"
-dependencies = ["portfolio-core"]
+dependencies = ["portfolio-core", "uvicorn[standard]>=0.32"]
 
 [build-system]
 requires = ["hatchling>=1.26"]

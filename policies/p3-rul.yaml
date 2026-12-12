@@ -23,14 +23,16 @@ rules:
   - id: P3-R2
     metric: interval_coverage_90
     op: ">="
-    threshold: 0.85              # PROVISIONAL; nominal 0.90
+    threshold: 0.85               # PROVISIONAL; nominal 0.90
+    provisional: true
     split: test
     severity: blocking
     description: Prediction intervals must achieve near-nominal coverage.
   - id: P3-R3
     metric: late_prediction_rate_critical
     op: "<="
-    threshold: 0.05              # PROVISIONAL
+    threshold: 0.05               # PROVISIONAL
+    provisional: true
     split: test
     severity: blocking
     description: Share of units where the point prediction exceeds true RUL by more than 15 cycles when true RUL is under 30.
