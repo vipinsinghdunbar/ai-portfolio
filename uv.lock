@@ -770,11 +770,15 @@ name = "portfolio-llm"
 version = "0.0.0"
 source = { editable = "packages/llm" }
 dependencies = [
+    { name = "httpx" },
     { name = "portfolio-core" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "portfolio-core", editable = "packages/core" }]
+requires-dist = [
+    { name = "httpx", specifier = ">=0.28" },
+    { name = "portfolio-core", editable = "packages/core" },
+]
 
 [[package]]
 name = "pre-commit"

@@ -28,18 +28,19 @@
 ## Now
 | Item | Status | Evidence |
 |------|--------|----------|
-| F0-1 Monorepo skeleton | done (pending merge) | `make lint` and `make test` pass locally (9 Python + 1 web test); `pip-audit` clean; pre-commit passes on all files |
+| F0-1 Monorepo skeleton | done (merged #1) | `make lint` and `make test` pass locally (9 Python + 1 web test); `pip-audit` clean; pre-commit passes on all files |
 | F0-S1 Peppol validation spike | done (Schematron); XSD open | `spikes/f0-s1-peppol-validation/` — 369/369 unit expectations, 10/10 examples; D-0006 |
 | F0-S3 C-MAPSS spike | partly done | Licence not stated → Q-003; download blocked in build env, to run locally or in CI |
-| F0-2 packages/core | done (pending merge) | 32 tests, 100% coverage; problem+json contract tests (404/409/403/429/422/500) |
-| F0-4 packages/audit | done (pending merge) | Postgres integration tests: app role UPDATE/DELETE/TRUNCATE denied, owner blocked by trigger, audit row rolls back with the change |
-| F0-7 packages/evalkit | done (pending merge) | Draft labels excluded from headline (test); held-out guarded and logged; bundle 1.0 + report with sample-data notice; LLM-judge runner deferred to after F0-5 |
+| F0-5 packages/llm | done (pending merge) | 21 tests, 100% coverage: schema repair retries, replay determinism, refusals not retried, backoff, circuit breaker, live mode fails closed without a key |
+| F0-2 packages/core | done (merged #2) | 32 tests, 100% coverage; problem+json contract tests (404/409/403/429/422/500) |
+| F0-4 packages/audit | done (merged #2) | Postgres integration tests: app role UPDATE/DELETE/TRUNCATE denied, owner blocked by trigger, audit row rolls back with the change |
+| F0-7 packages/evalkit | done (merged #2) | Draft labels excluded from headline (test); held-out guarded and logged; bundle 1.0 + report with sample-data notice; LLM-judge runner deferred to after F0-5 |
 | F0-S2 LiteLLM + Langfuse spike | done | `spikes/f0-s2-gateway/`, CI run 48810315308: keyless 401, allow-list 403, budget 422, traces visible with Langfuse v3 only; D-0007, Q-004 |
 
 ## Next
-1. F0-5 packages/llm (gateway client, structured output, replay mode).
-2. F0-6 packages/evidence + `aigate check`.
-3. F0-3 packages/auth.
+1. F0-6 packages/evidence + `aigate check`.
+2. F0-3 packages/auth.
+3. F0-8 web/ui design system.
 
 ## Phase exit criteria status
 | Criterion | Status | Evidence |
