@@ -102,3 +102,11 @@ Rationale: the build is not held up by data collection and labelling, which depe
 Consequences: until the data stage runs, the products can be shown working but make no performance claims; phase exits are judged on engineering criteria only. The P1 problem (A-0002) stays unvalidated until interviews happen.
 Reversibility: easy.
 Escalated: yes (changes success criteria; decided by Vipin).
+
+## D-0013 · 2026-12-11 · All · Darken the warning token to meet WCAG AA
+Status: accepted
+Context: F0-8 contrast tests showed the standard's `--color-warning` #B26A00 reaches only 4.24:1 on white and 3.95:1 on `surface-alt`, below the 4.5:1 text minimum the same standard requires. The browser axe check also found white text on the dark-mode danger colour at 2.38:1.
+Decision: `--color-warning` becomes #9A5B00 (5.43:1 on white, 5.06:1 on surface-alt). Text on filled status colours (danger button, environment badges) uses the surface colour, so it stays readable in both themes. Dark-mode values are defined in `web/ui/src/styles.css` and tested.
+Rationale: the accessibility rule is binding; the colour value was not chosen for contrast.
+Reversibility: easy.
+Escalated: no (keeps a binding standard; visual only).
