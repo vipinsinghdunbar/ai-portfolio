@@ -1,0 +1,3497 @@
+{
+ "source": "https://github.com/OpenPEPPOL/peppol-bis-invoice-3/tree/35f81dfd97a01043af84e4c546686fd6ff824877/structure/syntax",
+ "commit": "35f81dfd97a01043af84e4c546686fd6ff824877",
+ "retrieved": "2026-12-11",
+ "count": 163,
+ "terms": [
+  {
+   "id": "BT-1",
+   "name": "Invoice number",
+   "data_type": "Identifier",
+   "min": 1,
+   "max": 1,
+   "mandatory": true,
+   "level": 0,
+   "code_lists": [],
+   "rules": [
+    "BR-02"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cbc:ID"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-2",
+   "name": "Invoice issue date",
+   "data_type": "Date",
+   "min": 1,
+   "max": 1,
+   "mandatory": true,
+   "level": 0,
+   "code_lists": [],
+   "rules": [
+    "BR-03",
+    "PEPPOL-EN16931-F001"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cbc:IssueDate"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-3",
+   "name": "Invoice type code",
+   "data_type": "Code",
+   "min": 1,
+   "max": 1,
+   "mandatory": true,
+   "level": 0,
+   "code_lists": [
+    "UNCL1001-inv"
+   ],
+   "rules": [
+    "BR-04",
+    "BR-CL-01",
+    "DE-R-017",
+    "PEPPOL-EN16931-P0100",
+    "PEPPOL-EN16931-P0112",
+    "PEPPOL-EN16931-R275",
+    "SK-R-001"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cbc:InvoiceTypeCode"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-5",
+   "name": "Invoice currency code",
+   "data_type": "Code",
+   "min": 1,
+   "max": 1,
+   "mandatory": true,
+   "level": 0,
+   "code_lists": [
+    "ISO4217"
+   ],
+   "rules": [
+    "BR-05",
+    "BR-CL-04",
+    "PEPPOL-EN16931-R274"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cbc:DocumentCurrencyCode"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-6",
+   "name": "VAT accounting currency code",
+   "data_type": "Code",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 0,
+   "code_lists": [
+    "ISO4217"
+   ],
+   "rules": [
+    "BR-CL-05",
+    "PEPPOL-EN16931-R005",
+    "PEPPOL-EN16931-R055"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cbc:TaxCurrencyCode"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-7",
+   "name": "Value added tax point date",
+   "data_type": "Date",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 0,
+   "code_lists": [],
+   "rules": [
+    "BR-CO-03"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cbc:TaxPointDate"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-8",
+   "name": "Value added tax point date code",
+   "data_type": "Code",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [
+    "UNCL2005"
+   ],
+   "rules": [
+    "BR-CL-06",
+    "BR-CO-03",
+    "PEPPOL-EN16931-CL006"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoicePeriod/cbc:DescriptionCode"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-9",
+   "name": "Payment due date",
+   "data_type": "Date",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 0,
+   "code_lists": [],
+   "rules": [
+    "PEPPOL-EN16931-F001"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cbc:DueDate"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-10",
+   "name": "Buyer reference",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 0,
+   "code_lists": [],
+   "rules": [
+    "DE-R-015",
+    "PEPPOL-EN16931-R003"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cbc:BuyerReference"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-11",
+   "name": "Project reference",
+   "data_type": "Document Reference",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:ProjectReference/cbc:ID"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-12",
+   "name": "Contract reference",
+   "data_type": "Document Reference",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:ContractDocumentReference/cbc:ID"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-13",
+   "name": "Purchase order reference",
+   "data_type": "Document Reference",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [],
+   "rules": [
+    "PEPPOL-EN16931-R003"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:OrderReference/cbc:ID"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-14",
+   "name": "Sales order reference",
+   "data_type": "Document Reference",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:OrderReference/cbc:SalesOrderID"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-15",
+   "name": "Receiving advice reference",
+   "data_type": "Document Reference",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:ReceiptDocumentReference/cbc:ID"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-16",
+   "name": "Despatch advice reference",
+   "data_type": "Document Reference",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:DespatchDocumentReference/cbc:ID"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-17",
+   "name": "Tender or lot reference",
+   "data_type": "Document Reference",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:OriginatorDocumentReference/cbc:ID"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-18",
+   "name": "Invoiced object identifier, Supporting document reference",
+   "data_type": "Identifier",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [],
+   "rules": [
+    "BR-52"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AdditionalDocumentReference/cbc:ID",
+    "/ubl:Invoice/cac:AdditionalDocumentReference/cbc:DocumentTypeCode"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-19",
+   "name": "Buyer accounting reference",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 0,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cbc:AccountingCost"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-20",
+   "name": "Payment terms",
+   "data_type": "Text",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [],
+   "rules": [
+    "DE-R-018",
+    "PEPPOL-EN16931-R260"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:PaymentTerms/cbc:Note"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-22",
+   "name": "Invoice note",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 0,
+   "code_lists": [],
+   "rules": [
+    "BR-CL-08",
+    "PEPPOL-EN16931-R002"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cbc:Note"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-23",
+   "name": "Business process type",
+   "data_type": "Text",
+   "min": 1,
+   "max": 1,
+   "mandatory": true,
+   "level": 0,
+   "code_lists": [],
+   "rules": [
+    "PEPPOL-EN16931-R001",
+    "PEPPOL-EN16931-R007",
+    "PEPPOL-EN16931-R276"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cbc:ProfileID"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-24",
+   "name": "Specification identifier",
+   "data_type": "Identifier",
+   "min": 1,
+   "max": 1,
+   "mandatory": true,
+   "level": 0,
+   "code_lists": [],
+   "rules": [
+    "BR-01",
+    "PEPPOL-EN16931-R004",
+    "PEPPOL-EN16931-R273"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cbc:CustomizationID"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-25",
+   "name": "Preceding Invoice number",
+   "data_type": "Document Reference",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [
+    "BR-55"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:BillingReference/cac:InvoiceDocumentReference/cbc:ID"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-26",
+   "name": "Preceding Invoice issue date",
+   "data_type": "Date",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [
+    "PEPPOL-EN16931-F001"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:BillingReference/cac:InvoiceDocumentReference/cbc:IssueDate"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-27",
+   "name": "Seller name",
+   "data_type": "Text",
+   "min": 1,
+   "max": 1,
+   "mandatory": true,
+   "level": 3,
+   "code_lists": [],
+   "rules": [
+    "BR-06",
+    "PEPPOL-EN16931-R153",
+    "PEPPOL-EN16931-R222"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-28",
+   "name": "Seller trading name",
+   "data_type": "Text",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyName/cbc:Name"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-29",
+   "name": "Seller identifier or bank assigned creditor identifier",
+   "data_type": "Identifier",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [
+    "BR-CO-26",
+    "DE-R-030",
+    "PEPPOL-COMMON-R040",
+    "PEPPOL-COMMON-R041",
+    "PEPPOL-COMMON-R042",
+    "PEPPOL-COMMON-R043",
+    "PEPPOL-COMMON-R044",
+    "PEPPOL-COMMON-R045",
+    "PEPPOL-COMMON-R046",
+    "PEPPOL-COMMON-R047",
+    "PEPPOL-COMMON-R049",
+    "PEPPOL-COMMON-R050",
+    "PEPPOL-COMMON-R052",
+    "PEPPOL-COMMON-R053",
+    "PEPPOL-COMMON-R054",
+    "PEPPOL-COMMON-R055",
+    "PEPPOL-COMMON-R056-1",
+    "PEPPOL-COMMON-R056-2",
+    "PEPPOL-COMMON-R057",
+    "PEPPOL-COMMON-R059"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-30",
+   "name": "Seller legal registration identifier",
+   "data_type": "Identifier",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [
+    "BR-CL-11",
+    "BR-CO-26",
+    "DK-R-002",
+    "DK-R-014",
+    "PEPPOL-COMMON-R040",
+    "PEPPOL-COMMON-R043",
+    "PEPPOL-COMMON-R059",
+    "SE-R-003",
+    "SE-R-004",
+    "SE-R-013"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-31",
+   "name": "Seller VAT identifier, Seller tax registration identifier",
+   "data_type": "Identifier",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [
+    "BR-AE-02",
+    "BR-AE-03",
+    "BR-AE-04",
+    "BR-CO-09",
+    "BR-CO-26",
+    "BR-E-02",
+    "BR-E-03",
+    "BR-E-04",
+    "BR-G-02",
+    "BR-G-03",
+    "BR-G-04",
+    "BR-IC-02",
+    "BR-IC-03",
+    "BR-IC-04",
+    "BR-O-02",
+    "BR-O-03",
+    "BR-O-04",
+    "BR-S-02",
+    "BR-S-03",
+    "BR-S-04",
+    "BR-Z-02",
+    "BR-Z-03",
+    "BR-Z-04",
+    "IT-R-001",
+    "NO-R-001",
+    "NO-R-002",
+    "PEPPOL-COMMON-R040",
+    "PEPPOL-COMMON-R041",
+    "PEPPOL-COMMON-R042",
+    "PEPPOL-COMMON-R043",
+    "PEPPOL-COMMON-R044",
+    "PEPPOL-COMMON-R045",
+    "PEPPOL-COMMON-R046",
+    "PEPPOL-COMMON-R047",
+    "PEPPOL-COMMON-R049",
+    "PEPPOL-COMMON-R050",
+    "PEPPOL-COMMON-R052",
+    "PEPPOL-COMMON-R053",
+    "PEPPOL-COMMON-R054",
+    "PEPPOL-COMMON-R055",
+    "PEPPOL-COMMON-R056-1",
+    "PEPPOL-COMMON-R056-2",
+    "PEPPOL-COMMON-R057",
+    "PEPPOL-COMMON-R058",
+    "PEPPOL-COMMON-R059",
+    "PEPPOL-COMMON-R062",
+    "PEPPOL-EN16931-R155",
+    "PEPPOL-EN16931-R224",
+    "SE-R-001",
+    "SE-R-002",
+    "SE-R-005"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-32",
+   "name": "Seller VAT identifier, Seller tax registration identifier",
+   "data_type": "Identifier",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [
+    "BR-AE-02",
+    "BR-AE-03",
+    "BR-AE-04",
+    "BR-CO-09",
+    "BR-CO-26",
+    "BR-E-02",
+    "BR-E-03",
+    "BR-E-04",
+    "BR-G-02",
+    "BR-G-03",
+    "BR-G-04",
+    "BR-IC-02",
+    "BR-IC-03",
+    "BR-IC-04",
+    "BR-O-02",
+    "BR-O-03",
+    "BR-O-04",
+    "BR-S-02",
+    "BR-S-03",
+    "BR-S-04",
+    "BR-Z-02",
+    "BR-Z-03",
+    "BR-Z-04",
+    "IT-R-001",
+    "NO-R-001",
+    "NO-R-002",
+    "PEPPOL-COMMON-R040",
+    "PEPPOL-COMMON-R041",
+    "PEPPOL-COMMON-R042",
+    "PEPPOL-COMMON-R043",
+    "PEPPOL-COMMON-R044",
+    "PEPPOL-COMMON-R045",
+    "PEPPOL-COMMON-R046",
+    "PEPPOL-COMMON-R047",
+    "PEPPOL-COMMON-R049",
+    "PEPPOL-COMMON-R050",
+    "PEPPOL-COMMON-R052",
+    "PEPPOL-COMMON-R053",
+    "PEPPOL-COMMON-R054",
+    "PEPPOL-COMMON-R055",
+    "PEPPOL-COMMON-R056-1",
+    "PEPPOL-COMMON-R056-2",
+    "PEPPOL-COMMON-R057",
+    "PEPPOL-COMMON-R058",
+    "PEPPOL-COMMON-R059",
+    "PEPPOL-COMMON-R062",
+    "PEPPOL-EN16931-R155",
+    "PEPPOL-EN16931-R224",
+    "SE-R-001",
+    "SE-R-002",
+    "SE-R-005"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-33",
+   "name": "Seller additional legal information",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyLegalForm"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-34",
+   "name": "Seller electronic address",
+   "data_type": "Identifier",
+   "min": 1,
+   "max": 1,
+   "mandatory": true,
+   "level": 2,
+   "code_lists": [],
+   "rules": [
+    "BR-62",
+    "BR-CL-25",
+    "PEPPOL-COMMON-R040",
+    "PEPPOL-COMMON-R041",
+    "PEPPOL-COMMON-R042",
+    "PEPPOL-COMMON-R043",
+    "PEPPOL-COMMON-R044",
+    "PEPPOL-COMMON-R045",
+    "PEPPOL-COMMON-R046",
+    "PEPPOL-COMMON-R047",
+    "PEPPOL-COMMON-R049",
+    "PEPPOL-COMMON-R050",
+    "PEPPOL-COMMON-R052",
+    "PEPPOL-COMMON-R053",
+    "PEPPOL-COMMON-R054",
+    "PEPPOL-COMMON-R055",
+    "PEPPOL-COMMON-R056-1",
+    "PEPPOL-COMMON-R056-2",
+    "PEPPOL-COMMON-R057",
+    "PEPPOL-COMMON-R059",
+    "PEPPOL-EN16931-CL008",
+    "PEPPOL-EN16931-R020",
+    "PEPPOL-EN16931-R160",
+    "PEPPOL-EN16931-R229"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-35",
+   "name": "Seller address line 1",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [
+    "IT-R-002",
+    "SK-R-002"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:StreetName"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-36",
+   "name": "Seller address line 2",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:AdditionalStreetName"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-37",
+   "name": "Seller city",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [
+    "IT-R-003",
+    "SK-R-003"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CityName"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-38",
+   "name": "Seller post code",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [
+    "IT-R-004",
+    "SK-R-004"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:PostalZone"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-39",
+   "name": "Seller country subdivision",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-40",
+   "name": "Seller country code",
+   "data_type": "Text",
+   "min": 1,
+   "max": 1,
+   "mandatory": true,
+   "level": 4,
+   "code_lists": [
+    "ISO3166"
+   ],
+   "rules": [
+    "BR-09",
+    "BR-CL-14",
+    "PEPPOL-EN16931-R159",
+    "PEPPOL-EN16931-R228"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-41",
+   "name": "Seller contact point",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:Name"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-42",
+   "name": "Seller contact telephone number",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [
+    "DE-R-027"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:Telephone"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-43",
+   "name": "Seller contact email address",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [
+    "DE-R-028"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:ElectronicMail"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-44",
+   "name": "Buyer name",
+   "data_type": "Text",
+   "min": 1,
+   "max": 1,
+   "mandatory": true,
+   "level": 3,
+   "code_lists": [],
+   "rules": [
+    "BR-07",
+    "PEPPOL-EN16931-R143",
+    "PEPPOL-EN16931-R212"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-45",
+   "name": "Buyer trading name",
+   "data_type": "Text",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyName/cbc:Name"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-46",
+   "name": "Buyer identifier",
+   "data_type": "Identifier",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [
+    "PEPPOL-COMMON-R040",
+    "PEPPOL-COMMON-R041",
+    "PEPPOL-COMMON-R042",
+    "PEPPOL-COMMON-R043",
+    "PEPPOL-COMMON-R044",
+    "PEPPOL-COMMON-R045",
+    "PEPPOL-COMMON-R046",
+    "PEPPOL-COMMON-R047",
+    "PEPPOL-COMMON-R049",
+    "PEPPOL-COMMON-R050",
+    "PEPPOL-COMMON-R052",
+    "PEPPOL-COMMON-R053",
+    "PEPPOL-COMMON-R054",
+    "PEPPOL-COMMON-R055",
+    "PEPPOL-COMMON-R056-1",
+    "PEPPOL-COMMON-R056-2",
+    "PEPPOL-COMMON-R057",
+    "PEPPOL-COMMON-R059"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification/cbc:ID"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-47",
+   "name": "Buyer legal registration identifier",
+   "data_type": "Identifier",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [
+    "BR-AE-02",
+    "BR-AE-03",
+    "BR-AE-04",
+    "BR-CL-11",
+    "DK-R-014",
+    "PEPPOL-COMMON-R040",
+    "PEPPOL-COMMON-R043",
+    "PEPPOL-COMMON-R059"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-48",
+   "name": "Buyer VAT identifier",
+   "data_type": "Identifier",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [
+    "BR-AE-02",
+    "BR-AE-03",
+    "BR-AE-04",
+    "BR-CO-09",
+    "BR-IC-02",
+    "BR-IC-03",
+    "BR-IC-04",
+    "BR-O-02",
+    "BR-O-03",
+    "BR-O-04",
+    "PEPPOL-COMMON-R040",
+    "PEPPOL-COMMON-R041",
+    "PEPPOL-COMMON-R042",
+    "PEPPOL-COMMON-R043",
+    "PEPPOL-COMMON-R044",
+    "PEPPOL-COMMON-R045",
+    "PEPPOL-COMMON-R046",
+    "PEPPOL-COMMON-R047",
+    "PEPPOL-COMMON-R049",
+    "PEPPOL-COMMON-R050",
+    "PEPPOL-COMMON-R052",
+    "PEPPOL-COMMON-R053",
+    "PEPPOL-COMMON-R054",
+    "PEPPOL-COMMON-R055",
+    "PEPPOL-COMMON-R056-1",
+    "PEPPOL-COMMON-R056-2",
+    "PEPPOL-COMMON-R057",
+    "PEPPOL-COMMON-R058",
+    "PEPPOL-COMMON-R059",
+    "PEPPOL-COMMON-R062",
+    "PEPPOL-EN16931-R145",
+    "PEPPOL-EN16931-R214"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-49",
+   "name": "Buyer electronic address",
+   "data_type": "Identifier",
+   "min": 1,
+   "max": 1,
+   "mandatory": true,
+   "level": 2,
+   "code_lists": [],
+   "rules": [
+    "BR-63",
+    "BR-CL-25",
+    "PEPPOL-COMMON-R040",
+    "PEPPOL-COMMON-R041",
+    "PEPPOL-COMMON-R042",
+    "PEPPOL-COMMON-R043",
+    "PEPPOL-COMMON-R044",
+    "PEPPOL-COMMON-R045",
+    "PEPPOL-COMMON-R046",
+    "PEPPOL-COMMON-R047",
+    "PEPPOL-COMMON-R049",
+    "PEPPOL-COMMON-R050",
+    "PEPPOL-COMMON-R052",
+    "PEPPOL-COMMON-R053",
+    "PEPPOL-COMMON-R054",
+    "PEPPOL-COMMON-R055",
+    "PEPPOL-COMMON-R056-1",
+    "PEPPOL-COMMON-R056-2",
+    "PEPPOL-COMMON-R057",
+    "PEPPOL-COMMON-R059",
+    "PEPPOL-EN16931-CL008",
+    "PEPPOL-EN16931-R010",
+    "PEPPOL-EN16931-R150",
+    "PEPPOL-EN16931-R219"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-50",
+   "name": "Buyer address line 1",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [
+    "SK-R-005"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:StreetName"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-51",
+   "name": "Buyer address line 2",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:AdditionalStreetName"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-52",
+   "name": "Buyer city",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [
+    "SK-R-006"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CityName"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-53",
+   "name": "Buyer post code",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [
+    "SK-R-007"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PostalZone"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-54",
+   "name": "Buyer country subdivision",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-55",
+   "name": "Buyer country code",
+   "data_type": "Code",
+   "min": 1,
+   "max": 1,
+   "mandatory": true,
+   "level": 4,
+   "code_lists": [
+    "ISO3166"
+   ],
+   "rules": [
+    "BR-11",
+    "BR-CL-14",
+    "PEPPOL-EN16931-R149",
+    "PEPPOL-EN16931-R218"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-56",
+   "name": "Buyer contact point",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:Contact/cbc:Name"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-57",
+   "name": "Buyer contact telephone number",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:Contact/cbc:Telephone"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-58",
+   "name": "Buyer contact email address",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:Contact/cbc:ElectronicMail"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-59",
+   "name": "Payee name",
+   "data_type": "Text",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [
+    "BR-17"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:PayeeParty/cac:PartyName/cbc:Name"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-60",
+   "name": "Payee identifier or bank assigned creditor identifier",
+   "data_type": "Text",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [
+    "DE-R-030"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:PayeeParty/cac:PartyIdentification/cbc:ID"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-61",
+   "name": "Payee legal registration identifier",
+   "data_type": "Identifier",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [
+    "BR-CL-11",
+    "PEPPOL-EN16931-R187",
+    "PEPPOL-EN16931-R255"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:PayeeParty/cac:PartyLegalEntity/cbc:CompanyID"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-62",
+   "name": "Seller tax representative name",
+   "data_type": "Text",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [
+    "BR-18"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PartyName/cbc:Name"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-63",
+   "name": "Seller tax representative VAT identifier",
+   "data_type": "Identifier",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [
+    "BR-56",
+    "BR-AE-02",
+    "BR-AE-03",
+    "BR-AE-04",
+    "BR-CO-09",
+    "BR-E-02",
+    "BR-E-03",
+    "BR-E-04",
+    "BR-G-02",
+    "BR-G-03",
+    "BR-G-04",
+    "BR-IC-02",
+    "BR-IC-03",
+    "BR-IC-04",
+    "BR-O-02",
+    "BR-O-03",
+    "BR-O-04",
+    "BR-S-02",
+    "BR-S-03",
+    "BR-S-04",
+    "BR-Z-02",
+    "BR-Z-03",
+    "BR-Z-04",
+    "PEPPOL-COMMON-R058",
+    "PEPPOL-COMMON-R062",
+    "PEPPOL-EN16931-R196",
+    "PEPPOL-EN16931-R264"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PartyTaxScheme/cbc:CompanyID"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-64",
+   "name": "Tax representative address line 1",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cbc:StreetName"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-65",
+   "name": "Tax representative address line 2",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cbc:AdditionalStreetName"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-66",
+   "name": "Tax representative city",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cbc:CityName"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-67",
+   "name": "Tax representative post code",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cbc:PostalZone"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-68",
+   "name": "Tax representative country subdivision",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cbc:CountrySubentity"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-69",
+   "name": "Tax representative country code",
+   "data_type": "Code",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [
+    "ISO3166"
+   ],
+   "rules": [
+    "BR-20",
+    "BR-CL-14",
+    "PEPPOL-EN16931-R200",
+    "PEPPOL-EN16931-R268"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cac:Country/cbc:IdentificationCode"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-70",
+   "name": "Deliver to party name",
+   "data_type": "Text",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:Delivery/cac:DeliveryParty/cac:PartyName/cbc:Name"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-71",
+   "name": "Deliver to location identifier",
+   "data_type": "Identifier",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cbc:ID"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-72",
+   "name": "Actual delivery date",
+   "data_type": "Date",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [],
+   "rules": [
+    "BR-IC-11",
+    "PEPPOL-EN16931-F001"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:Delivery/cbc:ActualDeliveryDate"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-73",
+   "name": "Invoicing period start date",
+   "data_type": "Date",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [],
+   "rules": [
+    "BR-CO-19",
+    "PEPPOL-EN16931-F001"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoicePeriod/cbc:StartDate"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-74",
+   "name": "Invoicing period end date",
+   "data_type": "Date",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [],
+   "rules": [
+    "BR-29",
+    "BR-CO-19",
+    "PEPPOL-EN16931-F001"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoicePeriod/cbc:EndDate"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-75",
+   "name": "Deliver to address line 1",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:StreetName"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-76",
+   "name": "Deliver to address line 2",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:AdditionalStreetName"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-77",
+   "name": "Deliver to city",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:CityName"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-78",
+   "name": "Deliver to post code",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:PostalZone"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-79",
+   "name": "Deliver to country subdivision",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:CountrySubentity"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-80",
+   "name": "Deliver to country code",
+   "data_type": "Code",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 4,
+   "code_lists": [
+    "ISO3166"
+   ],
+   "rules": [
+    "BR-57",
+    "BR-CL-14",
+    "BR-IC-12",
+    "PEPPOL-EN16931-R182",
+    "PEPPOL-EN16931-R238"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:Country/cbc:IdentificationCode"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-81",
+   "name": "Payment means type code",
+   "data_type": "Code",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [
+    "UNCL4461"
+   ],
+   "rules": [
+    "BR-49",
+    "BR-CL-16",
+    "DE-R-020"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:PaymentMeans/cbc:PaymentMeansCode"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-82",
+   "name": "Payment means text",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:PaymentMeans/cbc:PaymentMeansCode/@name"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-83",
+   "name": "Remittance information",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:PaymentMeans/cbc:PaymentID"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-84",
+   "name": "Payment account identifier",
+   "data_type": "Identifier",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [
+    "BR-50",
+    "BR-61",
+    "PEPPOL-EN16931-R190",
+    "PEPPOL-EN16931-R258"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:ID"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-85",
+   "name": "Payment account name",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:Name"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-86",
+   "name": "Payment service provider identifier",
+   "data_type": "Identifier",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [
+    "PEPPOL-EN16931-R189",
+    "PEPPOL-EN16931-R257"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:PaymentMeans/cac:PayeeFinancialAccount/cac:FinancialInstitutionBranch/cbc:ID"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-87",
+   "name": "Payment card primary account number",
+   "data_type": "Text",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [
+    "BR-51"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:PaymentMeans/cac:CardAccount/cbc:PrimaryAccountNumberID"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-88",
+   "name": "Payment card holder name",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:PaymentMeans/cac:CardAccount/cbc:HolderName"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-89",
+   "name": "Mandate reference identifier",
+   "data_type": "Identifier",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [
+    "DE-R-030",
+    "PEPPOL-EN16931-R061"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:PaymentMeans/cac:PaymentMandate/cbc:ID"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-90",
+   "name": "Seller identifier or bank assigned creditor identifier",
+   "data_type": "Identifier",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [
+    "BR-CO-26",
+    "DE-R-030",
+    "PEPPOL-COMMON-R040",
+    "PEPPOL-COMMON-R041",
+    "PEPPOL-COMMON-R042",
+    "PEPPOL-COMMON-R043",
+    "PEPPOL-COMMON-R044",
+    "PEPPOL-COMMON-R045",
+    "PEPPOL-COMMON-R046",
+    "PEPPOL-COMMON-R047",
+    "PEPPOL-COMMON-R049",
+    "PEPPOL-COMMON-R050",
+    "PEPPOL-COMMON-R052",
+    "PEPPOL-COMMON-R053",
+    "PEPPOL-COMMON-R054",
+    "PEPPOL-COMMON-R055",
+    "PEPPOL-COMMON-R056-1",
+    "PEPPOL-COMMON-R056-2",
+    "PEPPOL-COMMON-R057",
+    "PEPPOL-COMMON-R059"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID",
+    "/ubl:Invoice/cac:PayeeParty/cac:PartyIdentification/cbc:ID"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-91",
+   "name": "Debited account identifier",
+   "data_type": "Identifier",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [
+    "DE-R-031",
+    "PEPPOL-EN16931-R191",
+    "PEPPOL-EN16931-R259"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:PaymentMeans/cac:PaymentMandate/cac:PayerFinancialAccount/cbc:ID"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-92",
+   "name": "Document level allowance or charge amount",
+   "data_type": "Amount",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [],
+   "rules": [
+    "BR-31",
+    "BR-36",
+    "BR-CL-03",
+    "BR-DEC-01",
+    "BR-DEC-05",
+    "PEPPOL-EN16931-R040",
+    "UBL-DT-01"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AllowanceCharge/cbc:Amount"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-93",
+   "name": "Document level allowance or charge base amount",
+   "data_type": "Amount",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [],
+   "rules": [
+    "BR-CL-03",
+    "BR-DEC-02",
+    "BR-DEC-06",
+    "PEPPOL-EN16931-R041",
+    "UBL-DT-01"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AllowanceCharge/cbc:BaseAmount"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-94",
+   "name": "Document level allowance or charge percentage",
+   "data_type": "Percentage",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [],
+   "rules": [
+    "PEPPOL-EN16931-R042"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AllowanceCharge/cbc:MultiplierFactorNumeric"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-95",
+   "name": "Document level allowance or charge VAT category code",
+   "data_type": "Code",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [
+    "UNCL5305"
+   ],
+   "rules": [
+    "BR-32",
+    "BR-37",
+    "BR-CL-17",
+    "BR-O-13",
+    "BR-O-14",
+    "DE-R-016",
+    "PEPPOL-EN16931-R165",
+    "PEPPOL-EN16931-R234"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AllowanceCharge/cac:TaxCategory/cbc:ID"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-96",
+   "name": "Document level allowance or charge VAT rate",
+   "data_type": "Percentage",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [
+    "BR-AE-06",
+    "BR-AE-07",
+    "BR-E-06",
+    "BR-E-07",
+    "BR-G-06",
+    "BR-G-07",
+    "BR-IC-06",
+    "BR-IC-07",
+    "BR-O-06",
+    "BR-O-07",
+    "BR-S-06",
+    "BR-S-07",
+    "BR-Z-06",
+    "BR-Z-07",
+    "SE-R-006"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AllowanceCharge/cac:TaxCategory/cbc:Percent"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-97",
+   "name": "Document level allowance or charge reason",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [],
+   "rules": [
+    "BR-33",
+    "BR-38",
+    "BR-CO-05",
+    "BR-CO-06",
+    "BR-CO-21",
+    "BR-CO-22",
+    "DK-R-004"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AllowanceCharge/cbc:AllowanceChargeReason"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-98",
+   "name": "Document level allowance or charge reason code",
+   "data_type": "Code",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [
+    "UNCL5189",
+    "UNCL7161"
+   ],
+   "rules": [
+    "BR-33",
+    "BR-38",
+    "BR-CL-19",
+    "BR-CL-20",
+    "BR-CO-05",
+    "BR-CO-06",
+    "BR-CO-21",
+    "BR-CO-22",
+    "DK-R-004",
+    "PEPPOL-EN16931-CL002",
+    "PEPPOL-EN16931-CL003"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AllowanceCharge/cbc:AllowanceChargeReasonCode"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-99",
+   "name": "Document level allowance or charge amount",
+   "data_type": "Amount",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [],
+   "rules": [
+    "BR-31",
+    "BR-36",
+    "BR-CL-03",
+    "BR-DEC-01",
+    "BR-DEC-05",
+    "PEPPOL-EN16931-R040",
+    "UBL-DT-01"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AllowanceCharge/cbc:Amount"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-100",
+   "name": "Document level allowance or charge base amount",
+   "data_type": "Amount",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [],
+   "rules": [
+    "BR-CL-03",
+    "BR-DEC-02",
+    "BR-DEC-06",
+    "PEPPOL-EN16931-R041",
+    "UBL-DT-01"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AllowanceCharge/cbc:BaseAmount"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-101",
+   "name": "Document level allowance or charge percentage",
+   "data_type": "Percentage",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [],
+   "rules": [
+    "PEPPOL-EN16931-R042"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AllowanceCharge/cbc:MultiplierFactorNumeric"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-102",
+   "name": "Document level allowance or charge VAT category code",
+   "data_type": "Code",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [
+    "UNCL5305"
+   ],
+   "rules": [
+    "BR-32",
+    "BR-37",
+    "BR-CL-17",
+    "BR-O-13",
+    "BR-O-14",
+    "DE-R-016",
+    "PEPPOL-EN16931-R165",
+    "PEPPOL-EN16931-R234"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AllowanceCharge/cac:TaxCategory/cbc:ID"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-103",
+   "name": "Document level allowance or charge VAT rate",
+   "data_type": "Percentage",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [
+    "BR-AE-06",
+    "BR-AE-07",
+    "BR-E-06",
+    "BR-E-07",
+    "BR-G-06",
+    "BR-G-07",
+    "BR-IC-06",
+    "BR-IC-07",
+    "BR-O-06",
+    "BR-O-07",
+    "BR-S-06",
+    "BR-S-07",
+    "BR-Z-06",
+    "BR-Z-07",
+    "SE-R-006"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AllowanceCharge/cac:TaxCategory/cbc:Percent"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-104",
+   "name": "Document level allowance or charge reason",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [],
+   "rules": [
+    "BR-33",
+    "BR-38",
+    "BR-CO-05",
+    "BR-CO-06",
+    "BR-CO-21",
+    "BR-CO-22",
+    "DK-R-004"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AllowanceCharge/cbc:AllowanceChargeReason"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-105",
+   "name": "Document level allowance or charge reason code",
+   "data_type": "Code",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [
+    "UNCL5189",
+    "UNCL7161"
+   ],
+   "rules": [
+    "BR-33",
+    "BR-38",
+    "BR-CL-19",
+    "BR-CL-20",
+    "BR-CO-05",
+    "BR-CO-06",
+    "BR-CO-21",
+    "BR-CO-22",
+    "DK-R-004",
+    "PEPPOL-EN16931-CL002",
+    "PEPPOL-EN16931-CL003"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AllowanceCharge/cbc:AllowanceChargeReasonCode"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-106",
+   "name": "Sum of Invoice line net amount",
+   "data_type": "Amount",
+   "min": 1,
+   "max": 1,
+   "mandatory": true,
+   "level": 1,
+   "code_lists": [],
+   "rules": [
+    "BR-12",
+    "BR-CL-03",
+    "BR-CO-10",
+    "BR-DEC-09",
+    "PEPPOL-EN16931-R184",
+    "PEPPOL-EN16931-R252",
+    "UBL-DT-01"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:LineExtensionAmount"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-107",
+   "name": "Sum of allowances on document level",
+   "data_type": "Amount",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [],
+   "rules": [
+    "BR-CL-03",
+    "BR-CO-11",
+    "BR-DEC-10",
+    "UBL-DT-01"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:AllowanceTotalAmount"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-108",
+   "name": "Sum of charges on document level",
+   "data_type": "Amount",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [],
+   "rules": [
+    "BR-CL-03",
+    "BR-CO-12",
+    "BR-DEC-11",
+    "UBL-DT-01"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:ChargeTotalAmount"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-109",
+   "name": "Invoice total amount without VAT",
+   "data_type": "Amount",
+   "min": 1,
+   "max": 1,
+   "mandatory": true,
+   "level": 1,
+   "code_lists": [],
+   "rules": [
+    "BR-13",
+    "BR-CL-03",
+    "BR-CO-13",
+    "BR-DEC-12",
+    "PEPPOL-EN16931-R185",
+    "PEPPOL-EN16931-R253",
+    "UBL-DT-01"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:TaxExclusiveAmount"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-110",
+   "name": "Invoice total VAT amount, Invoice total VAT amount in accounting currency",
+   "data_type": "Amount",
+   "min": 1,
+   "max": 1,
+   "mandatory": true,
+   "level": 1,
+   "code_lists": [],
+   "rules": [
+    "BR-53",
+    "BR-CL-03",
+    "BR-CO-14",
+    "BR-DEC-13",
+    "BR-DEC-15",
+    "UBL-DT-01"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:TaxTotal/cbc:TaxAmount"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-111",
+   "name": "Invoice total VAT amount, Invoice total VAT amount in accounting currency",
+   "data_type": "Amount",
+   "min": 1,
+   "max": 1,
+   "mandatory": true,
+   "level": 1,
+   "code_lists": [],
+   "rules": [
+    "BR-53",
+    "BR-CL-03",
+    "BR-CO-14",
+    "BR-DEC-13",
+    "BR-DEC-15",
+    "UBL-DT-01"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:TaxTotal/cbc:TaxAmount"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-112",
+   "name": "Invoice total amount with VAT",
+   "data_type": "Amount",
+   "min": 1,
+   "max": 1,
+   "mandatory": true,
+   "level": 1,
+   "code_lists": [],
+   "rules": [
+    "BR-14",
+    "BR-CL-03",
+    "BR-CO-15",
+    "BR-DEC-14",
+    "PEPPOL-EN16931-R186",
+    "PEPPOL-EN16931-R254",
+    "UBL-DT-01"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:TaxInclusiveAmount"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-113",
+   "name": "Paid amount",
+   "data_type": "Amount",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [],
+   "rules": [
+    "BR-CL-03",
+    "UBL-DT-01"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:PrepaidAmount"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-114",
+   "name": "Rounding amount",
+   "data_type": "Amount",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [],
+   "rules": [
+    "BR-CL-03",
+    "BR-DEC-17",
+    "UBL-DT-01"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:PayableRoundingAmount"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-115",
+   "name": "Amount due for payment",
+   "data_type": "Amount",
+   "min": 1,
+   "max": 1,
+   "mandatory": true,
+   "level": 1,
+   "code_lists": [],
+   "rules": [
+    "BR-15",
+    "BR-CL-03",
+    "BR-CO-16",
+    "BR-DEC-18",
+    "UBL-DT-01"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:PayableAmount"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-116",
+   "name": "VAT category taxable amount",
+   "data_type": "Amount",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [
+    "BR-45",
+    "BR-AE-08",
+    "BR-CL-03",
+    "BR-DEC-19",
+    "BR-E-08",
+    "BR-G-08",
+    "BR-IC-08",
+    "BR-O-08",
+    "BR-S-08",
+    "BR-Z-08",
+    "PEPPOL-EN16931-R204",
+    "PEPPOL-EN16931-R272",
+    "UBL-DT-01"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxableAmount"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-117",
+   "name": "VAT category tax amount",
+   "data_type": "Amount",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [
+    "BR-46",
+    "BR-AE-09",
+    "BR-CO-17",
+    "BR-DEC-20",
+    "BR-E-09",
+    "BR-G-09",
+    "BR-IC-09",
+    "BR-O-09",
+    "BR-S-09",
+    "BR-Z-09",
+    "UBL-DT-01"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-118",
+   "name": "VAT category code",
+   "data_type": "Code",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [
+    "UNCL5305"
+   ],
+   "rules": [
+    "BR-47",
+    "BR-AE-01",
+    "BR-CL-17",
+    "BR-E-01",
+    "BR-G-01",
+    "BR-IC-01",
+    "BR-O-10",
+    "BR-S-01",
+    "BR-Z-01",
+    "PEPPOL-EN16931-R203",
+    "PEPPOL-EN16931-R271"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-119",
+   "name": "VAT category rate",
+   "data_type": "Percentage",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [
+    "BR-48",
+    "DE-R-014",
+    "SE-R-006"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:Percent"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-120",
+   "name": "VAT exemption reason text",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [
+    "BR-AE-10",
+    "BR-E-10",
+    "BR-G-10",
+    "BR-IC-10",
+    "BR-O-10",
+    "BR-S-10",
+    "BR-Z-10"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TaxExemptionReason"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-121",
+   "name": "VAT exemption reason code",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [
+    "vatex"
+   ],
+   "rules": [
+    "BR-AE-10",
+    "BR-CL-22",
+    "BR-E-10",
+    "BR-G-10",
+    "BR-IC-10",
+    "BR-O-10",
+    "BR-S-10",
+    "BR-Z-10",
+    "PEPPOL-EN16931-P0104",
+    "PEPPOL-EN16931-P0105",
+    "PEPPOL-EN16931-P0106",
+    "PEPPOL-EN16931-P0107",
+    "PEPPOL-EN16931-P0108",
+    "PEPPOL-EN16931-P0109",
+    "PEPPOL-EN16931-P0110",
+    "PEPPOL-EN16931-P0111"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TaxExemptionReasonCode"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-122",
+   "name": "Invoiced object identifier, Supporting document reference",
+   "data_type": "Identifier",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [],
+   "rules": [
+    "BR-52"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AdditionalDocumentReference/cbc:ID"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-123",
+   "name": "Supporting document description",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AdditionalDocumentReference/cbc:DocumentDescription"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-124",
+   "name": "External document location",
+   "data_type": "Text",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [
+    "DE-R-T02",
+    "PEPPOL-EN16931-R230"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference/cbc:URI"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-125",
+   "name": "Attached document",
+   "data_type": "Binary object",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AdditionalDocumentReference/cac:Attachment/cbc:EmbeddedDocumentBinaryObject"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-126",
+   "name": "Invoice line identifier",
+   "data_type": "Identifier",
+   "min": 1,
+   "max": 1,
+   "mandatory": true,
+   "level": 1,
+   "code_lists": [],
+   "rules": [
+    "BR-21"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cbc:ID"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-127",
+   "name": "Invoice line note",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cbc:Note"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-128",
+   "name": "Invoice line object identifier",
+   "data_type": "Identifier",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [
+    "PEPPOL-EN16931-R240"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:DocumentReference/cbc:ID",
+    "/ubl:Invoice/cac:InvoiceLine/cac:DocumentReference/cbc:DocumentTypeCode"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-129",
+   "name": "Invoiced quantity",
+   "data_type": "Quantity",
+   "min": 1,
+   "max": 1,
+   "mandatory": true,
+   "level": 1,
+   "code_lists": [],
+   "rules": [
+    "BR-22",
+    "BR-CL-23",
+    "PEPPOL-EN16931-R250"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cbc:InvoicedQuantity"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-130",
+   "name": "Invoiced quantity unit of measure",
+   "data_type": "Code",
+   "min": 1,
+   "max": 1,
+   "mandatory": true,
+   "level": 1,
+   "code_lists": [
+    "UNECERec20"
+   ],
+   "rules": [
+    "BR-23"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cbc:InvoicedQuantity/@unitCode"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-131",
+   "name": "Invoice line net amount",
+   "data_type": "Amount",
+   "min": 1,
+   "max": 1,
+   "mandatory": true,
+   "level": 1,
+   "code_lists": [],
+   "rules": [
+    "BR-24",
+    "BR-CL-03",
+    "BR-DEC-23",
+    "PEPPOL-EN16931-R120",
+    "UBL-DT-01"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cbc:LineExtensionAmount"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-132",
+   "name": "Referenced purchase order line reference",
+   "data_type": "Identifier",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:OrderLineReference/cbc:LineID"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-133",
+   "name": "Invoice line Buyer accounting reference",
+   "data_type": "Identifier",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 1,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cbc:AccountingCost"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-134",
+   "name": "Invoice line period start date",
+   "data_type": "Date",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [
+    "BR-CO-20",
+    "PEPPOL-EN16931-F001",
+    "PEPPOL-EN16931-R110"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:InvoicePeriod/cbc:StartDate"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-135",
+   "name": "Invoice line period end date",
+   "data_type": "Date",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [
+    "BR-30",
+    "BR-CO-20",
+    "PEPPOL-EN16931-F001",
+    "PEPPOL-EN16931-R111"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:InvoicePeriod/cbc:EndDate"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-136",
+   "name": "Line level allowance or charge amount",
+   "data_type": "Amount",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [
+    "BR-41",
+    "BR-43",
+    "BR-CL-03",
+    "BR-DEC-24",
+    "BR-DEC-27",
+    "PEPPOL-EN16931-R040",
+    "UBL-DT-01"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge/cbc:Amount"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-137",
+   "name": "Line level allowance or charge base amount",
+   "data_type": "Amount",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [
+    "BR-CL-03",
+    "BR-DEC-25",
+    "BR-DEC-28",
+    "PEPPOL-EN16931-R041",
+    "UBL-DT-01"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge/cbc:BaseAmount"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-138",
+   "name": "Line level allowance or charge percentage",
+   "data_type": "Percentage",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [
+    "PEPPOL-EN16931-R042"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge/cbc:MultiplierFactorNumeric"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-139",
+   "name": "Line level allowance or charge reason",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [
+    "BR-42",
+    "BR-44",
+    "BR-CO-07",
+    "BR-CO-08",
+    "DK-R-004"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge/cbc:AllowanceChargeReason"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-140",
+   "name": "Line level allowance or charge reason code",
+   "data_type": "Code",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [
+    "UNCL5189",
+    "UNCL7161"
+   ],
+   "rules": [
+    "BR-42",
+    "BR-44",
+    "BR-CL-19",
+    "BR-CL-20",
+    "BR-CO-07",
+    "BR-CO-08",
+    "DK-R-004",
+    "PEPPOL-EN16931-CL002",
+    "PEPPOL-EN16931-CL003"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge/cbc:AllowanceChargeReasonCode"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-141",
+   "name": "Line level allowance or charge amount",
+   "data_type": "Amount",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [
+    "BR-41",
+    "BR-43",
+    "BR-CL-03",
+    "BR-DEC-24",
+    "BR-DEC-27",
+    "PEPPOL-EN16931-R040",
+    "UBL-DT-01"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge/cbc:Amount"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-142",
+   "name": "Line level allowance or charge base amount",
+   "data_type": "Amount",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [
+    "BR-CL-03",
+    "BR-DEC-25",
+    "BR-DEC-28",
+    "PEPPOL-EN16931-R041",
+    "UBL-DT-01"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge/cbc:BaseAmount"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-143",
+   "name": "Line level allowance or charge percentage",
+   "data_type": "Percentage",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [
+    "PEPPOL-EN16931-R042"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge/cbc:MultiplierFactorNumeric"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-144",
+   "name": "Line level allowance or charge reason",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [
+    "BR-42",
+    "BR-44",
+    "BR-CO-07",
+    "BR-CO-08",
+    "DK-R-004"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge/cbc:AllowanceChargeReason"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-145",
+   "name": "Line level allowance or charge reason code",
+   "data_type": "Code",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [
+    "UNCL5189",
+    "UNCL7161"
+   ],
+   "rules": [
+    "BR-42",
+    "BR-44",
+    "BR-CL-19",
+    "BR-CL-20",
+    "BR-CO-07",
+    "BR-CO-08",
+    "DK-R-004",
+    "PEPPOL-EN16931-CL002",
+    "PEPPOL-EN16931-CL003"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge/cbc:AllowanceChargeReasonCode"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-146",
+   "name": "Item net price",
+   "data_type": "Amount",
+   "min": 1,
+   "max": 1,
+   "mandatory": true,
+   "level": 2,
+   "code_lists": [],
+   "rules": [
+    "BR-26",
+    "BR-27",
+    "BR-CL-03",
+    "PEPPOL-EN16931-R046"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Price/cbc:PriceAmount"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-147",
+   "name": "Item price discount",
+   "data_type": "Amount",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Price/cac:AllowanceCharge/cbc:Amount"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-148",
+   "name": "Item gross price",
+   "data_type": "Amount",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [
+    "BR-28",
+    "BR-CL-03"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Price/cac:AllowanceCharge/cbc:BaseAmount"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-149",
+   "name": "Item price base quantity",
+   "data_type": "Quantity",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [
+    "BR-CL-23",
+    "PEPPOL-EN16931-R121"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Price/cbc:BaseQuantity"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-150",
+   "name": "Item price base quantity unit of measure code",
+   "data_type": "",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [
+    "UNECERec20"
+   ],
+   "rules": [
+    "PEPPOL-EN16931-R130"
+   ],
+   "supplement": true,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Price/cbc:BaseQuantity/@unitCode"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-151",
+   "name": "Invoiced item VAT category code",
+   "data_type": "Code",
+   "min": 1,
+   "max": 1,
+   "mandatory": true,
+   "level": 3,
+   "code_lists": [
+    "UNCL5305"
+   ],
+   "rules": [
+    "BR-CL-18",
+    "BR-CO-04",
+    "BR-O-12",
+    "PEPPOL-EN16931-R173",
+    "PEPPOL-EN16931-R245"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory/cbc:ID"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-152",
+   "name": "Invoiced item VAT rate",
+   "data_type": "Percentage",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [
+    "BR-AE-05",
+    "BR-E-05",
+    "BR-G-05",
+    "BR-IC-05",
+    "BR-O-05",
+    "BR-S-05",
+    "BR-Z-05",
+    "SE-R-006"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory/cbc:Percent"
+   ],
+   "critical": true
+  },
+  {
+   "id": "BT-153",
+   "name": "Item name",
+   "data_type": "Text",
+   "min": 1,
+   "max": 1,
+   "mandatory": true,
+   "level": 2,
+   "code_lists": [],
+   "rules": [
+    "BR-25",
+    "PEPPOL-EN16931-R176",
+    "PEPPOL-EN16931-R248"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Item/cbc:Name"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-154",
+   "name": "Item description",
+   "data_type": "Text",
+   "min": 0,
+   "max": 1,
+   "mandatory": false,
+   "level": 2,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Item/cbc:Description"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-155",
+   "name": "Item Seller's identifier",
+   "data_type": "Identifier",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:SellersItemIdentification/cbc:ID"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-156",
+   "name": "Item Buyer's identifier",
+   "data_type": "Identifier",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:BuyersItemIdentification/cbc:ID"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-157",
+   "name": "Item standard identifier",
+   "data_type": "Identifier",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [
+    "BR-64",
+    "BR-CL-21"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:StandardItemIdentification/cbc:ID"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-158",
+   "name": "Item classification identifier",
+   "data_type": "Identifier",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [
+    "BR-65",
+    "PEPPOL-EN16931-R174",
+    "PEPPOL-EN16931-R246"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-159",
+   "name": "Item country of origin",
+   "data_type": "Code",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [
+    "ISO3166"
+   ],
+   "rules": [
+    "BR-CL-15",
+    "PEPPOL-EN16931-R175",
+    "PEPPOL-EN16931-R247"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:OriginCountry/cbc:IdentificationCode"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-160",
+   "name": "Item attribute name",
+   "data_type": "Text",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [
+    "BR-54"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:AdditionalItemProperty/cbc:Name"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-161",
+   "name": "Item attribute value",
+   "data_type": "Text",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [
+    "BR-54",
+    "PEPPOL-EN16931-R169",
+    "PEPPOL-EN16931-R241"
+   ],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:AdditionalItemProperty/cbc:Value"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-162",
+   "name": "Seller address line 3",
+   "data_type": "Text",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 4,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:AddressLine/cbc:Line"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-163",
+   "name": "Buyer address line 3",
+   "data_type": "Text",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 4,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:AddressLine/cbc:Line"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-164",
+   "name": "Tax representative address line 3",
+   "data_type": "Text",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 3,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cac:AddressLine/cbc:Line"
+   ],
+   "critical": false
+  },
+  {
+   "id": "BT-165",
+   "name": "Deliver to address line 3",
+   "data_type": "Text",
+   "min": 1,
+   "max": 1,
+   "mandatory": false,
+   "level": 4,
+   "code_lists": [],
+   "rules": [],
+   "supplement": false,
+   "xpaths": [
+    "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:AddressLine/cbc:Line"
+   ],
+   "critical": false
+  }
+ ]
+}
