@@ -42,3 +42,10 @@ Done: onboarding DB foundation (settings, engine, first Alembic migration with a
 Evidence: 16 Postgres-backed tests incl. migration down/up and append-only decisions; 10 Vitest tests with axe; local Chromium run approved one layout through the UI and wrote one audit row. Screenshots in project files.
 Problems: none open. Approvals themselves are Vipin's step; no gold label is approved yet.
 Next: P1-1 onboarding CRUD.
+
+## 2026-12-12 · P1-1 onboarding CRUD
+Goal: PRD E1 (create, list, archive/restore) with authz and audit.
+Done: `onboarding` table (Alembic 0002), service with optimistic locking, `/api/v1/onboardings` routes, shared `onboarding.testing.migrated_schema` for Postgres tests.
+Evidence: 13 integration tests (validation, roles/scopes, search with literal wildcards, paging, stale If-Match 409, archive/restore audit trail); full suite 328 passed, `make lint` clean.
+Problems: none.
+Next: P1-2 upload + storage.
