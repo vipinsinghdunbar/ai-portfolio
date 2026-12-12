@@ -37,3 +37,10 @@ Statement: the OpenPEPPOL BIS 3.0 repository has no licence file. We commit only
 Evidence: none; reuse terms not yet confirmed.
 Impact if wrong: replace committed files with a build-time download.
 Check by: before the public release (Phase 4).
+
+## A-0103 · P1 · Synthetic datasets are versioned by seed and hash, not DVC, until real data arrives
+Status: open
+Statement: P1-D4 asks for DVC. Synthetic evaluation sets regenerate byte-for-byte from the generator version and seed, and each file's SHA-256 is recorded, so DVC adds nothing yet. DVC (with a remote) comes in the data stage (D-0012), when real or human-approved data must be stored.
+Evidence: seedability tests in `apps/onboarding/tests/test_synthetic.py`.
+Impact if wrong: add DVC tracking for `data/eval/` and `data/heldout/`.
+Check by: start of the P1 data stage.

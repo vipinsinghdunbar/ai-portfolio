@@ -1,8 +1,8 @@
 # Progress
 
-**Phase:** 0 — Foundation (in progress)
-**Active product:** shared foundation
-**Last updated:** 2026-12-11
+**Phase:** 0 — Foundation (all buildable items merged; F0-10 staging blocked on Q-001) · P1 M1 in progress
+**Active product:** P1 Onboarding Copilot
+**Last updated:** 2026-12-12
 
 **Mode:** plug-and-play first, data later (D-0012, `docs/portfolio/04-plug-and-play.md`).
 
@@ -40,25 +40,24 @@
 | F0-8 web/ui design system | done (merged #6) | 12 components, 66 Vitest tests; axe in jsdom on all 12 stories and in Chromium on the gallery (light + dark, incl. colour contrast): zero serious/critical; token contrast tests found the warning colour below AA (D-0013). DiffViewer, JSONViewer, FileDropzone, Toasts, Stepper, charts come with the first screen that needs them |
 | F0-9 Infra + CI hardening | done (merged #7, CI is the evidence) | App Dockerfiles (multi-stage uv, uid 10001, read-only root, cap-drop ALL, image health check); CI `images` job builds each app, asserts non-root, waits for healthy, Trivy blocks fixable criticals; CI `infra` job checks every third-party image is tag@digest pinned and Compose renders; Langfuse v3 stack in `infra/compose.base.yml`; all GitHub Actions pinned to commit SHAs; Trivy action moved off tags compromised in GHSA-69fq-xp46-6x23 (D-0014) |
 | evalkit LLM judge | done (merged #8) | Cohen and weighted kappa, position-bias rate, bootstrap CI; LLMJudge via packages/llm; 25 tests. Judge agreement on real data: TBD (not yet measured) |
-| P1-D1 BT catalogue + code lists | done (pending merge) | 163 business terms (162 from the BIS binding, plus BT-150 marked as a supplement) with cardinality, effective mandatory flag, level, UBL XPaths, rules, code lists and critical flag (A-0101); 17 versioned code lists with source URL and date; generated from the pinned BIS commit and checked for reproducibility in CI; 16 tests |
-| P1-D2 Synthetic partner generator | done (pending merge) | 22 layout templates (CSV with 4 delimiters and 4 encodings, XLSX, XML, JSON; flat, header/line records, wide, nested; decimal comma and dot, 6 date formats; VAT as category, rate or partner code; credit notes as negative amounts or a type column; reverse charge), Danish/English headers styled after common ERP exports; every file marked SYNTHETIC; seedable; draft gold mappings proven correct by a round-trip test that reads each layout with only its gold mapping; Danish VAT IDs fail the CVR check so none is real |
-| P1-B1 Baseline mapper | done (pending merge) | §6.2 implemented: 0.5 name (rapidfuzz token-set vs term name + Danish/English synonyms written from general vocabulary) + 0.3 type + 0.2 value pattern (code lists, VAT ID, rate); Hungarian assignment per level, threshold 0.5; top-3 candidates per term for the AI context; unit tests per component plus a functional check on two synthetic layouts. Accuracy not measured yet (P1-E1) |
+| P1-D1 BT catalogue + code lists | done (merged #9) | 163 business terms (162 from the BIS binding, plus BT-150 marked as a supplement) with cardinality, effective mandatory flag, level, UBL XPaths, rules, code lists and critical flag (A-0101); 17 versioned code lists with source URL and date; generated from the pinned BIS commit and checked for reproducibility in CI; 16 tests |
+| P1-D2 Synthetic partner generator | done (merged #10) | 22 layout templates (CSV with 4 delimiters and 4 encodings, XLSX, XML, JSON; flat, header/line records, wide, nested; decimal comma and dot, 6 date formats; VAT as category, rate or partner code; credit notes as negative amounts or a type column; reverse charge), Danish/English headers styled after common ERP exports; every file marked SYNTHETIC; seedable; draft gold mappings proven correct by a round-trip test that reads each layout with only its gold mapping; Danish VAT IDs fail the CVR check so none is real |
+| P1-B1 Baseline mapper | done (merged #11) | §6.2 implemented: 0.5 name (rapidfuzz token-set vs term name + Danish/English synonyms written from general vocabulary) + 0.3 type + 0.2 value pattern (code lists, VAT ID, rate); Hungarian assignment per level, threshold 0.5; top-3 candidates per term for the AI context; unit tests per component plus a functional check on two synthetic layouts. Accuracy not measured yet (P1-E1) |
+| P1-D4 Dataset splits | done (#12) | Split by layout template (13 dev, 5 test, 4 held-out), never by file; test and held-out each hold unseen formats and families; held-out written under git-ignored `data/heldout/p1/` and readable only with an explicit, logged purpose (evalkit); DVC deferred to the data stage (A-0103) |
+| P1-E1 P1 evaluation runner | done (#12) | `python -m onboarding.eval`: field-mapping accuracy (column plus transform equivalence on sample values), critical-field accuracy, unmapped-mandatory recall, hallucinated-mapping rate; per-layout table, mean and bootstrap CI over layouts, five worst items; an oracle mapper scores 1.0 (plumbing test). File reader (CSV sniffing, encodings, preamble, XLSX, XML, JSON, wide-layout unpivot) is the first slice of P1-3. Runs end to end on synthetic dev data; no metric recorded (draft labels, D-0012). Not yet registered as an `aigate` evaluator |
 | F0-S2 LiteLLM + Langfuse spike | done | `spikes/f0-s2-gateway/`, CI run 48810315308: keyless 401, allow-list 403, budget 422, traces visible with Langfuse v3 only; D-0007, Q-004 |
 
 ## Next
-1. P1 M1 data and baseline items (PRs 9 to 12).
-2. P1-D3 labelling UI.
-3. P1-1 CRUD.
-1. F0-6 packages/evidence + `aigate check`.
-2. F0-3 packages/auth.
-3. F0-8 web/ui design system.
+1. P1-D3 labelling UI (drafts labels; Vipin approves gold).
+2. P1-1 partner/mapping CRUD on top of packages/auth.
+3. F0-10 staging once Q-001 (hosting + domain) is answered.
 
 ## Phase exit criteria status
 | Criterion | Status | Evidence |
 |-----------|--------|----------|
-| CI green | in progress | F0-1 branch; first CI run pending |
+| CI green | done | main green after PRs 3 to 11 (python, web, infra, images, gate jobs) |
 | Staging reachable over HTTPS | blocked | Q-001 |
-| LLM calls only via gateway | in progress | Gateway controls proven in F0-S2; client package F0-5 not started |
+| LLM calls only via gateway | done | Gateway controls proven in F0-S2; `packages/llm` merged (#3) |
 | ≥ 5 interviews logged | moved to data stage (D-0012) | F0-D1 (Vipin), needed before public claims |
 
 ## Blockers
