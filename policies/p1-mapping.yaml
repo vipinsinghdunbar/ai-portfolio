@@ -15,14 +15,16 @@ rules:
   - id: P1-R1
     metric: invoice_validation_pass_rate     # share of converted invoices passing XSD + Schematron
     op: ">="
-    threshold: 0.95                          # PROVISIONAL
+    threshold: 0.95                           # PROVISIONAL
+    provisional: true
     split: test
     severity: blocking
     description: Converted invoices must pass official Peppol validation.
   - id: P1-R2
     metric: critical_field_accuracy          # amounts, VAT, dates, party IDs, currency
     op: ">="
-    threshold: 0.99                          # PROVISIONAL
+    threshold: 0.99                           # PROVISIONAL
+    provisional: true
     split: test
     severity: blocking
     description: Critical fields must be mapped correctly.
@@ -57,7 +59,8 @@ rules:
   - id: P1-R7
     metric: cost_per_onboarding_eur
     op: "<="
-    threshold: 0.50                          # PROVISIONAL
+    threshold: 0.50                           # PROVISIONAL
+    provisional: true
     split: test
     severity: warning
     description: LLM cost per onboarding job stays low.
