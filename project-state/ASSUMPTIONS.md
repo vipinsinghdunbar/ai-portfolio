@@ -44,3 +44,10 @@ Statement: P1-D4 asks for DVC. Synthetic evaluation sets regenerate byte-for-byt
 Evidence: seedability tests in `apps/onboarding/tests/test_synthetic.py`.
 Impact if wrong: add DVC tracking for `data/eval/` and `data/heldout/`.
 Check by: start of the P1 data stage.
+
+## A-0104 · P1 · Gold labels are approved per layout template and pinned to a hash
+Status: open
+Statement: P1-D3 asks for review of each gold mapping. All files of one synthetic layout share one gold mapping, so a decision is made per template and stores the SHA-256 of the mapping that was shown. Dataset items count as approved only while that hash still matches; any template change resets them to draft. Until a GitHub OAuth app exists, the review screen also accepts an API token with the approver role and the `labels:decide` scope.
+Evidence: `apps/onboarding/tests/test_labels.py` (stale detection, apply, roles and scopes).
+Impact if wrong: per-file review would need per-item decisions in the same table.
+Check by: start of the P1 data stage, when real partner files arrive.

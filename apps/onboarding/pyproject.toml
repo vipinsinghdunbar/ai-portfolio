@@ -3,7 +3,18 @@ name = "onboarding"
 version = "0.0.0"
 description = "P1 Onboarding Copilot."
 requires-python = ">=3.12,<3.13"
-dependencies = ["portfolio-core", "portfolio-evalkit", "defusedxml>=0.7.1", "openpyxl>=3.1", "rapidfuzz>=3.10", "scipy>=1.14", "uvicorn[standard]>=0.32"]
+dependencies = [
+    "portfolio-core",
+    "portfolio-evalkit",
+    "defusedxml>=0.7.1",
+    "openpyxl>=3.1",
+    "rapidfuzz>=3.10",
+    "scipy>=1.14",
+    "uvicorn[standard]>=0.32",
+    "portfolio-audit",
+    "portfolio-auth",
+    "alembic>=1.16",
+]
 
 [build-system]
 requires = ["hatchling>=1.26"]
@@ -11,3 +22,4 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/onboarding"]
+
