@@ -14,14 +14,16 @@ rules:
   - id: P2-R1
     metric: judge_human_agreement_kappa
     op: ">="
-    threshold: 0.6                           # PROVISIONAL
+    threshold: 0.6                            # PROVISIONAL
+    provisional: true
     split: calibration
     severity: blocking
     description: The judge must agree with human raters before it can gate anything.
   - id: P2-R2
     metric: judge_position_bias_rate
     op: "<="
-    threshold: 0.1                           # PROVISIONAL
+    threshold: 0.1                            # PROVISIONAL
+    provisional: true
     split: calibration
     severity: warning
     description: Swapping answer order should rarely change the verdict.
