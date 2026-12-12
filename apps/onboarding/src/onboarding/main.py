@@ -21,7 +21,7 @@ from sqlalchemy import Engine
 from starlette.middleware.sessions import SessionMiddleware
 
 from onboarding import __version__
-from onboarding.api import labels, me
+from onboarding.api import labels, me, onboardings
 from onboarding.repository.db import make_engine, ping
 from onboarding.repository.schema import api_token, role_assignment
 from onboarding.settings import OnboardingSettings, get_settings
@@ -75,6 +75,7 @@ def build_app(settings: OnboardingSettings, engine: Engine | None = None) -> Fas
         )
         app.include_router(auth_router(oauth, parse_allowed_logins(settings.allowed_github_logins)))
     app.include_router(me.router)
+    app.include_router(onboardings.router)
     app.include_router(labels.router)
     return app
 

@@ -45,12 +45,13 @@
 | P1-B1 Baseline mapper | done (merged #11) | §6.2 implemented: 0.5 name (rapidfuzz token-set vs term name + Danish/English synonyms written from general vocabulary) + 0.3 type + 0.2 value pattern (code lists, VAT ID, rate); Hungarian assignment per level, threshold 0.5; top-3 candidates per term for the AI context; unit tests per component plus a functional check on two synthetic layouts. Accuracy not measured yet (P1-E1) |
 | P1-D4 Dataset splits | done (merged #12) | Split by layout template (13 dev, 5 test, 4 held-out), never by file; test and held-out each hold unseen formats and families; held-out written under git-ignored `data/heldout/p1/` and readable only with an explicit, logged purpose (evalkit); DVC deferred to the data stage (A-0103) |
 | P1-E1 P1 evaluation runner | done (merged #12) | `python -m onboarding.eval`: field-mapping accuracy (column plus transform equivalence on sample values), critical-field accuracy, unmapped-mandatory recall, hallucinated-mapping rate; per-layout table, mean and bootstrap CI over layouts, five worst items; an oracle mapper scores 1.0 (plumbing test). File reader (CSV sniffing, encodings, preamble, XLSX, XML, JSON, wide-layout unpivot) is the first slice of P1-3. Runs end to end on synthetic dev data; no metric recorded (draft labels, D-0012). Not yet registered as an `aigate` evaluator |
-| P1-D3 Gold-label review | done (pending merge) | API `/api/v1/eval/labels` (reviewer reads, approver decides; tokens need `labels:decide`), append-only decisions pinned to the gold hash + audit event, `python -m onboarding.labels apply`; first Alembic migration; web/onboarding review screens. 16 Postgres tests + 10 Vitest tests; Chromium axe (incl. contrast) clean on list, review and dialog. No gold label approved yet (Vipin) |
+| P1-D3 Gold-label review | done (merged #13) | API `/api/v1/eval/labels` (reviewer reads, approver decides; tokens need `labels:decide`), append-only decisions pinned to the gold hash + audit event, `python -m onboarding.labels apply`; first Alembic migration; web/onboarding review screens. 16 Postgres tests + 10 Vitest tests; Chromium axe (incl. contrast) clean on list, review and dialog. No gold label approved yet (Vipin) |
+| P1-1 Onboarding CRUD | done (pending merge) | `/api/v1/onboardings` list (status filter, partner search, cursor paging, archived hidden), create (ISO 3166 country, doc types, owner, draft), detail, PATCH with If-Match row_version, archive (builder) / restore (admin, back to previous status); audit on every change; Alembic 0002. 13 Postgres tests incl. role and scope boundaries |
 | F0-S2 LiteLLM + Langfuse spike | done | `spikes/f0-s2-gateway/`, CI run 48810315308: keyless 401, allow-list 403, budget 422, traces visible with Langfuse v3 only; D-0007, Q-004 |
 
 ## Next
-1. P1-1 onboarding CRUD on top of packages/auth and the new migration chain.
-2. P1-2 upload + storage.
+1. P1-2 upload + storage (limits, defused XML, hash dedupe, security tests).
+2. P1-3 profiler.
 3. F0-10 staging once Q-001 (hosting + domain) is answered.
 
 ## Phase exit criteria status
