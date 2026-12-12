@@ -10,7 +10,13 @@ import pytest
 from fastapi.testclient import TestClient
 from onboarding.ingest.upload import MAX_BYTES, MAX_FILES_PER_ONBOARDING
 from onboarding.main import build_app
-from onboarding.repository.schema import api_token, audit_event, onboarding, sample_file
+from onboarding.repository.schema import (
+    api_token,
+    audit_event,
+    file_profile,
+    onboarding,
+    sample_file,
+)
 from onboarding.repository.storage import LocalFileStorage
 from onboarding.settings import OnboardingSettings
 from onboarding.testing import migrated_schema
@@ -45,6 +51,7 @@ def engine() -> Iterator[Engine]:
 @pytest.fixture
 def ctx(engine: Engine, tmp_path: Path) -> tuple[TestClient, Path]:
     with engine.begin() as conn:
+        conn.execute(delete(file_profile))
         conn.execute(delete(sample_file))
         conn.execute(delete(onboarding))
     store = tmp_path / "store"
@@ -156,3 +163,49 @@ def test_roles_archive_and_missing(ctx: tuple[TestClient, Path], engine: Engine)
     assert client.get(missing).status_code == 404
     client.post(f"/api/v1/onboardings/{oid}:archive", headers=b)
     assert client.post(url, headers=b, files=file).status_code == 409
+
+
+def test_profile_is_computed_and_can_be_corrected(
+    ctx: tuple[TestClient, Path], engine: Engine
+) -> None:
+    client, _ = ctx
+    b = _h(engine, Role.BUILDER)
+    oid = _onboarding(client, b)
+    data = "Fakturanr;Dato;Vare;Beløb\nF-1;01-12-2026;Kaffe;10,50\nF-1;01-12-2026;Te;2,00\n"
+    file_id = client.post(
+        f"/api/v1/onboardings/{oid}/files", headers=b, files={"file": ("p.csv", data.encode())}
+    ).json()["id"]
+    res = client.get(f"/api/v1/files/{file_id}/profile")
+    assert res.status_code == 200
+    prof = res.json()["profile"]
+    assert prof["structure"] == "flat"
+    cols = {c["name"]: c for c in prof["columns"]}
+    assert cols["Dato"]["format"]["date"] == "%d-%m-%Y"
+    assert cols["Beløb"]["format"]["decimal"] == ","
+    version = res.headers["etag"]
+
+    url = f"/api/v1/files/{file_id}/profile/structure"
+    body = {"structure": "flat", "invoice_key": "Fakturanr", "levels": {"Vare": "line"}}
+    assert client.patch(url, json=body, headers=_h(engine, Role.VIEWER)).status_code == 403
+    assert client.patch(url, json=body, headers=b).status_code == 422  # no If-Match
+    bad = {**body, "levels": {"Nope": "line"}}
+    assert client.patch(url, json=bad, headers={**b, "if-match": version}).status_code == 422
+    no_key = {"structure": "flat", "levels": {}}
+    assert client.patch(url, json=no_key, headers={**b, "if-match": version}).status_code == 422
+    ok = client.patch(url, json=body, headers={**b, "if-match": version})
+    assert ok.status_code == 200
+    out = ok.json()
+    assert out["corrected_by"]
+    assert out["profile"]["invoice_key"] == "Fakturanr"
+    vare = next(c for c in out["profile"]["columns"] if c["name"] == "Vare")
+    assert (vare["level"], vare["level_confidence"]) == ("line", 1.0)
+    assert client.patch(url, json=body, headers={**b, "if-match": version}).status_code == 409
+    with engine.connect() as conn:
+        actions = [
+            r[0]
+            for r in conn.execute(
+                select(audit_event.c.action).where(audit_event.c.entity_id == file_id)
+            )
+        ]
+    assert "file_profile.corrected" in actions
+    assert client.get(f"/api/v1/files/{new_id()}/profile").status_code == 404

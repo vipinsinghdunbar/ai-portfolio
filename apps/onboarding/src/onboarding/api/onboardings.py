@@ -6,11 +6,10 @@ from typing import Annotated
 
 from fastapi import APIRouter, Body, Depends, Header, Query, Request, Response
 from portfolio_auth import Principal, Role, require_role
-from portfolio_core.errors import ValidationFailed
 from portfolio_core.pagination import MAX_LIMIT, Page, PageParams
 from sqlalchemy import Connection
 
-from onboarding.api.deps import actor_of, connection
+from onboarding.api.deps import actor_of, connection, row_version
 from onboarding.service import onboardings as svc
 from onboarding.service.onboardings import (
     PRODUCT,
@@ -31,13 +30,6 @@ Conn = Depends(connection)
 def _etag(response: Response, item: Onboarding) -> Onboarding:
     response.headers["ETag"] = f'"{item.row_version}"'
     return item
-
-
-def _version(if_match: str | None) -> int:
-    value = (if_match or "").strip().removeprefix("W/").strip('"')
-    if not value.isdigit():
-        raise ValidationFailed('send If-Match with the row_version you loaded, e.g. If-Match: "3"')
-    return int(value)
 
 
 @router.get("", summary="List onboardings (archived hidden unless status=archived)")
@@ -83,7 +75,7 @@ def patch(
     conn: Connection = Conn,
 ) -> Onboarding:
     item = svc.update_onboarding(
-        conn, onboarding_id, body, _version(if_match), actor_of(principal, request)
+        conn, onboarding_id, body, row_version(if_match), actor_of(principal, request)
     )
     return _etag(response, item)
 
