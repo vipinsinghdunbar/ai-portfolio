@@ -23,3 +23,17 @@ Status: open
 Evidence: none yet; measure from month 2.
 Impact if wrong: scale down staging, use cheaper models, or replay-only demos.
 Check by: end of Phase 1.
+
+## A-0101 · P1 · Which business terms are "critical"
+Status: open
+Statement: critical = every Amount, Unit Price Amount and Date term, plus currencies (BT-5, BT-6), VAT category and rate (BT-95/96, BT-102/103, BT-118/119, BT-151/152), and seller/buyer identifiers (BT-29..32, BT-34, BT-46..49). This follows the product strategy's "amounts, VAT category/rate, dates, currency, party IDs" (52 of 163 terms).
+Evidence: product strategy metric definition; not yet reviewed by a practitioner.
+Impact if wrong: too many terms make confirmation tedious; too few let wrong values through approval.
+Check by: discovery interviews (F0-D1) or Vipin's review before P1 M4.
+
+## A-0102 · P1 · BIS-derived catalogue and code lists may be committed with attribution
+Status: open
+Statement: the OpenPEPPOL BIS 3.0 repository has no licence file. We commit only factual identifiers, short names, cardinalities and XPaths derived from it, with source URL and commit, and fetch the full artefacts at build time.
+Evidence: none; reuse terms not yet confirmed.
+Impact if wrong: replace committed files with a build-time download.
+Check by: before the public release (Phase 4).
