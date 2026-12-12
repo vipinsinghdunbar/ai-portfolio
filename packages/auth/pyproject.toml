@@ -3,7 +3,14 @@ name = "portfolio-auth"
 version = "0.0.0"
 description = "OIDC login, roles, API tokens and replay-mode access control."
 requires-python = ">=3.12,<3.13"
-dependencies = ["portfolio-core"]
+dependencies = [
+  "portfolio-core",
+  "authlib>=1.4",
+  "itsdangerous>=2.2",
+  "argon2-cffi>=23.1",
+  "httpx>=0.28",
+  "sqlalchemy>=2.0.36",
+]
 
 [build-system]
 requires = ["hatchling>=1.26"]

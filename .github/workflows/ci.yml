@@ -16,16 +16,18 @@ jobs:
       p2: ${{ steps.f.outputs.p2 }}
       p3: ${{ steps.f.outputs.p3 }}
       web: ${{ steps.f.outputs.web }}
+      infra: ${{ steps.f.outputs.infra }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - id: f
-        uses: dorny/paths-filter@v3
+        uses: dorny/paths-filter@0e4a8c6effa4802afeda77dc8d303f8176d7dfad # v3
         with:
           filters: |
             p1: ['apps/onboarding/**', 'packages/**']
             p2: ['apps/gate/**', 'packages/**']
             p3: ['apps/planner/**', 'packages/**']
             web: ['web/**']
+            infra: ['infra/**', 'apps/**', 'packages/**', 'uv.lock', '.dockerignore', '.env.example', '.github/workflows/ci.yml']
 
   python:
     runs-on: ubuntu-latest
@@ -44,8 +46,8 @@ jobs:
       ENVIRONMENT: ci
       DEMO_MODE: replay
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4
       - run: uv sync --all-packages
       - run: uv run ruff check .
       - run: uv run ruff format --check .
@@ -65,21 +67,77 @@ jobs:
     if: needs.changes.outputs.web == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
         with: { version: 9 }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: 22, cache: pnpm, cache-dependency-path: web/pnpm-lock.yaml }
       - run: pnpm install --frozen-lockfile
         working-directory: web
       - run: pnpm lint && pnpm typecheck && pnpm test
         working-directory: web
+      - name: Browser accessibility check (axe incl. colour contrast, light + dark)
+        run: pnpm --filter @portfolio/ui exec playwright install --with-deps chromium && pnpm --filter @portfolio/ui a11y:browser
+        working-directory: web
+
+  infra:
+    needs: changes
+    if: needs.changes.outputs.infra == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Third-party images pinned by digest
+        run: python3 infra/scripts/pin_images.py --check
+      - name: Compose files are valid
+        run: |
+          cp .env.example .env
+          docker compose -f infra/compose.base.yml -f infra/compose.apps.yml --env-file .env config -q
+          IMAGE_TAG=ci docker compose -f infra/compose.base.yml -f infra/compose.apps.yml -f infra/compose.prod.yml --env-file .env config -q
+
+  images:
+    needs: changes
+    if: needs.changes.outputs.infra == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [onboarding, gate, planner]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Build
+        run: docker build -f apps/${{ matrix.app }}/Dockerfile -t ${{ matrix.app }}:ci .
+      - name: Runs as a non-root user
+        run: |
+          user=$(docker inspect -f '{{.Config.User}}' ${{ matrix.app }}:ci)
+          uid=$(docker run --rm --entrypoint id ${{ matrix.app }}:ci -u)
+          echo "image user=$user runtime uid=$uid"
+          test -n "$user" && test "$uid" != "0"
+      - name: Starts hardened and reports healthy
+        run: |
+          docker run -d --name app -p 8000:8000 --read-only --tmpfs /tmp --cap-drop ALL \
+            --security-opt no-new-privileges ${{ matrix.app }}:ci
+          for i in $(seq 1 30); do
+            status=$(docker inspect -f '{{.State.Health.Status}}' app)
+            [ "$status" = healthy ] && break
+            sleep 2
+          done
+          docker logs app
+          test "$status" = healthy
+          curl -fsS http://localhost:8000/healthz
+      - name: Trivy (no fixable critical vulnerabilities)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0 (post-incident, GHSA-69fq-xp46-6x23)
+        with:
+          image-ref: ${{ matrix.app }}:ci
+          severity: CRITICAL
+          exit-code: '1'
+          ignore-unfixed: true
+          version: v0.77.0
 
   secrets:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: { fetch-depth: 0 }
-      - uses: gitleaks/gitleaks-action@v2
+      - uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
