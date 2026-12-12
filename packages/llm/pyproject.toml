@@ -3,7 +3,7 @@ name = "portfolio-llm"
 version = "0.0.0"
 description = "Gateway-only LLM client with structured output, retries and replay."
 requires-python = ">=3.12,<3.13"
-dependencies = ["portfolio-core"]
+dependencies = ["portfolio-core", "httpx>=0.28"]
 
 [build-system]
 requires = ["hatchling>=1.26"]
