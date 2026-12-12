@@ -961,10 +961,14 @@ version = "0.0.0"
 source = { editable = "packages/evalkit" }
 dependencies = [
     { name = "portfolio-core" },
+    { name = "portfolio-llm" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "portfolio-core", editable = "packages/core" }]
+requires-dist = [
+    { name = "portfolio-core", editable = "packages/core" },
+    { name = "portfolio-llm", editable = "packages/llm" },
+]
 
 [[package]]
 name = "portfolio-evidence"
