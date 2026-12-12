@@ -1,14 +1,16 @@
 # Product services. Each API also runs a procrastinate worker for background jobs.
+# Workers start with `--profile workers` once each app defines its jobs (P1-*, P2-*, P3-*).
 x-api: &api
   restart: unless-stopped
   env_file: ../.env
   depends_on:
     postgres:
       condition: service_healthy
-  healthcheck:
-    test: ["CMD", "curl", "-fsS", "http://localhost:8000/healthz"]
-    interval: 15s
-    retries: 5
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  read_only: true
+  tmpfs: [/tmp]
+  # Health check comes from the image (python + urllib; the slim image has no curl).
 
 services:
   onboarding-api:
@@ -17,6 +19,7 @@ services:
     command: ["uvicorn", "onboarding.main:app", "--host", "0.0.0.0", "--port", "8000"]
   onboarding-worker:
     <<: *api
+    profiles: ["workers"]
     build: { context: .., dockerfile: apps/onboarding/Dockerfile }
     command: ["procrastinate", "--app=onboarding.jobs.app", "worker"]
     healthcheck: { disable: true }
@@ -27,6 +30,7 @@ services:
     command: ["uvicorn", "gate.main:app", "--host", "0.0.0.0", "--port", "8000"]
   gate-worker:
     <<: *api
+    profiles: ["workers"]
     build: { context: .., dockerfile: apps/gate/Dockerfile }
     command: ["procrastinate", "--app=gate.jobs.app", "worker"]
     healthcheck: { disable: true }
@@ -37,11 +41,14 @@ services:
     command: ["uvicorn", "planner.main:app", "--host", "0.0.0.0", "--port", "8000"]
   planner-worker:
     <<: *api
+    profiles: ["workers"]
     build: { context: .., dockerfile: apps/planner/Dockerfile }
     command: ["procrastinate", "--app=planner.jobs.app", "worker"]
     healthcheck: { disable: true }
 
+  # Web front end: starts with `--profile web` once the first app screen exists (P1-16).
   web:
+    profiles: ["web"]
     restart: unless-stopped
     build: { context: ../web, dockerfile: Dockerfile }
 
@@ -49,7 +56,7 @@ services:
   mlflow:
     profiles: ["p3"]
     # The official image may lack a Postgres driver; if so build a thin image adding psycopg2-binary (task P3-M).
-    image: ghcr.io/mlflow/mlflow:v2.19.0
+    image: ghcr.io/mlflow/mlflow:v2.19.0@sha256:e68e3089108faf453681319dc7ae6e746b6f25c28243167dcead391c051871ae
     restart: unless-stopped
     command: >
       mlflow server --host 0.0.0.0 --port 5000

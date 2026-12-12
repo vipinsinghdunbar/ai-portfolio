@@ -28,21 +28,30 @@
 ## Now
 | Item | Status | Evidence |
 |------|--------|----------|
-| F0-1 Monorepo skeleton | done (pending merge) | `make lint` and `make test` pass locally (9 Python + 1 web test); `pip-audit` clean; pre-commit passes on all files |
+| F0-1 Monorepo skeleton | done (merged #1) | `make lint` and `make test` pass locally (9 Python + 1 web test); `pip-audit` clean; pre-commit passes on all files |
 | F0-S1 Peppol validation spike | done (Schematron); XSD open | `spikes/f0-s1-peppol-validation/` — 369/369 unit expectations, 10/10 examples; D-0006 |
 | F0-S3 C-MAPSS spike | partly done | Licence not stated → Q-003; download blocked in build env, to run locally or in CI |
-| F0-2 packages/core | done (pending merge) | 32 tests, 100% coverage; problem+json contract tests (404/409/403/429/422/500) |
-| F0-4 packages/audit | done (pending merge) | Postgres integration tests: app role UPDATE/DELETE/TRUNCATE denied, owner blocked by trigger, audit row rolls back with the change |
-| F0-7 packages/evalkit | done (pending merge) | Draft labels excluded from headline (test); held-out guarded and logged; bundle 1.0 + report with sample-data notice; LLM-judge runner deferred to after F0-5 |
+| F0-5 packages/llm | done (merged #3) | 21 tests, 100% coverage: schema repair retries, replay determinism, refusals not retried, backoff, circuit breaker, live mode fails closed without a key |
+| F0-6 packages/evidence + aigate | done (merged #4) | `aigate check`, `policy lint`, `eval`; policies marked provisional |
+| F0-2 packages/core | done (merged #2) | 32 tests, 100% coverage; problem+json contract tests (404/409/403/429/422/500) |
+| F0-4 packages/audit | done (merged #2) | Postgres integration tests: app role UPDATE/DELETE/TRUNCATE denied, owner blocked by trigger, audit row rolls back with the change |
+| F0-7 packages/evalkit | done (merged #2) | Draft labels excluded from headline (test); held-out guarded and logged; bundle 1.0 + report with sample-data notice; LLM-judge runner deferred to after F0-5 |
+| F0-3 packages/auth | done (merged #5) | 61 tests incl. every role boundary (25 pairs), token wrong/malformed/revoked, scope denial, bad bearer never falls back, replay-mode guard, GitHub allow-list refusal (faked client), Postgres stores; live GitHub login needs an OAuth app (Vipin) |
+| F0-8 web/ui design system | done (merged #6) | 12 components, 66 Vitest tests; axe in jsdom on all 12 stories and in Chromium on the gallery (light + dark, incl. colour contrast): zero serious/critical; token contrast tests found the warning colour below AA (D-0013). DiffViewer, JSONViewer, FileDropzone, Toasts, Stepper, charts come with the first screen that needs them |
+| F0-9 Infra + CI hardening | done (merged #7, CI is the evidence) | App Dockerfiles (multi-stage uv, uid 10001, read-only root, cap-drop ALL, image health check); CI `images` job builds each app, asserts non-root, waits for healthy, Trivy blocks fixable criticals; CI `infra` job checks every third-party image is tag@digest pinned and Compose renders; Langfuse v3 stack in `infra/compose.base.yml`; all GitHub Actions pinned to commit SHAs; Trivy action moved off tags compromised in GHSA-69fq-xp46-6x23 (D-0014) |
+| evalkit LLM judge | done (merged #8) | Cohen and weighted kappa, position-bias rate, bootstrap CI; LLMJudge via packages/llm; 25 tests. Judge agreement on real data: TBD (not yet measured) |
 | P1-D1 BT catalogue + code lists | done (pending merge) | 163 business terms (162 from the BIS binding, plus BT-150 marked as a supplement) with cardinality, effective mandatory flag, level, UBL XPaths, rules, code lists and critical flag (A-0101); 17 versioned code lists with source URL and date; generated from the pinned BIS commit and checked for reproducibility in CI; 16 tests |
 | P1-D2 Synthetic partner generator | done (pending merge) | 22 layout templates (CSV with 4 delimiters and 4 encodings, XLSX, XML, JSON; flat, header/line records, wide, nested; decimal comma and dot, 6 date formats; VAT as category, rate or partner code; credit notes as negative amounts or a type column; reverse charge), Danish/English headers styled after common ERP exports; every file marked SYNTHETIC; seedable; draft gold mappings proven correct by a round-trip test that reads each layout with only its gold mapping; Danish VAT IDs fail the CVR check so none is real |
 | P1-B1 Baseline mapper | done (pending merge) | §6.2 implemented: 0.5 name (rapidfuzz token-set vs term name + Danish/English synonyms written from general vocabulary) + 0.3 type + 0.2 value pattern (code lists, VAT ID, rate); Hungarian assignment per level, threshold 0.5; top-3 candidates per term for the AI context; unit tests per component plus a functional check on two synthetic layouts. Accuracy not measured yet (P1-E1) |
 | F0-S2 LiteLLM + Langfuse spike | done | `spikes/f0-s2-gateway/`, CI run 48810315308: keyless 401, allow-list 403, budget 422, traces visible with Langfuse v3 only; D-0007, Q-004 |
 
 ## Next
-1. F0-5 packages/llm (gateway client, structured output, replay mode).
-2. F0-6 packages/evidence + `aigate check`.
-3. F0-3 packages/auth.
+1. P1 M1 data and baseline items (PRs 9 to 12).
+2. P1-D3 labelling UI.
+3. P1-1 CRUD.
+1. F0-6 packages/evidence + `aigate check`.
+2. F0-3 packages/auth.
+3. F0-8 web/ui design system.
 
 ## Phase exit criteria status
 | Criterion | Status | Evidence |
@@ -59,5 +68,7 @@
 ## Debt
 - `deploy.yml` is switched off until F0-10 (D-0005).
 - `starlette.testclient` warns that `httpx` is deprecated in favour of `httpx2`; switch when FastAPI's TestClient does.
-- evalkit LLM-judge runner not built yet (needs F0-5).
+- web/ui: DiffViewer, JSONViewer, FileDropzone, Toasts, Stepper and chart wrappers not built yet; DataTable has no filtering, column visibility or row selection yet. Build with the first screen that needs them (P1-16..18).
 - `infra/compose.base.yml` still uses `langfuse/langfuse:2` and moving image tags; move to Langfuse v3 and pinned digests in F0-9 (D-0007).
+- App workers (`--profile workers`) and the web front end (`--profile web`) are off in Compose until each app defines jobs and the first screen exists; `web/Dockerfile` does not exist yet (P1-16).
+- The full stack has not been started with `make up` yet (no Docker in the build environment); first full run is part of F0-10 or a CI smoke job.
