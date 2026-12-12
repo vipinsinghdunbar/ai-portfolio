@@ -102,3 +102,19 @@ Rationale: the build is not held up by data collection and labelling, which depe
 Consequences: until the data stage runs, the products can be shown working but make no performance claims; phase exits are judged on engineering criteria only. The P1 problem (A-0002) stays unvalidated until interviews happen.
 Reversibility: easy.
 Escalated: yes (changes success criteria; decided by Vipin).
+
+## D-0013 · 2026-12-11 · All · Darken the warning token to meet WCAG AA
+Status: accepted
+Context: F0-8 contrast tests showed the standard's `--color-warning` #B26A00 reaches only 4.24:1 on white and 3.95:1 on `surface-alt`, below the 4.5:1 text minimum the same standard requires. The browser axe check also found white text on the dark-mode danger colour at 2.38:1.
+Decision: `--color-warning` becomes #9A5B00 (5.43:1 on white, 5.06:1 on surface-alt). Text on filled status colours (danger button, environment badges) uses the surface colour, so it stays readable in both themes. Dark-mode values are defined in `web/ui/src/styles.css` and tested.
+Rationale: the accessibility rule is binding; the colour value was not chosen for contrast.
+Reversibility: easy.
+Escalated: no (keeps a binding standard; visual only).
+
+## D-0014 · 2026-12-11 · All · Pin CI actions to commit SHAs and container images to digests
+Status: accepted
+Context: F0-9. In March 2026 most `aquasecurity/trivy-action` tags (0.0.1 to 0.34.2) were force-pushed to malicious commits (GHSA-69fq-xp46-6x23); `deploy.yml` referenced the affected tag `0.28.0`. Moving tags on actions and images can change what runs without a commit.
+Decision: every GitHub Action is referenced by full commit SHA with the tag in a comment; Trivy action v0.36.0 (commit ed142fd) with the Trivy binary pinned to v0.77.0. Every third-party container image is `tag@sha256` pinned; `infra/scripts/pin_images.py --check` enforces it in CI and `--write` updates pins.
+Consequences: updates are explicit commits (Dependabot or the script). Pinned SHAs were taken from the upstream tags on 2026-12-11.
+Reversibility: easy.
+Escalated: no (security hardening within the standards).

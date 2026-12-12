@@ -31,13 +31,21 @@
 | F0-1 Monorepo skeleton | done (merged #1) | `make lint` and `make test` pass locally (9 Python + 1 web test); `pip-audit` clean; pre-commit passes on all files |
 | F0-S1 Peppol validation spike | done (Schematron); XSD open | `spikes/f0-s1-peppol-validation/` — 369/369 unit expectations, 10/10 examples; D-0006 |
 | F0-S3 C-MAPSS spike | partly done | Licence not stated → Q-003; download blocked in build env, to run locally or in CI |
-| F0-5 packages/llm | done (pending merge) | 21 tests, 100% coverage: schema repair retries, replay determinism, refusals not retried, backoff, circuit breaker, live mode fails closed without a key |
+| F0-5 packages/llm | done (merged #3) | 21 tests, 100% coverage: schema repair retries, replay determinism, refusals not retried, backoff, circuit breaker, live mode fails closed without a key |
+| F0-6 packages/evidence + aigate | done (merged #4) | `aigate check`, `policy lint`, `eval`; policies marked provisional |
 | F0-2 packages/core | done (merged #2) | 32 tests, 100% coverage; problem+json contract tests (404/409/403/429/422/500) |
 | F0-4 packages/audit | done (merged #2) | Postgres integration tests: app role UPDATE/DELETE/TRUNCATE denied, owner blocked by trigger, audit row rolls back with the change |
-| F0-7 packages/evalkit | done (merged #2) | Draft labels excluded from headline (test); held-out guarded and logged; bundle 1.0 + report with sample-data notice; LLM-judge runner (through packages/llm, calibration key, heuristic baseline) and agreement statistics (Cohen's/weighted kappa, bootstrap CI, position bias, verbosity correlation) added, 25 tests against hand-computed values |
+| F0-7 packages/evalkit | done (merged #2) | Draft labels excluded from headline (test); held-out guarded and logged; bundle 1.0 + report with sample-data notice; LLM-judge runner deferred to after F0-5 |
+| F0-3 packages/auth | done (merged #5) | 61 tests incl. every role boundary (25 pairs), token wrong/malformed/revoked, scope denial, bad bearer never falls back, replay-mode guard, GitHub allow-list refusal (faked client), Postgres stores; live GitHub login needs an OAuth app (Vipin) |
+| F0-8 web/ui design system | done (merged #6) | 12 components, 66 Vitest tests; axe in jsdom on all 12 stories and in Chromium on the gallery (light + dark, incl. colour contrast): zero serious/critical; token contrast tests found the warning colour below AA (D-0013). DiffViewer, JSONViewer, FileDropzone, Toasts, Stepper, charts come with the first screen that needs them |
+| F0-9 Infra + CI hardening | done (merged #7, CI is the evidence) | App Dockerfiles (multi-stage uv, uid 10001, read-only root, cap-drop ALL, image health check); CI `images` job builds each app, asserts non-root, waits for healthy, Trivy blocks fixable criticals; CI `infra` job checks every third-party image is tag@digest pinned and Compose renders; Langfuse v3 stack in `infra/compose.base.yml`; all GitHub Actions pinned to commit SHAs; Trivy action moved off tags compromised in GHSA-69fq-xp46-6x23 (D-0014) |
+| evalkit LLM judge | done (pending merge) | Cohen and weighted kappa, position-bias rate, bootstrap CI; LLMJudge via packages/llm; 25 tests. Judge agreement on real data: TBD (not yet measured) |
 | F0-S2 LiteLLM + Langfuse spike | done | `spikes/f0-s2-gateway/`, CI run 48810315308: keyless 401, allow-list 403, budget 422, traces visible with Langfuse v3 only; D-0007, Q-004 |
 
 ## Next
+1. P1 M1 data and baseline items (PRs 9 to 12).
+2. P1-D3 labelling UI.
+3. P1-1 CRUD.
 1. F0-6 packages/evidence + `aigate check`.
 2. F0-3 packages/auth.
 3. F0-8 web/ui design system.
@@ -57,4 +65,7 @@
 ## Debt
 - `deploy.yml` is switched off until F0-10 (D-0005).
 - `starlette.testclient` warns that `httpx` is deprecated in favour of `httpx2`; switch when FastAPI's TestClient does.
+- web/ui: DiffViewer, JSONViewer, FileDropzone, Toasts, Stepper and chart wrappers not built yet; DataTable has no filtering, column visibility or row selection yet. Build with the first screen that needs them (P1-16..18).
 - `infra/compose.base.yml` still uses `langfuse/langfuse:2` and moving image tags; move to Langfuse v3 and pinned digests in F0-9 (D-0007).
+- App workers (`--profile workers`) and the web front end (`--profile web`) are off in Compose until each app defines jobs and the first screen exists; `web/Dockerfile` does not exist yet (P1-16).
+- The full stack has not been started with `make up` yet (no Docker in the build environment); first full run is part of F0-10 or a CI smoke job.
