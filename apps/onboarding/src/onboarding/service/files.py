@@ -104,6 +104,9 @@ def upload(
             updated_at=now,
         )
     )
+    from onboarding.service import profiles  # import here: profiles imports this module
+
+    profiles.compute(conn, storage, file_id)
     onboardings.audit(
         conn,
         actor,

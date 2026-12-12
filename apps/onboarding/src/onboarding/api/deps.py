@@ -7,6 +7,7 @@ from collections.abc import Iterator
 from fastapi import Request
 from portfolio_audit import ActorType
 from portfolio_auth import Principal
+from portfolio_core.errors import ValidationFailed
 from sqlalchemy import Connection, Engine
 
 from onboarding.service.onboardings import Actor
@@ -26,3 +27,11 @@ def actor_of(principal: Principal, request: Request) -> Actor:
         type=ActorType.USER if principal.kind == "user" else ActorType.SERVICE,
         request_id=getattr(request.state, "request_id", None),
     )
+
+
+def row_version(if_match: str | None) -> int:
+    """Parse an ``If-Match: "<row_version>"`` header (weak tags accepted)."""
+    value = (if_match or "").strip().removeprefix("W/").strip('"')
+    if not value.isdigit():
+        raise ValidationFailed('send If-Match with the row_version you loaded, e.g. If-Match: "3"')
+    return int(value)

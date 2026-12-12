@@ -41,7 +41,7 @@ def _columns(header: list[str], rows: list[list[str]], level: Level) -> list[Sou
     return out
 
 
-_INDEXED = re.compile(r"^(?P<base>.*\S)\s+(?P<n>\d{1,2})$")
+INDEXED_COLUMN = re.compile(r"^(?P<base>.*\S)\s+(?P<n>\d{1,2})$")
 
 
 def unpivot(header: list[str], rows: list[list[str]]) -> list[SourceColumn]:
@@ -52,14 +52,14 @@ def unpivot(header: list[str], rows: list[list[str]]) -> list[SourceColumn]:
     """
     groups: dict[str, list[int]] = {}
     for i, name in enumerate(header):
-        m = _INDEXED.match(name)
+        m = INDEXED_COLUMN.match(name)
         if m:
             groups.setdefault(m["base"], []).append(i)
     repeated = {
         b: idx
         for b, idx in groups.items()
         if len(idx) >= 2
-        and sorted(int(_INDEXED.match(header[i])["n"]) for i in idx)  # type: ignore[index]
+        and sorted(int(INDEXED_COLUMN.match(header[i])["n"]) for i in idx)  # type: ignore[index]
         == list(range(1, len(idx) + 1))
     }
     if len(repeated) < 2:
@@ -73,20 +73,30 @@ def unpivot(header: list[str], rows: list[list[str]]) -> list[SourceColumn]:
     return out
 
 
-def read_csv(data: bytes) -> list[SourceColumn]:
+def csv_rows(data: bytes) -> list[list[str]]:
+    """All rows of a CSV file (header first), after decoding and dropping ``#`` preamble lines."""
     text, _ = decode(data)
     lines = [ln for ln in text.splitlines() if not ln.startswith("#")]
     body = "\n".join(lines)
     dialect = csv.Sniffer().sniff(body[:SNIFF_BYTES], delimiters=";,\t|")
-    rows = list(csv.reader(io.StringIO(body), dialect))
+    return list(csv.reader(io.StringIO(body), dialect))
+
+
+def xlsx_rows(data: bytes) -> list[list[str]]:
+    """All rows of the first worksheet (header first); macros and formulas are never run."""
+    from openpyxl import load_workbook
+
+    ws = load_workbook(io.BytesIO(data), read_only=True, data_only=True).worksheets[0]
+    return [["" if v is None else str(v) for v in r] for r in ws.iter_rows(values_only=True)]
+
+
+def read_csv(data: bytes) -> list[SourceColumn]:
+    rows = csv_rows(data)
     return unpivot(rows[0], rows[1:])
 
 
 def read_xlsx(data: bytes) -> list[SourceColumn]:
-    from openpyxl import load_workbook
-
-    ws = load_workbook(io.BytesIO(data), read_only=True, data_only=True).worksheets[0]
-    rows = [["" if v is None else str(v) for v in r] for r in ws.iter_rows(values_only=True)]
+    rows = xlsx_rows(data)
     return unpivot(rows[0], rows[1:])
 
 
@@ -98,26 +108,47 @@ def _nested(docs: list[dict[str, str]], lines: list[dict[str, str]]) -> list[Sou
     return cols(docs, "header") + cols(lines, "line")
 
 
-def read_json(data: bytes) -> list[SourceColumn]:
+Records = list[dict[str, str]]
+
+
+def json_records(data: bytes) -> tuple[Records, list[Records]]:
+    """Document-level records and, per document, its line records."""
     raw: Any = json.loads(decode(data)[0])
     docs = raw.get("documents", raw) if isinstance(raw, dict) else raw
-    heads, lines = [], []
+    heads: Records = []
+    lines: list[Records] = []
     for d in docs:
         heads.append({k: str(v) for k, v in d.items() if not isinstance(v, list)})
+        own: Records = []
         for v in d.values():
             if isinstance(v, list):
-                lines += [{k: str(x) for k, x in ln.items()} for ln in v if isinstance(ln, dict)]
-    return _nested(heads, lines)
+                own += [{k: str(x) for k, x in ln.items()} for ln in v if isinstance(ln, dict)]
+        lines.append(own)
+    return heads, lines
+
+
+def xml_records(data: bytes) -> tuple[Records, list[Records]]:
+    """Document-level records and, per document, its line records (defused parser)."""
+    root = SafeET.fromstring(data)
+    heads: Records = []
+    lines: list[Records] = []
+    for doc in root:
+        heads.append({c.tag: c.text or "" for c in doc if len(c) == 0})
+        own: Records = []
+        for group in (c for c in doc if len(c) > 0):
+            own += [{c.tag: c.text or "" for c in line} for line in group]
+        lines.append(own)
+    return heads, lines
+
+
+def read_json(data: bytes) -> list[SourceColumn]:
+    heads, lines = json_records(data)
+    return _nested(heads, [ln for doc in lines for ln in doc])
 
 
 def read_xml(data: bytes) -> list[SourceColumn]:
-    root = SafeET.fromstring(data)
-    heads, lines = [], []
-    for doc in root:
-        heads.append({c.tag: c.text or "" for c in doc if len(c) == 0})
-        for group in (c for c in doc if len(c) > 0):
-            lines += [{c.tag: c.text or "" for c in line} for line in group]
-    return _nested(heads, lines)
+    heads, lines = xml_records(data)
+    return _nested(heads, [ln for doc in lines for ln in doc])
 
 
 READERS = {".csv": read_csv, ".xlsx": read_xlsx, ".json": read_json, ".xml": read_xml}

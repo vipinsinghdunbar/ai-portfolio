@@ -47,12 +47,13 @@
 | P1-E1 P1 evaluation runner | done (merged #12) | `python -m onboarding.eval`: field-mapping accuracy (column plus transform equivalence on sample values), critical-field accuracy, unmapped-mandatory recall, hallucinated-mapping rate; per-layout table, mean and bootstrap CI over layouts, five worst items; an oracle mapper scores 1.0 (plumbing test). File reader (CSV sniffing, encodings, preamble, XLSX, XML, JSON, wide-layout unpivot) is the first slice of P1-3. Runs end to end on synthetic dev data; no metric recorded (draft labels, D-0012). Not yet registered as an `aigate` evaluator |
 | P1-D3 Gold-label review | done (merged #13) | API `/api/v1/eval/labels` (reviewer reads, approver decides; tokens need `labels:decide`), append-only decisions pinned to the gold hash + audit event, `python -m onboarding.labels apply`; first Alembic migration; web/onboarding review screens. 16 Postgres tests + 10 Vitest tests; Chromium axe (incl. contrast) clean on list, review and dialog. No gold label approved yet (Vipin) |
 | P1-1 Onboarding CRUD | done (merged #14) | `/api/v1/onboardings` list (status filter, partner search, cursor paging, archived hidden), create (ISO 3166 country, doc types, owner, draft), detail, PATCH with If-Match row_version, archive (builder) / restore (admin, back to previous status); audit on every change; Alembic 0002. 13 Postgres tests incl. role and scope boundaries |
-| P1-2 Upload + storage | done (pending merge) | Content-sniffed types (CSV comma/semicolon/tab/pipe, UTF-8/BOM/cp1252; XLSX; XML; JSON) with matching extension; 10 MB/file and 10 files/onboarding refused before storage; defusedxml refuses DTD/entities (XXE, billion laughs); XLSX zip-bomb guard (100 MB unpacked, ratio 100); macros never loaded; SHA-256 duplicate → 409; content-addressed storage, soft delete, audit. 45 unit/security + 4 API tests; Caddy caps request bodies at 11 MB |
+| P1-2 Upload + storage | done (merged #15) | Content-sniffed types (CSV comma/semicolon/tab/pipe, UTF-8/BOM/cp1252; XLSX; XML; JSON) with matching extension; 10 MB/file and 10 files/onboarding refused before storage; defusedxml refuses DTD/entities (XXE, billion laughs); XLSX zip-bomb guard (100 MB unpacked, ratio 100); macros never loaded; SHA-256 duplicate → 409; content-addressed storage, soft delete, audit. 45 unit/security + 4 API tests; Caddy caps request bodies at 11 MB |
+| P1-3 Profiler | done (pending merge) | §6.1: type, date pattern / number separators, null rate, distinct count, 3 examples; structure flat/records/wide/nested with invoice key, record-type column and per-column level + confidence (ambiguous columns 0.5 = ask the user); computed at upload, `GET /files/{id}/profile`, `PATCH .../profile/structure` (If-Match, audited). Sample data: 13/13 dev layouts correct, 5,116 rows in 0.4 s (METRICS) |
 | F0-S2 LiteLLM + Langfuse spike | done | `spikes/f0-s2-gateway/`, CI run 48810315308: keyless 401, allow-list 403, budget 422, traces visible with Langfuse v3 only; D-0007, Q-004 |
 
 ## Next
-1. P1-3 profiler (types, formats, null rate, distinct count, header/line structure; 5,000 rows < 10 s).
-2. P1-4 MappingSpec model + transforms.
+1. P1-4 MappingSpec model + transforms.
+2. P1-5 conversion engine.
 3. F0-10 staging once Q-001 (hosting + domain) is answered.
 
 ## Phase exit criteria status
