@@ -35,3 +35,10 @@ Done: squash-merged #3 llm, #4 evidence/aigate, #5 auth, #6 web/ui, #7 infra, #8
 Evidence: GitHub PR history; gate jobs skip cleanly (exit 3, no evaluator registered yet) now that aigate is on main.
 Problems: stacked squash merges conflict on PROGRESS.md, uv.lock and onboarding dependencies; resolved by taking main's state rows and the union of dependencies, then `uv lock`.
 Next: P1-D3 labelling UI, P1-1 CRUD; F0-10 waits on Q-001.
+
+## 2026-12-12 · P1-D3 gold-label review
+Goal: let Vipin approve draft gold mappings so they can count in headline metrics.
+Done: onboarding DB foundation (settings, engine, first Alembic migration with audit/auth/decision tables), labels service + API + `/api/v1/me`, `python -m onboarding.labels status|apply`, web/onboarding app (queue, review, approve with confirmation, reject with note, token sign-in).
+Evidence: 16 Postgres-backed tests incl. migration down/up and append-only decisions; 10 Vitest tests with axe; local Chromium run approved one layout through the UI and wrote one audit row. Screenshots in project files.
+Problems: none open. Approvals themselves are Vipin's step; no gold label is approved yet.
+Next: P1-1 onboarding CRUD.
