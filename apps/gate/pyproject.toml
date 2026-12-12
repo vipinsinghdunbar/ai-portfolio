@@ -3,7 +3,7 @@ name = "gate"
 version = "0.0.0"
 description = "P2 Release Gate."
 requires-python = ">=3.12,<3.13"
-dependencies = ["portfolio-core", "portfolio-evidence"]
+dependencies = ["portfolio-core", "portfolio-evidence", "uvicorn[standard]>=0.32"]
 
 [build-system]
 requires = ["hatchling>=1.26"]

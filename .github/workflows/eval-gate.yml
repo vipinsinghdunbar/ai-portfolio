@@ -23,8 +23,8 @@ jobs:
       matrix:
         use_case: [p1-mapping, p2-judge, p3-rul]
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4
       - run: uv sync --all-packages
       - name: Lint policies
         run: uv run aigate policy lint policies/${{ matrix.use_case }}.yaml
@@ -48,7 +48,7 @@ jobs:
           GATE_API_URL: ${{ secrets.GATE_API_URL }}
           GATE_API_TOKEN: ${{ secrets.GATE_API_TOKEN }}
         run: uv run aigate check --use-case ${{ matrix.use_case }} --policy policies/${{ matrix.use_case }}.yaml --results eval-out/ --comment-pr
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: steps.eval.outputs.ran == 'true'
         with:
           name: evidence-${{ matrix.use_case }}
