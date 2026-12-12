@@ -38,13 +38,17 @@
 | F0-7 packages/evalkit | done (merged #2) | Draft labels excluded from headline (test); held-out guarded and logged; bundle 1.0 + report with sample-data notice; LLM-judge runner deferred to after F0-5 |
 | F0-3 packages/auth | done (merged #5) | 61 tests incl. every role boundary (25 pairs), token wrong/malformed/revoked, scope denial, bad bearer never falls back, replay-mode guard, GitHub allow-list refusal (faked client), Postgres stores; live GitHub login needs an OAuth app (Vipin) |
 | F0-8 web/ui design system | done (merged #6) | 12 components, 66 Vitest tests; axe in jsdom on all 12 stories and in Chromium on the gallery (light + dark, incl. colour contrast): zero serious/critical; token contrast tests found the warning colour below AA (D-0013). DiffViewer, JSONViewer, FileDropzone, Toasts, Stepper, charts come with the first screen that needs them |
-| F0-9 Infra + CI hardening | done (pending merge, CI is the evidence) | App Dockerfiles (multi-stage uv, uid 10001, read-only root, cap-drop ALL, image health check); CI `images` job builds each app, asserts non-root, waits for healthy, Trivy blocks fixable criticals; CI `infra` job checks every third-party image is tag@digest pinned and Compose renders; Langfuse v3 stack in `infra/compose.base.yml`; all GitHub Actions pinned to commit SHAs; Trivy action moved off tags compromised in GHSA-69fq-xp46-6x23 (D-0014) |
+| F0-9 Infra + CI hardening | done (merged #7, CI is the evidence) | App Dockerfiles (multi-stage uv, uid 10001, read-only root, cap-drop ALL, image health check); CI `images` job builds each app, asserts non-root, waits for healthy, Trivy blocks fixable criticals; CI `infra` job checks every third-party image is tag@digest pinned and Compose renders; Langfuse v3 stack in `infra/compose.base.yml`; all GitHub Actions pinned to commit SHAs; Trivy action moved off tags compromised in GHSA-69fq-xp46-6x23 (D-0014) |
+| evalkit LLM judge | done (pending merge) | Cohen and weighted kappa, position-bias rate, bootstrap CI; LLMJudge via packages/llm; 25 tests. Judge agreement on real data: TBD (not yet measured) |
 | F0-S2 LiteLLM + Langfuse spike | done | `spikes/f0-s2-gateway/`, CI run 48810315308: keyless 401, allow-list 403, budget 422, traces visible with Langfuse v3 only; D-0007, Q-004 |
 
 ## Next
-1. F0-8 web/ui design system.
-2. F0-9 infra/CI hardening.
-3. P1 M1 data and baseline items.
+1. P1 M1 data and baseline items (PRs 9 to 12).
+2. P1-D3 labelling UI.
+3. P1-1 CRUD.
+1. F0-6 packages/evidence + `aigate check`.
+2. F0-3 packages/auth.
+3. F0-8 web/ui design system.
 
 ## Phase exit criteria status
 | Criterion | Status | Evidence |
@@ -61,7 +65,6 @@
 ## Debt
 - `deploy.yml` is switched off until F0-10 (D-0005).
 - `starlette.testclient` warns that `httpx` is deprecated in favour of `httpx2`; switch when FastAPI's TestClient does.
-- evalkit LLM-judge runner not built yet (needs F0-5).
 - web/ui: DiffViewer, JSONViewer, FileDropzone, Toasts, Stepper and chart wrappers not built yet; DataTable has no filtering, column visibility or row selection yet. Build with the first screen that needs them (P1-16..18).
 - `infra/compose.base.yml` still uses `langfuse/langfuse:2` and moving image tags; move to Langfuse v3 and pinned digests in F0-9 (D-0007).
 - App workers (`--profile workers`) and the web front end (`--profile web`) are off in Compose until each app defines jobs and the first screen exists; `web/Dockerfile` does not exist yet (P1-16).
