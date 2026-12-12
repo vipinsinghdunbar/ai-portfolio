@@ -19,13 +19,15 @@ All three products share one visual language so the portfolio reads as one body 
 | `--color-surface-alt` | #F5F7FA | Table zebra, panels |
 | `--color-border` | #D5DBE3 | Dividers |
 | `--color-success` | #1E7F4F | Pass, approved |
-| `--color-warning` | #B26A00 | Needs review, low confidence |
+| `--color-warning` | #9A5B00 | Needs review, low confidence (was #B26A00, below 4.5:1; D-0013) |
 | `--color-danger` | #B42318 | Fail, blocked, rejected |
 | Font | Inter (fallback system-ui), 14 px base, 1.45 line height | |
 | Spacing | 4 px scale | |
 | Radius | 6 px controls, 8 px panels | |
 
-Dark mode: supported through CSS variables; contrast ratios checked in both modes.
+Dark mode: supported through CSS variables (`.dark` class); contrast ratios checked in both modes by `web/ui/src/tokens.test.ts` and the browser axe check (`pnpm --filter @portfolio/ui a11y:browser`). Text on a filled status colour uses `--color-surface`.
+
+Implementation: `web/ui` (`@portfolio/ui`). Apps add `@import "tailwindcss"; @import "@portfolio/ui/styles.css";` and an `@source` line for the package. Components available so far: AppShell, PageHeader, Button, StatusBadge, ConfidenceMeter, MetricCard, DataTable (sorting, pagination), EvidencePanel, ConfirmDialog, EmptyState, ErrorState, Skeleton. The gallery (`pnpm --filter @portfolio/ui gallery`) shows every story in both themes.
 
 ## Layout
 - App shell: top bar (product name, environment badge `DEMO`/`STAGING`/`PROD`, user menu), left navigation (collapsible), content area max width 1440 px.

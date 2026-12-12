@@ -20,3 +20,4 @@ mlruns/
 infra/backup/*.key
 *.pem
 .DS_Store
+dist-gallery/
