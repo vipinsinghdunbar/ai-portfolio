@@ -2,15 +2,19 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, Request, Response, UploadFile
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, Header, Request, Response, UploadFile
 from portfolio_auth import Principal, Role, require_role
 from sqlalchemy import Connection
 
-from onboarding.api.deps import actor_of, connection
+from onboarding.api.deps import actor_of, connection, row_version
 from onboarding.ingest.upload import MAX_BYTES, FileTooLarge
 from onboarding.service import files as svc
+from onboarding.service import profiles
 from onboarding.service.files import SampleFile
 from onboarding.service.onboardings import PRODUCT
+from onboarding.service.profiles import ProfileOut, StructureCorrection
 
 router = APIRouter(prefix="/api/v1", tags=["files"])
 
@@ -65,3 +69,38 @@ def delete(
 ) -> Response:
     svc.delete_file(conn, file_id, actor_of(principal, request))
     return Response(status_code=204)
+
+
+@router.get("/files/{file_id}/profile", summary="Profile of a sample file")
+def get_profile(
+    file_id: str,
+    request: Request,
+    response: Response,
+    principal: Principal = Viewer,
+    conn: Connection = Conn,
+) -> ProfileOut:
+    out = profiles.get(conn, request.app.state.storage, file_id)
+    response.headers["ETag"] = f'"{out.row_version}"'
+    return out
+
+
+@router.patch("/files/{file_id}/profile/structure", summary="Correct the inferred structure")
+def correct_structure(
+    file_id: str,
+    body: StructureCorrection,
+    request: Request,
+    response: Response,
+    if_match: Annotated[str | None, Header()] = None,
+    principal: Principal = Builder,
+    conn: Connection = Conn,
+) -> ProfileOut:
+    out = profiles.correct(
+        conn,
+        request.app.state.storage,
+        file_id,
+        body,
+        row_version(if_match),
+        actor_of(principal, request),
+    )
+    response.headers["ETag"] = f'"{out.row_version}"'
+    return out
