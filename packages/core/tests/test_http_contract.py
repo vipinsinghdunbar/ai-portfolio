@@ -1,14 +1,23 @@
 """F0-2: problem+json contract (RFC 9457), request IDs, health and readiness routes."""
 
 import json
+from collections.abc import Iterator
 
 import pytest
+import structlog
 from fastapi.testclient import TestClient
 from portfolio_core.errors import Conflict, NotFound, PolicyDenied, RateLimited, ValidationFailed
 from portfolio_core.http import PROBLEM_JSON, REQUEST_ID_HEADER, create_app
 from portfolio_core.ids import is_valid_id
 from portfolio_core.logging import configure_logging, get_logger
 from pydantic import BaseModel
+
+
+@pytest.fixture(autouse=True)
+def _reset_structlog() -> Iterator[None]:
+    yield
+    structlog.reset_defaults()
+
 
 PROBLEM_KEYS = {"type", "title", "status", "detail", "instance", "request_id"}
 
