@@ -15,6 +15,10 @@
 
 onboarding.{$BASE_DOMAIN} {
 	import security_headers
+	# Uploads are limited to 10 MB per file by the API; cap whole requests a little above it.
+	request_body /api/* {
+		max_size 11MB
+	}
 	handle /api/* {
 		reverse_proxy onboarding-api:8000
 	}

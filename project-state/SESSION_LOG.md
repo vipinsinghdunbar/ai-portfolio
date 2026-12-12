@@ -49,3 +49,10 @@ Done: `onboarding` table (Alembic 0002), service with optimistic locking, `/api/
 Evidence: 13 integration tests (validation, roles/scopes, search with literal wildcards, paging, stale If-Match 409, archive/restore audit trail); full suite 328 passed, `make lint` clean.
 Problems: none.
 Next: P1-2 upload + storage.
+
+## 2026-12-12 · P1-2 upload + storage
+Goal: PRD E2-S1 with the backlog's security tests.
+Done: `ingest/upload.py` checks, `LocalFileStorage`, `sample_file` (Alembic 0003), files API (upload/list/delete), uploads volume in compose, Caddy body cap.
+Evidence: 45 unit/security tests (all 22 synthetic layouts accepted; XXE, billion laughs, zip bomb, oversize, disguised types, path tricks refused) + 4 Postgres API tests; full suite 377 passed; `make lint` clean.
+Problems: Starlette parses the whole multipart body before the handler, so the hard limit on request size is the proxy's (Caddy 11 MB); logged as debt for local runs without Caddy.
+Next: P1-3 profiler.

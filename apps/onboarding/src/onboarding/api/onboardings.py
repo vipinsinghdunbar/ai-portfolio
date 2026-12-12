@@ -5,13 +5,12 @@ from __future__ import annotations
 from typing import Annotated
 
 from fastapi import APIRouter, Body, Depends, Header, Query, Request, Response
-from portfolio_audit import ActorType
 from portfolio_auth import Principal, Role, require_role
 from portfolio_core.errors import ValidationFailed
 from portfolio_core.pagination import MAX_LIMIT, Page, PageParams
 from sqlalchemy import Connection
 
-from onboarding.api.deps import connection
+from onboarding.api.deps import actor_of, connection
 from onboarding.service import onboardings as svc
 from onboarding.service.onboardings import (
     PRODUCT,
@@ -27,14 +26,6 @@ Viewer = Depends(require_role(PRODUCT, Role.VIEWER))
 Builder = Depends(require_role(PRODUCT, Role.BUILDER, scope="onboardings:write"))
 Admin = Depends(require_role(PRODUCT, Role.ADMIN, scope="onboardings:write"))
 Conn = Depends(connection)
-
-
-def _actor(principal: Principal, request: Request) -> svc.Actor:
-    return svc.Actor(
-        id=principal.subject,
-        type=ActorType.USER if principal.kind == "user" else ActorType.SERVICE,
-        request_id=getattr(request.state, "request_id", None),
-    )
 
 
 def _etag(response: Response, item: Onboarding) -> Onboarding:
@@ -69,7 +60,7 @@ def create(
     principal: Principal = Builder,
     conn: Connection = Conn,
 ) -> Onboarding:
-    item = svc.create(conn, body, _actor(principal, request))
+    item = svc.create(conn, body, actor_of(principal, request))
     response.headers["Location"] = f"{router.prefix}/{item.id}"
     return _etag(response, item)
 
@@ -92,7 +83,7 @@ def patch(
     conn: Connection = Conn,
 ) -> Onboarding:
     item = svc.update_onboarding(
-        conn, onboarding_id, body, _version(if_match), _actor(principal, request)
+        conn, onboarding_id, body, _version(if_match), actor_of(principal, request)
     )
     return _etag(response, item)
 
@@ -106,7 +97,7 @@ def archive(
     principal: Principal = Builder,
     conn: Connection = Conn,
 ) -> Onboarding:
-    return _etag(response, svc.archive(conn, onboarding_id, _actor(principal, request), reason))
+    return _etag(response, svc.archive(conn, onboarding_id, actor_of(principal, request), reason))
 
 
 @router.post("/{onboarding_id}:restore", summary="Restore an archived onboarding (admin)")
@@ -117,4 +108,4 @@ def restore(
     principal: Principal = Admin,
     conn: Connection = Conn,
 ) -> Onboarding:
-    return _etag(response, svc.restore(conn, onboarding_id, _actor(principal, request)))
+    return _etag(response, svc.restore(conn, onboarding_id, actor_of(principal, request)))

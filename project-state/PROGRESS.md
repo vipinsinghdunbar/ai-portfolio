@@ -46,12 +46,13 @@
 | P1-D4 Dataset splits | done (merged #12) | Split by layout template (13 dev, 5 test, 4 held-out), never by file; test and held-out each hold unseen formats and families; held-out written under git-ignored `data/heldout/p1/` and readable only with an explicit, logged purpose (evalkit); DVC deferred to the data stage (A-0103) |
 | P1-E1 P1 evaluation runner | done (merged #12) | `python -m onboarding.eval`: field-mapping accuracy (column plus transform equivalence on sample values), critical-field accuracy, unmapped-mandatory recall, hallucinated-mapping rate; per-layout table, mean and bootstrap CI over layouts, five worst items; an oracle mapper scores 1.0 (plumbing test). File reader (CSV sniffing, encodings, preamble, XLSX, XML, JSON, wide-layout unpivot) is the first slice of P1-3. Runs end to end on synthetic dev data; no metric recorded (draft labels, D-0012). Not yet registered as an `aigate` evaluator |
 | P1-D3 Gold-label review | done (merged #13) | API `/api/v1/eval/labels` (reviewer reads, approver decides; tokens need `labels:decide`), append-only decisions pinned to the gold hash + audit event, `python -m onboarding.labels apply`; first Alembic migration; web/onboarding review screens. 16 Postgres tests + 10 Vitest tests; Chromium axe (incl. contrast) clean on list, review and dialog. No gold label approved yet (Vipin) |
-| P1-1 Onboarding CRUD | done (pending merge) | `/api/v1/onboardings` list (status filter, partner search, cursor paging, archived hidden), create (ISO 3166 country, doc types, owner, draft), detail, PATCH with If-Match row_version, archive (builder) / restore (admin, back to previous status); audit on every change; Alembic 0002. 13 Postgres tests incl. role and scope boundaries |
+| P1-1 Onboarding CRUD | done (merged #14) | `/api/v1/onboardings` list (status filter, partner search, cursor paging, archived hidden), create (ISO 3166 country, doc types, owner, draft), detail, PATCH with If-Match row_version, archive (builder) / restore (admin, back to previous status); audit on every change; Alembic 0002. 13 Postgres tests incl. role and scope boundaries |
+| P1-2 Upload + storage | done (pending merge) | Content-sniffed types (CSV comma/semicolon/tab/pipe, UTF-8/BOM/cp1252; XLSX; XML; JSON) with matching extension; 10 MB/file and 10 files/onboarding refused before storage; defusedxml refuses DTD/entities (XXE, billion laughs); XLSX zip-bomb guard (100 MB unpacked, ratio 100); macros never loaded; SHA-256 duplicate → 409; content-addressed storage, soft delete, audit. 45 unit/security + 4 API tests; Caddy caps request bodies at 11 MB |
 | F0-S2 LiteLLM + Langfuse spike | done | `spikes/f0-s2-gateway/`, CI run 48810315308: keyless 401, allow-list 403, budget 422, traces visible with Langfuse v3 only; D-0007, Q-004 |
 
 ## Next
-1. P1-2 upload + storage (limits, defused XML, hash dedupe, security tests).
-2. P1-3 profiler.
+1. P1-3 profiler (types, formats, null rate, distinct count, header/line structure; 5,000 rows < 10 s).
+2. P1-4 MappingSpec model + transforms.
 3. F0-10 staging once Q-001 (hosting + domain) is answered.
 
 ## Phase exit criteria status
@@ -67,6 +68,7 @@
 - F0-S3 download and the UBL XSD check need hosts the build environment cannot reach (data.nasa.gov, docs.oasis-open.org).
 
 ## Debt
+- Without Caddy (local `uvicorn`), multipart request bodies are not size-capped before parsing; the API still refuses files over 10 MB. Add an ASGI body-size limit if the API is ever exposed without the proxy.
 - `deploy.yml` is switched off until F0-10 (D-0005).
 - `starlette.testclient` warns that `httpx` is deprecated in favour of `httpx2`; switch when FastAPI's TestClient does.
 - web/ui: DiffViewer, JSONViewer, FileDropzone, Toasts, Stepper and chart wrappers not built yet; DataTable has no filtering, column visibility or row selection yet. Build with the first screen that needs them (P1-16..18).
