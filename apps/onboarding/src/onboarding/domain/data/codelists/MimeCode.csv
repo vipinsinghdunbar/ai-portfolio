@@ -1,0 +1,7 @@
+code,name
+application/pdf,application/pdf
+application/vnd.oasis.opendocument.spreadsheet,application/vnd.oasis.opendocument.spreadsheet
+application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+image/jpeg,image/jpeg
+image/png,image/png
+text/csv,text/csv

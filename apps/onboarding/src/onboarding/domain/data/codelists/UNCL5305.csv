@@ -1,0 +1,11 @@
+code,name
+AE,Vat Reverse Charge
+B,"Transferred (VAT), In Italy"
+E,Exempt from Tax
+G,"Free export item, VAT not charged"
+K,VAT exempt for EEA intra-community supply of goods and services
+L,Canary Islands general indirect tax
+M,"Tax for production, services and importation in Ceuta and Melilla"
+O,Services outside scope of tax
+S,Standard rate
+Z,Zero rated goods
