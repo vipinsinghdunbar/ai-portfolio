@@ -11,7 +11,7 @@ import re
 from collections.abc import Sequence
 from datetime import datetime
 from decimal import Decimal, InvalidOperation
-from typing import Literal
+from typing import Any, Literal
 
 import numpy as np
 from pydantic import BaseModel, ConfigDict
@@ -51,6 +51,50 @@ class SourceColumn(BaseModel):
     @property
     def inferred_kind(self) -> Kind:
         return self.kind or infer_kind(self.examples)
+
+
+def suggest_transform(term: BusinessTerm, column: SourceColumn) -> dict[str, Any] | None:
+    """Parse hint for the pair, inferred from the column's values (dates and numbers only)."""
+    vals = [v.strip() for v in column.examples if v and v.strip()]
+    if not vals:
+        return None
+    if term.data_type == "Date":
+        for f in DATE_FORMATS:
+            if all(_parses(v, f) for v in vals):
+                return {"parse_date": f}
+        return None
+    if term.data_type in {"Amount", "Quantity", "Percentage"}:
+        return {"parse_decimal": detect_number_format(vals)}
+    return None
+
+
+def _parses(value: str, fmt: str) -> bool:
+    try:
+        datetime.strptime(value, fmt)
+    except ValueError:
+        return False
+    return True
+
+
+def detect_number_format(values: Sequence[str]) -> dict[str, str]:
+    """Guess decimal mark and thousands separator from how separators appear in the values."""
+    decimal = thousands = ""
+    for v in values:
+        s = v.lstrip("-").rstrip("%").strip()
+        marks = [c for c in s if c in ".,"]
+        if len(set(marks)) == 2:  # both used: the last one is the decimal mark
+            decimal = marks[-1]
+            thousands = "," if decimal == "." else "."
+            break
+        if len(marks) == 1:
+            frac = s.rsplit(marks[0], 1)[1]
+            if len(frac) != 3:  # 1, 2 or 4+ digits after a single mark: a decimal mark
+                decimal = decimal or marks[0]
+        elif len(marks) > 1:  # the same mark repeated: thousands separator
+            thousands = thousands or marks[0]
+    if not decimal:
+        decimal = "," if thousands == "." else "."
+    return {"decimal": decimal, "thousands": thousands}
 
 
 class Candidate(BaseModel):

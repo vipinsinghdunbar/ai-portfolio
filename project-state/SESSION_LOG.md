@@ -28,3 +28,10 @@ Done: core (settings, structlog, problem+json, request IDs, health/readiness, UL
 Evidence: 63 tests pass against Postgres 16 (CI mode), 100% line coverage; `make lint` clean.
 Problems: loggers bound at import time ignored later structlog config → loggers now created at call time.
 Next: F0-5 llm, F0-6 evidence + aigate check, F0-3 auth.
+
+## 2026-12-12 · Merge Phase 0 and P1 M1 stack
+Goal: merge PRs 3 to 12 in order once CI is green (Vipin approved merging own PRs when green).
+Done: squash-merged #3 llm, #4 evidence/aigate, #5 auth, #6 web/ui, #7 infra, #8 evalkit judge, #9 BT catalogue, #10 synthetic generator, #11 baseline; #12 splits + eval runner carries this entry. Each branch was updated from main, re-checked locally (ruff, mypy, pytest against Postgres 16) and green in CI before merge.
+Evidence: GitHub PR history; gate jobs skip cleanly (exit 3, no evaluator registered yet) now that aigate is on main.
+Problems: stacked squash merges conflict on PROGRESS.md, uv.lock and onboarding dependencies; resolved by taking main's state rows and the union of dependencies, then `uv lock`.
+Next: P1-D3 labelling UI, P1-1 CRUD; F0-10 waits on Q-001.
