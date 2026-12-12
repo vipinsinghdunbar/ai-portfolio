@@ -20,7 +20,7 @@ from sqlalchemy import (
     func,
     text,
 )
-from sqlalchemy.dialects.postgresql import ARRAY
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 
 metadata = MetaData()
 
@@ -101,4 +101,20 @@ sample_file = Table(
         unique=True,
         postgresql_where=text("deleted_at IS NULL"),
     ),
+)
+
+
+# P1-E2-S2: one profile per sample file; a user's structure correction replaces the inferred
+# structure and is recorded in ``corrected_by``/``corrected_at`` (and the audit log).
+file_profile = Table(
+    "file_profile",
+    metadata,
+    Column("sample_file_id", String(26), ForeignKey("sample_file.id"), primary_key=True),
+    Column("profile", JSONB, nullable=False),
+    Column("profiler_version", String(16), nullable=False),
+    Column("corrected_by", String(128), nullable=True),
+    Column("corrected_at", DateTime(timezone=True), nullable=True),
+    Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+    Column("updated_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+    Column("row_version", Integer, nullable=False, server_default="1"),
 )

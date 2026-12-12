@@ -9,7 +9,13 @@ from typing import Any
 import pytest
 from fastapi.testclient import TestClient
 from onboarding.main import build_app
-from onboarding.repository.schema import api_token, audit_event, onboarding
+from onboarding.repository.schema import (
+    api_token,
+    audit_event,
+    file_profile,
+    onboarding,
+    sample_file,
+)
 from onboarding.settings import OnboardingSettings
 from onboarding.testing import migrated_schema
 from portfolio_auth import Role, SqlTokenStore, TokenService
@@ -49,6 +55,8 @@ def engine() -> Iterator[Engine]:
 @pytest.fixture
 def client(engine: Engine) -> TestClient:
     with engine.begin() as conn:
+        conn.execute(delete(file_profile))
+        conn.execute(delete(sample_file))
         conn.execute(delete(onboarding))
     settings = OnboardingSettings(allow_anonymous_demo=True, environment="ci")
     return TestClient(build_app(settings, engine=engine))

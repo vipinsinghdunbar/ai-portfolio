@@ -56,3 +56,10 @@ Done: `ingest/upload.py` checks, `LocalFileStorage`, `sample_file` (Alembic 0003
 Evidence: 45 unit/security tests (all 22 synthetic layouts accepted; XXE, billion laughs, zip bomb, oversize, disguised types, path tricks refused) + 4 Postgres API tests; full suite 377 passed; `make lint` clean.
 Problems: Starlette parses the whole multipart body before the handler, so the hard limit on request size is the proxy's (Caddy 11 MB); logged as debt for local runs without Caddy.
 Next: P1-3 profiler.
+
+## 2026-12-12 · P1-3 profiler
+Goal: PRD E2-S2 and technical design §6.1.
+Done: `ingest/profile.py`, readers expose rows/records, `file_profile` (Alembic 0004), profile computed at upload, GET profile and PATCH structure correction.
+Evidence: 24 unit tests (structure on dev+test layouts, 5,000-row timing) + 1 API test; full suite 402 passed; dev-split figures in METRICS.md, labelled sample data.
+Problems: integrity note — while developing, one ad-hoc script printed profiler results for all 22 layouts, held-out included, before a confidence rule was added (constant low-cardinality columns → 0.5). The rule was motivated by the same pattern on dev layouts (VAT columns), and tests and metrics use dev/test only. Recorded so held-out results for the profiler can be read with that in mind.
+Next: P1-4 MappingSpec.
