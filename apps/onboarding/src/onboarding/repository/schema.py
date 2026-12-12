@@ -17,6 +17,7 @@ from sqlalchemy import (
     Text,
     func,
 )
+from sqlalchemy.dialects.postgresql import ARRAY
 
 metadata = MetaData()
 
@@ -42,4 +43,27 @@ gold_label_decision = Table(
     Column("row_version", Integer, nullable=False, server_default="1"),
     CheckConstraint("decision IN ('approved', 'rejected')", name="ck_gold_decision_value"),
     Index("ix_gold_label_decision_template", "template_id", "decided_at"),
+)
+
+
+# P1-E1: one row per partner onboarding. ``previous_status`` remembers the status before
+# archiving so an admin can restore it.
+onboarding = Table(
+    "onboarding",
+    metadata,
+    Column("id", String(26), primary_key=True),
+    Column("partner_name", String(200), nullable=False),
+    Column("country", String(2), nullable=False),
+    Column("doc_types", ARRAY(String(32)), nullable=False),
+    Column("status", String(16), nullable=False),
+    Column("previous_status", String(16), nullable=True),
+    Column("owner_id", String(128), nullable=False),
+    Column("notes", Text, nullable=True),
+    Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+    Column("updated_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+    Column("row_version", Integer, nullable=False, server_default="1"),
+    CheckConstraint(
+        "status IN ('draft', 'in_review', 'approved', 'archived')", name="ck_onboarding_status"
+    ),
+    Index("ix_onboarding_status_updated", "status", "updated_at"),
 )
