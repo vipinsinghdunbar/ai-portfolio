@@ -51,3 +51,10 @@ Statement: P1-D3 asks for review of each gold mapping. All files of one syntheti
 Evidence: `apps/onboarding/tests/test_labels.py` (stale detection, apply, roles and scopes).
 Impact if wrong: per-file review would need per-item decisions in the same table.
 Check by: start of the P1 data stage, when real partner files arrive.
+
+## A-0105 · P1 · A duplicate upload is refused with 409 naming the existing file
+Status: open
+Statement: PRD E2-S1 AC4 says a duplicate upload is "detected and flagged". Within one onboarding, a file whose SHA-256 matches an active file is refused with a 409 that names the existing file, so it never counts against the 10-file limit. The same bytes in another onboarding are allowed and share one stored copy.
+Evidence: `apps/onboarding/tests/test_files.py::test_duplicate_is_flagged_and_not_stored_twice`.
+Impact if wrong: store duplicates with a `duplicate_of` flag instead.
+Check by: first usability session (data stage).

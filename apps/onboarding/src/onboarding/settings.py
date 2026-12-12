@@ -20,6 +20,7 @@ class OnboardingSettings(BaseServiceSettings):
     allowed_github_logins: str = ""
     eval_root: Path = Path("data/eval/p1")
     heldout_root: Path = Path("data/heldout/p1")
+    storage_root: Path = Path("data/uploads")
 
 
 @lru_cache

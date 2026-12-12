@@ -6,9 +6,11 @@ from __future__ import annotations
 from portfolio_audit import audit_event_table
 from portfolio_auth import api_token_table, role_assignment_table
 from sqlalchemy import (
+    Boolean,
     CheckConstraint,
     Column,
     DateTime,
+    ForeignKey,
     Index,
     Integer,
     MetaData,
@@ -16,6 +18,7 @@ from sqlalchemy import (
     Table,
     Text,
     func,
+    text,
 )
 from sqlalchemy.dialects.postgresql import ARRAY
 
@@ -66,4 +69,36 @@ onboarding = Table(
         "status IN ('draft', 'in_review', 'approved', 'archived')", name="ck_onboarding_status"
     ),
     Index("ix_onboarding_status_updated", "status", "updated_at"),
+)
+
+
+# P1-E2-S1: uploaded sample files. Raw bytes live in FileStorage under ``storage_key``.
+sample_file = Table(
+    "sample_file",
+    metadata,
+    Column("id", String(26), primary_key=True),
+    Column("onboarding_id", String(26), ForeignKey("onboarding.id"), nullable=False),
+    Column("filename", String(200), nullable=False),
+    Column("kind", String(8), nullable=False),
+    Column("media_type", String(100), nullable=False),
+    Column("size_bytes", Integer, nullable=False),
+    Column("sha256", String(64), nullable=False),
+    Column("storage_key", String(80), nullable=False),
+    Column("encoding", String(32), nullable=True),
+    Column("delimiter", String(16), nullable=True),
+    Column("sheet", String(200), nullable=True),
+    Column("columns", Integer, nullable=False),
+    Column("is_reference", Boolean, nullable=False, server_default="false"),
+    Column("uploaded_by", String(128), nullable=False),
+    Column("deleted_at", DateTime(timezone=True), nullable=True),
+    Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+    Column("updated_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+    Column("row_version", Integer, nullable=False, server_default="1"),
+    Index(
+        "uq_sample_file_active_sha",
+        "onboarding_id",
+        "sha256",
+        unique=True,
+        postgresql_where=text("deleted_at IS NULL"),
+    ),
 )
