@@ -1,0 +1,199 @@
+{
+  "$defs": {
+    "Budget": {
+      "additionalProperties": false,
+      "description": "Monthly cost ceiling for the use case's gateway key.",
+      "properties": {
+        "monthly_eur": {
+          "minimum": 0,
+          "title": "Monthly Eur",
+          "type": "number"
+        }
+      },
+      "required": [
+        "monthly_eur"
+      ],
+      "title": "Budget",
+      "type": "object"
+    },
+    "Labels": {
+      "additionalProperties": false,
+      "description": "Minimum share of human-approved labels in every split a rule uses.",
+      "properties": {
+        "min_approved_share": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Min Approved Share",
+          "type": "number"
+        }
+      },
+      "required": [
+        "min_approved_share"
+      ],
+      "title": "Labels",
+      "type": "object"
+    },
+    "Mode": {
+      "description": "``enforcing`` rules can block a release; ``advisory`` rules only report.",
+      "enum": [
+        "enforcing",
+        "advisory"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "Rule": {
+      "additionalProperties": false,
+      "description": "One threshold check on one metric of one split.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "metric": {
+          "title": "Metric",
+          "type": "string"
+        },
+        "op": {
+          "enum": [
+            ">=",
+            "<=",
+            "==",
+            "delta_vs_baseline>=",
+            "delta_vs_previous>="
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "threshold": {
+          "title": "Threshold",
+          "type": "number"
+        },
+        "split": {
+          "title": "Split",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "mode": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Mode"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "provisional": {
+          "default": false,
+          "description": "Threshold chosen before any measurement; evaluated as advisory until Vipin confirms it in the decision log.",
+          "title": "Provisional",
+          "type": "boolean"
+        },
+        "override": {
+          "default": "allowed",
+          "enum": [
+            "allowed",
+            "never"
+          ],
+          "title": "Override",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "metric",
+        "op",
+        "threshold",
+        "split",
+        "severity",
+        "description"
+      ],
+      "title": "Rule",
+      "type": "object"
+    },
+    "Severity": {
+      "description": "``blocking`` failures fail the release (in enforcing mode); ``warning`` never blocks.",
+      "enum": [
+        "blocking",
+        "warning"
+      ],
+      "title": "Severity",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A release policy for one AI use case.",
+  "properties": {
+    "use_case_id": {
+      "title": "Use Case Id",
+      "type": "string"
+    },
+    "version": {
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "owner": {
+      "title": "Owner",
+      "type": "string"
+    },
+    "mode": {
+      "$ref": "#/$defs/Mode",
+      "default": "enforcing"
+    },
+    "requires": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Requires",
+      "type": "array"
+    },
+    "labels": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Labels"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "budget": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Budget"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "rules": {
+      "items": {
+        "$ref": "#/$defs/Rule"
+      },
+      "minItems": 1,
+      "title": "Rules",
+      "type": "array"
+    }
+  },
+  "required": [
+    "use_case_id",
+    "version",
+    "owner",
+    "rules"
+  ],
+  "title": "Policy",
+  "type": "object"
+}
