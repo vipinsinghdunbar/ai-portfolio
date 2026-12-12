@@ -3,7 +3,18 @@ name = "portfolio-evidence"
 version = "0.0.0"
 description = "Evidence record schema and client for the Release Gate."
 requires-python = ">=3.12,<3.13"
-dependencies = ["portfolio-core"]
+dependencies = [
+  "portfolio-core",
+  "portfolio-evalkit",
+  "pyyaml>=6.0",
+  "typer>=0.15",
+]
+
+[project.scripts]
+aigate = "portfolio_evidence.cli:main"
+
+[project.entry-points."aigate.evaluators"]
+# Products register evaluators here: <use_case_id> = "<module>:<function>"
 
 [build-system]
 requires = ["hatchling>=1.26"]
