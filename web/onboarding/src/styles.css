@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@import "@portfolio/ui/styles.css";
+@source "../node_modules/@portfolio/ui/src";
+@source "./";
+@custom-variant dark (&:where(.dark, .dark *));
