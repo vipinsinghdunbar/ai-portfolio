@@ -67,6 +67,9 @@ jobs:
         working-directory: web
       - run: pnpm lint && pnpm typecheck && pnpm test
         working-directory: web
+      - name: Browser accessibility check (axe incl. colour contrast, light + dark)
+        run: pnpm --filter @portfolio/ui exec playwright install --with-deps chromium && pnpm --filter @portfolio/ui a11y:browser
+        working-directory: web
 
   secrets:
     runs-on: ubuntu-latest
