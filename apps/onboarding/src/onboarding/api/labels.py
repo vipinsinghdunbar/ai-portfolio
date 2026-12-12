@@ -2,13 +2,12 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterator
-
 from fastapi import APIRouter, Depends, Request
 from portfolio_audit import ActorType
 from portfolio_auth import Principal, Role, require_role
-from sqlalchemy import Connection, Engine
+from sqlalchemy import Connection
 
+from onboarding.api.deps import connection
 from onboarding.labels.service import (
     PRODUCT,
     DecisionIn,
@@ -20,13 +19,6 @@ from onboarding.labels.service import (
 )
 
 router = APIRouter(prefix="/api/v1/eval/labels", tags=["eval labels"])
-
-
-def connection(request: Request) -> Iterator[Connection]:
-    """One transaction per request: committed on success, rolled back on any error."""
-    engine: Engine = request.app.state.engine
-    with engine.begin() as conn:
-        yield conn
 
 
 Reviewer = Depends(require_role(PRODUCT, Role.REVIEWER))

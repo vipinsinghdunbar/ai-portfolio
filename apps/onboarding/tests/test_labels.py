@@ -14,7 +14,6 @@ from typing import Any
 
 import pytest
 from alembic import command
-from alembic.config import Config
 from fastapi.testclient import TestClient
 from onboarding.labels.service import (
     DecisionIn,
@@ -29,6 +28,7 @@ from onboarding.repository.schema import api_token, audit_event, gold_label_deci
 from onboarding.settings import OnboardingSettings
 from onboarding.synthetic.splits import SPLIT_OF, write_eval_datasets
 from onboarding.synthetic.templates import TEMPLATES
+from onboarding.testing import alembic_config, migrated_schema
 from portfolio_auth import Role, SqlTokenStore, TokenService
 from portfolio_core.errors import Conflict, NotFound, ValidationFailed
 from portfolio_core.ids import new_id
@@ -54,27 +54,15 @@ def engine() -> Iterator[Engine]:
         if os.environ.get("ENVIRONMENT") == "ci":
             pytest.fail("DATABASE_URL must be set in CI")
         pytest.skip("DATABASE_URL not set")
-    admin = create_engine(url)
     try:
-        with admin.connect() as conn:
+        with create_engine(url).connect() as conn:
             conn.execute(text("select 1"))
     except OperationalError as exc:
         if os.environ.get("ENVIRONMENT") == "ci":
             pytest.fail(f"database unreachable in CI: {exc}")
         pytest.skip("database unreachable")
-    schema = f"onb_test_{new_id().lower()}"
-    with admin.begin() as conn:
-        conn.execute(text(f'create schema "{schema}"'))
-    eng = create_engine(url, connect_args={"options": f"-csearch_path={schema}"})
-    cfg = Config(str(APP_DIR / "alembic.ini"))
-    with eng.begin() as conn:
-        cfg.attributes["connection"] = conn
-        command.upgrade(cfg, "head")
-    yield eng
-    eng.dispose()
-    with admin.begin() as conn:
-        conn.execute(text(f'drop schema "{schema}" cascade'))
-    admin.dispose()
+    with migrated_schema(url) as eng:
+        yield eng
 
 
 @pytest.fixture
@@ -96,7 +84,7 @@ def test_hash_ignores_label_status_and_is_stable() -> None:
 
 
 def test_migration_downgrades_and_upgrades(engine: Engine) -> None:
-    cfg = Config(str(APP_DIR / "alembic.ini"))
+    cfg = alembic_config()
     with engine.begin() as conn:
         cfg.attributes["connection"] = conn
         command.downgrade(cfg, "base")
