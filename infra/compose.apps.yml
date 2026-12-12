@@ -17,10 +17,18 @@ services:
     <<: *api
     build: { context: .., dockerfile: apps/onboarding/Dockerfile }
     command: ["uvicorn", "onboarding.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      STORAGE_ROOT: /data/uploads
+    volumes:
+      - onboarding-uploads:/data/uploads
   onboarding-worker:
     <<: *api
     profiles: ["workers"]
     build: { context: .., dockerfile: apps/onboarding/Dockerfile }
+    environment:
+      STORAGE_ROOT: /data/uploads
+    volumes:
+      - onboarding-uploads:/data/uploads
     command: ["procrastinate", "--app=onboarding.jobs.app", "worker"]
     healthcheck: { disable: true }
 
@@ -70,3 +78,4 @@ services:
 
 volumes:
   mlartefacts: {}
+  onboarding-uploads: {}

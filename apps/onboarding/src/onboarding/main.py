@@ -21,9 +21,10 @@ from sqlalchemy import Engine
 from starlette.middleware.sessions import SessionMiddleware
 
 from onboarding import __version__
-from onboarding.api import labels, me, onboardings
+from onboarding.api import files, labels, me, onboardings
 from onboarding.repository.db import make_engine, ping
 from onboarding.repository.schema import api_token, role_assignment
+from onboarding.repository.storage import FileStorage, LocalFileStorage
 from onboarding.settings import OnboardingSettings, get_settings
 
 
@@ -40,7 +41,11 @@ class CombinedRoleStore:
         return out
 
 
-def build_app(settings: OnboardingSettings, engine: Engine | None = None) -> FastAPI:
+def build_app(
+    settings: OnboardingSettings,
+    engine: Engine | None = None,
+    storage: FileStorage | None = None,
+) -> FastAPI:
     """Create the API: health, auth, and the P1 routers."""
     settings.check_deployable()
     engine = engine or make_engine(settings.database_url)
@@ -50,6 +55,7 @@ def build_app(settings: OnboardingSettings, engine: Engine | None = None) -> Fas
 
     app = create_app("Onboarding Copilot", readiness={"database": database}, version=__version__)
     app.state.engine = engine
+    app.state.storage = storage or LocalFileStorage(settings.storage_root)
     app.state.settings = settings
     app.state.auth = AuthContext(
         TokenService(SqlTokenStore(engine, api_token)),
@@ -76,6 +82,7 @@ def build_app(settings: OnboardingSettings, engine: Engine | None = None) -> Fas
         app.include_router(auth_router(oauth, parse_allowed_logins(settings.allowed_github_logins)))
     app.include_router(me.router)
     app.include_router(onboardings.router)
+    app.include_router(files.router)
     app.include_router(labels.router)
     return app
 

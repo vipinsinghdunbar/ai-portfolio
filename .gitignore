@@ -17,6 +17,7 @@ data/raw/
 data/heldout/
 # generated synthetic evaluation sets (regenerate: python -m onboarding.synthetic --eval-splits)
 data/eval/p1/
+data/uploads/
 mlruns/
 .dvc/cache/
 infra/backup/*.key

@@ -114,7 +114,15 @@ class Actor(BaseModel):
 _COLUMNS = [onboarding.c[name] for name in Onboarding.model_fields]
 
 
-def _audit(conn: Connection, actor: Actor, action: str, entity_id: str, **kw: Any) -> None:
+def audit(
+    conn: Connection,
+    actor: Actor,
+    action: str,
+    entity_id: str,
+    entity_type: str = "onboarding",
+    **kw: Any,
+) -> None:
+    """Write one audit event for this product in the caller's transaction."""
     record(
         conn,
         audit_event,
@@ -123,7 +131,7 @@ def _audit(conn: Connection, actor: Actor, action: str, entity_id: str, **kw: An
             actor_type=actor.type,
             product=PRODUCT,
             action=action,
-            entity_type="onboarding",
+            entity_type=entity_type,
             entity_id=entity_id,
             request_id=actor.request_id,
             **kw,
@@ -149,7 +157,7 @@ def create(conn: Connection, body: OnboardingIn, actor: Actor) -> Onboarding:
             id=oid, status="draft", owner_id=actor.id, created_at=now, updated_at=now, **values
         )
     )
-    _audit(conn, actor, "onboarding.created", oid, after={**values, "status": "draft"})
+    audit(conn, actor, "onboarding.created", oid, after={**values, "status": "draft"})
     return get(conn, oid)
 
 
@@ -220,7 +228,7 @@ def update_onboarding(
             raise Conflict(f"onboarding is at version {before.row_version}, not {expected_version}")
         return before
     after = _apply(conn, onboarding_id, expected_version, changed)
-    _audit(
+    audit(
         conn,
         actor,
         "onboarding.updated",
@@ -239,7 +247,7 @@ def archive(conn: Connection, onboarding_id: str, actor: Actor, reason: str | No
     after = _apply(
         conn, onboarding_id, None, {"status": "archived", "previous_status": before.status}
     )
-    _audit(
+    audit(
         conn,
         actor,
         "onboarding.archived",
@@ -263,7 +271,7 @@ def restore(conn: Connection, onboarding_id: str, actor: Actor) -> Onboarding:
         or "draft"
     )
     after = _apply(conn, onboarding_id, None, {"status": prev, "previous_status": None})
-    _audit(
+    audit(
         conn,
         actor,
         "onboarding.restored",

@@ -12,9 +12,10 @@ RUN uv sync --frozen --no-dev --no-editable --package onboarding
 
 FROM python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
 RUN groupadd --system --gid 10001 app \
- && useradd --system --uid 10001 --gid app --no-create-home --shell /usr/sbin/nologin app
+ && useradd --system --uid 10001 --gid app --no-create-home --shell /usr/sbin/nologin app \
+ && mkdir -p /data/uploads && chown 10001:10001 /data/uploads
 COPY --from=build --chown=root:root /app/.venv /app/.venv
-# Migrations: `docker compose run --rm onboarding alembic -c /app/db/alembic.ini upgrade head`
+# Migrations: `docker compose run --rm onboarding-api alembic -c /app/db/alembic.ini upgrade head`
 COPY --from=build --chown=root:root /app/apps/onboarding/alembic.ini /app/db/alembic.ini
 COPY --from=build --chown=root:root /app/apps/onboarding/migrations /app/db/migrations
 ENV PATH=/app/.venv/bin:$PATH PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
