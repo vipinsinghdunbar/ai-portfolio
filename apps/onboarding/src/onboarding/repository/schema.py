@@ -14,6 +14,7 @@ from sqlalchemy import (
     Index,
     Integer,
     MetaData,
+    Numeric,
     String,
     Table,
     Text,
@@ -197,4 +198,39 @@ validation_issue = Table(
     Column("xpath", Text, nullable=True),
     Column("source_ref", String(200), nullable=True),
     Index("ix_validation_issue_invoice", "converted_invoice_id"),
+)
+
+
+# P1-10: AI draft runs. ``stage`` shows progress (queued, profiles, model, checks, done); the
+# created draft is a ``mapping`` row; model, prompt version, input hashes and cost are kept
+# for audit (PRD E3-S1 AC6).
+draft_run = Table(
+    "draft_run",
+    metadata,
+    Column("id", String(26), primary_key=True),
+    Column("onboarding_id", String(26), ForeignKey("onboarding.id"), nullable=False),
+    Column("status", String(16), nullable=False),
+    Column("stage", String(16), nullable=False, server_default="queued"),
+    Column("requested_by", String(128), nullable=False),
+    Column("started_at", DateTime(timezone=True), nullable=True),
+    Column("finished_at", DateTime(timezone=True), nullable=True),
+    Column("mapping_id", String(26), ForeignKey("mapping.id"), nullable=True),
+    Column("origin", String(16), nullable=True),
+    Column("fallback_reason", Text, nullable=True),
+    Column("model", String(100), nullable=True),
+    Column("prompt_version", String(100), nullable=True),
+    Column("input_hashes", JSONB, nullable=True),
+    Column("prompt_tokens", Integer, nullable=True),
+    Column("completion_tokens", Integer, nullable=True),
+    Column("cost", Numeric(12, 6), nullable=True),
+    Column("details", JSONB, nullable=True),
+    Column("error", Text, nullable=True),
+    Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+    Column("updated_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+    Column("row_version", Integer, nullable=False, server_default="1"),
+    CheckConstraint(
+        "status IN ('queued', 'running', 'succeeded', 'failed')", name="ck_draft_run_status"
+    ),
+    CheckConstraint("origin IN ('ai', 'baseline')", name="ck_draft_run_origin"),
+    Index("ix_draft_run_onboarding", "onboarding_id", "created_at"),
 )
