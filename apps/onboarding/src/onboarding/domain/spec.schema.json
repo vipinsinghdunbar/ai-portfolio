@@ -1,0 +1,899 @@
+{
+  "$defs": {
+    "Coalesce": {
+      "additionalProperties": false,
+      "properties": {
+        "args": {
+          "$ref": "#/$defs/CoalesceArgs"
+        },
+        "fn": {
+          "const": "coalesce",
+          "title": "Fn",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fn",
+        "args"
+      ],
+      "title": "Coalesce",
+      "type": "object"
+    },
+    "CoalesceArgs": {
+      "additionalProperties": false,
+      "properties": {
+        "sources": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "sources"
+      ],
+      "title": "CoalesceArgs",
+      "type": "object"
+    },
+    "Concat": {
+      "additionalProperties": false,
+      "properties": {
+        "args": {
+          "$ref": "#/$defs/ConcatArgs"
+        },
+        "fn": {
+          "const": "concat",
+          "title": "Fn",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fn",
+        "args"
+      ],
+      "title": "Concat",
+      "type": "object"
+    },
+    "ConcatArgs": {
+      "additionalProperties": false,
+      "properties": {
+        "separator": {
+          "default": " ",
+          "maxLength": 10,
+          "title": "Separator",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "sources"
+      ],
+      "title": "ConcatArgs",
+      "type": "object"
+    },
+    "Condition": {
+      "additionalProperties": false,
+      "properties": {
+        "eq": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Eq"
+        },
+        "field": {
+          "maxLength": 200,
+          "title": "Field",
+          "type": "string"
+        },
+        "lt": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lt"
+        }
+      },
+      "required": [
+        "field"
+      ],
+      "title": "Condition",
+      "type": "object"
+    },
+    "Default": {
+      "additionalProperties": false,
+      "properties": {
+        "args": {
+          "$ref": "#/$defs/DefaultArgs"
+        },
+        "fn": {
+          "const": "default",
+          "title": "Fn",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fn",
+        "args"
+      ],
+      "title": "Default",
+      "type": "object"
+    },
+    "DefaultArgs": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "maxLength": 200,
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "title": "DefaultArgs",
+      "type": "object"
+    },
+    "DocumentTypeRule": {
+      "additionalProperties": false,
+      "properties": {
+        "else": {
+          "enum": [
+            "380",
+            "381"
+          ],
+          "title": "Else",
+          "type": "string"
+        },
+        "if": {
+          "$ref": "#/$defs/Condition"
+        },
+        "then": {
+          "enum": [
+            "380",
+            "381"
+          ],
+          "title": "Then",
+          "type": "string"
+        }
+      },
+      "required": [
+        "if",
+        "then",
+        "else"
+      ],
+      "title": "DocumentTypeRule",
+      "type": "object"
+    },
+    "LineSelector": {
+      "additionalProperties": false,
+      "properties": {
+        "line_record_value": {
+          "anyOf": [
+            {
+              "maxLength": 10,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line Record Value"
+        },
+        "mode": {
+          "enum": [
+            "rows_per_line",
+            "record_type",
+            "repeated_columns",
+            "nested"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "record_type_column": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Record Type Column"
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "title": "LineSelector",
+      "type": "object"
+    },
+    "Lookup": {
+      "additionalProperties": false,
+      "properties": {
+        "args": {
+          "$ref": "#/$defs/LookupArgs"
+        },
+        "fn": {
+          "const": "lookup",
+          "title": "Fn",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fn",
+        "args"
+      ],
+      "title": "Lookup",
+      "type": "object"
+    },
+    "LookupArgs": {
+      "additionalProperties": false,
+      "properties": {
+        "table": {
+          "additionalProperties": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "maxProperties": 5000,
+          "propertyNames": {
+            "maxLength": 100
+          },
+          "title": "Table",
+          "type": "object"
+        }
+      },
+      "required": [
+        "table"
+      ],
+      "title": "LookupArgs",
+      "type": "object"
+    },
+    "MapCode": {
+      "additionalProperties": false,
+      "properties": {
+        "args": {
+          "$ref": "#/$defs/TableArgs"
+        },
+        "fn": {
+          "const": "map_code",
+          "title": "Fn",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fn",
+        "args"
+      ],
+      "title": "MapCode",
+      "type": "object"
+    },
+    "Negate": {
+      "additionalProperties": false,
+      "properties": {
+        "fn": {
+          "const": "negate",
+          "title": "Fn",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fn"
+      ],
+      "title": "Negate",
+      "type": "object"
+    },
+    "ParseDate": {
+      "additionalProperties": false,
+      "properties": {
+        "args": {
+          "$ref": "#/$defs/ParseDateArgs"
+        },
+        "fn": {
+          "const": "parse_date",
+          "title": "Fn",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fn",
+        "args"
+      ],
+      "title": "ParseDate",
+      "type": "object"
+    },
+    "ParseDateArgs": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "maxLength": 20,
+          "title": "Format",
+          "type": "string"
+        }
+      },
+      "required": [
+        "format"
+      ],
+      "title": "ParseDateArgs",
+      "type": "object"
+    },
+    "ParseDecimal": {
+      "additionalProperties": false,
+      "properties": {
+        "args": {
+          "$ref": "#/$defs/ParseDecimalArgs"
+        },
+        "fn": {
+          "const": "parse_decimal",
+          "title": "Fn",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fn",
+        "args"
+      ],
+      "title": "ParseDecimal",
+      "type": "object"
+    },
+    "ParseDecimalArgs": {
+      "additionalProperties": false,
+      "properties": {
+        "decimal_separator": {
+          "enum": [
+            ",",
+            "."
+          ],
+          "title": "Decimal Separator",
+          "type": "string"
+        },
+        "thousands_separator": {
+          "default": "",
+          "enum": [
+            "",
+            ".",
+            ",",
+            " ",
+            "'",
+            "\u00a0"
+          ],
+          "title": "Thousands Separator",
+          "type": "string"
+        }
+      },
+      "required": [
+        "decimal_separator"
+      ],
+      "title": "ParseDecimalArgs",
+      "type": "object"
+    },
+    "RegexArgs": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "default": 0,
+          "maximum": 9,
+          "minimum": 0,
+          "title": "Group",
+          "type": "integer"
+        },
+        "pattern": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Pattern",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pattern"
+      ],
+      "title": "RegexArgs",
+      "type": "object"
+    },
+    "RegexExtract": {
+      "additionalProperties": false,
+      "properties": {
+        "args": {
+          "$ref": "#/$defs/RegexArgs"
+        },
+        "fn": {
+          "const": "regex_extract",
+          "title": "Fn",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fn",
+        "args"
+      ],
+      "title": "RegexExtract",
+      "type": "object"
+    },
+    "Round": {
+      "additionalProperties": false,
+      "properties": {
+        "args": {
+          "$ref": "#/$defs/RoundArgs"
+        },
+        "fn": {
+          "const": "round",
+          "title": "Fn",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fn",
+        "args"
+      ],
+      "title": "Round",
+      "type": "object"
+    },
+    "RoundArgs": {
+      "additionalProperties": false,
+      "properties": {
+        "dp": {
+          "maximum": 6,
+          "minimum": 0,
+          "title": "Dp",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "dp"
+      ],
+      "title": "RoundArgs",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "decimal_separator": {
+          "default": ".",
+          "enum": [
+            ",",
+            "."
+          ],
+          "title": "Decimal Separator",
+          "type": "string"
+        },
+        "delimiter": {
+          "anyOf": [
+            {
+              "maxLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Delimiter"
+        },
+        "document_type_rule": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DocumentTypeRule"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "encoding": {
+          "anyOf": [
+            {
+              "maxLength": 20,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Encoding"
+        },
+        "format": {
+          "enum": [
+            "csv",
+            "xlsx",
+            "xml",
+            "json"
+          ],
+          "title": "Format",
+          "type": "string"
+        },
+        "invoice_key": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "title": "Invoice Key",
+          "type": "array"
+        },
+        "line_selector": {
+          "$ref": "#/$defs/LineSelector"
+        },
+        "thousands_separator": {
+          "default": "",
+          "enum": [
+            "",
+            ".",
+            ",",
+            " ",
+            "'",
+            "\u00a0"
+          ],
+          "title": "Thousands Separator",
+          "type": "string"
+        }
+      },
+      "required": [
+        "format",
+        "line_selector"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "Split": {
+      "additionalProperties": false,
+      "properties": {
+        "args": {
+          "$ref": "#/$defs/SplitArgs"
+        },
+        "fn": {
+          "const": "split",
+          "title": "Fn",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fn",
+        "args"
+      ],
+      "title": "Split",
+      "type": "object"
+    },
+    "SplitArgs": {
+      "additionalProperties": false,
+      "properties": {
+        "index": {
+          "maximum": 50,
+          "minimum": -10,
+          "title": "Index",
+          "type": "integer"
+        },
+        "separator": {
+          "maxLength": 10,
+          "minLength": 1,
+          "title": "Separator",
+          "type": "string"
+        }
+      },
+      "required": [
+        "separator",
+        "index"
+      ],
+      "title": "SplitArgs",
+      "type": "object"
+    },
+    "TableArgs": {
+      "additionalProperties": false,
+      "properties": {
+        "default": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Default"
+        },
+        "table": {
+          "additionalProperties": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "maxProperties": 500,
+          "propertyNames": {
+            "maxLength": 100
+          },
+          "title": "Table",
+          "type": "object"
+        }
+      },
+      "required": [
+        "table"
+      ],
+      "title": "TableArgs",
+      "type": "object"
+    },
+    "TermMapping": {
+      "additionalProperties": false,
+      "properties": {
+        "bt": {
+          "pattern": "^BT-\\d{1,3}$",
+          "title": "Bt",
+          "type": "string"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "constant": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Constant"
+        },
+        "evidence": {
+          "items": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "maxItems": 3,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "level": {
+          "enum": [
+            "header",
+            "line"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "maxLength": 400,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rationale"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "transforms": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "coalesce": "#/$defs/Coalesce",
+                "concat": "#/$defs/Concat",
+                "default": "#/$defs/Default",
+                "lookup": "#/$defs/Lookup",
+                "map_code": "#/$defs/MapCode",
+                "negate": "#/$defs/Negate",
+                "parse_date": "#/$defs/ParseDate",
+                "parse_decimal": "#/$defs/ParseDecimal",
+                "regex_extract": "#/$defs/RegexExtract",
+                "round": "#/$defs/Round",
+                "split": "#/$defs/Split",
+                "trim": "#/$defs/Trim",
+                "upper": "#/$defs/Upper"
+              },
+              "propertyName": "fn"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/Trim"
+              },
+              {
+                "$ref": "#/$defs/Upper"
+              },
+              {
+                "$ref": "#/$defs/Negate"
+              },
+              {
+                "$ref": "#/$defs/ParseDate"
+              },
+              {
+                "$ref": "#/$defs/ParseDecimal"
+              },
+              {
+                "$ref": "#/$defs/MapCode"
+              },
+              {
+                "$ref": "#/$defs/Lookup"
+              },
+              {
+                "$ref": "#/$defs/Concat"
+              },
+              {
+                "$ref": "#/$defs/Split"
+              },
+              {
+                "$ref": "#/$defs/Default"
+              },
+              {
+                "$ref": "#/$defs/Round"
+              },
+              {
+                "$ref": "#/$defs/Coalesce"
+              },
+              {
+                "$ref": "#/$defs/RegexExtract"
+              }
+            ]
+          },
+          "maxItems": 10,
+          "title": "Transforms",
+          "type": "array"
+        }
+      },
+      "required": [
+        "bt",
+        "level"
+      ],
+      "title": "TermMapping",
+      "type": "object"
+    },
+    "Trim": {
+      "additionalProperties": false,
+      "properties": {
+        "fn": {
+          "const": "trim",
+          "title": "Fn",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fn"
+      ],
+      "title": "Trim",
+      "type": "object"
+    },
+    "Unmapped": {
+      "additionalProperties": false,
+      "properties": {
+        "bt": {
+          "pattern": "^BT-\\d{1,3}$",
+          "title": "Bt",
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "maxItems": 5,
+          "title": "Options",
+          "type": "array"
+        },
+        "reason": {
+          "maxLength": 400,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "bt",
+        "reason"
+      ],
+      "title": "Unmapped",
+      "type": "object"
+    },
+    "Upper": {
+      "additionalProperties": false,
+      "properties": {
+        "fn": {
+          "const": "upper",
+          "title": "Fn",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fn"
+      ],
+      "title": "Upper",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "constants": {
+      "patternProperties": {
+        "^BT-\\d{1,3}$": {
+          "type": "string"
+        }
+      },
+      "title": "Constants",
+      "type": "object"
+    },
+    "source": {
+      "$ref": "#/$defs/Source"
+    },
+    "spec_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Spec Version",
+      "type": "string"
+    },
+    "terms": {
+      "items": {
+        "$ref": "#/$defs/TermMapping"
+      },
+      "maxItems": 200,
+      "title": "Terms",
+      "type": "array"
+    },
+    "unmapped_mandatory": {
+      "items": {
+        "$ref": "#/$defs/Unmapped"
+      },
+      "title": "Unmapped Mandatory",
+      "type": "array"
+    }
+  },
+  "required": [
+    "source",
+    "terms"
+  ],
+  "title": "MappingSpec",
+  "type": "object"
+}
