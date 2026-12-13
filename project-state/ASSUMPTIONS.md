@@ -58,3 +58,11 @@ Statement: PRD E2-S1 AC4 says a duplicate upload is "detected and flagged". With
 Evidence: `apps/onboarding/tests/test_files.py::test_duplicate_is_flagged_and_not_stored_twice`.
 Impact if wrong: store duplicates with a `duplicate_of` flag instead.
 Check by: first usability session (data stage).
+
+## A-0106 · P1 · Derived values are listed in the spec, one allow-listed rule per term
+Status: open
+Statement: the technical design says totals are derived "only where the spec says derive". The spec gets a `derived` list with nine fixed rules (sum_lines for BT-106/109, vat_breakdown for BG-23 with optional VATEX codes, sum_vat_breakdown for BT-110, net_plus_vat for BT-112, payable for BT-115, line_sequence for BT-126, quantity_times_price for BT-131, vat_category_from_rate for BT-151, vat_rate_from_category for BT-152). A derived term may not also be mapped or constant. Exports that write credit notes with negative amounts say so with `source.credit_note_sign: negative`; the converter then negates mapped amounts and quantities of credit notes. Text left in a numeric term is parsed with the source's declared separators; nothing else is converted implicitly.
+Evidence: `apps/onboarding/tests/test_convert.py`.
+Impact if wrong: add rules or move derivations into the transform list.
+Check by: P1-10 draft agent evaluation (can the model fill `derived` reliably?).
+
