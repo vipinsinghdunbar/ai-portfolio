@@ -1,0 +1,380 @@
+{
+ "_synthetic": "SYNTHETIC DATA - invented test strings for the P1-9 PII filter; no real person or company",
+ "cases": [
+  {
+   "text": "Kontakt: anne.jensen@example.com",
+   "expect": {
+    "<EMAIL>": 1
+   },
+   "keep": [
+    "Kontakt"
+   ]
+  },
+  {
+   "text": "Send faktura til bogholderi@synthetic-firma.dk",
+   "expect": {
+    "<EMAIL>": 1
+   },
+   "keep": [
+    "Send faktura til"
+   ]
+  },
+  {
+   "text": "j.smith+invoices@example.co.uk",
+   "expect": {
+    "<EMAIL>": 1
+   },
+   "keep": []
+  },
+  {
+   "text": "Tlf. +45 12 34 56 78",
+   "expect": {
+    "<PHONE>": 1
+   },
+   "keep": [
+    "Tlf."
+   ]
+  },
+  {
+   "text": "Ring 22 33 44 55 ved spørgsmål",
+   "expect": {
+    "<PHONE>": 1
+   },
+   "keep": [
+    "Ring",
+    "ved spørgsmål"
+   ]
+  },
+  {
+   "text": "+4512345678",
+   "expect": {
+    "<PHONE>": 1
+   },
+   "keep": []
+  },
+  {
+   "text": "0046 70 123 45 67",
+   "expect": {
+    "<PHONE>": 1
+   },
+   "keep": []
+  },
+  {
+   "text": "Phone: +44 20 7946 0958",
+   "expect": {
+    "<PHONE>": 1
+   },
+   "keep": [
+    "Phone:"
+   ]
+  },
+  {
+   "text": "Mobil 4060-7080",
+   "expect": {
+    "<PHONE>": 1
+   },
+   "keep": [
+    "Mobil"
+   ]
+  },
+  {
+   "text": "Mobil 40 60 70 80",
+   "expect": {
+    "<PHONE>": 1
+   },
+   "keep": [
+    "Mobil"
+   ]
+  },
+  {
+   "text": "IBAN DK50 0040 0440 1162 43",
+   "expect": {
+    "<IBAN>": 1
+   },
+   "keep": [
+    "IBAN"
+   ]
+  },
+  {
+   "text": "Betal til DE89370400440532013000",
+   "expect": {
+    "<IBAN>": 1
+   },
+   "keep": [
+    "Betal til"
+   ]
+  },
+  {
+   "text": "Att. Mette Hansen",
+   "expect": {
+    "<NAME>": 1
+   },
+   "keep": [
+    "Att."
+   ]
+  },
+  {
+   "text": "Bestilt af Lars Ole Nielsen",
+   "expect": {
+    "<NAME>": 1
+   },
+   "keep": [
+    "Bestilt af"
+   ]
+  },
+  {
+   "text": "Contact John Smith for questions",
+   "expect": {
+    "<NAME>": 1
+   },
+   "keep": [
+    "Contact",
+    "for questions"
+   ]
+  },
+  {
+   "text": "Ansprechpartner: Sabine Müller",
+   "expect": {
+    "<NAME>": 1
+   },
+   "keep": [
+    "Ansprechpartner:"
+   ]
+  },
+  {
+   "text": "Ref: Søren K. Madsen",
+   "expect": {
+    "<NAME>": 1
+   },
+   "keep": [
+    "Ref:"
+   ]
+  },
+  {
+   "text": "Signe Holm-Larsen",
+   "expect": {
+    "<NAME>": 1
+   },
+   "keep": []
+  },
+  {
+   "text": "Karin Svensson, inköp",
+   "expect": {
+    "<NAME>": 1
+   },
+   "keep": [
+    "inköp"
+   ]
+  },
+  {
+   "text": "Mads Kjær",
+   "person_column": true,
+   "expect": {
+    "<NAME>": 1
+   },
+   "keep": []
+  },
+  {
+   "text": "Birgitte",
+   "person_column": true,
+   "expect": {
+    "<NAME>": 1
+   },
+   "keep": []
+  },
+  {
+   "text": "Xu Wei",
+   "person_column": true,
+   "expect": {
+    "<NAME>": 1
+   },
+   "keep": []
+  },
+  {
+   "text": "Mette Hansen <mette@example.com>, +45 11 22 33 44",
+   "expect": {
+    "<NAME>": 1,
+    "<EMAIL>": 1,
+    "<PHONE>": 1
+   },
+   "keep": []
+  },
+  {
+   "text": "INV-242-1000",
+   "expect": {},
+   "keep": [
+    "INV-242-1000"
+   ]
+  },
+  {
+   "text": "DK19665428",
+   "expect": {},
+   "keep": [
+    "DK19665428"
+   ]
+  },
+  {
+   "text": "19665428",
+   "expect": {},
+   "keep": [
+    "19665428"
+   ]
+  },
+  {
+   "text": "SE123456789001",
+   "expect": {},
+   "keep": [
+    "SE123456789001"
+   ]
+  },
+  {
+   "text": "PO618516",
+   "expect": {},
+   "keep": [
+    "PO618516"
+   ]
+  },
+  {
+   "text": "REF-71135",
+   "person_column": true,
+   "expect": {},
+   "keep": [
+    "REF-71135"
+   ]
+  },
+  {
+   "text": "1.234.567,89",
+   "expect": {},
+   "keep": [
+    "1.234.567,89"
+   ]
+  },
+  {
+   "text": "12 345,00",
+   "expect": {},
+   "keep": [
+    "12 345,00"
+   ]
+  },
+  {
+   "text": "2026-12-01",
+   "expect": {},
+   "keep": [
+    "2026-12-01"
+   ]
+  },
+  {
+   "text": "01.12.2026",
+   "expect": {},
+   "keep": [
+    "01.12.2026"
+   ]
+  },
+  {
+   "text": "12/01/2026",
+   "expect": {},
+   "keep": [
+    "12/01/2026"
+   ]
+  },
+  {
+   "text": "Synthetic Copper Components ApS",
+   "expect": {},
+   "keep": [
+    "Synthetic Copper Components ApS"
+   ]
+  },
+  {
+   "text": "Hans Christensen ApS",
+   "expect": {},
+   "keep": [
+    "Hans Christensen ApS"
+   ]
+  },
+  {
+   "text": "Peter Jensen A/S",
+   "expect": {},
+   "keep": [
+    "Peter Jensen A/S"
+   ]
+  },
+  {
+   "text": "Nordic Supplies AB",
+   "person_column": true,
+   "expect": {},
+   "keep": [
+    "Nordic Supplies AB"
+   ]
+  },
+  {
+   "text": "Consulting hour",
+   "expect": {},
+   "keep": [
+    "Consulting hour"
+   ]
+  },
+  {
+   "text": "Steel bolt M8",
+   "expect": {},
+   "keep": [
+    "Steel bolt M8"
+   ]
+  },
+  {
+   "text": "Pallet wrap 50 cm",
+   "expect": {},
+   "keep": [
+    "Pallet wrap 50 cm"
+   ]
+  },
+  {
+   "text": "Harbourvej 184",
+   "expect": {},
+   "keep": [
+    "Harbourvej 184"
+   ]
+  },
+  {
+   "text": "Reverse charge",
+   "expect": {},
+   "keep": [
+    "Reverse charge"
+   ]
+  },
+  {
+   "text": "Line Amount Excl. VAT",
+   "expect": {},
+   "keep": [
+    "Line Amount Excl. VAT"
+   ]
+  },
+  {
+   "text": "Line No.",
+   "expect": {},
+   "keep": [
+    "Line No."
+   ]
+  },
+  {
+   "text": "Per Unit Price",
+   "expect": {},
+   "keep": [
+    "Per Unit Price"
+   ]
+  },
+  {
+   "text": "Mark Number",
+   "expect": {},
+   "keep": [
+    "Mark Number"
+   ]
+  },
+  {
+   "text": "Emil Total",
+   "expect": {},
+   "keep": [
+    "Emil Total"
+   ]
+  }
+ ]
+}
