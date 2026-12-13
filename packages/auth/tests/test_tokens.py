@@ -15,7 +15,9 @@ def svc() -> TokenService:
 def test_create_and_verify(svc: TokenService) -> None:
     plain, record = svc.create("vipin", "ci", {"gate": Role.BUILDER}, ["gate:check", "eval:run"])
     assert plain.startswith("pft_")
-    assert plain.split("_")[2] not in record.secret_hash  # only the hash is stored
+    secret = plain.split("_", 2)[2]  # the secret itself may contain "_"
+    assert secret
+    assert secret not in record.secret_hash  # only the hash is stored
     p = svc.verify(plain)
     assert p is not None
     assert p.kind == "token"
