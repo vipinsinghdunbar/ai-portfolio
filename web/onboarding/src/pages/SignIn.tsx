@@ -20,14 +20,14 @@ export function SignIn({ reason, onSignedIn }: SignInProps) {
   return (
     <section aria-labelledby="signin-title" className="max-w-lg rounded-md border border-border p-4">
       <h1 id="signin-title" className="mb-1 text-lg font-semibold">
-        Sign in to review gold labels
+        Sign in to Onboarding Copilot
       </h1>
       <p className="mb-3 text-ink-muted">{reason}</p>
       <p className="mb-3">
         <a className="text-primary underline" href="/auth/login">
           Sign in with GitHub
         </a>{" "}
-        (if configured), or use an API token with the reviewer or approver role.
+        (if configured), or use an API token with a role for this product.
       </p>
       <form onSubmit={submit} className="flex flex-col gap-2">
         <label htmlFor="token" className="font-medium">

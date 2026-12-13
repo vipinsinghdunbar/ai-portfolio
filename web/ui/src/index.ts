@@ -9,6 +9,8 @@ export { ConfidenceMeter, bandFor } from "./components/ConfidenceMeter";
 export type { Band, ConfidenceMeterProps } from "./components/ConfidenceMeter";
 export { ConfirmDialog } from "./components/ConfirmDialog";
 export type { ConfirmDialogProps } from "./components/ConfirmDialog";
+export { FormDialog, FormDialogClose } from "./components/FormDialog";
+export type { FormDialogProps } from "./components/FormDialog";
 export { DataTable } from "./components/DataTable";
 export type { Column, DataTableProps } from "./components/DataTable";
 export { EvidencePanel } from "./components/EvidencePanel";
