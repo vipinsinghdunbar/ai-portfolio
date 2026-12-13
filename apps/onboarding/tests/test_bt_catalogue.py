@@ -96,5 +96,10 @@ def test_generated_files_are_reproducible(tmp_path: Path, monkeypatch: pytest.Mo
     (tmp_path / "codelists").mkdir()
     monkeypatch.setattr(build, "DATA", tmp_path)
     build.main(["--bis-dir", os.environ["BIS_DIR"], "--retrieved", "2026-12-11"])
-    for rel in ["bt_catalogue.json", "codelists/index.json", "codelists/UNCL5305.csv"]:
+    for rel in [
+        "bt_catalogue.json",
+        "ubl_layout.json",
+        "codelists/index.json",
+        "codelists/UNCL5305.csv",
+    ]:
         assert (tmp_path / rel).read_text() == (DATA / rel).read_text(), rel

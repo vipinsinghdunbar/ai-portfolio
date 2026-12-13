@@ -88,7 +88,7 @@ def _children(el: Any, base: Path) -> list[Any]:
     return out
 
 
-def walk(root_el: Any, base: Path) -> list[dict[str, Any]]:
+def walk(root_el: Any, base: Path, root: str = "/ubl:Invoice") -> list[dict[str, Any]]:
     """Every node (element or attribute) that carries a BT reference, in document order."""
     found: list[dict[str, Any]] = []
 
@@ -140,7 +140,7 @@ def walk(root_el: Any, base: Path) -> list[dict[str, Any]]:
             visit(child, xpath, depth + 1, mandatory)
 
     for top in _children(root_el, base):
-        visit(top, "/ubl:Invoice", 0, True)
+        visit(top, root, 0, True)
     return found
 
 
@@ -161,6 +161,44 @@ def build_catalogue(bis_dir: Path) -> list[dict[str, Any]]:
         entry["rules"] = sorted(set(entry["rules"]) | set(node["rules"]))
         entry["code_lists"] = sorted(set(entry["code_lists"]) | set(node["code_lists"]))
     return sorted(by_id.values(), key=lambda e: int(e["id"].split("-")[1]))
+
+
+SYNTAX_FILES = {"invoice": ("ubl-invoice.xml", "/ubl:Invoice"),
+                "creditnote": ("ubl-creditnote.xml", "/ubl:CreditNote")}  # fmt: skip
+
+
+def syntax_layout(bis_dir: Path, kind: str) -> dict[str, Any]:
+    """Element order and business-term paths of one UBL document type (invoice, creditnote).
+
+    ``order`` lists every element path of the BIS binding in document order; the converter
+    sorts the children of each element by it, so output follows the UBL sequence. ``bt_paths``
+    gives each term's path(s) in this document type (credit notes differ, e.g. BT-9).
+    """
+    name, root = SYNTAX_FILES[kind]
+    syntax = bis_dir / "structure/syntax"
+    doc = _root(syntax / name).find(f"{STRUCT_NS}Document")
+    if doc is None:
+        raise ValueError(f"{name} has no Document element")
+    order: list[str] = []
+    seen: set[str] = set()
+
+    def visit(el: Any, path: str) -> None:
+        xpath = f"{path}/{_text(el, 'Term')}"
+        if xpath not in seen:
+            seen.add(xpath)
+            order.append(xpath)
+        for child in _children(el, syntax):
+            visit(child, xpath)
+
+    for top in _children(doc, syntax):
+        visit(top, root)
+    bt_paths: dict[str, list[str]] = {}
+    for node in walk(doc, syntax, root):
+        paths = bt_paths.setdefault(node["id"], [])
+        if node["xpath"] not in paths:
+            paths.append(node["xpath"])
+    ordered = dict(sorted(bt_paths.items(), key=lambda kv: int(kv[0].split("-")[1])))
+    return {"root": root, "order": order, "bt_paths": ordered}
 
 
 def build_codelists(bis_dir: Path, out: Path, retrieved: str) -> list[dict[str, Any]]:
@@ -206,6 +244,9 @@ def main(argv: list[str] | None = None) -> None:
         "terms": catalogue,
     }
     (DATA / "bt_catalogue.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False) + "\n")
+    layout = {"source": meta["source"], "commit": BIS_COMMIT}
+    layout |= {kind: syntax_layout(args.bis_dir, kind) for kind in SYNTAX_FILES}
+    (DATA / "ubl_layout.json").write_text(json.dumps(layout, indent=1) + "\n")
     index = build_codelists(args.bis_dir, DATA / "codelists", args.retrieved)
     (DATA / "codelists/index.json").write_text(json.dumps(index, indent=1) + "\n")
     print(f"{len(catalogue)} business terms, {len(index)} code lists")

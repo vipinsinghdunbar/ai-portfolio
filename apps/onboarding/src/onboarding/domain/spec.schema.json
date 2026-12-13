@@ -237,6 +237,28 @@
       "title": "LineSelector",
       "type": "object"
     },
+    "LineSequence": {
+      "additionalProperties": false,
+      "description": "BT-126: 1, 2, 3 ... within each invoice.",
+      "properties": {
+        "bt": {
+          "const": "BT-126",
+          "title": "Bt",
+          "type": "string"
+        },
+        "rule": {
+          "const": "line_sequence",
+          "title": "Rule",
+          "type": "string"
+        }
+      },
+      "required": [
+        "bt",
+        "rule"
+      ],
+      "title": "LineSequence",
+      "type": "object"
+    },
     "Lookup": {
       "additionalProperties": false,
       "properties": {
@@ -310,6 +332,28 @@
         "fn"
       ],
       "title": "Negate",
+      "type": "object"
+    },
+    "NetPlusVat": {
+      "additionalProperties": false,
+      "description": "BT-112 = BT-109 + BT-110.",
+      "properties": {
+        "bt": {
+          "const": "BT-112",
+          "title": "Bt",
+          "type": "string"
+        },
+        "rule": {
+          "const": "net_plus_vat",
+          "title": "Rule",
+          "type": "string"
+        }
+      },
+      "required": [
+        "bt",
+        "rule"
+      ],
+      "title": "NetPlusVat",
       "type": "object"
     },
     "ParseDate": {
@@ -396,6 +440,50 @@
       "title": "ParseDecimalArgs",
       "type": "object"
     },
+    "Payable": {
+      "additionalProperties": false,
+      "description": "BT-115 = BT-112 - BT-113 (paid) + BT-114 (rounding), each when present.",
+      "properties": {
+        "bt": {
+          "const": "BT-115",
+          "title": "Bt",
+          "type": "string"
+        },
+        "rule": {
+          "const": "payable",
+          "title": "Rule",
+          "type": "string"
+        }
+      },
+      "required": [
+        "bt",
+        "rule"
+      ],
+      "title": "Payable",
+      "type": "object"
+    },
+    "QuantityTimesPrice": {
+      "additionalProperties": false,
+      "description": "BT-131 = BT-129 x BT-146, rounded half up to two decimals.",
+      "properties": {
+        "bt": {
+          "const": "BT-131",
+          "title": "Bt",
+          "type": "string"
+        },
+        "rule": {
+          "const": "quantity_times_price",
+          "title": "Rule",
+          "type": "string"
+        }
+      },
+      "required": [
+        "bt",
+        "rule"
+      ],
+      "title": "QuantityTimesPrice",
+      "type": "object"
+    },
     "RegexArgs": {
       "additionalProperties": false,
       "properties": {
@@ -476,6 +564,15 @@
     "Source": {
       "additionalProperties": false,
       "properties": {
+        "credit_note_sign": {
+          "default": "positive",
+          "enum": [
+            "positive",
+            "negative"
+          ],
+          "title": "Credit Note Sign",
+          "type": "string"
+        },
         "decimal_separator": {
           "default": ".",
           "enum": [
@@ -606,6 +703,53 @@
       "title": "SplitArgs",
       "type": "object"
     },
+    "SumLines": {
+      "additionalProperties": false,
+      "description": "BT-106 (sum of line net amounts) or BT-109 (total without VAT; no document-level\nallowances or charges are supported yet, so it equals BT-106).",
+      "properties": {
+        "bt": {
+          "enum": [
+            "BT-106",
+            "BT-109"
+          ],
+          "title": "Bt",
+          "type": "string"
+        },
+        "rule": {
+          "const": "sum_lines",
+          "title": "Rule",
+          "type": "string"
+        }
+      },
+      "required": [
+        "bt",
+        "rule"
+      ],
+      "title": "SumLines",
+      "type": "object"
+    },
+    "SumVatBreakdown": {
+      "additionalProperties": false,
+      "description": "BT-110: sum of the BG-23 VAT amounts.",
+      "properties": {
+        "bt": {
+          "const": "BT-110",
+          "title": "Bt",
+          "type": "string"
+        },
+        "rule": {
+          "const": "sum_vat_breakdown",
+          "title": "Rule",
+          "type": "string"
+        }
+      },
+      "required": [
+        "bt",
+        "rule"
+      ],
+      "title": "SumVatBreakdown",
+      "type": "object"
+    },
     "TableArgs": {
       "additionalProperties": false,
       "properties": {
@@ -705,6 +849,19 @@
           ],
           "default": null,
           "title": "Rationale"
+        },
+        "scheme_id": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scheme Id"
         },
         "source": {
           "anyOf": [
@@ -852,6 +1009,124 @@
       ],
       "title": "Upper",
       "type": "object"
+    },
+    "VatBreakdown": {
+      "additionalProperties": false,
+      "description": "BG-23: one VAT breakdown per line category and rate, VAT rounded per group.",
+      "properties": {
+        "bt": {
+          "const": "BG-23",
+          "title": "Bt",
+          "type": "string"
+        },
+        "exemption_codes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "maxProperties": 10,
+          "propertyNames": {
+            "maxLength": 3
+          },
+          "title": "Exemption Codes",
+          "type": "object"
+        },
+        "rule": {
+          "const": "vat_breakdown",
+          "title": "Rule",
+          "type": "string"
+        }
+      },
+      "required": [
+        "bt",
+        "rule"
+      ],
+      "title": "VatBreakdown",
+      "type": "object"
+    },
+    "VatCategoryFromRate": {
+      "additionalProperties": false,
+      "description": "BT-151 from BT-152 through a rate table; ``cross_border_zero`` replaces the category of\nzero-rated lines when the buyer country (BT-55) differs from the seller country (BT-40).",
+      "properties": {
+        "bt": {
+          "const": "BT-151",
+          "title": "Bt",
+          "type": "string"
+        },
+        "cross_border_zero": {
+          "anyOf": [
+            {
+              "maxLength": 3,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cross Border Zero"
+        },
+        "rule": {
+          "const": "vat_category_from_rate",
+          "title": "Rule",
+          "type": "string"
+        },
+        "table": {
+          "additionalProperties": {
+            "maxLength": 3,
+            "type": "string"
+          },
+          "maxProperties": 20,
+          "minProperties": 1,
+          "propertyNames": {
+            "maxLength": 10
+          },
+          "title": "Table",
+          "type": "object"
+        }
+      },
+      "required": [
+        "bt",
+        "rule",
+        "table"
+      ],
+      "title": "VatCategoryFromRate",
+      "type": "object"
+    },
+    "VatRateFromCategory": {
+      "additionalProperties": false,
+      "description": "BT-152 from BT-151 through a category table (the partner's VAT code table).",
+      "properties": {
+        "bt": {
+          "const": "BT-152",
+          "title": "Bt",
+          "type": "string"
+        },
+        "rule": {
+          "const": "vat_rate_from_category",
+          "title": "Rule",
+          "type": "string"
+        },
+        "table": {
+          "additionalProperties": {
+            "maxLength": 10,
+            "type": "string"
+          },
+          "maxProperties": 20,
+          "minProperties": 1,
+          "propertyNames": {
+            "maxLength": 3
+          },
+          "title": "Table",
+          "type": "object"
+        }
+      },
+      "required": [
+        "bt",
+        "rule",
+        "table"
+      ],
+      "title": "VatRateFromCategory",
+      "type": "object"
     }
   },
   "additionalProperties": false,
@@ -864,6 +1139,56 @@
       },
       "title": "Constants",
       "type": "object"
+    },
+    "derived": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "line_sequence": "#/$defs/LineSequence",
+            "net_plus_vat": "#/$defs/NetPlusVat",
+            "payable": "#/$defs/Payable",
+            "quantity_times_price": "#/$defs/QuantityTimesPrice",
+            "sum_lines": "#/$defs/SumLines",
+            "sum_vat_breakdown": "#/$defs/SumVatBreakdown",
+            "vat_breakdown": "#/$defs/VatBreakdown",
+            "vat_category_from_rate": "#/$defs/VatCategoryFromRate",
+            "vat_rate_from_category": "#/$defs/VatRateFromCategory"
+          },
+          "propertyName": "rule"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/SumLines"
+          },
+          {
+            "$ref": "#/$defs/VatBreakdown"
+          },
+          {
+            "$ref": "#/$defs/SumVatBreakdown"
+          },
+          {
+            "$ref": "#/$defs/NetPlusVat"
+          },
+          {
+            "$ref": "#/$defs/Payable"
+          },
+          {
+            "$ref": "#/$defs/LineSequence"
+          },
+          {
+            "$ref": "#/$defs/QuantityTimesPrice"
+          },
+          {
+            "$ref": "#/$defs/VatCategoryFromRate"
+          },
+          {
+            "$ref": "#/$defs/VatRateFromCategory"
+          }
+        ]
+      },
+      "maxItems": 20,
+      "title": "Derived",
+      "type": "array"
     },
     "source": {
       "$ref": "#/$defs/Source"

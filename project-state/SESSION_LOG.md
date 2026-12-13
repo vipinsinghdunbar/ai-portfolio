@@ -70,3 +70,11 @@ Done: `domain/spec.py`, `domain/transforms.py`, `domain/money.py`, generated `sp
 Evidence: 47 tests (Hypothesis: 300 decimal round-trips over 7 separator pairs, 300 "never guesses" cases, 200 date round-trips, bounded regex runtime); full suite 449 passed; `make lint` clean.
 Problems: Python's `re` has no timeout, so the guard uses the `regex` package for evaluation; patterns are still compiled with both.
 Next: P1-5 conversion engine.
+
+## 2026-12-13 · P1-5 conversion engine
+Goal: backlog P1-5 (determinism test with 100 identical hashes; UBL element order per BIS).
+Done: `engine/source.py`, `engine/convert.py`, `engine/canonical.py`; spec gains `derived`, `credit_note_sign` and `scheme_id` (A-0106); catalogue build also writes `ubl_layout.json` (element order and BT paths for Invoice and CreditNote from the pinned BIS syntax); added `lxml` and `lxml-stubs`.
+Evidence: 31 tests; full suite 481 passed, coverage 97%; `make lint` clean. End-to-end tests use dev and test layouts only, through specs built from the draft gold mappings.
+Problems: output is not yet schema- or Schematron-checked; that is P1-6. The local Postgres was stopped by removing its pid file while running; restarted.
+Next: P1-6 validators.
+
