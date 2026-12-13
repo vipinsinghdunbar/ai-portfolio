@@ -66,3 +66,10 @@ Evidence: `apps/onboarding/tests/test_convert.py`.
 Impact if wrong: add rules or move derivations into the transform list.
 Check by: P1-10 draft agent evaluation (can the model fill `derived` reliably?).
 
+## A-0107 · P1 · UBL 2.1 XSD from the ph-ubl packaging on Maven Central
+Status: open
+Statement: docs.oasis-open.org is not reachable from the build environment. The UBL 2.1 schemas are taken from ph-ubl21 10.3.0 and the CCTS, XML-DSig and XAdES schemas from ph-xsds 4.1.2 (Maven Central, SHA-256 pinned). Those packaged files import three namespaces without a schemaLocation, so generated driver schemas import them first; no third-party file is edited. The official BIS examples validate against them.
+Evidence: `apps/onboarding/tests/test_validation.py::test_official_examples_pass`, `test_broken_examples_fail`.
+Impact if wrong: swap the archives in `validation/artefacts/VERSION.json` for the OASIS distribution.
+Check by: first run with access to docs.oasis-open.org (compare file hashes with the OASIS UBL 2.1 zip).
+

@@ -17,6 +17,8 @@ dependencies = [
     "python-multipart>=0.0.20",
     "regex>=2025.11.3",
     "lxml>=6.0",
+    "saxonche==13.1.1",
+    "httpx>=0.28",
 ]
 
 [build-system]

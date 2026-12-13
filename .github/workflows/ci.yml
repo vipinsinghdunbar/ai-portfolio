@@ -57,9 +57,12 @@ jobs:
           git init -q /tmp/bis
           git -C /tmp/bis fetch -q --depth 1 https://github.com/OpenPEPPOL/peppol-bis-invoice-3 35f81dfd97a01043af84e4c546686fd6ff824877
           git -C /tmp/bis checkout -q FETCH_HEAD
+      - name: Fetch pinned validation artefacts (P1-6)
+        run: uv run python -m onboarding.validation.fetch /tmp/validation
       - run: uv run pytest -m "not e2e and not eval" --cov --cov-report=xml --cov-fail-under=80
         env:
           BIS_DIR: /tmp/bis
+          VALIDATION_ROOT: /tmp/validation
       - run: uv run pip-audit
 
   web:

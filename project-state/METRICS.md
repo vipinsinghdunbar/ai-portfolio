@@ -9,6 +9,9 @@ Only measured values. Anything not measured is `TBD (not yet measured)`. Simulat
 | P1 | Profiler confident column levels correct (sample data — not a performance claim) | 219/219; 35/254 columns flagged "please confirm" | — | same | same | 2026-12-12 |
 | P1 | Profiling time, 5,116-row CSV (container, single run) | 0.4 s (limit 10 s) | — | synthetic `da-flat-semicolon` | same | 2026-12-12 |
 | P1 | First-pass Peppol validation rate | TBD (not yet measured) | TBD | — | — | — |
+| P1 | Validator agreement with official Peppol unit tests (`rules/unit-UBL-PEPPOL`) | 369/369 expectations | — | Peppol BIS @ 35f81df | `apps/onboarding/tests/test_validation.py` | 2026-12-13 |
+| P1 | Official BIS examples without fatal findings (XSD + EN 16931 + Peppol) | 10/10 | — | same | same | 2026-12-13 |
+| P1 | Converted synthetic invoices with no fatal finding other than data the layout lacks (sample data — not a performance claim) | 18/18 dev+test layouts, 12 invoices each | — | synthetic generator, seed 4242; specs from draft gold mappings | same | 2026-12-13 |
 | P2 | Gate decisions with complete evidence | TBD (not yet measured) | — | — | — | — |
 | P3 | RMSE / NASA score on FD001 test | TBD (not yet measured) | TBD | — | — | — |
 | P3 | Interval coverage at 90% nominal | TBD (not yet measured) | — | — | — | — |

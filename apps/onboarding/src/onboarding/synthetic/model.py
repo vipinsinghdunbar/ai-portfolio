@@ -21,7 +21,7 @@ _PREFIX = ["Nordic", "Baltic", "Harbour", "Fjord", "Meadow", "Granite", "Copper"
 _NOUN = ["Supplies", "Logistics", "Components", "Foods", "Textiles", "Tools", "Media", "Energy"]
 _FORM = {"DK": "ApS", "SE": "AB", "DE": "GmbH", "NO": "AS"}
 _ITEMS = [
-    ("Pallet wrap 50 cm", "ROL"),
+    ("Pallet wrap 50 cm", "XRO"),
     ("Consulting hour", "HUR"),
     ("Steel bolt M8", "C62"),
     ("Office chair", "C62"),

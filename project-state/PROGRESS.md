@@ -29,7 +29,7 @@
 | Item | Status | Evidence |
 |------|--------|----------|
 | F0-1 Monorepo skeleton | done (merged #1) | `make lint` and `make test` pass locally (9 Python + 1 web test); `pip-audit` clean; pre-commit passes on all files |
-| F0-S1 Peppol validation spike | done (Schematron); XSD open | `spikes/f0-s1-peppol-validation/` — 369/369 unit expectations, 10/10 examples; D-0006 |
+| F0-S1 Peppol validation spike | done (Schematron; XSD confirmed in P1-6) | `spikes/f0-s1-peppol-validation/` — 369/369 unit expectations, 10/10 examples; D-0006 |
 | F0-S3 C-MAPSS spike | partly done | Licence not stated → Q-003; download blocked in build env, to run locally or in CI |
 | F0-5 packages/llm | done (merged #3) | 21 tests, 100% coverage: schema repair retries, replay determinism, refusals not retried, backoff, circuit breaker, live mode fails closed without a key |
 | F0-6 packages/evidence + aigate | done (merged #4) | `aigate check`, `policy lint`, `eval`; policies marked provisional |
@@ -50,12 +50,13 @@
 | P1-2 Upload + storage | done (merged #15) | Content-sniffed types (CSV comma/semicolon/tab/pipe, UTF-8/BOM/cp1252; XLSX; XML; JSON) with matching extension; 10 MB/file and 10 files/onboarding refused before storage; defusedxml refuses DTD/entities (XXE, billion laughs); XLSX zip-bomb guard (100 MB unpacked, ratio 100); macros never loaded; SHA-256 duplicate → 409; content-addressed storage, soft delete, audit. 45 unit/security + 4 API tests; Caddy caps request bodies at 11 MB |
 | P1-3 Profiler | done (merged #16) | §6.1: type, date pattern / number separators, null rate, distinct count, 3 examples; structure flat/records/wide/nested with invoice key, record-type column and per-column level + confidence (ambiguous columns 0.5 = ask the user); computed at upload, `GET /files/{id}/profile`, `PATCH .../profile/structure` (If-Match, audited). Sample data: 13/13 dev layouts correct, 5,116 rows in 0.4 s (METRICS) |
 | P1-4 MappingSpec + transforms | done (merged #17) | Pydantic models with `fn`-discriminated transforms (13 allow-listed functions from PRD E9-S1), catalogue and level checks, source xor constant, ≤ 40-word rationale; JSON Schema `domain/spec.schema.json` (test keeps it current); regex guard = static checks (≤ 200 chars, no back-references or nested quantifiers) + 50 ms runtime timeout (`regex` module); `domain/money.py` ROUND_HALF_UP. 47 tests incl. Hypothesis round-trips for parse_decimal/parse_date |
-| P1-5 Conversion engine | done (pending merge) | `engine/source.py` groups rows per invoice (rows_per_line by invoice key, record types, repeated columns, nested JSON/XML) with row refs; `engine/convert.py` evaluates header/line terms, derives only what `spec.derived` lists (A-0106), builds UBL Invoice or CreditNote with lxml in the BIS element order (`data/ubl_layout.json`, generated from the pinned BIS syntax for both document types), currencyID on amounts, schemeID on endpoints, issues per term with source row; `engine/canonical.py` C14N 2.0 SHA-256. 31 tests: 100 runs identical hashes, same hashes under two PYTHONHASHSEEDs, all 18 dev+test layouts convert to UBL matching the canonical invoices (sample data, not a performance claim) |
+| P1-5 Conversion engine | done (merged #18) | `engine/source.py` groups rows per invoice (rows_per_line by invoice key, record types, repeated columns, nested JSON/XML) with row refs; `engine/convert.py` evaluates header/line terms, derives only what `spec.derived` lists (A-0106), builds UBL Invoice or CreditNote with lxml in the BIS element order (`data/ubl_layout.json`, generated from the pinned BIS syntax for both document types), currencyID on amounts, schemeID on endpoints, issues per term with source row; `engine/canonical.py` C14N 2.0 SHA-256. 31 tests: 100 runs identical hashes, same hashes under two PYTHONHASHSEEDs, all 18 dev+test layouts convert to UBL matching the canonical invoices (sample data, not a performance claim) |
+| P1-6 Validators | done (pending merge) | `onboarding.validation`: UBL 2.1 XSD (lxml) + EN 16931 and Peppol BIS Schematron (SchXslt-compiled, saxonche) in one `Validator.validate(xml)` with findings per layer (rule id, severity, message, location) and the pinned versions; artefacts pinned in `validation/artefacts/VERSION.json`, fetched and compiled by `python -m onboarding.validation.fetch` (SHA-256 checked) in CI and in the image build. 369/369 official Peppol unit-test expectations, 10/10 official examples, converted synthetic invoices clean except data the layouts lack |
 | F0-S2 LiteLLM + Langfuse spike | done | `spikes/f0-s2-gateway/`, CI run 48810315308: keyless 401, allow-list 403, budget 422, traces visible with Langfuse v3 only; D-0007, Q-004 |
 
 ## Next
-1. P1-6 validators (XSD + Schematron, pinned versions).
-2. P1-7 reconciliation.
+1. P1-7 reconciliation.
+2. P1-8 conversion jobs + results API.
 3. F0-10 staging once Q-001 (hosting + domain) is answered.
 
 ## Phase exit criteria status
@@ -68,7 +69,7 @@
 
 ## Blockers
 - F0-10 waits on Q-001 (hosting provider and domain).
-- F0-S3 download and the UBL XSD check need hosts the build environment cannot reach (data.nasa.gov, docs.oasis-open.org).
+- F0-S3 download needs a host the build environment cannot reach (data.nasa.gov). The UBL XSD now comes from Maven Central (A-0107).
 
 ## Debt
 - Without Caddy (local `uvicorn`), multipart request bodies are not size-capped before parsing; the API still refuses files over 10 MB. Add an ASGI body-size limit if the API is ever exposed without the proxy.
@@ -79,3 +80,5 @@
 - App workers (`--profile workers`) and the web front end (`--profile web`) are off in Compose until each app defines jobs and the first screen exists; `web/Dockerfile` does not exist yet (P1-16).
 - The full stack has not been started with `make up` yet (no Docker in the build environment); first full run is part of F0-10 or a CI smoke job.
 - Converter: document-level allowances and charges (BG-20/21), prepaid amount input and invoice period are not modelled yet, so BT-109 derives as the line sum. A credit note's due date (BT-9) is dropped with a warning unless BT-81 payment means is mapped, because BIS puts it under `cac:PaymentMeans`.
+- Synthetic layouts carry no buyer electronic address (BT-49), so converted samples fail PEPPOL-EN16931-R010/R219 until a layout or the onboarding form supplies it; layouts without buyer or order reference also fail R003. Decide in P1-16 whether the onboarding form collects these.
+
