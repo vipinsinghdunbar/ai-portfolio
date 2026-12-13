@@ -9,6 +9,13 @@ COPY pyproject.toml uv.lock .python-version ./
 COPY packages packages
 COPY apps apps
 RUN uv sync --frozen --no-dev --no-editable --package onboarding
+# Pinned validation artefacts (P1-6): Peppol BIS rules by commit, XSD and SchXslt by SHA-256,
+# Schematron compiled to XSLT at build time. git is only needed in this stage.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends git \
+ && rm -rf /var/lib/apt/lists/* \
+ && /app/.venv/bin/python -m onboarding.validation.fetch /app/validation \
+ && rm -rf /app/validation/bis/.git
 
 FROM python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
 RUN groupadd --system --gid 10001 app \
@@ -18,7 +25,9 @@ COPY --from=build --chown=root:root /app/.venv /app/.venv
 # Migrations: `docker compose run --rm onboarding-api alembic -c /app/db/alembic.ini upgrade head`
 COPY --from=build --chown=root:root /app/apps/onboarding/alembic.ini /app/db/alembic.ini
 COPY --from=build --chown=root:root /app/apps/onboarding/migrations /app/db/migrations
-ENV PATH=/app/.venv/bin:$PATH PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+COPY --from=build --chown=root:root /app/validation /app/validation
+ENV PATH=/app/.venv/bin:$PATH PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 \
+    VALIDATION_ROOT=/app/validation
 USER 10001:10001
 EXPOSE 8000
 HEALTHCHECK --interval=15s --timeout=4s --retries=5 \
