@@ -1,0 +1,1475 @@
+{
+ "source": "https://github.com/OpenPEPPOL/peppol-bis-invoice-3/tree/35f81dfd97a01043af84e4c546686fd6ff824877/structure/syntax",
+ "commit": "35f81dfd97a01043af84e4c546686fd6ff824877",
+ "invoice": {
+  "root": "/ubl:Invoice",
+  "order": [
+   "/ubl:Invoice/cbc:CustomizationID",
+   "/ubl:Invoice/cbc:ProfileID",
+   "/ubl:Invoice/cbc:ID",
+   "/ubl:Invoice/cbc:IssueDate",
+   "/ubl:Invoice/cbc:DueDate",
+   "/ubl:Invoice/cbc:InvoiceTypeCode",
+   "/ubl:Invoice/cbc:Note",
+   "/ubl:Invoice/cbc:TaxPointDate",
+   "/ubl:Invoice/cbc:DocumentCurrencyCode",
+   "/ubl:Invoice/cbc:TaxCurrencyCode",
+   "/ubl:Invoice/cbc:AccountingCost",
+   "/ubl:Invoice/cbc:BuyerReference",
+   "/ubl:Invoice/cac:InvoicePeriod",
+   "/ubl:Invoice/cac:InvoicePeriod/cbc:StartDate",
+   "/ubl:Invoice/cac:InvoicePeriod/cbc:EndDate",
+   "/ubl:Invoice/cac:InvoicePeriod/cbc:DescriptionCode",
+   "/ubl:Invoice/cac:OrderReference",
+   "/ubl:Invoice/cac:OrderReference/cbc:ID",
+   "/ubl:Invoice/cac:OrderReference/cbc:SalesOrderID",
+   "/ubl:Invoice/cac:BillingReference",
+   "/ubl:Invoice/cac:BillingReference/cac:InvoiceDocumentReference",
+   "/ubl:Invoice/cac:BillingReference/cac:InvoiceDocumentReference/cbc:ID",
+   "/ubl:Invoice/cac:BillingReference/cac:InvoiceDocumentReference/cbc:IssueDate",
+   "/ubl:Invoice/cac:DespatchDocumentReference",
+   "/ubl:Invoice/cac:DespatchDocumentReference/cbc:ID",
+   "/ubl:Invoice/cac:ReceiptDocumentReference",
+   "/ubl:Invoice/cac:ReceiptDocumentReference/cbc:ID",
+   "/ubl:Invoice/cac:OriginatorDocumentReference",
+   "/ubl:Invoice/cac:OriginatorDocumentReference/cbc:ID",
+   "/ubl:Invoice/cac:ContractDocumentReference",
+   "/ubl:Invoice/cac:ContractDocumentReference/cbc:ID",
+   "/ubl:Invoice/cac:AdditionalDocumentReference",
+   "/ubl:Invoice/cac:AdditionalDocumentReference/cbc:ID",
+   "/ubl:Invoice/cac:AdditionalDocumentReference/cbc:DocumentTypeCode",
+   "/ubl:Invoice/cac:AdditionalDocumentReference/cbc:DocumentDescription",
+   "/ubl:Invoice/cac:AdditionalDocumentReference/cac:Attachment",
+   "/ubl:Invoice/cac:AdditionalDocumentReference/cac:Attachment/cbc:EmbeddedDocumentBinaryObject",
+   "/ubl:Invoice/cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference",
+   "/ubl:Invoice/cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference/cbc:URI",
+   "/ubl:Invoice/cac:ProjectReference",
+   "/ubl:Invoice/cac:ProjectReference/cbc:ID",
+   "/ubl:Invoice/cac:AccountingSupplierParty",
+   "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party",
+   "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID",
+   "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification",
+   "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID",
+   "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyName",
+   "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyName/cbc:Name",
+   "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress",
+   "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:StreetName",
+   "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:AdditionalStreetName",
+   "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CityName",
+   "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:PostalZone",
+   "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity",
+   "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:AddressLine",
+   "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:AddressLine/cbc:Line",
+   "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country",
+   "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode",
+   "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme",
+   "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID",
+   "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme",
+   "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme/cbc:ID",
+   "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity",
+   "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName",
+   "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID",
+   "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyLegalForm",
+   "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:Contact",
+   "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:Name",
+   "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:Telephone",
+   "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:ElectronicMail",
+   "/ubl:Invoice/cac:AccountingCustomerParty",
+   "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party",
+   "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID",
+   "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification",
+   "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification/cbc:ID",
+   "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyName",
+   "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyName/cbc:Name",
+   "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress",
+   "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:StreetName",
+   "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:AdditionalStreetName",
+   "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CityName",
+   "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PostalZone",
+   "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity",
+   "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:AddressLine",
+   "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:AddressLine/cbc:Line",
+   "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country",
+   "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode",
+   "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme",
+   "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID",
+   "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme",
+   "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme/cbc:ID",
+   "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity",
+   "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName",
+   "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID",
+   "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:Contact",
+   "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:Contact/cbc:Name",
+   "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:Contact/cbc:Telephone",
+   "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:Contact/cbc:ElectronicMail",
+   "/ubl:Invoice/cac:PayeeParty",
+   "/ubl:Invoice/cac:PayeeParty/cac:PartyIdentification",
+   "/ubl:Invoice/cac:PayeeParty/cac:PartyIdentification/cbc:ID",
+   "/ubl:Invoice/cac:PayeeParty/cac:PartyName",
+   "/ubl:Invoice/cac:PayeeParty/cac:PartyName/cbc:Name",
+   "/ubl:Invoice/cac:PayeeParty/cac:PartyLegalEntity",
+   "/ubl:Invoice/cac:PayeeParty/cac:PartyLegalEntity/cbc:CompanyID",
+   "/ubl:Invoice/cac:TaxRepresentativeParty",
+   "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PartyName",
+   "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PartyName/cbc:Name",
+   "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress",
+   "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cbc:StreetName",
+   "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cbc:AdditionalStreetName",
+   "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cbc:CityName",
+   "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cbc:PostalZone",
+   "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cbc:CountrySubentity",
+   "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cac:AddressLine",
+   "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cac:AddressLine/cbc:Line",
+   "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cac:Country",
+   "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cac:Country/cbc:IdentificationCode",
+   "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PartyTaxScheme",
+   "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PartyTaxScheme/cbc:CompanyID",
+   "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PartyTaxScheme/cac:TaxScheme",
+   "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PartyTaxScheme/cac:TaxScheme/cbc:ID",
+   "/ubl:Invoice/cac:Delivery",
+   "/ubl:Invoice/cac:Delivery/cbc:ActualDeliveryDate",
+   "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation",
+   "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cbc:ID",
+   "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address",
+   "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:StreetName",
+   "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:AdditionalStreetName",
+   "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:CityName",
+   "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:PostalZone",
+   "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:CountrySubentity",
+   "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:AddressLine",
+   "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:AddressLine/cbc:Line",
+   "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:Country",
+   "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:Country/cbc:IdentificationCode",
+   "/ubl:Invoice/cac:Delivery/cac:DeliveryParty",
+   "/ubl:Invoice/cac:Delivery/cac:DeliveryParty/cac:PartyName",
+   "/ubl:Invoice/cac:Delivery/cac:DeliveryParty/cac:PartyName/cbc:Name",
+   "/ubl:Invoice/cac:PaymentMeans",
+   "/ubl:Invoice/cac:PaymentMeans/cbc:PaymentMeansCode",
+   "/ubl:Invoice/cac:PaymentMeans/cbc:PaymentID",
+   "/ubl:Invoice/cac:PaymentMeans/cac:CardAccount",
+   "/ubl:Invoice/cac:PaymentMeans/cac:CardAccount/cbc:PrimaryAccountNumberID",
+   "/ubl:Invoice/cac:PaymentMeans/cac:CardAccount/cbc:NetworkID",
+   "/ubl:Invoice/cac:PaymentMeans/cac:CardAccount/cbc:HolderName",
+   "/ubl:Invoice/cac:PaymentMeans/cac:PayeeFinancialAccount",
+   "/ubl:Invoice/cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:ID",
+   "/ubl:Invoice/cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:Name",
+   "/ubl:Invoice/cac:PaymentMeans/cac:PayeeFinancialAccount/cac:FinancialInstitutionBranch",
+   "/ubl:Invoice/cac:PaymentMeans/cac:PayeeFinancialAccount/cac:FinancialInstitutionBranch/cbc:ID",
+   "/ubl:Invoice/cac:PaymentMeans/cac:PaymentMandate",
+   "/ubl:Invoice/cac:PaymentMeans/cac:PaymentMandate/cbc:ID",
+   "/ubl:Invoice/cac:PaymentMeans/cac:PaymentMandate/cac:PayerFinancialAccount",
+   "/ubl:Invoice/cac:PaymentMeans/cac:PaymentMandate/cac:PayerFinancialAccount/cbc:ID",
+   "/ubl:Invoice/cac:PaymentTerms",
+   "/ubl:Invoice/cac:PaymentTerms/cbc:Note",
+   "/ubl:Invoice/cac:AllowanceCharge",
+   "/ubl:Invoice/cac:AllowanceCharge/cbc:ChargeIndicator",
+   "/ubl:Invoice/cac:AllowanceCharge/cbc:AllowanceChargeReasonCode",
+   "/ubl:Invoice/cac:AllowanceCharge/cbc:AllowanceChargeReason",
+   "/ubl:Invoice/cac:AllowanceCharge/cbc:MultiplierFactorNumeric",
+   "/ubl:Invoice/cac:AllowanceCharge/cbc:Amount",
+   "/ubl:Invoice/cac:AllowanceCharge/cbc:BaseAmount",
+   "/ubl:Invoice/cac:AllowanceCharge/cac:TaxCategory",
+   "/ubl:Invoice/cac:AllowanceCharge/cac:TaxCategory/cbc:ID",
+   "/ubl:Invoice/cac:AllowanceCharge/cac:TaxCategory/cbc:Percent",
+   "/ubl:Invoice/cac:AllowanceCharge/cac:TaxCategory/cac:TaxScheme",
+   "/ubl:Invoice/cac:AllowanceCharge/cac:TaxCategory/cac:TaxScheme/cbc:ID",
+   "/ubl:Invoice/cac:TaxTotal",
+   "/ubl:Invoice/cac:TaxTotal/cbc:TaxAmount",
+   "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal",
+   "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxableAmount",
+   "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount",
+   "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory",
+   "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID",
+   "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:Percent",
+   "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TaxExemptionReasonCode",
+   "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TaxExemptionReason",
+   "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme",
+   "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:ID",
+   "/ubl:Invoice/cac:LegalMonetaryTotal",
+   "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:LineExtensionAmount",
+   "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:TaxExclusiveAmount",
+   "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:TaxInclusiveAmount",
+   "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:AllowanceTotalAmount",
+   "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:ChargeTotalAmount",
+   "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:PrepaidAmount",
+   "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:PayableRoundingAmount",
+   "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:PayableAmount",
+   "/ubl:Invoice/cac:InvoiceLine",
+   "/ubl:Invoice/cac:InvoiceLine/cbc:ID",
+   "/ubl:Invoice/cac:InvoiceLine/cbc:Note",
+   "/ubl:Invoice/cac:InvoiceLine/cbc:InvoicedQuantity",
+   "/ubl:Invoice/cac:InvoiceLine/cbc:LineExtensionAmount",
+   "/ubl:Invoice/cac:InvoiceLine/cbc:AccountingCost",
+   "/ubl:Invoice/cac:InvoiceLine/cac:InvoicePeriod",
+   "/ubl:Invoice/cac:InvoiceLine/cac:InvoicePeriod/cbc:StartDate",
+   "/ubl:Invoice/cac:InvoiceLine/cac:InvoicePeriod/cbc:EndDate",
+   "/ubl:Invoice/cac:InvoiceLine/cac:OrderLineReference",
+   "/ubl:Invoice/cac:InvoiceLine/cac:OrderLineReference/cbc:LineID",
+   "/ubl:Invoice/cac:InvoiceLine/cac:DocumentReference",
+   "/ubl:Invoice/cac:InvoiceLine/cac:DocumentReference/cbc:ID",
+   "/ubl:Invoice/cac:InvoiceLine/cac:DocumentReference/cbc:DocumentTypeCode",
+   "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge",
+   "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge/cbc:ChargeIndicator",
+   "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge/cbc:AllowanceChargeReasonCode",
+   "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge/cbc:AllowanceChargeReason",
+   "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge/cbc:MultiplierFactorNumeric",
+   "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge/cbc:Amount",
+   "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge/cbc:BaseAmount",
+   "/ubl:Invoice/cac:InvoiceLine/cac:Item",
+   "/ubl:Invoice/cac:InvoiceLine/cac:Item/cbc:Description",
+   "/ubl:Invoice/cac:InvoiceLine/cac:Item/cbc:Name",
+   "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:BuyersItemIdentification",
+   "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:BuyersItemIdentification/cbc:ID",
+   "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:SellersItemIdentification",
+   "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:SellersItemIdentification/cbc:ID",
+   "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:StandardItemIdentification",
+   "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:StandardItemIdentification/cbc:ID",
+   "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:OriginCountry",
+   "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:OriginCountry/cbc:IdentificationCode",
+   "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:CommodityClassification",
+   "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode",
+   "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory",
+   "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory/cbc:ID",
+   "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory/cbc:Percent",
+   "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory/cac:TaxScheme",
+   "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory/cac:TaxScheme/cbc:ID",
+   "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:AdditionalItemProperty",
+   "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:AdditionalItemProperty/cbc:Name",
+   "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:AdditionalItemProperty/cbc:Value",
+   "/ubl:Invoice/cac:InvoiceLine/cac:Price",
+   "/ubl:Invoice/cac:InvoiceLine/cac:Price/cbc:PriceAmount",
+   "/ubl:Invoice/cac:InvoiceLine/cac:Price/cbc:BaseQuantity",
+   "/ubl:Invoice/cac:InvoiceLine/cac:Price/cac:AllowanceCharge",
+   "/ubl:Invoice/cac:InvoiceLine/cac:Price/cac:AllowanceCharge/cbc:ChargeIndicator",
+   "/ubl:Invoice/cac:InvoiceLine/cac:Price/cac:AllowanceCharge/cbc:Amount",
+   "/ubl:Invoice/cac:InvoiceLine/cac:Price/cac:AllowanceCharge/cbc:BaseAmount"
+  ],
+  "bt_paths": {
+   "BT-1": [
+    "/ubl:Invoice/cbc:ID"
+   ],
+   "BT-2": [
+    "/ubl:Invoice/cbc:IssueDate"
+   ],
+   "BT-3": [
+    "/ubl:Invoice/cbc:InvoiceTypeCode"
+   ],
+   "BT-5": [
+    "/ubl:Invoice/cbc:DocumentCurrencyCode"
+   ],
+   "BT-6": [
+    "/ubl:Invoice/cbc:TaxCurrencyCode"
+   ],
+   "BT-7": [
+    "/ubl:Invoice/cbc:TaxPointDate"
+   ],
+   "BT-8": [
+    "/ubl:Invoice/cac:InvoicePeriod/cbc:DescriptionCode"
+   ],
+   "BT-9": [
+    "/ubl:Invoice/cbc:DueDate"
+   ],
+   "BT-10": [
+    "/ubl:Invoice/cbc:BuyerReference"
+   ],
+   "BT-11": [
+    "/ubl:Invoice/cac:ProjectReference/cbc:ID"
+   ],
+   "BT-12": [
+    "/ubl:Invoice/cac:ContractDocumentReference/cbc:ID"
+   ],
+   "BT-13": [
+    "/ubl:Invoice/cac:OrderReference/cbc:ID"
+   ],
+   "BT-14": [
+    "/ubl:Invoice/cac:OrderReference/cbc:SalesOrderID"
+   ],
+   "BT-15": [
+    "/ubl:Invoice/cac:ReceiptDocumentReference/cbc:ID"
+   ],
+   "BT-16": [
+    "/ubl:Invoice/cac:DespatchDocumentReference/cbc:ID"
+   ],
+   "BT-17": [
+    "/ubl:Invoice/cac:OriginatorDocumentReference/cbc:ID"
+   ],
+   "BT-18": [
+    "/ubl:Invoice/cac:AdditionalDocumentReference/cbc:ID",
+    "/ubl:Invoice/cac:AdditionalDocumentReference/cbc:DocumentTypeCode"
+   ],
+   "BT-19": [
+    "/ubl:Invoice/cbc:AccountingCost"
+   ],
+   "BT-20": [
+    "/ubl:Invoice/cac:PaymentTerms/cbc:Note"
+   ],
+   "BT-22": [
+    "/ubl:Invoice/cbc:Note"
+   ],
+   "BT-23": [
+    "/ubl:Invoice/cbc:ProfileID"
+   ],
+   "BT-24": [
+    "/ubl:Invoice/cbc:CustomizationID"
+   ],
+   "BT-25": [
+    "/ubl:Invoice/cac:BillingReference/cac:InvoiceDocumentReference/cbc:ID"
+   ],
+   "BT-26": [
+    "/ubl:Invoice/cac:BillingReference/cac:InvoiceDocumentReference/cbc:IssueDate"
+   ],
+   "BT-27": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName"
+   ],
+   "BT-28": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyName/cbc:Name"
+   ],
+   "BT-29": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID"
+   ],
+   "BT-30": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID"
+   ],
+   "BT-31": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID"
+   ],
+   "BT-32": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID"
+   ],
+   "BT-33": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyLegalForm"
+   ],
+   "BT-34": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID"
+   ],
+   "BT-35": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:StreetName"
+   ],
+   "BT-36": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:AdditionalStreetName"
+   ],
+   "BT-37": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CityName"
+   ],
+   "BT-38": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:PostalZone"
+   ],
+   "BT-39": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity"
+   ],
+   "BT-40": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode"
+   ],
+   "BT-41": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:Name"
+   ],
+   "BT-42": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:Telephone"
+   ],
+   "BT-43": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:ElectronicMail"
+   ],
+   "BT-44": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName"
+   ],
+   "BT-45": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyName/cbc:Name"
+   ],
+   "BT-46": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification/cbc:ID"
+   ],
+   "BT-47": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID"
+   ],
+   "BT-48": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID"
+   ],
+   "BT-49": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID"
+   ],
+   "BT-50": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:StreetName"
+   ],
+   "BT-51": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:AdditionalStreetName"
+   ],
+   "BT-52": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CityName"
+   ],
+   "BT-53": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PostalZone"
+   ],
+   "BT-54": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity"
+   ],
+   "BT-55": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode"
+   ],
+   "BT-56": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:Contact/cbc:Name"
+   ],
+   "BT-57": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:Contact/cbc:Telephone"
+   ],
+   "BT-58": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:Contact/cbc:ElectronicMail"
+   ],
+   "BT-59": [
+    "/ubl:Invoice/cac:PayeeParty/cac:PartyName/cbc:Name"
+   ],
+   "BT-60": [
+    "/ubl:Invoice/cac:PayeeParty/cac:PartyIdentification/cbc:ID"
+   ],
+   "BT-61": [
+    "/ubl:Invoice/cac:PayeeParty/cac:PartyLegalEntity/cbc:CompanyID"
+   ],
+   "BT-62": [
+    "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PartyName/cbc:Name"
+   ],
+   "BT-63": [
+    "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PartyTaxScheme/cbc:CompanyID"
+   ],
+   "BT-64": [
+    "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cbc:StreetName"
+   ],
+   "BT-65": [
+    "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cbc:AdditionalStreetName"
+   ],
+   "BT-66": [
+    "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cbc:CityName"
+   ],
+   "BT-67": [
+    "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cbc:PostalZone"
+   ],
+   "BT-68": [
+    "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cbc:CountrySubentity"
+   ],
+   "BT-69": [
+    "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cac:Country/cbc:IdentificationCode"
+   ],
+   "BT-70": [
+    "/ubl:Invoice/cac:Delivery/cac:DeliveryParty/cac:PartyName/cbc:Name"
+   ],
+   "BT-71": [
+    "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cbc:ID"
+   ],
+   "BT-72": [
+    "/ubl:Invoice/cac:Delivery/cbc:ActualDeliveryDate"
+   ],
+   "BT-73": [
+    "/ubl:Invoice/cac:InvoicePeriod/cbc:StartDate"
+   ],
+   "BT-74": [
+    "/ubl:Invoice/cac:InvoicePeriod/cbc:EndDate"
+   ],
+   "BT-75": [
+    "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:StreetName"
+   ],
+   "BT-76": [
+    "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:AdditionalStreetName"
+   ],
+   "BT-77": [
+    "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:CityName"
+   ],
+   "BT-78": [
+    "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:PostalZone"
+   ],
+   "BT-79": [
+    "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:CountrySubentity"
+   ],
+   "BT-80": [
+    "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:Country/cbc:IdentificationCode"
+   ],
+   "BT-81": [
+    "/ubl:Invoice/cac:PaymentMeans/cbc:PaymentMeansCode"
+   ],
+   "BT-82": [
+    "/ubl:Invoice/cac:PaymentMeans/cbc:PaymentMeansCode/@name"
+   ],
+   "BT-83": [
+    "/ubl:Invoice/cac:PaymentMeans/cbc:PaymentID"
+   ],
+   "BT-84": [
+    "/ubl:Invoice/cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:ID"
+   ],
+   "BT-85": [
+    "/ubl:Invoice/cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:Name"
+   ],
+   "BT-86": [
+    "/ubl:Invoice/cac:PaymentMeans/cac:PayeeFinancialAccount/cac:FinancialInstitutionBranch/cbc:ID"
+   ],
+   "BT-87": [
+    "/ubl:Invoice/cac:PaymentMeans/cac:CardAccount/cbc:PrimaryAccountNumberID"
+   ],
+   "BT-88": [
+    "/ubl:Invoice/cac:PaymentMeans/cac:CardAccount/cbc:HolderName"
+   ],
+   "BT-89": [
+    "/ubl:Invoice/cac:PaymentMeans/cac:PaymentMandate/cbc:ID"
+   ],
+   "BT-90": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID",
+    "/ubl:Invoice/cac:PayeeParty/cac:PartyIdentification/cbc:ID"
+   ],
+   "BT-91": [
+    "/ubl:Invoice/cac:PaymentMeans/cac:PaymentMandate/cac:PayerFinancialAccount/cbc:ID"
+   ],
+   "BT-92": [
+    "/ubl:Invoice/cac:AllowanceCharge/cbc:Amount"
+   ],
+   "BT-93": [
+    "/ubl:Invoice/cac:AllowanceCharge/cbc:BaseAmount"
+   ],
+   "BT-94": [
+    "/ubl:Invoice/cac:AllowanceCharge/cbc:MultiplierFactorNumeric"
+   ],
+   "BT-95": [
+    "/ubl:Invoice/cac:AllowanceCharge/cac:TaxCategory/cbc:ID"
+   ],
+   "BT-96": [
+    "/ubl:Invoice/cac:AllowanceCharge/cac:TaxCategory/cbc:Percent"
+   ],
+   "BT-97": [
+    "/ubl:Invoice/cac:AllowanceCharge/cbc:AllowanceChargeReason"
+   ],
+   "BT-98": [
+    "/ubl:Invoice/cac:AllowanceCharge/cbc:AllowanceChargeReasonCode"
+   ],
+   "BT-99": [
+    "/ubl:Invoice/cac:AllowanceCharge/cbc:Amount"
+   ],
+   "BT-100": [
+    "/ubl:Invoice/cac:AllowanceCharge/cbc:BaseAmount"
+   ],
+   "BT-101": [
+    "/ubl:Invoice/cac:AllowanceCharge/cbc:MultiplierFactorNumeric"
+   ],
+   "BT-102": [
+    "/ubl:Invoice/cac:AllowanceCharge/cac:TaxCategory/cbc:ID"
+   ],
+   "BT-103": [
+    "/ubl:Invoice/cac:AllowanceCharge/cac:TaxCategory/cbc:Percent"
+   ],
+   "BT-104": [
+    "/ubl:Invoice/cac:AllowanceCharge/cbc:AllowanceChargeReason"
+   ],
+   "BT-105": [
+    "/ubl:Invoice/cac:AllowanceCharge/cbc:AllowanceChargeReasonCode"
+   ],
+   "BT-106": [
+    "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:LineExtensionAmount"
+   ],
+   "BT-107": [
+    "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:AllowanceTotalAmount"
+   ],
+   "BT-108": [
+    "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:ChargeTotalAmount"
+   ],
+   "BT-109": [
+    "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:TaxExclusiveAmount"
+   ],
+   "BT-110": [
+    "/ubl:Invoice/cac:TaxTotal/cbc:TaxAmount"
+   ],
+   "BT-111": [
+    "/ubl:Invoice/cac:TaxTotal/cbc:TaxAmount"
+   ],
+   "BT-112": [
+    "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:TaxInclusiveAmount"
+   ],
+   "BT-113": [
+    "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:PrepaidAmount"
+   ],
+   "BT-114": [
+    "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:PayableRoundingAmount"
+   ],
+   "BT-115": [
+    "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:PayableAmount"
+   ],
+   "BT-116": [
+    "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxableAmount"
+   ],
+   "BT-117": [
+    "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount"
+   ],
+   "BT-118": [
+    "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID"
+   ],
+   "BT-119": [
+    "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:Percent"
+   ],
+   "BT-120": [
+    "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TaxExemptionReason"
+   ],
+   "BT-121": [
+    "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TaxExemptionReasonCode"
+   ],
+   "BT-122": [
+    "/ubl:Invoice/cac:AdditionalDocumentReference/cbc:ID"
+   ],
+   "BT-123": [
+    "/ubl:Invoice/cac:AdditionalDocumentReference/cbc:DocumentDescription"
+   ],
+   "BT-124": [
+    "/ubl:Invoice/cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference/cbc:URI"
+   ],
+   "BT-125": [
+    "/ubl:Invoice/cac:AdditionalDocumentReference/cac:Attachment/cbc:EmbeddedDocumentBinaryObject"
+   ],
+   "BT-126": [
+    "/ubl:Invoice/cac:InvoiceLine/cbc:ID"
+   ],
+   "BT-127": [
+    "/ubl:Invoice/cac:InvoiceLine/cbc:Note"
+   ],
+   "BT-128": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:DocumentReference/cbc:ID",
+    "/ubl:Invoice/cac:InvoiceLine/cac:DocumentReference/cbc:DocumentTypeCode"
+   ],
+   "BT-129": [
+    "/ubl:Invoice/cac:InvoiceLine/cbc:InvoicedQuantity"
+   ],
+   "BT-130": [
+    "/ubl:Invoice/cac:InvoiceLine/cbc:InvoicedQuantity/@unitCode"
+   ],
+   "BT-131": [
+    "/ubl:Invoice/cac:InvoiceLine/cbc:LineExtensionAmount"
+   ],
+   "BT-132": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:OrderLineReference/cbc:LineID"
+   ],
+   "BT-133": [
+    "/ubl:Invoice/cac:InvoiceLine/cbc:AccountingCost"
+   ],
+   "BT-134": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:InvoicePeriod/cbc:StartDate"
+   ],
+   "BT-135": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:InvoicePeriod/cbc:EndDate"
+   ],
+   "BT-136": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge/cbc:Amount"
+   ],
+   "BT-137": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge/cbc:BaseAmount"
+   ],
+   "BT-138": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge/cbc:MultiplierFactorNumeric"
+   ],
+   "BT-139": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge/cbc:AllowanceChargeReason"
+   ],
+   "BT-140": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge/cbc:AllowanceChargeReasonCode"
+   ],
+   "BT-141": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge/cbc:Amount"
+   ],
+   "BT-142": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge/cbc:BaseAmount"
+   ],
+   "BT-143": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge/cbc:MultiplierFactorNumeric"
+   ],
+   "BT-144": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge/cbc:AllowanceChargeReason"
+   ],
+   "BT-145": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge/cbc:AllowanceChargeReasonCode"
+   ],
+   "BT-146": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Price/cbc:PriceAmount"
+   ],
+   "BT-147": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Price/cac:AllowanceCharge/cbc:Amount"
+   ],
+   "BT-148": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Price/cac:AllowanceCharge/cbc:BaseAmount"
+   ],
+   "BT-149": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Price/cbc:BaseQuantity"
+   ],
+   "BT-150": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Price/cbc:BaseQuantity/@unitCode"
+   ],
+   "BT-151": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory/cbc:ID"
+   ],
+   "BT-152": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory/cbc:Percent"
+   ],
+   "BT-153": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Item/cbc:Name"
+   ],
+   "BT-154": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Item/cbc:Description"
+   ],
+   "BT-155": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:SellersItemIdentification/cbc:ID"
+   ],
+   "BT-156": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:BuyersItemIdentification/cbc:ID"
+   ],
+   "BT-157": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:StandardItemIdentification/cbc:ID"
+   ],
+   "BT-158": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode"
+   ],
+   "BT-159": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:OriginCountry/cbc:IdentificationCode"
+   ],
+   "BT-160": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:AdditionalItemProperty/cbc:Name"
+   ],
+   "BT-161": [
+    "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:AdditionalItemProperty/cbc:Value"
+   ],
+   "BT-162": [
+    "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:AddressLine/cbc:Line"
+   ],
+   "BT-163": [
+    "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:AddressLine/cbc:Line"
+   ],
+   "BT-164": [
+    "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cac:AddressLine/cbc:Line"
+   ],
+   "BT-165": [
+    "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:AddressLine/cbc:Line"
+   ]
+  }
+ },
+ "creditnote": {
+  "root": "/ubl:CreditNote",
+  "order": [
+   "/ubl:CreditNote/cbc:CustomizationID",
+   "/ubl:CreditNote/cbc:ProfileID",
+   "/ubl:CreditNote/cbc:ID",
+   "/ubl:CreditNote/cbc:IssueDate",
+   "/ubl:CreditNote/cbc:TaxPointDate",
+   "/ubl:CreditNote/cbc:CreditNoteTypeCode",
+   "/ubl:CreditNote/cbc:Note",
+   "/ubl:CreditNote/cbc:DocumentCurrencyCode",
+   "/ubl:CreditNote/cbc:TaxCurrencyCode",
+   "/ubl:CreditNote/cbc:AccountingCost",
+   "/ubl:CreditNote/cbc:BuyerReference",
+   "/ubl:CreditNote/cac:InvoicePeriod",
+   "/ubl:CreditNote/cac:InvoicePeriod/cbc:StartDate",
+   "/ubl:CreditNote/cac:InvoicePeriod/cbc:EndDate",
+   "/ubl:CreditNote/cac:InvoicePeriod/cbc:DescriptionCode",
+   "/ubl:CreditNote/cac:OrderReference",
+   "/ubl:CreditNote/cac:OrderReference/cbc:ID",
+   "/ubl:CreditNote/cac:OrderReference/cbc:SalesOrderID",
+   "/ubl:CreditNote/cac:BillingReference",
+   "/ubl:CreditNote/cac:BillingReference/cac:InvoiceDocumentReference",
+   "/ubl:CreditNote/cac:BillingReference/cac:InvoiceDocumentReference/cbc:ID",
+   "/ubl:CreditNote/cac:BillingReference/cac:InvoiceDocumentReference/cbc:IssueDate",
+   "/ubl:CreditNote/cac:DespatchDocumentReference",
+   "/ubl:CreditNote/cac:DespatchDocumentReference/cbc:ID",
+   "/ubl:CreditNote/cac:ReceiptDocumentReference",
+   "/ubl:CreditNote/cac:ReceiptDocumentReference/cbc:ID",
+   "/ubl:CreditNote/cac:ContractDocumentReference",
+   "/ubl:CreditNote/cac:ContractDocumentReference/cbc:ID",
+   "/ubl:CreditNote/cac:AdditionalDocumentReference",
+   "/ubl:CreditNote/cac:AdditionalDocumentReference/cbc:ID",
+   "/ubl:CreditNote/cac:AdditionalDocumentReference/cbc:DocumentTypeCode",
+   "/ubl:CreditNote/cac:AdditionalDocumentReference/cbc:DocumentDescription",
+   "/ubl:CreditNote/cac:AdditionalDocumentReference/cac:Attachment",
+   "/ubl:CreditNote/cac:AdditionalDocumentReference/cac:Attachment/cbc:EmbeddedDocumentBinaryObject",
+   "/ubl:CreditNote/cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference",
+   "/ubl:CreditNote/cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference/cbc:URI",
+   "/ubl:CreditNote/cac:OriginatorDocumentReference",
+   "/ubl:CreditNote/cac:OriginatorDocumentReference/cbc:ID",
+   "/ubl:CreditNote/cac:AccountingSupplierParty",
+   "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party",
+   "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID",
+   "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification",
+   "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID",
+   "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyName",
+   "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyName/cbc:Name",
+   "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress",
+   "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:StreetName",
+   "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:AdditionalStreetName",
+   "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CityName",
+   "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:PostalZone",
+   "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity",
+   "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:AddressLine",
+   "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:AddressLine/cbc:Line",
+   "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country",
+   "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode",
+   "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme",
+   "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID",
+   "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme",
+   "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme/cbc:ID",
+   "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity",
+   "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName",
+   "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID",
+   "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyLegalForm",
+   "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:Contact",
+   "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:Name",
+   "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:Telephone",
+   "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:ElectronicMail",
+   "/ubl:CreditNote/cac:AccountingCustomerParty",
+   "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party",
+   "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID",
+   "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification",
+   "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification/cbc:ID",
+   "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PartyName",
+   "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PartyName/cbc:Name",
+   "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress",
+   "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:StreetName",
+   "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:AdditionalStreetName",
+   "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CityName",
+   "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PostalZone",
+   "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity",
+   "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:AddressLine",
+   "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:AddressLine/cbc:Line",
+   "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country",
+   "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode",
+   "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme",
+   "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID",
+   "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme",
+   "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme/cbc:ID",
+   "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity",
+   "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName",
+   "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID",
+   "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:Contact",
+   "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:Contact/cbc:Name",
+   "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:Contact/cbc:Telephone",
+   "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:Contact/cbc:ElectronicMail",
+   "/ubl:CreditNote/cac:PayeeParty",
+   "/ubl:CreditNote/cac:PayeeParty/cac:PartyIdentification",
+   "/ubl:CreditNote/cac:PayeeParty/cac:PartyIdentification/cbc:ID",
+   "/ubl:CreditNote/cac:PayeeParty/cac:PartyName",
+   "/ubl:CreditNote/cac:PayeeParty/cac:PartyName/cbc:Name",
+   "/ubl:CreditNote/cac:PayeeParty/cac:PartyLegalEntity",
+   "/ubl:CreditNote/cac:PayeeParty/cac:PartyLegalEntity/cbc:CompanyID",
+   "/ubl:CreditNote/cac:TaxRepresentativeParty",
+   "/ubl:CreditNote/cac:TaxRepresentativeParty/cac:PartyName",
+   "/ubl:CreditNote/cac:TaxRepresentativeParty/cac:PartyName/cbc:Name",
+   "/ubl:CreditNote/cac:TaxRepresentativeParty/cac:PostalAddress",
+   "/ubl:CreditNote/cac:TaxRepresentativeParty/cac:PostalAddress/cbc:StreetName",
+   "/ubl:CreditNote/cac:TaxRepresentativeParty/cac:PostalAddress/cbc:AdditionalStreetName",
+   "/ubl:CreditNote/cac:TaxRepresentativeParty/cac:PostalAddress/cbc:CityName",
+   "/ubl:CreditNote/cac:TaxRepresentativeParty/cac:PostalAddress/cbc:PostalZone",
+   "/ubl:CreditNote/cac:TaxRepresentativeParty/cac:PostalAddress/cbc:CountrySubentity",
+   "/ubl:CreditNote/cac:TaxRepresentativeParty/cac:PostalAddress/cac:AddressLine",
+   "/ubl:CreditNote/cac:TaxRepresentativeParty/cac:PostalAddress/cac:AddressLine/cbc:Line",
+   "/ubl:CreditNote/cac:TaxRepresentativeParty/cac:PostalAddress/cac:Country",
+   "/ubl:CreditNote/cac:TaxRepresentativeParty/cac:PostalAddress/cac:Country/cbc:IdentificationCode",
+   "/ubl:CreditNote/cac:TaxRepresentativeParty/cac:PartyTaxScheme",
+   "/ubl:CreditNote/cac:TaxRepresentativeParty/cac:PartyTaxScheme/cbc:CompanyID",
+   "/ubl:CreditNote/cac:TaxRepresentativeParty/cac:PartyTaxScheme/cac:TaxScheme",
+   "/ubl:CreditNote/cac:TaxRepresentativeParty/cac:PartyTaxScheme/cac:TaxScheme/cbc:ID",
+   "/ubl:CreditNote/cac:Delivery",
+   "/ubl:CreditNote/cac:Delivery/cbc:ActualDeliveryDate",
+   "/ubl:CreditNote/cac:Delivery/cac:DeliveryLocation",
+   "/ubl:CreditNote/cac:Delivery/cac:DeliveryLocation/cbc:ID",
+   "/ubl:CreditNote/cac:Delivery/cac:DeliveryLocation/cac:Address",
+   "/ubl:CreditNote/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:StreetName",
+   "/ubl:CreditNote/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:AdditionalStreetName",
+   "/ubl:CreditNote/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:CityName",
+   "/ubl:CreditNote/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:PostalZone",
+   "/ubl:CreditNote/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:CountrySubentity",
+   "/ubl:CreditNote/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:AddressLine",
+   "/ubl:CreditNote/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:AddressLine/cbc:Line",
+   "/ubl:CreditNote/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:Country",
+   "/ubl:CreditNote/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:Country/cbc:IdentificationCode",
+   "/ubl:CreditNote/cac:Delivery/cac:DeliveryParty",
+   "/ubl:CreditNote/cac:Delivery/cac:DeliveryParty/cac:PartyName",
+   "/ubl:CreditNote/cac:Delivery/cac:DeliveryParty/cac:PartyName/cbc:Name",
+   "/ubl:CreditNote/cac:PaymentMeans",
+   "/ubl:CreditNote/cac:PaymentMeans/cbc:PaymentMeansCode",
+   "/ubl:CreditNote/cac:PaymentMeans/cbc:PaymentDueDate",
+   "/ubl:CreditNote/cac:PaymentMeans/cbc:PaymentID",
+   "/ubl:CreditNote/cac:PaymentMeans/cac:CardAccount",
+   "/ubl:CreditNote/cac:PaymentMeans/cac:CardAccount/cbc:PrimaryAccountNumberID",
+   "/ubl:CreditNote/cac:PaymentMeans/cac:CardAccount/cbc:NetworkID",
+   "/ubl:CreditNote/cac:PaymentMeans/cac:CardAccount/cbc:HolderName",
+   "/ubl:CreditNote/cac:PaymentMeans/cac:PayeeFinancialAccount",
+   "/ubl:CreditNote/cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:ID",
+   "/ubl:CreditNote/cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:Name",
+   "/ubl:CreditNote/cac:PaymentMeans/cac:PayeeFinancialAccount/cac:FinancialInstitutionBranch",
+   "/ubl:CreditNote/cac:PaymentMeans/cac:PayeeFinancialAccount/cac:FinancialInstitutionBranch/cbc:ID",
+   "/ubl:CreditNote/cac:PaymentMeans/cac:PaymentMandate",
+   "/ubl:CreditNote/cac:PaymentMeans/cac:PaymentMandate/cbc:ID",
+   "/ubl:CreditNote/cac:PaymentMeans/cac:PaymentMandate/cac:PayerFinancialAccount",
+   "/ubl:CreditNote/cac:PaymentMeans/cac:PaymentMandate/cac:PayerFinancialAccount/cbc:ID",
+   "/ubl:CreditNote/cac:PaymentTerms",
+   "/ubl:CreditNote/cac:PaymentTerms/cbc:Note",
+   "/ubl:CreditNote/cac:AllowanceCharge",
+   "/ubl:CreditNote/cac:AllowanceCharge/cbc:ChargeIndicator",
+   "/ubl:CreditNote/cac:AllowanceCharge/cbc:AllowanceChargeReasonCode",
+   "/ubl:CreditNote/cac:AllowanceCharge/cbc:AllowanceChargeReason",
+   "/ubl:CreditNote/cac:AllowanceCharge/cbc:MultiplierFactorNumeric",
+   "/ubl:CreditNote/cac:AllowanceCharge/cbc:Amount",
+   "/ubl:CreditNote/cac:AllowanceCharge/cbc:BaseAmount",
+   "/ubl:CreditNote/cac:AllowanceCharge/cac:TaxCategory",
+   "/ubl:CreditNote/cac:AllowanceCharge/cac:TaxCategory/cbc:ID",
+   "/ubl:CreditNote/cac:AllowanceCharge/cac:TaxCategory/cbc:Percent",
+   "/ubl:CreditNote/cac:AllowanceCharge/cac:TaxCategory/cac:TaxScheme",
+   "/ubl:CreditNote/cac:AllowanceCharge/cac:TaxCategory/cac:TaxScheme/cbc:ID",
+   "/ubl:CreditNote/cac:TaxTotal",
+   "/ubl:CreditNote/cac:TaxTotal/cbc:TaxAmount",
+   "/ubl:CreditNote/cac:TaxTotal/cac:TaxSubtotal",
+   "/ubl:CreditNote/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxableAmount",
+   "/ubl:CreditNote/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount",
+   "/ubl:CreditNote/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory",
+   "/ubl:CreditNote/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID",
+   "/ubl:CreditNote/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:Percent",
+   "/ubl:CreditNote/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TaxExemptionReasonCode",
+   "/ubl:CreditNote/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TaxExemptionReason",
+   "/ubl:CreditNote/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme",
+   "/ubl:CreditNote/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:ID",
+   "/ubl:CreditNote/cac:LegalMonetaryTotal",
+   "/ubl:CreditNote/cac:LegalMonetaryTotal/cbc:LineExtensionAmount",
+   "/ubl:CreditNote/cac:LegalMonetaryTotal/cbc:TaxExclusiveAmount",
+   "/ubl:CreditNote/cac:LegalMonetaryTotal/cbc:TaxInclusiveAmount",
+   "/ubl:CreditNote/cac:LegalMonetaryTotal/cbc:AllowanceTotalAmount",
+   "/ubl:CreditNote/cac:LegalMonetaryTotal/cbc:ChargeTotalAmount",
+   "/ubl:CreditNote/cac:LegalMonetaryTotal/cbc:PrepaidAmount",
+   "/ubl:CreditNote/cac:LegalMonetaryTotal/cbc:PayableRoundingAmount",
+   "/ubl:CreditNote/cac:LegalMonetaryTotal/cbc:PayableAmount",
+   "/ubl:CreditNote/cac:CreditNoteLine",
+   "/ubl:CreditNote/cac:CreditNoteLine/cbc:ID",
+   "/ubl:CreditNote/cac:CreditNoteLine/cbc:Note",
+   "/ubl:CreditNote/cac:CreditNoteLine/cbc:CreditedQuantity",
+   "/ubl:CreditNote/cac:CreditNoteLine/cbc:LineExtensionAmount",
+   "/ubl:CreditNote/cac:CreditNoteLine/cbc:AccountingCost",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:InvoicePeriod",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:InvoicePeriod/cbc:StartDate",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:InvoicePeriod/cbc:EndDate",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:OrderLineReference",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:OrderLineReference/cbc:LineID",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:DocumentReference",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:DocumentReference/cbc:ID",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:DocumentReference/cbc:DocumentTypeCode",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge/cbc:ChargeIndicator",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge/cbc:AllowanceChargeReasonCode",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge/cbc:AllowanceChargeReason",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge/cbc:MultiplierFactorNumeric",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge/cbc:Amount",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge/cbc:BaseAmount",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:Item",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:Item/cbc:Description",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:Item/cbc:Name",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:Item/cac:BuyersItemIdentification",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:Item/cac:BuyersItemIdentification/cbc:ID",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:Item/cac:SellersItemIdentification",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:Item/cac:SellersItemIdentification/cbc:ID",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:Item/cac:StandardItemIdentification",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:Item/cac:StandardItemIdentification/cbc:ID",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:Item/cac:OriginCountry",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:Item/cac:OriginCountry/cbc:IdentificationCode",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:Item/cac:CommodityClassification",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:Item/cac:ClassifiedTaxCategory",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:Item/cac:ClassifiedTaxCategory/cbc:ID",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:Item/cac:ClassifiedTaxCategory/cbc:Percent",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:Item/cac:ClassifiedTaxCategory/cac:TaxScheme",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:Item/cac:ClassifiedTaxCategory/cac:TaxScheme/cbc:ID",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:Item/cac:AdditionalItemProperty",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:Item/cac:AdditionalItemProperty/cbc:Name",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:Item/cac:AdditionalItemProperty/cbc:Value",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:Price",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:Price/cbc:PriceAmount",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:Price/cbc:BaseQuantity",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:Price/cac:AllowanceCharge",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:Price/cac:AllowanceCharge/cbc:ChargeIndicator",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:Price/cac:AllowanceCharge/cbc:Amount",
+   "/ubl:CreditNote/cac:CreditNoteLine/cac:Price/cac:AllowanceCharge/cbc:BaseAmount"
+  ],
+  "bt_paths": {
+   "BT-1": [
+    "/ubl:CreditNote/cbc:ID"
+   ],
+   "BT-2": [
+    "/ubl:CreditNote/cbc:IssueDate"
+   ],
+   "BT-3": [
+    "/ubl:CreditNote/cbc:CreditNoteTypeCode"
+   ],
+   "BT-5": [
+    "/ubl:CreditNote/cbc:DocumentCurrencyCode"
+   ],
+   "BT-6": [
+    "/ubl:CreditNote/cbc:TaxCurrencyCode"
+   ],
+   "BT-7": [
+    "/ubl:CreditNote/cbc:TaxPointDate"
+   ],
+   "BT-8": [
+    "/ubl:CreditNote/cac:InvoicePeriod/cbc:DescriptionCode"
+   ],
+   "BT-9": [
+    "/ubl:CreditNote/cac:PaymentMeans/cbc:PaymentDueDate"
+   ],
+   "BT-10": [
+    "/ubl:CreditNote/cbc:BuyerReference"
+   ],
+   "BT-12": [
+    "/ubl:CreditNote/cac:ContractDocumentReference/cbc:ID"
+   ],
+   "BT-13": [
+    "/ubl:CreditNote/cac:OrderReference/cbc:ID"
+   ],
+   "BT-14": [
+    "/ubl:CreditNote/cac:OrderReference/cbc:SalesOrderID"
+   ],
+   "BT-15": [
+    "/ubl:CreditNote/cac:ReceiptDocumentReference/cbc:ID"
+   ],
+   "BT-16": [
+    "/ubl:CreditNote/cac:DespatchDocumentReference/cbc:ID"
+   ],
+   "BT-17": [
+    "/ubl:CreditNote/cac:OriginatorDocumentReference/cbc:ID"
+   ],
+   "BT-18": [
+    "/ubl:CreditNote/cac:AdditionalDocumentReference/cbc:ID",
+    "/ubl:CreditNote/cac:AdditionalDocumentReference/cbc:DocumentTypeCode"
+   ],
+   "BT-19": [
+    "/ubl:CreditNote/cbc:AccountingCost"
+   ],
+   "BT-20": [
+    "/ubl:CreditNote/cac:PaymentTerms/cbc:Note"
+   ],
+   "BT-22": [
+    "/ubl:CreditNote/cbc:Note"
+   ],
+   "BT-23": [
+    "/ubl:CreditNote/cbc:ProfileID"
+   ],
+   "BT-24": [
+    "/ubl:CreditNote/cbc:CustomizationID"
+   ],
+   "BT-25": [
+    "/ubl:CreditNote/cac:BillingReference/cac:InvoiceDocumentReference/cbc:ID"
+   ],
+   "BT-26": [
+    "/ubl:CreditNote/cac:BillingReference/cac:InvoiceDocumentReference/cbc:IssueDate"
+   ],
+   "BT-27": [
+    "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName"
+   ],
+   "BT-28": [
+    "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyName/cbc:Name"
+   ],
+   "BT-29": [
+    "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID"
+   ],
+   "BT-30": [
+    "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID"
+   ],
+   "BT-31": [
+    "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID"
+   ],
+   "BT-32": [
+    "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID"
+   ],
+   "BT-33": [
+    "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyLegalForm"
+   ],
+   "BT-34": [
+    "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID"
+   ],
+   "BT-35": [
+    "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:StreetName"
+   ],
+   "BT-36": [
+    "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:AdditionalStreetName"
+   ],
+   "BT-37": [
+    "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CityName"
+   ],
+   "BT-38": [
+    "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:PostalZone"
+   ],
+   "BT-39": [
+    "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity"
+   ],
+   "BT-40": [
+    "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode"
+   ],
+   "BT-41": [
+    "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:Name"
+   ],
+   "BT-42": [
+    "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:Telephone"
+   ],
+   "BT-43": [
+    "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:ElectronicMail"
+   ],
+   "BT-44": [
+    "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName"
+   ],
+   "BT-45": [
+    "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PartyName/cbc:Name"
+   ],
+   "BT-46": [
+    "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification/cbc:ID"
+   ],
+   "BT-47": [
+    "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID"
+   ],
+   "BT-48": [
+    "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID"
+   ],
+   "BT-49": [
+    "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID"
+   ],
+   "BT-50": [
+    "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:StreetName"
+   ],
+   "BT-51": [
+    "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:AdditionalStreetName"
+   ],
+   "BT-52": [
+    "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CityName"
+   ],
+   "BT-53": [
+    "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PostalZone"
+   ],
+   "BT-54": [
+    "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity"
+   ],
+   "BT-55": [
+    "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode"
+   ],
+   "BT-56": [
+    "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:Contact/cbc:Name"
+   ],
+   "BT-57": [
+    "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:Contact/cbc:Telephone"
+   ],
+   "BT-58": [
+    "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:Contact/cbc:ElectronicMail"
+   ],
+   "BT-59": [
+    "/ubl:CreditNote/cac:PayeeParty/cac:PartyName/cbc:Name"
+   ],
+   "BT-60": [
+    "/ubl:CreditNote/cac:PayeeParty/cac:PartyIdentification/cbc:ID"
+   ],
+   "BT-61": [
+    "/ubl:CreditNote/cac:PayeeParty/cac:PartyLegalEntity/cbc:CompanyID"
+   ],
+   "BT-62": [
+    "/ubl:CreditNote/cac:TaxRepresentativeParty/cac:PartyName/cbc:Name"
+   ],
+   "BT-63": [
+    "/ubl:CreditNote/cac:TaxRepresentativeParty/cac:PartyTaxScheme/cbc:CompanyID"
+   ],
+   "BT-64": [
+    "/ubl:CreditNote/cac:TaxRepresentativeParty/cac:PostalAddress/cbc:StreetName"
+   ],
+   "BT-65": [
+    "/ubl:CreditNote/cac:TaxRepresentativeParty/cac:PostalAddress/cbc:AdditionalStreetName"
+   ],
+   "BT-66": [
+    "/ubl:CreditNote/cac:TaxRepresentativeParty/cac:PostalAddress/cbc:CityName"
+   ],
+   "BT-67": [
+    "/ubl:CreditNote/cac:TaxRepresentativeParty/cac:PostalAddress/cbc:PostalZone"
+   ],
+   "BT-68": [
+    "/ubl:CreditNote/cac:TaxRepresentativeParty/cac:PostalAddress/cbc:CountrySubentity"
+   ],
+   "BT-69": [
+    "/ubl:CreditNote/cac:TaxRepresentativeParty/cac:PostalAddress/cac:Country/cbc:IdentificationCode"
+   ],
+   "BT-70": [
+    "/ubl:CreditNote/cac:Delivery/cac:DeliveryParty/cac:PartyName/cbc:Name"
+   ],
+   "BT-71": [
+    "/ubl:CreditNote/cac:Delivery/cac:DeliveryLocation/cbc:ID"
+   ],
+   "BT-72": [
+    "/ubl:CreditNote/cac:Delivery/cbc:ActualDeliveryDate"
+   ],
+   "BT-73": [
+    "/ubl:CreditNote/cac:InvoicePeriod/cbc:StartDate"
+   ],
+   "BT-74": [
+    "/ubl:CreditNote/cac:InvoicePeriod/cbc:EndDate"
+   ],
+   "BT-75": [
+    "/ubl:CreditNote/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:StreetName"
+   ],
+   "BT-76": [
+    "/ubl:CreditNote/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:AdditionalStreetName"
+   ],
+   "BT-77": [
+    "/ubl:CreditNote/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:CityName"
+   ],
+   "BT-78": [
+    "/ubl:CreditNote/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:PostalZone"
+   ],
+   "BT-79": [
+    "/ubl:CreditNote/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:CountrySubentity"
+   ],
+   "BT-80": [
+    "/ubl:CreditNote/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:Country/cbc:IdentificationCode"
+   ],
+   "BT-81": [
+    "/ubl:CreditNote/cac:PaymentMeans/cbc:PaymentMeansCode"
+   ],
+   "BT-82": [
+    "/ubl:CreditNote/cac:PaymentMeans/cbc:PaymentMeansCode/@name"
+   ],
+   "BT-83": [
+    "/ubl:CreditNote/cac:PaymentMeans/cbc:PaymentID"
+   ],
+   "BT-84": [
+    "/ubl:CreditNote/cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:ID"
+   ],
+   "BT-85": [
+    "/ubl:CreditNote/cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:Name"
+   ],
+   "BT-86": [
+    "/ubl:CreditNote/cac:PaymentMeans/cac:PayeeFinancialAccount/cac:FinancialInstitutionBranch/cbc:ID"
+   ],
+   "BT-87": [
+    "/ubl:CreditNote/cac:PaymentMeans/cac:CardAccount/cbc:PrimaryAccountNumberID"
+   ],
+   "BT-88": [
+    "/ubl:CreditNote/cac:PaymentMeans/cac:CardAccount/cbc:HolderName"
+   ],
+   "BT-89": [
+    "/ubl:CreditNote/cac:PaymentMeans/cac:PaymentMandate/cbc:ID"
+   ],
+   "BT-90": [
+    "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID",
+    "/ubl:CreditNote/cac:PayeeParty/cac:PartyIdentification/cbc:ID"
+   ],
+   "BT-91": [
+    "/ubl:CreditNote/cac:PaymentMeans/cac:PaymentMandate/cac:PayerFinancialAccount/cbc:ID"
+   ],
+   "BT-92": [
+    "/ubl:CreditNote/cac:AllowanceCharge/cbc:Amount"
+   ],
+   "BT-93": [
+    "/ubl:CreditNote/cac:AllowanceCharge/cbc:BaseAmount"
+   ],
+   "BT-94": [
+    "/ubl:CreditNote/cac:AllowanceCharge/cbc:MultiplierFactorNumeric"
+   ],
+   "BT-95": [
+    "/ubl:CreditNote/cac:AllowanceCharge/cac:TaxCategory/cbc:ID"
+   ],
+   "BT-96": [
+    "/ubl:CreditNote/cac:AllowanceCharge/cac:TaxCategory/cbc:Percent"
+   ],
+   "BT-97": [
+    "/ubl:CreditNote/cac:AllowanceCharge/cbc:AllowanceChargeReason"
+   ],
+   "BT-98": [
+    "/ubl:CreditNote/cac:AllowanceCharge/cbc:AllowanceChargeReasonCode"
+   ],
+   "BT-99": [
+    "/ubl:CreditNote/cac:AllowanceCharge/cbc:Amount"
+   ],
+   "BT-100": [
+    "/ubl:CreditNote/cac:AllowanceCharge/cbc:BaseAmount"
+   ],
+   "BT-101": [
+    "/ubl:CreditNote/cac:AllowanceCharge/cbc:MultiplierFactorNumeric"
+   ],
+   "BT-102": [
+    "/ubl:CreditNote/cac:AllowanceCharge/cac:TaxCategory/cbc:ID"
+   ],
+   "BT-103": [
+    "/ubl:CreditNote/cac:AllowanceCharge/cac:TaxCategory/cbc:Percent"
+   ],
+   "BT-104": [
+    "/ubl:CreditNote/cac:AllowanceCharge/cbc:AllowanceChargeReason"
+   ],
+   "BT-105": [
+    "/ubl:CreditNote/cac:AllowanceCharge/cbc:AllowanceChargeReasonCode"
+   ],
+   "BT-106": [
+    "/ubl:CreditNote/cac:LegalMonetaryTotal/cbc:LineExtensionAmount"
+   ],
+   "BT-107": [
+    "/ubl:CreditNote/cac:LegalMonetaryTotal/cbc:AllowanceTotalAmount"
+   ],
+   "BT-108": [
+    "/ubl:CreditNote/cac:LegalMonetaryTotal/cbc:ChargeTotalAmount"
+   ],
+   "BT-109": [
+    "/ubl:CreditNote/cac:LegalMonetaryTotal/cbc:TaxExclusiveAmount"
+   ],
+   "BT-110": [
+    "/ubl:CreditNote/cac:TaxTotal/cbc:TaxAmount"
+   ],
+   "BT-111": [
+    "/ubl:CreditNote/cac:TaxTotal/cbc:TaxAmount"
+   ],
+   "BT-112": [
+    "/ubl:CreditNote/cac:LegalMonetaryTotal/cbc:TaxInclusiveAmount"
+   ],
+   "BT-113": [
+    "/ubl:CreditNote/cac:LegalMonetaryTotal/cbc:PrepaidAmount"
+   ],
+   "BT-114": [
+    "/ubl:CreditNote/cac:LegalMonetaryTotal/cbc:PayableRoundingAmount"
+   ],
+   "BT-115": [
+    "/ubl:CreditNote/cac:LegalMonetaryTotal/cbc:PayableAmount"
+   ],
+   "BT-116": [
+    "/ubl:CreditNote/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxableAmount"
+   ],
+   "BT-117": [
+    "/ubl:CreditNote/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount"
+   ],
+   "BT-118": [
+    "/ubl:CreditNote/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID"
+   ],
+   "BT-119": [
+    "/ubl:CreditNote/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:Percent"
+   ],
+   "BT-120": [
+    "/ubl:CreditNote/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TaxExemptionReason"
+   ],
+   "BT-121": [
+    "/ubl:CreditNote/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TaxExemptionReasonCode"
+   ],
+   "BT-122": [
+    "/ubl:CreditNote/cac:AdditionalDocumentReference/cbc:ID"
+   ],
+   "BT-123": [
+    "/ubl:CreditNote/cac:AdditionalDocumentReference/cbc:DocumentDescription"
+   ],
+   "BT-124": [
+    "/ubl:CreditNote/cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference/cbc:URI"
+   ],
+   "BT-125": [
+    "/ubl:CreditNote/cac:AdditionalDocumentReference/cac:Attachment/cbc:EmbeddedDocumentBinaryObject"
+   ],
+   "BT-126": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cbc:ID"
+   ],
+   "BT-127": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cbc:Note"
+   ],
+   "BT-128": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cac:DocumentReference/cbc:ID",
+    "/ubl:CreditNote/cac:CreditNoteLine/cac:DocumentReference/cbc:DocumentTypeCode"
+   ],
+   "BT-129": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cbc:CreditedQuantity"
+   ],
+   "BT-130": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cbc:CreditedQuantity/@unitCode"
+   ],
+   "BT-131": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cbc:LineExtensionAmount"
+   ],
+   "BT-132": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cac:OrderLineReference/cbc:LineID"
+   ],
+   "BT-133": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cbc:AccountingCost"
+   ],
+   "BT-134": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cac:InvoicePeriod/cbc:StartDate"
+   ],
+   "BT-135": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cac:InvoicePeriod/cbc:EndDate"
+   ],
+   "BT-136": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge/cbc:Amount"
+   ],
+   "BT-137": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge/cbc:BaseAmount"
+   ],
+   "BT-138": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge/cbc:MultiplierFactorNumeric"
+   ],
+   "BT-139": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge/cbc:AllowanceChargeReason"
+   ],
+   "BT-140": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge/cbc:AllowanceChargeReasonCode"
+   ],
+   "BT-141": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge/cbc:Amount"
+   ],
+   "BT-142": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge/cbc:BaseAmount"
+   ],
+   "BT-143": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge/cbc:MultiplierFactorNumeric"
+   ],
+   "BT-144": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge/cbc:AllowanceChargeReason"
+   ],
+   "BT-145": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge/cbc:AllowanceChargeReasonCode"
+   ],
+   "BT-146": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cac:Price/cbc:PriceAmount"
+   ],
+   "BT-147": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cac:Price/cac:AllowanceCharge/cbc:Amount"
+   ],
+   "BT-148": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cac:Price/cac:AllowanceCharge/cbc:BaseAmount"
+   ],
+   "BT-149": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cac:Price/cbc:BaseQuantity"
+   ],
+   "BT-150": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cac:Price/cbc:BaseQuantity/@unitCode"
+   ],
+   "BT-151": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cac:Item/cac:ClassifiedTaxCategory/cbc:ID"
+   ],
+   "BT-152": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cac:Item/cac:ClassifiedTaxCategory/cbc:Percent"
+   ],
+   "BT-153": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cac:Item/cbc:Name"
+   ],
+   "BT-154": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cac:Item/cbc:Description"
+   ],
+   "BT-155": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cac:Item/cac:SellersItemIdentification/cbc:ID"
+   ],
+   "BT-156": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cac:Item/cac:BuyersItemIdentification/cbc:ID"
+   ],
+   "BT-157": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cac:Item/cac:StandardItemIdentification/cbc:ID"
+   ],
+   "BT-158": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode"
+   ],
+   "BT-159": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cac:Item/cac:OriginCountry/cbc:IdentificationCode"
+   ],
+   "BT-160": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cac:Item/cac:AdditionalItemProperty/cbc:Name"
+   ],
+   "BT-161": [
+    "/ubl:CreditNote/cac:CreditNoteLine/cac:Item/cac:AdditionalItemProperty/cbc:Value"
+   ],
+   "BT-162": [
+    "/ubl:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:AddressLine/cbc:Line"
+   ],
+   "BT-163": [
+    "/ubl:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:AddressLine/cbc:Line"
+   ],
+   "BT-164": [
+    "/ubl:CreditNote/cac:TaxRepresentativeParty/cac:PostalAddress/cac:AddressLine/cbc:Line"
+   ],
+   "BT-165": [
+    "/ubl:CreditNote/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:AddressLine/cbc:Line"
+   ]
+  }
+ }
+}

@@ -15,12 +15,13 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from onboarding.domain import transforms as tx
-from onboarding.domain.bt_catalogue import BusinessTerm, load_catalogue
+from onboarding.domain.bt_catalogue import BusinessTerm, load_catalogue, load_codelist
 
 SPEC_VERSION = "1.0"
 SCHEMA_PATH = Path(__file__).with_name("spec.schema.json")
 Level = Literal["header", "line"]
 Thousands = Literal["", ".", ",", " ", "'", "\u00a0"]
+ENDPOINT_TERMS = ("BT-34", "BT-49")
 
 
 class _Strict(BaseModel):
@@ -256,6 +257,10 @@ class Source(_Strict):
     invoice_key: list[str] = Field(default_factory=list, max_length=5)
     line_selector: LineSelector
     document_type_rule: DocumentTypeRule | None = None
+    credit_note_sign: Literal["positive", "negative"] = "positive"
+    """``negative``: the export writes credit notes with negative amounts and quantities. The
+    converter then negates mapped amounts and quantities of 381 documents, because UBL credit
+    notes carry positive values."""
 
 
 class TermMapping(_Strict):
@@ -269,11 +274,18 @@ class TermMapping(_Strict):
     evidence: list[Annotated[str, Field(max_length=200)]] = Field(
         default_factory=list, max_length=3
     )
+    scheme_id: str | None = Field(default=None, pattern=r"^\d{4}$")
+    """Electronic address scheme (EAS code list) for BT-34 and BT-49: BT-34-1 and BT-49-1."""
 
     @model_validator(mode="after")
     def _source_xor_constant(self) -> TermMapping:
         if (self.source is None) == (self.constant is None):
             raise ValueError(f"{self.bt}: set exactly one of source or constant")
+        if self.scheme_id is not None:
+            if self.bt not in ENDPOINT_TERMS:
+                raise ValueError(f"{self.bt}: scheme_id is only for BT-34 and BT-49")
+            if self.scheme_id not in load_codelist("eas"):
+                raise ValueError(f"{self.bt}: {self.scheme_id} is not in the EAS code list")
         if self.rationale and len(self.rationale.split()) > 40:
             raise ValueError(f"{self.bt}: rationale is limited to 40 words")
         return self
@@ -285,6 +297,110 @@ class Unmapped(_Strict):
     options: list[Annotated[str, Field(max_length=200)]] = Field(default_factory=list, max_length=5)
 
 
+# ---- derivations: values computed from other terms, only where the spec says so ---------
+
+
+class SumLines(_Strict):
+    """BT-106 (sum of line net amounts) or BT-109 (total without VAT; no document-level
+    allowances or charges are supported yet, so it equals BT-106)."""
+
+    bt: Literal["BT-106", "BT-109"]
+    rule: Literal["sum_lines"]
+
+
+class VatBreakdown(_Strict):
+    """BG-23: one VAT breakdown per line category and rate, VAT rounded per group."""
+
+    bt: Literal["BG-23"]
+    rule: Literal["vat_breakdown"]
+    exemption_codes: dict[Annotated[str, Field(max_length=3)], str] = Field(
+        default_factory=dict, max_length=10
+    )
+    """VAT category -> VATEX exemption reason code (BT-121), e.g. ``{"AE": "VATEX-EU-AE"}``."""
+
+    @field_validator("exemption_codes")
+    @classmethod
+    def _known_codes(cls, v: dict[str, str]) -> dict[str, str]:
+        cats, vatex = load_codelist("UNCL5305"), load_codelist("vatex")
+        for cat, code in v.items():
+            if cat not in cats:
+                raise ValueError(f"{cat} is not a VAT category code (UNCL5305)")
+            if code not in vatex:
+                raise ValueError(f"{code} is not in the VATEX code list")
+        return v
+
+
+class SumVatBreakdown(_Strict):
+    """BT-110: sum of the BG-23 VAT amounts."""
+
+    bt: Literal["BT-110"]
+    rule: Literal["sum_vat_breakdown"]
+
+
+class NetPlusVat(_Strict):
+    """BT-112 = BT-109 + BT-110."""
+
+    bt: Literal["BT-112"]
+    rule: Literal["net_plus_vat"]
+
+
+class Payable(_Strict):
+    """BT-115 = BT-112 - BT-113 (paid) + BT-114 (rounding), each when present."""
+
+    bt: Literal["BT-115"]
+    rule: Literal["payable"]
+
+
+class LineSequence(_Strict):
+    """BT-126: 1, 2, 3 ... within each invoice."""
+
+    bt: Literal["BT-126"]
+    rule: Literal["line_sequence"]
+
+
+class QuantityTimesPrice(_Strict):
+    """BT-131 = BT-129 x BT-146, rounded half up to two decimals."""
+
+    bt: Literal["BT-131"]
+    rule: Literal["quantity_times_price"]
+
+
+class VatCategoryFromRate(_Strict):
+    """BT-151 from BT-152 through a rate table; ``cross_border_zero`` replaces the category of
+    zero-rated lines when the buyer country (BT-55) differs from the seller country (BT-40)."""
+
+    bt: Literal["BT-151"]
+    rule: Literal["vat_category_from_rate"]
+    table: dict[Annotated[str, Field(max_length=10)], Annotated[str, Field(max_length=3)]] = Field(
+        min_length=1, max_length=20
+    )
+    cross_border_zero: str | None = Field(default=None, max_length=3)
+
+
+class VatRateFromCategory(_Strict):
+    """BT-152 from BT-151 through a category table (the partner's VAT code table)."""
+
+    bt: Literal["BT-152"]
+    rule: Literal["vat_rate_from_category"]
+    table: dict[Annotated[str, Field(max_length=3)], Annotated[str, Field(max_length=10)]] = Field(
+        min_length=1, max_length=20
+    )
+
+
+Derivation = Annotated[
+    SumLines
+    | VatBreakdown
+    | SumVatBreakdown
+    | NetPlusVat
+    | Payable
+    | LineSequence
+    | QuantityTimesPrice
+    | VatCategoryFromRate
+    | VatRateFromCategory,
+    Field(discriminator="rule"),
+]
+
+
 class MappingSpec(_Strict):
     spec_version: Literal["1.0"] = "1.0"
     source: Source
@@ -293,6 +409,7 @@ class MappingSpec(_Strict):
         default_factory=dict
     )
     unmapped_mandatory: list[Unmapped] = Field(default_factory=list)
+    derived: list[Derivation] = Field(default_factory=list, max_length=20)
 
     @model_validator(mode="after")
     def _against_catalogue(self) -> MappingSpec:
@@ -311,6 +428,14 @@ class MappingSpec(_Strict):
         for bt in [*self.constants, *(u.bt for u in self.unmapped_mandatory)]:
             if bt not in known:
                 raise ValueError(f"{bt} is not in the Peppol BIS catalogue")
+        given = seen | set(self.constants)
+        derived: set[str] = set()
+        for d in self.derived:
+            if d.bt in given or d.bt in derived:
+                raise ValueError(f"{d.bt} is derived and also mapped, constant or derived twice")
+            derived.add(d.bt)
+        if {"BT-151", "BT-152"} <= derived:
+            raise ValueError("BT-151 and BT-152 cannot both be derived from each other")
         return self
 
     def source_columns(self) -> set[str]:
@@ -339,4 +464,12 @@ def main() -> int:
 if __name__ == "__main__":
     raise SystemExit(main())
 
-__all__ = ["ALLOWED_FUNCTIONS", "MappingSpec", "TermMapping", "Transform", "apply", "term_level"]
+__all__ = [
+    "ALLOWED_FUNCTIONS",
+    "Derivation",
+    "MappingSpec",
+    "TermMapping",
+    "Transform",
+    "apply",
+    "term_level",
+]
