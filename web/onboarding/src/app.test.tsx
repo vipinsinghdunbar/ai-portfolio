@@ -106,6 +106,10 @@ describe("routing and permissions", () => {
 });
 
 describe("review queue", () => {
+  beforeEach(() => {
+    window.location.hash = "#/labels";
+  });
+
   it("lists layouts with text status and an approved count", async () => {
     handler = api(REVIEWER);
     const { baseElement } = render(<App />);

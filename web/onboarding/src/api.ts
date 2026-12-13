@@ -115,3 +115,175 @@ export function canDecide(me: Me | null): boolean {
   if (!me?.role || (RANK[me.role] ?? 0) < APPROVER_RANK) return false;
   return me.kind !== "token" || me.scopes.includes("labels:decide");
 }
+
+// ---- onboardings, samples, profiles, drafts (P1-16) ------------------------------------
+
+export type OnboardingStatus = "draft" | "in_review" | "approved" | "archived";
+export type DocType = "invoice" | "credit_note";
+
+export interface Onboarding {
+  id: string;
+  partner_name: string;
+  country: string;
+  doc_types: DocType[];
+  status: OnboardingStatus;
+  owner_id: string;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+  row_version: number;
+}
+
+export interface Page<T> {
+  items: T[];
+  next_cursor: string | null;
+}
+
+export interface SampleFile {
+  id: string;
+  onboarding_id: string;
+  filename: string;
+  kind: "csv" | "xlsx" | "xml" | "json";
+  media_type: string;
+  size_bytes: number;
+  sha256: string;
+  encoding: string | null;
+  delimiter: string | null;
+  sheet: string | null;
+  columns: number;
+  is_reference: boolean;
+  uploaded_by: string;
+  created_at: string;
+}
+
+export type Level = "header" | "line" | "unknown";
+export type Structure = "flat" | "records" | "wide" | "nested";
+
+export interface ColumnProfile {
+  name: string;
+  kind: string;
+  format: Record<string, string>;
+  null_rate: number;
+  distinct_count: number;
+  examples: string[];
+  level: Level;
+  level_confidence: number;
+}
+
+export interface FileProfile {
+  profiler_version: string;
+  structure: Structure;
+  structure_confidence: number;
+  invoice_key: string | null;
+  record_type_column: string | null;
+  header_record_value: string | null;
+  rows: number;
+  invoices: number | null;
+  columns: ColumnProfile[];
+}
+
+export interface ProfileOut {
+  sample_file_id: string;
+  profile: FileProfile;
+  corrected_by: string | null;
+  corrected_at: string | null;
+  row_version: number;
+}
+
+export interface StructureCorrection {
+  structure: Structure;
+  invoice_key?: string | null;
+  record_type_column?: string | null;
+  header_record_value?: string | null;
+  levels?: Record<string, "header" | "line">;
+}
+
+export interface JobAccepted {
+  job_id: string;
+  status: string;
+  status_url: string;
+}
+
+export interface Job {
+  id: string;
+  kind: "conversion" | "draft";
+  status: string;
+  stage: string | null;
+  done: boolean;
+  result_url: string;
+  error: string | null;
+  summary: Record<string, unknown> | null;
+}
+
+export interface NewOnboarding {
+  partner_name: string;
+  country: string;
+  doc_types: DocType[];
+  notes?: string;
+}
+
+/** Upload limit enforced by the API (PRD E2-S1); checked here first for a clear message. */
+export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
+export const ACCEPTED_EXTENSIONS = [".csv", ".xlsx", ".xml", ".json"];
+
+const enc = encodeURIComponent;
+
+export const onboardingApi = {
+  list: (params: { status?: OnboardingStatus; q?: string } = {}) => {
+    const qs = new URLSearchParams();
+    if (params.status) qs.set("status", params.status);
+    if (params.q?.trim()) qs.set("q", params.q.trim());
+    const tail = qs.toString();
+    return request<Page<Onboarding>>(`/api/v1/onboardings${tail ? `?${tail}` : ""}`);
+  },
+  get: (id: string) => request<Onboarding>(`/api/v1/onboardings/${enc(id)}`),
+  create: (body: NewOnboarding) =>
+    request<Onboarding>("/api/v1/onboardings", { method: "POST", body: JSON.stringify(body) }),
+  archive: (id: string) => request<Onboarding>(`/api/v1/onboardings/${enc(id)}:archive`, { method: "POST" }),
+  files: (id: string) => request<SampleFile[]>(`/api/v1/onboardings/${enc(id)}/files`),
+  profile: (fileId: string) => request<ProfileOut>(`/api/v1/files/${enc(fileId)}/profile`),
+  correct: (fileId: string, body: StructureCorrection, version: number) =>
+    request<ProfileOut>(`/api/v1/files/${enc(fileId)}/profile/structure`, {
+      method: "PATCH",
+      body: JSON.stringify(body),
+      headers: { "if-match": `"${version}"` },
+    }),
+  draft: (id: string) => request<JobAccepted>(`/api/v1/onboardings/${enc(id)}/mappings:draft`, { method: "POST" }),
+  job: (url: string) => request<Job>(url),
+};
+
+/** Upload one sample with progress (fetch has no upload progress, so this uses XHR). */
+export function uploadSample(
+  onboardingId: string,
+  file: File,
+  onProgress: (fraction: number) => void,
+): Promise<SampleFile> {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", `/api/v1/onboardings/${enc(onboardingId)}/files`);
+    xhr.setRequestHeader("accept", "application/json");
+    const token = tokenStore.get();
+    if (token) xhr.setRequestHeader("authorization", `Bearer ${token}`);
+    xhr.upload.onprogress = (e) => {
+      if (e.lengthComputable) onProgress(e.loaded / e.total);
+    };
+    xhr.onerror = () => reject(new ApiError(0, "The upload did not reach the server. Check the connection and try again."));
+    xhr.onload = () => {
+      let body: { detail?: string; title?: string; request_id?: string } & Partial<SampleFile> = {};
+      try {
+        body = JSON.parse(xhr.responseText) as typeof body;
+      } catch {
+        /* not JSON */
+      }
+      if (xhr.status >= 200 && xhr.status < 300) {
+        onProgress(1);
+        resolve(body as SampleFile);
+      } else {
+        reject(new ApiError(xhr.status, body.detail ?? body.title ?? `HTTP ${xhr.status}`, body.request_id));
+      }
+    };
+    const form = new FormData();
+    form.append("file", file);
+    xhr.send(form);
+  });
+}

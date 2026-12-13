@@ -94,3 +94,10 @@ Statement: The model returns only `DraftAnswer` (term, column, transforms, confi
 Evidence: `apps/onboarding/tests/test_draft.py`.
 Impact if wrong: let the model propose source settings or constants behind extra checks; or fail the job instead of falling back.
 Check by: P1-11 (dev evaluation) and P1-14 (injection suite).
+
+## A-0111 · P1 · Screen details that wait for APIs (S1–S3)
+Status: open
+Statement: S1 omits the "Current step" and "Validation x/y" columns, the owner filter and "awaiting my approval": the list API does not return them yet (they come with P1-18/P1-19). The S2 ERP field is stored in the notes as `ERP: <value>` because the onboarding has no ERP field. In S3 the reference toggle and the encoding/delimiter "change" controls are shown read-only, since no API changes them yet. "Looks right" sends the inferred structure as a correction, so the confirmation is recorded with the user and time (`corrected_by`, audit); "Draft mapping" needs every file confirmed. Upload uses XHR for progress.
+Evidence: `web/onboarding/src/onboarding.test.tsx`, `web/onboarding/scripts/e2e.mjs`.
+Impact if wrong: add the fields and endpoints, then the columns and controls.
+Check by: P1-17 (workbench) and P1-19 (approval).
