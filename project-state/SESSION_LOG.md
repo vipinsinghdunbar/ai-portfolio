@@ -78,3 +78,10 @@ Evidence: 31 tests; full suite 481 passed, coverage 97%; `make lint` clean. End-
 Problems: output is not yet schema- or Schematron-checked; that is P1-6. The local Postgres was stopped by removing its pid file while running; restarted.
 Next: P1-6 validators.
 
+## 2026-12-13 · P1-6 validators
+Goal: backlog P1-6 (pinned versions; results match reference on official examples).
+Done: `onboarding.validation` (validator, fetch, manifest, VERSION.json); CI fetches the artefacts before tests; the image build fetches and compiles them; `spec_from_gold` moved to `onboarding.synthetic.gold_spec`; `scheme_id` also allowed for BT-30/BT-47 (ICD), as DK-R-014 requires.
+Evidence: full suite 509 passed; official Peppol unit tests 369/369, examples 10/10 (METRICS.md).
+Problems: the synthetic generator used unit code `ROL`, which is not in UN/ECE Rec 20/21 (BR-CL-23); changed to `XRO` (roll). This changes rendered files and the gold mapping of the Danish/English unit layouts; no gold label was approved yet, so no approval is invalidated. Maven Central answers Python's default client with 429, so fetch uses httpx with retries.
+Next: P1-7 reconciliation.
+

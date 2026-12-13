@@ -60,13 +60,13 @@ FIELDS: dict[str, tuple[str, str, str]] = {
 }
 
 UNIT_TEXT = {
-    "danish": {"C62": "stk", "HUR": "timer", "KGM": "kg", "MTR": "m", "ROL": "rl", "MON": "md"},
+    "danish": {"C62": "stk", "HUR": "timer", "KGM": "kg", "MTR": "m", "XRO": "rl", "MON": "md"},
     "english": {
         "C62": "pcs",
         "HUR": "hours",
         "KGM": "kg",
         "MTR": "m",
-        "ROL": "roll",
+        "XRO": "roll",
         "MON": "month",
     },
 }

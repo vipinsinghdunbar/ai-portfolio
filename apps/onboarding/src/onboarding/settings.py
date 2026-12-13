@@ -21,6 +21,8 @@ class OnboardingSettings(BaseServiceSettings):
     eval_root: Path = Path("data/eval/p1")
     heldout_root: Path = Path("data/heldout/p1")
     storage_root: Path = Path("data/uploads")
+    validation_root: Path = Path("data/validation")
+    """Pinned validation artefacts (``python -m onboarding.validation.fetch``)."""
 
 
 @lru_cache
