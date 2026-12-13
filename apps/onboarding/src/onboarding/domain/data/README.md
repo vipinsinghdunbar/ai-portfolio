@@ -8,6 +8,8 @@ https://github.com/OpenPEPPOL/peppol-bis-invoice-3. This is the same pin as the 
 - `bt_catalogue.json` has 163 business terms. 162 are referenced by the BIS syntax binding. One is a marked
   supplement: BT-150 sits on an attribute the binding lists without a term reference. EN 16931
   has no BT-4, and BIS 3.0 does not use BT-21.
+- `ubl_layout.json` gives, for UBL Invoice and CreditNote, every element path in BIS document order and each
+  business term's path. The converter sorts output elements by it (credit notes differ, e.g. BT-9 and BT-129).
 - `codelists/*.csv` holds the code and name only. `codelists/index.json` records each list's version, agency,
   source URL and retrieval date.
 
