@@ -15,6 +15,7 @@ dependencies = [
     "portfolio-auth",
     "alembic>=1.16",
     "python-multipart>=0.0.20",
+    "regex>=2025.11.3",
 ]
 
 [build-system]

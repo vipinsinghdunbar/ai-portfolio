@@ -63,3 +63,10 @@ Done: `ingest/profile.py`, readers expose rows/records, `file_profile` (Alembic 
 Evidence: 24 unit tests (structure on dev+test layouts, 5,000-row timing) + 1 API test; full suite 402 passed; dev-split figures in METRICS.md, labelled sample data.
 Problems: integrity note — while developing, one ad-hoc script printed profiler results for all 22 layouts, held-out included, before a confidence rule was added (constant low-cardinality columns → 0.5). The rule was motivated by the same pattern on dev layouts (VAT columns), and tests and metrics use dev/test only. Recorded so held-out results for the profiler can be read with that in mind.
 Next: P1-4 MappingSpec.
+
+## 2026-12-13 · P1-4 MappingSpec + transforms
+Goal: backlog P1-4 (allow-list enforced, property tests, regex guard).
+Done: `domain/spec.py`, `domain/transforms.py`, `domain/money.py`, generated `spec.schema.json`; added `regex` (timeouts) and `types-regex`.
+Evidence: 47 tests (Hypothesis: 300 decimal round-trips over 7 separator pairs, 300 "never guesses" cases, 200 date round-trips, bounded regex runtime); full suite 449 passed; `make lint` clean.
+Problems: Python's `re` has no timeout, so the guard uses the `regex` package for evaluation; patterns are still compiled with both.
+Next: P1-5 conversion engine.
