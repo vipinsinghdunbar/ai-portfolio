@@ -87,7 +87,10 @@ def build_app(
     app.include_router(conversions.router)
     jobs.configure(
         jobs.Runtime(
-            engine, app.state.storage, lambda: jobs.validator_for(settings.validation_root)
+            engine,
+            app.state.storage,
+            lambda: jobs.validator_for(settings.validation_root),
+            replay_root=settings.replay_root,
         )
     )
 
@@ -96,7 +99,13 @@ def build_app(
             run_id=run_id
         )
 
+    def defer_draft(run_id: str) -> None:
+        jobs.deferrer(settings.database_url).configure_task(jobs.draft_run.name).defer(
+            run_id=run_id
+        )
+
     app.state.defer_conversion = defer_conversion
+    app.state.defer_draft = defer_draft
     return app
 
 

@@ -113,3 +113,10 @@ Done: prompt file + loader (`ai/prompts.py`), `ai/draft.py` (draft, assemble, ba
 Evidence: 39 tests using scripted answers built from dev/test draft gold mappings (plumbing, checks, retry, fallback, PII kept out of requests, record then replay); full suite 638 passed; `make lint` clean. No model was called: there is no provider key, so model quality is TBD (not yet measured) until P1-11.
 Problems: a first smoke run built scripted answers for all 22 layouts, held-out included, which showed that some exports carry seller columns; the same holds for three dev layouts (da-records, dynamics-like-csv, generic-xml-en), and the agent now allows mapping seller terms from columns. Nothing was tuned on held-out data; the tests use dev/test layouts only.
 Next: P1-10 draft job + API.
+
+## 2026-12-13 · P1-10 draft job + API
+Goal: finish P1-10 (PRD E3-S1 AC1 background job with progress, AC6 audit fields).
+Done: Alembic 0007 `draft_run`, `service/drafts.py`, task `onboarding.draft` on queue `drafts`, `mappings:draft` route (as in technical design §5), draft jobs in `GET /jobs/{id}` with a `stage`, `GET /draft-runs/{id}`; Compose worker serves both queues and keeps recordings in a volume (`REPLAY_ROOT`).
+Evidence: 5 integration tests (AI draft becomes a mapping with prompt version, input hash and audit; gateway down → baseline; replay without recordings → baseline; 409 without samples and for a second queued draft; roles and 404); full suite 643 passed; `make lint` clean.
+Problems: none open. The first route name (`/drafts`) did not match the design's `mappings:draft`; renamed before the PR.
+Next: P1-11 draft evaluation on dev.

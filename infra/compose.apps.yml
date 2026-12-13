@@ -21,14 +21,17 @@ services:
       STORAGE_ROOT: /data/uploads
     volumes:
       - onboarding-uploads:/data/uploads
-  onboarding-worker:  # conversion jobs (P1-8); validation artefacts are baked into the image
+  onboarding-worker:  # conversion (P1-8) and AI draft (P1-10) jobs; validation artefacts in image
     <<: *api
     build: { context: .., dockerfile: apps/onboarding/Dockerfile }
     environment:
       STORAGE_ROOT: /data/uploads
+      REPLAY_ROOT: /data/replays
     volumes:
       - onboarding-uploads:/data/uploads
-    command: ["procrastinate", "--app=onboarding.jobs.app", "worker", "--queues=conversions"]
+      - onboarding-replays:/data/replays
+    command:
+      ["procrastinate", "--app=onboarding.jobs.app", "worker", "--queues=conversions,drafts"]
     healthcheck: { disable: true }
 
   gate-api:
@@ -78,3 +81,4 @@ services:
 volumes:
   mlartefacts: {}
   onboarding-uploads: {}
+  onboarding-replays: {}

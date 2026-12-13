@@ -1,4 +1,4 @@
-"""Mappings, conversion jobs and results (P1-8)."""
+"""Mappings, conversion and draft jobs, and their results (P1-8, P1-10)."""
 
 from __future__ import annotations
 
@@ -6,12 +6,14 @@ from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, Header, Query, Request, Response
 from portfolio_auth import Principal, Role, require_role
+from portfolio_core.errors import NotFound
 from pydantic import BaseModel
 from sqlalchemy import Connection
 
 from onboarding.api.deps import actor_of, connection, row_version
-from onboarding.service import conversions, mappings
+from onboarding.service import conversions, drafts, mappings
 from onboarding.service.conversions import ConversionRun, InvoiceDetail, RunDetail
+from onboarding.service.drafts import DraftRun
 from onboarding.service.mappings import Mapping, MappingIn
 from onboarding.service.onboardings import PRODUCT
 
@@ -29,8 +31,9 @@ class JobAccepted(BaseModel):
 
 class Job(BaseModel):
     id: str
-    kind: Literal["conversion"]
+    kind: Literal["conversion", "draft"]
     status: str
+    stage: str | None = None
     done: bool
     result_url: str
     error: str | None
@@ -105,9 +108,49 @@ def _job(run: ConversionRun) -> Job:
     )  # fmt: skip
 
 
-@router.get("/jobs/{job_id}", summary="Job status")
+def _draft_job(run: DraftRun) -> Job:
+    summary = None
+    if run.status == "succeeded":
+        summary = {"mapping_id": run.mapping_id, "origin": run.origin,
+                   "fallback_reason": run.fallback_reason}  # fmt: skip
+    return Job(
+        id=run.id, kind="draft", status=run.status, stage=run.stage,
+        done=run.status in {"succeeded", "failed"},
+        result_url=f"/api/v1/draft-runs/{run.id}", error=run.error, summary=summary,
+    )  # fmt: skip
+
+
+@router.get("/jobs/{job_id}", summary="Job status (conversion or draft)")
 def get_job(job_id: str, principal: Principal = Viewer, conn: Connection = Conn) -> Job:
-    return _job(conversions.get_run(conn, job_id))
+    try:
+        return _job(conversions.get_run(conn, job_id))
+    except NotFound:
+        pass
+    try:
+        return _draft_job(drafts.get_run(conn, job_id))
+    except NotFound:
+        raise NotFound(f"no job {job_id!r}") from None
+
+
+@router.post(
+    "/onboardings/{onboarding_id}/mappings:draft",
+    status_code=202,
+    summary="Draft a mapping with AI",
+)
+def request_draft(
+    onboarding_id: str, request: Request, response: Response, principal: Principal = Builder
+) -> JobAccepted:
+    with request.app.state.engine.begin() as conn:
+        run = drafts.request(conn, onboarding_id, actor_of(principal, request))
+    request.app.state.defer_draft(run.id)
+    url = f"/api/v1/jobs/{run.id}"
+    response.headers["Location"] = url
+    return JobAccepted(job_id=run.id, status=run.status, status_url=url)
+
+
+@router.get("/draft-runs/{run_id}", summary="A draft run: origin, model, prompt version, cost")
+def get_draft_run(run_id: str, principal: Principal = Viewer, conn: Connection = Conn) -> DraftRun:
+    return drafts.get_run(conn, run_id)
 
 
 @router.get("/conversion-runs/{run_id}", summary="Conversion results per invoice")
