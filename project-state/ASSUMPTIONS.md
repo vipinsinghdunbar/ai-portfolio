@@ -87,3 +87,10 @@ Statement: The catalogue carries no definition text, so each term is given as id
 Evidence: `apps/onboarding/tests/test_context.py`, `apps/onboarding/tests/test_pii.py`.
 Impact if wrong: swap the estimate for the gateway's tokenizer count, change the budget, or add a model-based NER step.
 Check by: P1-11 (dev evaluation) and P1-14 (injection suite).
+
+## A-0110 · P1 · What the draft model may choose
+Status: open
+Statement: The model returns only `DraftAnswer` (term, column, transforms, confidence, rationale; plus reasons for unmapped mandatory terms). The source block comes from the first sample's profile (all samples of one draft share a layout), totals and line fields the converter can compute are derived by fixed rules when no column carries them, and the model never sets constants: seller details missing from the export are listed as coming from the partner record. A non-ISO date column without `parse_date` gets the baseline's format added, and the result lists it. Columns must exist in the profile (redacted names map back). One retry with the error, then baseline fallback with the reason (design §6.3; PRD AC2's "job fails" is read as "falls back to the baseline and says why", as the backlog states). Gateway errors, a missing key and replay misses fall back at once. Confidence is the model's own and labelled uncalibrated until P1-12.
+Evidence: `apps/onboarding/tests/test_draft.py`.
+Impact if wrong: let the model propose source settings or constants behind extra checks; or fail the job instead of falling back.
+Check by: P1-11 (dev evaluation) and P1-14 (injection suite).

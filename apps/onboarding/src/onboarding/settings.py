@@ -22,6 +22,8 @@ class OnboardingSettings(BaseServiceSettings):
     heldout_root: Path = Path("data/heldout/p1")
     storage_root: Path = Path("data/uploads")
     validation_root: Path = Path("data/validation")
+    replay_root: Path = Path("data/replays")
+    """Recorded LLM responses: read in ``DEMO_MODE=replay``, written in live mode."""
     """Pinned validation artefacts (``python -m onboarding.validation.fetch``)."""
 
 
