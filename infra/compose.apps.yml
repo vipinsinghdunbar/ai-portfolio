@@ -21,15 +21,14 @@ services:
       STORAGE_ROOT: /data/uploads
     volumes:
       - onboarding-uploads:/data/uploads
-  onboarding-worker:
+  onboarding-worker:  # conversion jobs (P1-8); validation artefacts are baked into the image
     <<: *api
-    profiles: ["workers"]
     build: { context: .., dockerfile: apps/onboarding/Dockerfile }
     environment:
       STORAGE_ROOT: /data/uploads
     volumes:
       - onboarding-uploads:/data/uploads
-    command: ["procrastinate", "--app=onboarding.jobs.app", "worker"]
+    command: ["procrastinate", "--app=onboarding.jobs.app", "worker", "--queues=conversions"]
     healthcheck: { disable: true }
 
   gate-api:

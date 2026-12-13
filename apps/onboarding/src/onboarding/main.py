@@ -20,8 +20,8 @@ from portfolio_core.settings import DemoMode
 from sqlalchemy import Engine
 from starlette.middleware.sessions import SessionMiddleware
 
-from onboarding import __version__
-from onboarding.api import files, labels, me, onboardings
+from onboarding import __version__, jobs
+from onboarding.api import conversions, files, labels, me, onboardings
 from onboarding.repository.db import make_engine, ping
 from onboarding.repository.schema import api_token, role_assignment
 from onboarding.repository.storage import FileStorage, LocalFileStorage
@@ -84,6 +84,19 @@ def build_app(
     app.include_router(onboardings.router)
     app.include_router(files.router)
     app.include_router(labels.router)
+    app.include_router(conversions.router)
+    jobs.configure(
+        jobs.Runtime(
+            engine, app.state.storage, lambda: jobs.validator_for(settings.validation_root)
+        )
+    )
+
+    def defer_conversion(run_id: str) -> None:
+        jobs.deferrer(settings.database_url).configure_task(jobs.convert_run.name).defer(
+            run_id=run_id
+        )
+
+    app.state.defer_conversion = defer_conversion
     return app
 
 

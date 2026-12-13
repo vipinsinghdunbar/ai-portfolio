@@ -73,3 +73,10 @@ Evidence: `apps/onboarding/tests/test_validation.py::test_official_examples_pass
 Impact if wrong: swap the archives in `validation/artefacts/VERSION.json` for the OASIS distribution.
 Check by: first run with access to docs.oasis-open.org (compare file hashes with the OASIS UBL 2.1 zip).
 
+## A-0108 · P1 · Minimal mapping drafts arrive with conversion jobs; job ids are run ids
+Status: open
+Statement: P1-8 needs a mapping to convert, but mapping drafts belong to P1-10/P1-17 and approval to P1-19. P1-8 adds only create, read, list and spec replacement (If-Match, audited) for drafts. `GET /jobs/{id}` currently resolves conversion runs only, so a job id is the conversion run id; AI draft jobs (P1-10) will add their kind to the same endpoint. Run status: `succeeded` = every invoice valid; `partial` = some file unreadable for the spec or some invoice invalid; `failed` = nothing converted, artefacts missing, the spec changed after queueing, or a crash.
+Evidence: `apps/onboarding/tests/test_conversions.py`.
+Impact if wrong: add a generic `job` table and move the status there.
+Check by: P1-10 (second job kind).
+
