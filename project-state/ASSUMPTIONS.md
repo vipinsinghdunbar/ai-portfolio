@@ -80,3 +80,10 @@ Evidence: `apps/onboarding/tests/test_conversions.py`.
 Impact if wrong: add a generic `job` table and move the status there.
 Check by: P1-10 (second job kind).
 
+
+## A-0109 · P1 · Context contents, budget and trimming order
+Status: open
+Statement: The catalogue carries no definition text, so each term is given as id, name, data type, cardinality, level and code lists. The subset is the baseline's terms plus 32 commonly exported optional terms (70 in total, design says about 60). Tokens are estimated as characters / 4; the default budget is 12,000; synthetic dev/test layouts need about 3,900 to 4,500. Over budget, examples drop from five to one per column, then optional terms and their candidates go; if the mandatory core still does not fit, the agent falls back to the baseline. Column names, file names and example values are untrusted and sit in one `<data>` block with `&`, `<`, `>` escaped. Names are redacted by given-name lists and person-column headers; free-text names without a listed given name are missed.
+Evidence: `apps/onboarding/tests/test_context.py`, `apps/onboarding/tests/test_pii.py`.
+Impact if wrong: swap the estimate for the gateway's tokenizer count, change the budget, or add a model-based NER step.
+Check by: P1-11 (dev evaluation) and P1-14 (injection suite).

@@ -99,3 +99,10 @@ Evidence: 8 integration tests (success, partial with an unreadable file and inva
 Problems: procrastinate's async connector cannot defer from sync request handlers, so the API defers through a separate opened app with `SyncPsycopgConnector`, by task name.
 Next: P1-9 context builder + PII filter.
 
+
+## 2026-12-13 · P1-9 context builder + PII filter
+Goal: backlog P1-9 (PII test set: emails/phones/names redacted; token budget respected).
+Done: `onboarding.ai.pii` (redact, is_person_column) and `onboarding.ai.context` (build_context, baseline_columns, escape_data, estimate_tokens); A-0109.
+Evidence: 48-case synthetic PII set: 25/25 PII items redacted, 42/42 non-PII values kept (METRICS.md, sample data); 25 context tests on dev and test layouts (fit the default budget, one escaped `<data>` block, injection text escaped, trimming order, too-small budget raises, deterministic); full suite 599 passed; `make lint` clean.
+Problems: a first check on synthetic layouts showed "Line Amount" redacted as a name (Line is a Danish given name). Ambiguous given names (line, per, mark, frank, grace, bo) were removed and phrases containing invoice words are skipped; regression cases added to the set. The PII set was written by me together with the filter, so its result shows the filter meets its own cases, not real-world recall.
+Next: P1-10 draft agent.
