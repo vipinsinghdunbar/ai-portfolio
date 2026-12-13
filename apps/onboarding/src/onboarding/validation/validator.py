@@ -4,16 +4,15 @@ from __future__ import annotations
 
 import json
 from collections.abc import Iterable
-from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Literal, cast
+from typing import Any, cast
 
 from lxml import etree
 
+from onboarding.validation.findings import Finding, Layer, Severity, ValidationResult
 from onboarding.validation.manifest import manifest
+from onboarding.validation.reconcile import reconcile_tree
 
-Layer = Literal["xml", "xsd", "en16931", "peppol"]
-Severity = Literal["fatal", "warning", "information"]
 SVRL = "{http://purl.oclc.org/dsdl/svrl}"
 ROOTS = {
     "{urn:oasis:names:specification:ubl:schema:xsd:Invoice-2}Invoice": "driver-Invoice.xsd",
@@ -26,29 +25,6 @@ _PARSER = etree.XMLParser(resolve_entities=False, no_network=True, load_dtd=Fals
 
 class ArtefactsMissingError(RuntimeError):
     """The artefact directory is missing or was fetched for other pinned versions."""
-
-
-@dataclass(frozen=True)
-class Finding:
-    layer: Layer
-    rule_id: str
-    severity: Severity
-    message: str
-    location: str | None = None
-
-
-@dataclass(frozen=True)
-class ValidationResult:
-    findings: tuple[Finding, ...]
-    versions: dict[str, str]
-
-    @property
-    def passed(self) -> bool:
-        """No fatal finding in any layer (warnings do not block)."""
-        return not any(f.severity == "fatal" for f in self.findings)
-
-    def fatal(self) -> list[Finding]:
-        return [f for f in self.findings if f.severity == "fatal"]
 
 
 def _severity(flag: str | None) -> Severity:
@@ -114,7 +90,8 @@ class Validator:
         return out
 
     def validate(self, xml: bytes) -> ValidationResult:
-        """All layers, in order. Not well-formed XML stops after the parse finding."""
+        """All layers: XSD, EN 16931, Peppol, reconciliation. Not well-formed XML stops after
+        the parse finding."""
         try:
             doc = etree.fromstring(xml, _PARSER)
         except etree.XMLSyntaxError as exc:
@@ -124,6 +101,7 @@ class Validator:
         layers: tuple[Layer, ...] = ("en16931", "peppol")
         for layer in layers:
             findings += self._schematron_layer(layer, text)
+        findings += reconcile_tree(doc)
         ordered = sorted(findings, key=lambda f: (f.layer != "xsd", f.severity != "fatal"))
         return ValidationResult(tuple(ordered), self.versions)
 

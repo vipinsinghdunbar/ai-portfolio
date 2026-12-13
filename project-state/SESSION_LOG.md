@@ -85,3 +85,10 @@ Evidence: full suite 509 passed; official Peppol unit tests 369/369, examples 10
 Problems: the synthetic generator used unit code `ROL`, which is not in UN/ECE Rec 20/21 (BR-CL-23); changed to `XRO` (roll). This changes rendered files and the gold mapping of the Danish/English unit layouts; no gold label was approved yet, so no approval is invalidated. Maven Central answers Python's default client with 429, so fetch uses httpx with retries.
 Next: P1-7 reconciliation.
 
+## 2026-12-13 · P1-7 reconciliation
+Goal: backlog P1-7 (property tests: balanced invoices pass, perturbed ones fail with the correct rule).
+Done: `validation/reconcile.py` (nine REC-* rules, PRD E4-S2) as the `reconcile` layer of `Validator`; findings types moved to `validation/findings.py`.
+Evidence: 8 new tests incl. two Hypothesis properties; the 10 official BIS examples reconcile (allowances, charges, credit note); full suite 516 passed; `make lint` clean.
+Problems: Hypothesis found that a unit-price change smaller than the rounding step can leave the rounded line net unchanged, which is correct behaviour; the test now expects no finding in that case. Integrity note: one ad-hoc check ran converter + reconciliation over all 22 layouts, held-out included (0 findings); nothing was changed because of it, and tests use dev layouts only.
+Next: P1-8 conversion jobs + results API.
+
