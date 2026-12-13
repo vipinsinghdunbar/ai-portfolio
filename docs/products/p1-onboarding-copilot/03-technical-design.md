@@ -141,6 +141,7 @@ Rules enforced by the schema: `fn` must be in the transformation allow-list; reg
 | `GET /files/{id}/profile` · `PATCH /files/{id}/profile/structure` | viewer · builder | profile / correct structure |
 | `POST /onboardings/{id}/mappings:draft` → 202 `{job_id}` | builder | start AI draft (falls back to baseline) |
 | `GET /jobs/{job_id}` | viewer | job status, progress, result link |
+| `GET /draft-runs/{id}` | viewer | draft origin (AI or baseline), fallback reason, model, prompt version, input hashes, cost; the draft itself is a mapping |
 | `GET /mappings/{id}` · `PATCH /mappings/{id}` (If-Match row_version) | viewer · builder | get / edit spec |
 | `POST /mappings/{id}/rows/{bt}:confirm` | builder | confirm critical term |
 | `POST /mappings/{id}:convert` → 202 | builder | convert + validate all samples |
