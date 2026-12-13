@@ -92,3 +92,10 @@ Evidence: 8 new tests incl. two Hypothesis properties; the 10 official BIS examp
 Problems: Hypothesis found that a unit-price change smaller than the rounding step can leave the rounded line net unchanged, which is correct behaviour; the test now expects no finding in that case. Integrity note: one ad-hoc check ran converter + reconciliation over all 22 layouts, held-out included (0 findings); nothing was changed because of it, and tests use dev layouts only.
 Next: P1-8 conversion jobs + results API.
 
+## 2026-12-13 · P1-8 conversion jobs + results API
+Goal: backlog P1-8 (job states; partial failures surfaced).
+Done: Alembic 0005/0006, `service/mappings.py`, `service/conversions.py`, `jobs.py` (procrastinate app, task `onboarding.convert`, sync deferrer), `api/conversions.py`; onboarding worker on by default in Compose (A-0108).
+Evidence: 8 integration tests (success, partial with an unreadable file and invalid invoices, reconciliation issue mapped to its source row, no files, missing artefacts, spec changed after queueing, duplicate refused, roles and locking, real Postgres queue + worker); full suite 524 passed, coverage 96%; `make lint` clean.
+Problems: procrastinate's async connector cannot defer from sync request handlers, so the API defers through a separate opened app with `SyncPsycopgConnector`, by task name.
+Next: P1-9 context builder + PII filter.
+

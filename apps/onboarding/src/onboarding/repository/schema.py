@@ -118,3 +118,83 @@ file_profile = Table(
     Column("updated_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
     Column("row_version", Integer, nullable=False, server_default="1"),
 )
+
+
+# P1-8: mappings (minimal draft lifecycle until P1-17/P1-19) and conversion results.
+mapping = Table(
+    "mapping",
+    metadata,
+    Column("id", String(26), primary_key=True),
+    Column("onboarding_id", String(26), ForeignKey("onboarding.id"), nullable=False),
+    Column("status", String(16), nullable=False),
+    Column("version_no", Integer, nullable=True),
+    Column("spec", JSONB, nullable=False),
+    Column("spec_hash", String(64), nullable=False),
+    Column("parent_mapping_id", String(26), ForeignKey("mapping.id"), nullable=True),
+    Column("created_by", String(128), nullable=False),
+    Column("approved_by", String(128), nullable=True),
+    Column("approved_at", DateTime(timezone=True), nullable=True),
+    Column("signature", String(128), nullable=True),
+    Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+    Column("updated_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+    Column("row_version", Integer, nullable=False, server_default="1"),
+    CheckConstraint(
+        "status IN ('draft', 'approved', 'rejected', 'superseded')", name="ck_mapping_status"
+    ),
+    Index("ix_mapping_onboarding_status", "onboarding_id", "status"),
+    Index("uq_mapping_version", "onboarding_id", "version_no", unique=True),
+)
+
+conversion_run = Table(
+    "conversion_run",
+    metadata,
+    Column("id", String(26), primary_key=True),
+    Column("mapping_id", String(26), ForeignKey("mapping.id"), nullable=False),
+    Column("spec_hash", String(64), nullable=False),
+    Column("status", String(16), nullable=False),
+    Column("requested_by", String(128), nullable=False),
+    Column("started_at", DateTime(timezone=True), nullable=True),
+    Column("finished_at", DateTime(timezone=True), nullable=True),
+    Column("summary", JSONB, nullable=True),
+    Column("error", Text, nullable=True),
+    Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+    Column("updated_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+    Column("row_version", Integer, nullable=False, server_default="1"),
+    CheckConstraint(
+        "status IN ('queued', 'running', 'succeeded', 'partial', 'failed')",
+        name="ck_conversion_run_status",
+    ),
+    Index("ix_conversion_run_mapping", "mapping_id", "created_at"),
+)
+
+converted_invoice = Table(
+    "converted_invoice",
+    metadata,
+    Column("id", String(26), primary_key=True),
+    Column("conversion_run_id", String(26), ForeignKey("conversion_run.id"), nullable=False),
+    Column("sample_file_id", String(26), ForeignKey("sample_file.id"), nullable=False),
+    Column("position", Integer, nullable=False),
+    Column("invoice_id", String(200), nullable=True),
+    Column("type_code", String(8), nullable=False),
+    Column("source_ref", JSONB, nullable=False),
+    Column("ubl_storage_key", String(80), nullable=False),
+    Column("ubl_sha256", String(64), nullable=False),
+    Column("valid", Boolean, nullable=False),
+    Column("conversion_issues", JSONB, nullable=False),
+    Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+    Index("ix_converted_invoice_run", "conversion_run_id", "position"),
+)
+
+validation_issue = Table(
+    "validation_issue",
+    metadata,
+    Column("id", String(26), primary_key=True),
+    Column("converted_invoice_id", String(26), ForeignKey("converted_invoice.id"), nullable=False),
+    Column("layer", String(16), nullable=False),
+    Column("rule_id", String(64), nullable=False),
+    Column("severity", String(16), nullable=False),
+    Column("message", Text, nullable=False),
+    Column("xpath", Text, nullable=True),
+    Column("source_ref", String(200), nullable=True),
+    Index("ix_validation_issue_invoice", "converted_invoice_id"),
+)
