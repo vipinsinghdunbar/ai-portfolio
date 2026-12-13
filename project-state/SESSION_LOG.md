@@ -120,3 +120,10 @@ Done: Alembic 0007 `draft_run`, `service/drafts.py`, task `onboarding.draft` on 
 Evidence: 5 integration tests (AI draft becomes a mapping with prompt version, input hash and audit; gateway down → baseline; replay without recordings → baseline; 409 without samples and for a second queued draft; roles and 404); full suite 643 passed; `make lint` clean.
 Problems: none open. The first route name (`/drafts`) did not match the design's `mappings:draft`; renamed before the PR.
 Next: P1-11 draft evaluation on dev.
+
+## 2026-12-13 · P1-16 onboarding screens (S1–S3)
+Goal: backlog P1-16 (states implemented; Playwright tests).
+Done: onboarding list, new-onboarding dialog and samples step in `web/onboarding`; `FormDialog` in `@portfolio/ui`; label review moved to `LabelsApp` under `#/labels`; `pnpm e2e` (Playwright, fake API) added to CI; A-0111.
+Evidence: web tests 26 (onboarding) + 66 (ui) passed; `pnpm lint` and `pnpm typecheck` clean; Playwright 14/14 steps in light and dark with 0 serious/critical axe findings (local Chromium 1.63).
+Problems: P1-11 (draft evaluation) is waiting on an LLM provider key from Vipin, so P1-16 came first. i18n keys are not set up yet (logged as debt).
+Next: P1-15 library matching or P1-17 workbench (P1-17 depends on the S4 prototype review in the UX spec §8).
