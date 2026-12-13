@@ -192,3 +192,17 @@ def test_download_checks_host_hash_and_retries(monkeypatch: pytest.MonkeyPatch) 
     assert len(calls) == 2
     with pytest.raises(ValueError, match="does not match"):
         fetch._download(url, "0" * 64)
+
+
+@needs_artefacts
+def test_reconciliation_is_a_validator_layer(validator: Validator) -> None:
+    base = Path(ROOT or "") / "bis/rules/examples/base-example.xml"
+    doc = etree.parse(str(base))
+    line = cast(
+        list[Any],
+        doc.xpath("//*[local-name()='InvoiceLine'][1]/*[local-name()='LineExtensionAmount']"),
+    )[0]
+    line.text = "1.00"
+    layers = {(f.layer, f.rule_id) for f in validator.validate(etree.tostring(doc)).fatal()}
+    assert ("reconcile", "REC-LINES") in layers
+    assert ("reconcile", "REC-LINE-NET") in layers
