@@ -1,0 +1,60 @@
+{
+ "note": "Pinned validation artefacts (P1-6, D-0006). Fetch with `python -m onboarding.validation.fetch <dir>`; bump deliberately and log a decision.",
+ "peppol_bis": {
+  "repo": "https://github.com/OpenPEPPOL/peppol-bis-invoice-3",
+  "commit": "35f81dfd97a01043af84e4c546686fd6ff824877",
+  "release": "Peppol BIS Billing 3.0 (repository state at the pinned commit)",
+  "schematron": {
+   "en16931": "rules/sch/CEN-EN16931-UBL.sch",
+   "peppol": "rules/sch/PEPPOL-EN16931-UBL.sch"
+  }
+ },
+ "schxslt": {
+  "version": "1.10.1",
+  "url": "https://repo1.maven.org/maven2/name/dmaus/schxslt/schxslt/1.10.1/schxslt-1.10.1.jar",
+  "sha256": "4f4f21edab7b37f96ad59ae12a344d3510f1092ac46b6d81a4efa0120b73cb58"
+ },
+ "ubl_xsd": {
+  "version": "UBL 2.1 (OASIS) as packaged in ph-ubl21 10.3.0, with CCTS, XML-DSig and XAdES from ph-xsds 4.1.2",
+  "note": "The packaged schemas import CCTS, XML-DSig and XAdES without schemaLocation; generated driver schemas import those first, so no third-party file is edited.",
+  "archives": [
+   {
+    "url": "https://repo1.maven.org/maven2/com/helger/ubl/ph-ubl21/10.3.0/ph-ubl21-10.3.0.jar",
+    "sha256": "db436470906c784987d3a3cc509ce7c954a1e0d4423cc9c0fc6b22cdbcb6df6f",
+    "prefix": "external/schemas/ubl21/",
+    "dest": ""
+   },
+   {
+    "url": "https://repo1.maven.org/maven2/com/helger/xsd/ph-xsds-ccts-cct-schemamodule/4.1.2/ph-xsds-ccts-cct-schemamodule-4.1.2.jar",
+    "sha256": "bbdcb874e9a4f56d80b22ddcbdb218aa258825a208c522a3fbf772af188a0c7e",
+    "prefix": "schemas/",
+    "dest": "extra"
+   },
+   {
+    "url": "https://repo1.maven.org/maven2/com/helger/xsd/ph-xsds-xmldsig/4.1.2/ph-xsds-xmldsig-4.1.2.jar",
+    "sha256": "735bc87176ef0ca9ffc2b8961fca66ab619e10bb33ea56bfa97f607d81fdfe0c",
+    "prefix": "schemas/",
+    "dest": "extra"
+   },
+   {
+    "url": "https://repo1.maven.org/maven2/com/helger/xsd/ph-xsds-xades132/4.1.2/ph-xsds-xades132-4.1.2.jar",
+    "sha256": "9ed38ea5fb3609244ae671a29913734950137847e3719c4c1725d30fccd69ac8",
+    "prefix": "schemas/",
+    "dest": "extra"
+   },
+   {
+    "url": "https://repo1.maven.org/maven2/com/helger/xsd/ph-xsds-xades141/4.1.2/ph-xsds-xades141-4.1.2.jar",
+    "sha256": "99f54472768cde661e29e16166d67b600b66f86d2d731c0b49580a61feb4bfa7",
+    "prefix": "schemas/",
+    "dest": "extra"
+   }
+  ],
+  "preload": {
+   "urn:un:unece:uncefact:data:specification:CoreComponentTypeSchemaModule:2": "extra/CCTS_CCT_SchemaModule.xsd",
+   "http://www.w3.org/2000/09/xmldsig#": "extra/xmldsig-core-schema.xsd",
+   "http://uri.etsi.org/01903/v1.3.2#": "extra/XAdES01903v132-201601.xsd",
+   "http://uri.etsi.org/01903/v1.4.1#": "extra/XAdES01903v141-201601.xsd"
+  }
+ },
+ "saxonche": "13.1.1"
+}

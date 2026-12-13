@@ -21,7 +21,8 @@ SPEC_VERSION = "1.0"
 SCHEMA_PATH = Path(__file__).with_name("spec.schema.json")
 Level = Literal["header", "line"]
 Thousands = Literal["", ".", ",", " ", "'", "\u00a0"]
-ENDPOINT_TERMS = ("BT-34", "BT-49")
+SCHEME_TERMS = {"BT-34": "eas", "BT-49": "eas", "BT-30": "ICD", "BT-47": "ICD"}
+"""Identifiers with a scheme attribute and the code list the scheme comes from."""
 
 
 class _Strict(BaseModel):
@@ -275,17 +276,19 @@ class TermMapping(_Strict):
         default_factory=list, max_length=3
     )
     scheme_id: str | None = Field(default=None, pattern=r"^\d{4}$")
-    """Electronic address scheme (EAS code list) for BT-34 and BT-49: BT-34-1 and BT-49-1."""
+    """Identifier scheme: EAS for electronic addresses (BT-34-1, BT-49-1), ICD for legal
+    registration identifiers (BT-30-1, BT-47-1)."""
 
     @model_validator(mode="after")
     def _source_xor_constant(self) -> TermMapping:
         if (self.source is None) == (self.constant is None):
             raise ValueError(f"{self.bt}: set exactly one of source or constant")
         if self.scheme_id is not None:
-            if self.bt not in ENDPOINT_TERMS:
-                raise ValueError(f"{self.bt}: scheme_id is only for BT-34 and BT-49")
-            if self.scheme_id not in load_codelist("eas"):
-                raise ValueError(f"{self.bt}: {self.scheme_id} is not in the EAS code list")
+            codelist = SCHEME_TERMS.get(self.bt)
+            if codelist is None:
+                raise ValueError(f"{self.bt}: scheme_id is only for {', '.join(SCHEME_TERMS)}")
+            if self.scheme_id not in load_codelist(codelist):
+                raise ValueError(f"{self.bt}: {self.scheme_id} is not in the {codelist} code list")
         if self.rationale and len(self.rationale.split()) > 40:
             raise ValueError(f"{self.bt}: rationale is limited to 40 words")
         return self

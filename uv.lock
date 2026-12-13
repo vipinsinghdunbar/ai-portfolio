@@ -879,6 +879,7 @@ source = { editable = "apps/onboarding" }
 dependencies = [
     { name = "alembic" },
     { name = "defusedxml" },
+    { name = "httpx" },
     { name = "lxml" },
     { name = "openpyxl" },
     { name = "portfolio-audit" },
@@ -888,6 +889,7 @@ dependencies = [
     { name = "python-multipart" },
     { name = "rapidfuzz" },
     { name = "regex" },
+    { name = "saxonche" },
     { name = "scipy" },
     { name = "uvicorn", extra = ["standard"] },
 ]
@@ -896,6 +898,7 @@ dependencies = [
 requires-dist = [
     { name = "alembic", specifier = ">=1.16" },
     { name = "defusedxml", specifier = ">=0.7.1" },
+    { name = "httpx", specifier = ">=0.28" },
     { name = "lxml", specifier = ">=6.0" },
     { name = "openpyxl", specifier = ">=3.1" },
     { name = "portfolio-audit", editable = "packages/audit" },
@@ -905,6 +908,7 @@ requires-dist = [
     { name = "python-multipart", specifier = ">=0.0.20" },
     { name = "rapidfuzz", specifier = ">=3.10" },
     { name = "regex", specifier = ">=2025.11.3" },
+    { name = "saxonche", specifier = "==13.1.1" },
     { name = "scipy", specifier = ">=1.14" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.32" },
 ]
@@ -1512,6 +1516,18 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/4a/3c/dd60b73985aa3fbbb6f65f12eb733ed84b27107f8fd0a4af31e2e480084e/ruff-0.17.7-py3-none-win32.whl", hash = "sha256:d2527c1c60390bea5673730609244654bec120c9360071ea1b1669b95302f884", size = 10071245, upload-time = "2026-12-10T16:23:49.226Z" },
     { url = "https://files.pythonhosted.org/packages/bf/cf/b7bba7a55c40b09c01cff8fe0da5ba57a60b6033274f5c667ad29214d009/ruff-0.17.7-py3-none-win_amd64.whl", hash = "sha256:ce9915aa189ff1155a9c63b3fd65127735e7b1c7029cea164fed28e26088df3a", size = 10498656, upload-time = "2026-12-10T16:23:51.684Z" },
     { url = "https://files.pythonhosted.org/packages/9c/64/e14116aa82a3e2e5feb818f4f7d5cacc368b27b853726528218934ce5c51/ruff-0.17.7-py3-none-win_arm64.whl", hash = "sha256:cc801abca6532236c7786cb54197dad6b173157af6e4da5b48706e25e2693b9d", size = 9991573, upload-time = "2026-12-10T16:23:54.246Z" },
+]
+
+[[package]]
+name = "saxonche"
+version = "13.1.1"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a0/4b/52e294cffb134617bc95c9369255aab60f34a05dc938cdd16028350e25b7/saxonche-13.1.1-cp312-cp312-macosx_10_11_x86_64.whl", hash = "sha256:28823e2c6476c35840077867b92e1e54f57b737077269163d695363252f8ac9e", size = 39297310, upload-time = "2026-10-27T13:34:47.16Z" },
+    { url = "https://files.pythonhosted.org/packages/a9/8d/5fea8139e4fee963247228718ca6adbdfabbc5e9172add78a15b8349f941/saxonche-13.1.1-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:efbe6ed2b2594d1d914626bcc4f0515b5daa80b26484794c3a5b036524c1d146", size = 37531929, upload-time = "2026-10-27T13:34:59.23Z" },
+    { url = "https://files.pythonhosted.org/packages/ec/9b/31ed80c20590d15fdb776a12263227bad7014e2ae8b8821e3af68ff6b627/saxonche-13.1.1-cp312-cp312-manylinux_2_24_aarch64.whl", hash = "sha256:879f7b36eb5cc49f82a1a38b9f75eb5c87d68234b9ea3fd85d29e8c9d3933a4a", size = 38232434, upload-time = "2026-10-27T13:35:10.917Z" },
+    { url = "https://files.pythonhosted.org/packages/0b/11/b8381fb49860fc984b3b246bfe3c8b35d3dcc29e201a645bf0f611a85e54/saxonche-13.1.1-cp312-cp312-manylinux_2_24_x86_64.whl", hash = "sha256:c70f4acbea5207662ccf3503c44bc9794203ac73a5d1e59a767049dab96f7310", size = 39014230, upload-time = "2026-10-27T13:35:22.565Z" },
+    { url = "https://files.pythonhosted.org/packages/a7/6a/a8147cdd83e13cbd12a8d30231331c32d207a0c05ce58294414d8d596486/saxonche-13.1.1-cp312-cp312-win_amd64.whl", hash = "sha256:c4d6d9d577be6a769ff1a1ea184de9a29ff5859df1c4fa7f9974c9731634d991", size = 37067291, upload-time = "2026-10-27T13:35:34.247Z" },
 ]
 
 [[package]]
