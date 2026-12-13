@@ -106,3 +106,10 @@ Done: `onboarding.ai.pii` (redact, is_person_column) and `onboarding.ai.context`
 Evidence: 48-case synthetic PII set: 25/25 PII items redacted, 42/42 non-PII values kept (METRICS.md, sample data); 25 context tests on dev and test layouts (fit the default budget, one escaped `<data>` block, injection text escaped, trimming order, too-small budget raises, deterministic); full suite 599 passed; `make lint` clean.
 Problems: a first check on synthetic layouts showed "Line Amount" redacted as a name (Line is a Danish given name). Ambiguous given names (line, per, mark, frank, grace, bo) were removed and phrases containing invoice words are skipped; regression cases added to the set. The PII set was written by me together with the filter, so its result shows the filter meets its own cases, not real-world recall.
 Next: P1-10 draft agent.
+
+## 2026-12-13 · P1-10 draft agent (core)
+Goal: backlog P1-10 (schema-valid output or baseline fallback; prompt versioned; recorded responses saved for replay).
+Done: prompt file + loader (`ai/prompts.py`), `ai/draft.py` (draft, assemble, baseline_answer, draft_provider), `REPLAY_ROOT` setting, `portfolio-llm` dependency for the app; A-0110. The draft job and API follow in a second PR.
+Evidence: 39 tests using scripted answers built from dev/test draft gold mappings (plumbing, checks, retry, fallback, PII kept out of requests, record then replay); full suite 638 passed; `make lint` clean. No model was called: there is no provider key, so model quality is TBD (not yet measured) until P1-11.
+Problems: a first smoke run built scripted answers for all 22 layouts, held-out included, which showed that some exports carry seller columns; the same holds for three dev layouts (da-records, dynamics-like-csv, generic-xml-en), and the agent now allows mapping seller terms from columns. Nothing was tuned on held-out data; the tests use dev/test layouts only.
+Next: P1-10 draft job + API.
