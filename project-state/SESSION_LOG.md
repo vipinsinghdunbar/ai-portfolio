@@ -127,3 +127,10 @@ Done: onboarding list, new-onboarding dialog and samples step in `web/onboarding
 Evidence: web tests 26 (onboarding) + 66 (ui) passed; `pnpm lint` and `pnpm typecheck` clean; Playwright 14/14 steps in light and dark with 0 serious/critical axe findings (local Chromium 1.63).
 Problems: P1-11 (draft evaluation) is waiting on an LLM provider key from Vipin, so P1-16 came first. i18n keys are not set up yet (logged as debt).
 Next: P1-15 library matching or P1-17 workbench (P1-17 depends on the S4 prototype review in the UX spec §8).
+
+## 2026-12-14 · Shareable demos of the three products
+Goal: a link Vipin can send to recruiters: live demo per product plus a polished GitHub README (D-0015).
+Done: `demos/site` page with overview, Onboarding Copilot, Release Gate and Risk Planner views; snapshot scripts `demos/build/p1_snapshot.py` and `p2_snapshot.py`; `check_p2_parity.mjs`; `.github/workflows/pages.yml` (actions pinned to SHAs); README rewritten with status table and screenshots in `docs/images/`.
+Evidence: JS gate equals Python gate on 6/6 presets (outcome, status, blocking, reason); P1 snapshot uses dev layouts only (asserted); Playwright at 1280 and 400 px in light and dark: no horizontal overflow, no console errors. Secrets scan of all history with gitleaks 8.28.0: one false positive (empty variable names in `.env.example`).
+Problems: 25 squash-merge commits carry Vipin's personal e-mail as author; asked Vipin before the repository goes public. Gate CI job still skips until evaluators are registered, so the page says so.
+Next: make the repository public and enable Pages once Vipin answers; then P1-11 when a provider key exists.
