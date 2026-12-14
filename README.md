@@ -46,6 +46,13 @@ Tried a tool? [Write a review](https://github.com/vipinsinghdunbar/ai-portfolio/
 - **Quality:** 643 automated tests, Playwright end-to-end runs, evaluation harness that refuses held-out data and keeps draft labels out of headline metrics.
 - **Supply chain:** GitHub Actions pinned to commit SHAs, images pinned by digest, Trivy scans, non-root read-only containers.
 
+## How it is delivered
+I run this as product owner with an AI-assisted engineering workflow, and the process is part of the work on show:
+- **Specs first:** strategy, PRD, technical design, UX spec, risk register and a decision log per product (`docs/`).
+- **Standing rules for the AI agents:** `CLAUDE.md` and `.claude/commands/` hold the engineering standards, evaluation-integrity rules and the definition of done that every change must meet.
+- **Small, reviewed increments:** each backlog item lands as a pull request with tests and CI; progress, assumptions and decisions are logged in `project-state/`.
+- **Humans decide:** model output never counts as evidence until a person approves the labels, and production, cost and publishing decisions are mine.
+
 ## Honesty note
 All data is synthetic or public. No model accuracy is reported yet: gold labels need human approval first (`docs/standards/evaluation-integrity.md`). Results will be reported against baselines with their method; simulated business outcomes are labelled as simulated. Production-grade engineering does not imply production use.
 
