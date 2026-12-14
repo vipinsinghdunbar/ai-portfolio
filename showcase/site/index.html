@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI product portfolio</title>
 <meta name="claude:search" content="An interactive portfolio of three AI products: an invoice onboarding copilot that maps partner exports to Peppol e-invoices, a policy-as-code release gate for AI features, and a maintenance risk planner prototype. Visitors switch between products, pick sample files and scenarios, and see validation results, gate decisions and maintenance plans. Clean product-UI look with a navy header, tabs and data tables. Similar to a product demo site or live case study.">
-<meta name="description" content="Three working AI products by Vipin Singh Dunbar: an e-invoicing onboarding copilot, a release gate for AI changes and a maintenance risk planner. Try each one in your browser on sample data.">
+<meta name="description" content="Four working products by Vipin Singh Dunbar: an e-invoicing onboarding copilot, a release gate for AI changes, a LinkedIn network strategy desk and a maintenance risk planner. Try each one in your browser on sample data.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vipin Singh Dunbar · AI product portfolio">
-<meta property="og:description" content="Three working AI products where the AI proposes, rules check and a person approves. Try each one in your browser on sample data.">
+<meta property="og:description" content="Four working products where software proposes, rules check and a person approves. Try each one in your browser on sample data.">
 <meta property="og:url" content="https://vipinsinghdunbar.github.io/ai-portfolio/">
 <meta property="og:image" content="https://vipinsinghdunbar.github.io/ai-portfolio/img/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -66,7 +66,7 @@ nav a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visibl
 .hero h1{max-width:20ch}
 .by{margin-top:14px;font-size:15px;color:var(--ink)}
 .by b{font-weight:600}
-.hero .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:32px}
+.hero .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:32px}
 .pcard{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px;text-decoration:none}
 .pcard{transition:box-shadow .15s,transform .15s}.pcard:hover{box-shadow:0 0 0 2px var(--pri),0 8px 24px rgba(16,32,60,.10);transform:translateY(-2px)}
 .pcard h2.ct{font-size:22px;font-weight:650}
@@ -218,8 +218,9 @@ input[type=file]{font:inherit;font-size:15px;max-width:100%}
 .kh{display:flex;align-items:center;gap:6px;margin-bottom:8px}
 #p3-status.ok{color:var(--ok);font-weight:600}
 /* mobile header */
-@media(max-width:760px){header .in{flex-wrap:nowrap;padding-block:6px;gap:10px}.brand{white-space:nowrap;flex:none;margin-right:0}nav{flex:1;min-width:0}.brand span{display:none}nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap;flex:none;padding:8px 10px;font-size:14px}}
+@media(max-width:1080px){header .in{flex-wrap:nowrap;padding-block:6px;gap:10px}.brand{white-space:nowrap;flex:none;margin-right:0}nav{flex:1;min-width:0}.brand span{display:none}nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap;flex:none;padding:8px 10px;font-size:14px}}
 @media(max-width:600px){#p3-tab td:has(.ivl),#p3-tab td:nth-child(2):not(:has(.pill)){display:none}.kpis{grid-template-columns:1fr 1fr}.kpis b{font-size:20px}}
+.ndf{display:block;width:100%;height:min(860px,calc(100vh - 120px));min-height:560px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -232,7 +233,8 @@ input[type=file]{font:inherit;font-size:15px;max-width:100%}
     <a href="#onboarding" data-r="onboarding">Onboarding Copilot</a>
     <a href="#gate" data-r="gate">Release Gate</a>
     <a href="#planner" data-r="planner">Risk Planner</a>
-    <a href="#about" data-r="about">About and contact</a>
+    <a href="#network" data-r="network">Network Desk</a>
+    <a href="#about" data-r="about">About</a>
   </nav>
 </div></header>
 
@@ -241,7 +243,7 @@ input[type=file]{font:inherit;font-size:15px;max-width:100%}
 <section id="v-home" data-view="home">
   <div class="band hero"><div class="in">
     <h1>AI products that do the tedious work, with rules and people in control</h1>
-    <p class="lead">Three working products for e-invoicing, AI release decisions and maintenance planning. Try each one here on sample data, no sign-up.</p>
+    <p class="lead">Four working products for e-invoicing, AI release decisions, maintenance planning and LinkedIn networking. Try each one here on sample data, no sign-up.</p>
     <p class="by">Built by <b>Vipin Singh Dunbar</b>, <span class="ph" title="Placeholder: target role">[target role]</span>.</p>
     <div class="hbtns"><a class="b1" href="#onboarding">Try Onboarding Copilot</a><a class="tl" href="#about">About me and contact</a></div>
     <span class="badge">All data on this site is synthetic sample data. Nothing here is a performance claim.</span>
@@ -267,11 +269,18 @@ input[type=file]{font:inherit;font-size:15px;max-width:100%}
         <p class="what">Turns remaining-useful-life predictions with honest uncertainty into a risk-ranked maintenance plan that respects crews, parts and windows, approved by an engineer.</p>
         <span class="go">Plan a simulated fleet →</span>
       </a>
+      <a class="pcard" href="#network">
+        <div class="pic"><picture><source srcset="img/card-p4-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/card-p4-light.webp" alt="Network Desk company cards: each company with its sector, how many people you know there, who can hire and a suggested way in" width="760" height="475" loading="lazy"></picture></div>
+        <span class="tag t-pro">Interactive preview</span>
+        <h2 class="ct">Network Desk</h2>
+        <p class="what">A LinkedIn network strategy desk: shows who can hire you, who can refer you and where you already have a way in, with a 12-week plan.</p>
+        <span class="go">Build a desk on a sample network →</span>
+      </a>
     </div>
   </div></div>
 
   <div class="band"><div class="in">
-    <h2>One governance spine across all three</h2>
+    <h2>One governance spine across the three AI products</h2>
     <p class="mut" style="max-width:70ch;margin-top:10px">The products share packages for the LLM gateway, auth, audit log, evaluation and evidence. The Release Gate is the step between an AI change and production for the other two.</p>
     <div class="flow">
       <div class="step"><b>1 · AI proposes</b><span class="mut small">A model drafts a mapping or a prediction through one gateway with budgets, allow-lists and redaction of personal data.</span></div>
@@ -306,7 +315,7 @@ input[type=file]{font:inherit;font-size:15px;max-width:100%}
     <div>
       <h2>About me</h2>
       <p style="margin-top:10px;font-size:18px"><b>Vipin Singh Dunbar</b> · <span class="ph" title="Placeholder: target role">[target role]</span></p>
-      <p class="mut" style="margin-top:10px;max-width:68ch"><span class="ph" title="Placeholder: background">[Two sentences on your background and the kind of team or role you are looking for.]</span> This site shows three AI products taken from strategy and requirements through evaluation rules to working, tested code, with every decision recorded in a public repository.</p>
+      <p class="mut" style="margin-top:10px;max-width:68ch"><span class="ph" title="Placeholder: background">[Two sentences on your background and the kind of team or role you are looking for.]</span> This site shows four products taken from strategy and requirements through evaluation rules to working, tested code, with every decision recorded in a public repository.</p>
       <div class="links">
         <a class="pri ph" href="#about" data-todo="cv">Download CV (PDF)</a>
         <a class="ph" href="#about" data-todo="email">Email me</a>
@@ -503,6 +512,27 @@ input[type=file]{font:inherit;font-size:15px;max-width:100%}
     <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" id="p3-cancel">Cancel</button><button class="btn pri" id="p3-ok" disabled>Approve</button></div>
   </dialog>
 </section>
+<!-- ================= P4 ================= -->
+<section id="v-network" data-view="network" hidden>
+  <div class="band phead"><div class="in">
+    <h1>Network Desk</h1>
+    <p>A LinkedIn network strategy desk. It reads your connections and shows who can hire you, who can refer you and where you already have a way in, then turns that into a 12-week plan.</p>
+    <div class="honest"><span class="tag t-pro">Interactive preview</span><span>with a fictional sample network.</span><details class="how"><summary>How real is this?</summary><p class="pnote">The whole tool runs in your browser. The sample network of 528 connections and the market of companies are fictional and generated in the page. You can load your own LinkedIn Connections.csv instead: it is read in the browser, never uploaded, and kept only in this browser&#39;s storage. The automatic LinkedIn connection step is simulated in this preview.</p></details></div>
+    <div class="hbtns"><a class="b1" href="network-desk/" target="_blank" rel="noopener">Open it full screen</a><a class="tl" href="#nd-frame" data-jump="nd-frame">or try it below</a></div>
+  </div></div>
+  <div class="band"><div class="in stack-y">
+    <div>
+      <h2>Build a desk on the sample network</h2>
+      <ol class="steps"><li>Choose the sample network, or upload your own export</li><li>Answer five short questions about your direction</li><li>Open the Companies and This week tabs</li></ol>
+    </div>
+    <iframe id="nd-frame" class="ndf" src="network-desk/" title="Network Desk, interactive" loading="lazy"></iframe>
+  </div></div>
+  <div class="band" style="padding-top:0"><div class="in">
+    <details class="more"><summary>What it does, why it is needed, who it is for</summary><div class="why"><div><b>What it does</b><p>Sorts every connection by field and seniority, ranks companies across the market by how strong your way in is, and suggests one next step per company: who to talk to, who could introduce you, or a ready LinkedIn people search.</p></div><div><b>Why it is needed</b><p>Most people have hundreds of connections and no view of which of them matter for the next role. Job searches then fall back on cold applications, while a warm introduction was one message away.</p></div><div><b>Who it is for</b><p>People changing jobs or fields, career coaches and outplacement advisers, and anyone who wants a deliberate network rather than a long contact list.</p></div></div></details>
+    <details class="more"><summary>Case study: problem, approach, key decisions, status</summary><div class="case"><div><h4>Problem</h4><p>LinkedIn shows a flat list of connections. It does not say who can hire you for the role you want, who can refer you, or which companies you can reach warmly.</p></div><div><h4>Approach</h4><p>A taxonomy of 34 fields and four seniority levels classifies every title. Companies are ranked by fit with your direction and by how many related, hiring and replying contacts you have there. A plan turns the gaps into a weekly list.</p></div><div><h4>Key decisions</h4><ul><li>Runs entirely in the browser: your network never leaves it and you never give a LinkedIn password</li><li>Uses only official data routes: the LinkedIn data export, or the member data portability API for the EU, EEA and Switzerland</li><li>Rule-based and correctable: moving a title to another group becomes a rule and every count updates</li></ul></div><div><h4>Status</h4><p>A working single-page preview on fictional data that also reads a real Connections.csv. The live LinkedIn connection is simulated. <a href="https://github.com/vipinsinghdunbar/ai-portfolio/tree/main/showcase/site/network-desk">Source in the repository →</a></p></div></div></details>
+  </div></div>
+  <div class="band rev"><div class="in"><div><h3>Tried Network Desk? Tell me what you think.</h3><p class="mut small" style="margin-top:4px">A short public form on GitHub: a rating, what worked, what you would change. Needs a free GitHub account.</p></div><a class="btn pri" style="text-decoration:none;display:inline-flex;align-items:center" href="https://github.com/vipinsinghdunbar/ai-portfolio/issues/new?template=review.yml&amp;tool=Network+Desk&amp;title=Review:+Network+Desk">Write a review</a></div></div>
+</section>
 </main>
 
 <footer class="band"><div class="in row" style="justify-content:space-between">
@@ -520,9 +550,9 @@ const pct=(v,d=0)=>(v*100).toFixed(d)+'%';
 const eur=v=>'€'+Math.round(v).toLocaleString('en-GB');
 
 /* ---------- routing ---------- */
-const views=['home','onboarding','gate','planner'];
+const views=['home','onboarding','gate','planner','network'];
 const loaded={};
-const TITLES={home:'Vipin Singh Dunbar · AI product portfolio',onboarding:'Onboarding Copilot · Vipin Singh Dunbar',gate:'Release Gate · Vipin Singh Dunbar',planner:'Risk Planner · Vipin Singh Dunbar'};
+const TITLES={home:'Vipin Singh Dunbar · AI product portfolio',onboarding:'Onboarding Copilot · Vipin Singh Dunbar',gate:'Release Gate · Vipin Singh Dunbar',planner:'Risk Planner · Vipin Singh Dunbar',network:'Network Desk · Vipin Singh Dunbar'};
 const pop=el=>{if(!el)return;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')};
 const REVIEW=t=>`https://github.com/vipinsinghdunbar/ai-portfolio/issues/new?template=review.yml&tool=${encodeURIComponent(t).replace(/%20/g,'+')}&title=Review:+${encodeURIComponent(t).replace(/%20/g,'+')}`;
 const fb=t=>`<p class="fbline">Tried it on your own data? <a href="${REVIEW(t)}">Tell me how it went</a>. It takes a minute.</p>`;

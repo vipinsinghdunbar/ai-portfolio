@@ -4,7 +4,8 @@
 
 | File | What it is |
 |------|------------|
-| `site/index.html` | The page: overview plus one view per product (`#onboarding`, `#gate`, `#planner`) |
+| `site/index.html` | The page: overview plus one view per product (`#onboarding`, `#gate`, `#planner`, `#network`) |
+| `site/network-desk/index.html` | Network Desk, a self-contained LinkedIn network strategy tool, embedded in `#network`. Fictional sample network generated in the page; a visitor's own Connections.csv is read in the browser only |
 | `site/data/p1.json` | Output of the real P1 pipeline on synthetic dev-split files |
 | `site/data/p2.json` | The repository's policies, example bundles, and the Python gate's decisions |
 | `tools/p1_snapshot.py` | Regenerates `p1.json`: `VALIDATION_ROOT=<artefacts> uv run python showcase/tools/p1_snapshot.py showcase/site/data/p1.json` |
@@ -12,7 +13,7 @@
 | `site/p1-baseline.js`, `site/data/p1-baseline.json` | Browser port of the P1 baseline mapper and its data (terms, synonyms, code lists), for visitors' own CSV files |
 | `site/samples/*.csv` | Synthetic dev-layout sample exports visitors can load |
 | `site/vendor/js-yaml.min.js` | js-yaml 4.1.0 (MIT) for pasted YAML policies |
-| `site/fonts/` | Self-hosted Inter (variable) and JetBrains Mono, latin subset, SIL Open Font License 1.1 (from Fontsource 5.3) |
+| `site/fonts/` | Self-hosted Inter (variable), Space Grotesk (variable) and JetBrains Mono, latin subset, SIL Open Font License 1.1 (from Fontsource 5.3) |
 | `site/img/card-*.webp` | Product-card screenshots of each tool's own output, light and dark. Retake them after visual changes (Playwright, 1100 px viewport, 2x, left-top 560 x 350 px of the result panel, resized to 760 x 475) |
 | `site/img/og.png` | 1200 x 630 social preview image |
 | `tools/p1_baseline_data.py` | Regenerates `p1-baseline.json` and samples: `uv run python showcase/tools/p1_baseline_data.py showcase/site/data/p1-baseline.json --samples showcase/site/samples --cases /tmp/c.json` |
@@ -23,6 +24,6 @@ Every tool view has a guided tour (`data-tour`, steps in `TOURS`), a "Try it wit
 
 ## Quality checks
 
-Measured 2026-12-14 on a local static server (not the live site), Lighthouse 12.8.2 mobile profile, overview route: performance 99, accessibility 100, best practices 100, SEO 100. axe-core 4 (WCAG 2 A and AA rules) on all four routes in light and dark, with every collapsible section open: 0 violations. Re-measure after visual changes.
+Measured 2026-12-14 on a local static server (not the live site), Lighthouse 12.8.2 mobile profile, overview route: performance 99, accessibility 100, best practices 100, SEO 100. With Network Desk added (same date): overview 97/100/100/100; `network-desk/` 98/100/100 and SEO measured before an unintended noindex tag was removed. axe-core 4 (WCAG 2 A and AA rules) on all four routes in light and dark, with every collapsible section open: 0 violations; also 0 on Network Desk's setup, built desk and its This week, Companies and People tabs. Re-measure after visual changes.
 
 Rules that apply here: synthetic data only; never the test or held-out split for P1 (the snapshot asserts dev); P2 scenario numbers are illustrative inputs and labelled so; P3 is a preview with simulated numbers until the product is built. Regenerate the snapshots when the pipeline or policies change.
