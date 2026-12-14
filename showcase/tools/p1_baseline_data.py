@@ -1,11 +1,11 @@
 """Export what the browser port of the P1 baseline mapper needs, plus parity cases.
 
-    uv run python demos/build/p1_baseline_data.py demos/site/data/p1-baseline.json \
-        [--samples demos/site/samples] [--cases /tmp/p1-cases.json]
+    uv run python showcase/tools/p1_baseline_data.py showcase/site/data/p1-baseline.json \
+        [--samples showcase/site/samples] [--cases /tmp/p1-cases.json]
 
-The demo page maps a visitor's own CSV with a JavaScript port of onboarding.ai.baseline.
+The site maps a visitor's own CSV with a JavaScript port of onboarding.ai.baseline.
 ``--cases`` writes synthetic CSV files of the dev-split layouts (never test or held-out) with
-the Python baseline's answer, for demos/build/check_p1_parity.mjs.
+the Python baseline's answer, for showcase/tools/check_p1_parity.mjs.
 """
 
 from __future__ import annotations

@@ -192,14 +192,14 @@ input[type=file]{font:inherit;font-size:15px;max-width:100%}
       </a>
       <a class="pcard" href="#gate">
         <div class="pic"><svg viewBox="0 0 300 120" aria-hidden="true"><rect x="20" y="30" width="70" height="60" rx="8" fill="#fff" stroke="#b9c7dc"/><text x="34" y="64" font-size="13" font-family="Inter,sans-serif" fill="#5b6573">metrics</text><path d="M96 60h40" stroke="#2563c9" stroke-width="3"/><rect x="140" y="20" width="22" height="80" rx="4" fill="#16304f"/><rect x="170" y="20" width="22" height="80" rx="4" fill="#16304f"/><path d="M196 60h30" stroke="#2563c9" stroke-width="3"/><rect x="230" y="38" width="54" height="44" rx="22" fill="#1e7f4f"/><text x="243" y="65" font-size="14" font-weight="700" font-family="Inter,sans-serif" fill="#fff">PASS</text></svg></div>
-        <span class="tag t-mid">Gate engine built, console planned</span>
+        <span class="tag t-mid">Gate engine built, console in design</span>
         <h3>Release Gate</h3>
         <p class="what">Policy as code for AI releases: every model or prompt change is scored against thresholds you wrote, with required evidence, and gets a recorded pass or fail in CI.</p>
         <span class="go">Run the gate on scenarios →</span>
       </a>
       <a class="pcard" href="#planner">
         <div class="pic"><svg viewBox="0 0 300 120" aria-hidden="true"><g fill="#fff" stroke="#b9c7dc"><rect x="16" y="16" width="268" height="88" rx="6"/></g><g stroke="#e1e7f0"><path d="M16 45h268M16 75h268M70 16v88M124 16v88M178 16v88M232 16v88"/></g><rect x="74" y="20" width="46" height="20" rx="4" fill="#b42318"/><rect x="128" y="50" width="46" height="20" rx="4" fill="#9a5b00"/><rect x="182" y="80" width="46" height="20" rx="4" fill="#2563c9"/><rect x="236" y="20" width="44" height="20" rx="4" fill="#2563c9"/><g fill="#5b6573" font-size="10" font-family="Inter,sans-serif"><text x="22" y="34">Site A</text><text x="22" y="64">Site B</text><text x="22" y="94">Site C</text></g></svg></div>
-        <span class="tag t-pro">Designed · interactive prototype</span>
+        <span class="tag t-pro">Designed · interactive preview</span>
         <h3>Risk Planner</h3>
         <p class="what">Turns remaining-useful-life predictions with honest uncertainty into a risk-ranked maintenance plan that respects crews, parts and windows, approved by an engineer.</p>
         <span class="go">Plan a simulated fleet →</span>
@@ -376,8 +376,8 @@ input[type=file]{font:inherit;font-size:15px;max-width:100%}
   <div class="band phead"><div class="in">
     <h1>Risk Planner</h1>
     <p>Predictions of remaining useful life only help if a planner can act on them. The planner turns each prediction and its uncertainty into a probability of failure within the horizon, weighs it by consequence, and fits the work into crews, maintenance windows and part lead times.</p>
-    <span class="tag t-pro">Interactive prototype</span>
-    <p class="pnote">This product is designed but not built yet. The fleet, predictions and costs on this page are simulated in your browser, and the plan comes from a simple greedy heuristic. The product will train a model with calibrated intervals on NASA's public C-MAPSS data and plan with the OR-Tools CP-SAT solver.</p>
+    <span class="tag t-pro">Interactive preview</span>
+    <p class="pnote">This product is in design. The fleet, predictions and costs on this page are simulated in your browser, and the plan comes from a simple greedy heuristic. The product will train a model with calibrated intervals on NASA's public C-MAPSS data and plan with the OR-Tools CP-SAT solver.</p>
     <div class="hbtns"><a class="b1" href="#p3-own" data-jump="p3-own">Try it with your own file</a><a class="b2" href="https://github.com/vipinsinghdunbar/ai-portfolio/issues/new?template=review.yml&amp;tool=Risk+Planner&amp;title=Review:+Risk+Planner">Write a review</a></div>
   </div></div>
   <div class="band" style="padding-bottom:0"><div class="in why">
@@ -428,7 +428,7 @@ input[type=file]{font:inherit;font-size:15px;max-width:100%}
 </main>
 
 <footer class="band"><div class="in row" style="justify-content:space-between">
-  <span>Built by Vipin Singh Dunbar with Claude Code as the engineering team. Synthetic data only.</span>
+  <span>© 2026 Vipin Singh Dunbar. All data shown is synthetic sample data.</span>
   <a href="https://github.com/vipinsinghdunbar/ai-portfolio">Repository</a>
 </div></footer>
 
@@ -641,7 +641,7 @@ function drawPolicy(){
   $('#p2-polmeta').textContent=`Mode ${p.mode}. Requires: ${(p.requires||[]).join(', ').replace(/_/g,' ')}. Labels: at least ${pct(p.labels?.min_approved_share??0)} approved by a person. Budget: €${p.budget?.monthly_eur??0} a month for model calls.`;
 }
 
-/* ---------- P3 (simulated prototype) ---------- */
+/* ---------- P3 (simulated preview) ---------- */
 const SIM_SITES=['Aarhus','Esbjerg','Odense'];
 let custom=false;
 const sitesOf=()=>[...new Set(fleet.map(a=>a.site))];

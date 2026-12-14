@@ -1,6 +1,6 @@
-// Checks that the demo page's JavaScript gate gives the same decision as the Python gate
+// Checks that the site's JavaScript gate gives the same decision as the Python gate
 // (portfolio_evidence.policy.evaluate) for every preset scenario in site/data/p2.json.
-//   node demos/build/check_p2_parity.mjs
+//   node showcase/tools/check_p2_parity.mjs
 import { readFileSync } from "node:fs";
 const here = new URL("../site/", import.meta.url);
 const html = readFileSync(new URL("index.html", here), "utf8");

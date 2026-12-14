@@ -1,7 +1,7 @@
 // Checks that the browser port of the P1 baseline mapper (site/p1-baseline.js) gives the Python
 // mapper's answer on every synthetic dev CSV layout.
-//   uv run python demos/build/p1_baseline_data.py demos/site/data/p1-baseline.json --cases /tmp/c.json
-//   node demos/build/check_p1_parity.mjs /tmp/c.json
+//   uv run python showcase/tools/p1_baseline_data.py showcase/site/data/p1-baseline.json --cases /tmp/c.json
+//   node showcase/tools/check_p1_parity.mjs /tmp/c.json
 import { readFileSync } from "node:fs";
 import "../site/p1-baseline.js";
 const site = new URL("../site/", import.meta.url);

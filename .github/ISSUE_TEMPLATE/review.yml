@@ -1,12 +1,12 @@
 name: Review a tool
-description: Tried one of the demo tools? Tell us what you think.
+description: Tried one of the tools? Share what you think.
 title: "Review: "
 labels: ["review"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for trying the demo. Reviews are public. Please don't paste real invoices, customer data or anything confidential.
+        Thanks for trying the tools. Reviews are public. Please don't paste real invoices, customer data or anything confidential.
   - type: input
     id: tool
     attributes:

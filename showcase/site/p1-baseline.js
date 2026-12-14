@@ -1,6 +1,6 @@
 // Browser port of the P1 baseline mapper (apps/onboarding/src/onboarding/ai/baseline.py and the
 // CSV part of ingest/read.py). Same scoring: 0.5 name + 0.3 type + 0.2 value pattern, one-to-one
-// Hungarian assignment per level, threshold 0.5. demos/build/check_p1_parity.mjs checks it gives
+// Hungarian assignment per level, threshold 0.5. showcase/tools/check_p1_parity.mjs checks it gives
 // the Python answer on every synthetic dev CSV layout. Data comes from data/p1-baseline.json.
 (function (root) {
   "use strict";

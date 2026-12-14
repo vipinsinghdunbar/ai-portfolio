@@ -1,6 +1,6 @@
-"""Run the real P1 pipeline on synthetic dev layouts and write a JSON snapshot for the demo page.
+"""Run the real P1 pipeline on synthetic dev layouts and write a JSON snapshot for the site.
 
-    VALIDATION_ROOT=<artefacts> uv run python demos/build/p1_snapshot.py demos/site/data/p1.json
+    VALIDATION_ROOT=<dir> uv run python showcase/tools/p1_snapshot.py showcase/site/data/p1.json
 
 Every value in the output is produced by the code in apps/onboarding: synthetic file generator,
 reader/profiler, baseline mapper, conversion engine, XSD + Schematron validators and

@@ -1,11 +1,11 @@
-"""Write the P2 demo snapshot: the repository's real policies plus example results bundles and
-the decisions the real gate (portfolio_evidence.policy.evaluate) returns for them.
+"""Write the P2 snapshot for the site: the repository's real policies plus example results
+bundles and the decisions the real gate (portfolio_evidence.policy.evaluate) returns for them.
 
-    uv run python demos/build/p2_snapshot.py demos/site/data/p2.json
+    uv run python showcase/tools/p2_snapshot.py showcase/site/data/p2.json
 
 The metric values in the scenarios are ILLUSTRATIVE INPUTS chosen to exercise the gate, not
-measurements. The demo page re-implements ``evaluate`` in JavaScript so viewers can edit the
-inputs; demos/build/check_p2_parity.mjs checks the JS gives the same decisions as Python.
+measurements. The site re-implements ``evaluate`` in JavaScript so viewers can edit the
+inputs; showcase/tools/check_p2_parity.mjs checks the JS gives the same decisions as Python.
 """
 
 from __future__ import annotations
