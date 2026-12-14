@@ -12,10 +12,17 @@
 | `site/p1-baseline.js`, `site/data/p1-baseline.json` | Browser port of the P1 baseline mapper and its data (terms, synonyms, code lists), for visitors' own CSV files |
 | `site/samples/*.csv` | Synthetic dev-layout sample exports visitors can load |
 | `site/vendor/js-yaml.min.js` | js-yaml 4.1.0 (MIT) for pasted YAML policies |
+| `site/fonts/` | Self-hosted Inter (variable) and JetBrains Mono, latin subset, SIL Open Font License 1.1 (from Fontsource 5.3) |
+| `site/img/card-*.webp` | Product-card screenshots of each tool's own output, light and dark. Retake them after visual changes (Playwright, 1100 px viewport, 2x, left-top 560 x 350 px of the result panel, resized to 760 x 475) |
+| `site/img/og.png` | 1200 x 630 social preview image |
 | `tools/p1_baseline_data.py` | Regenerates `p1-baseline.json` and samples: `uv run python showcase/tools/p1_baseline_data.py showcase/site/data/p1-baseline.json --samples showcase/site/samples --cases /tmp/c.json` |
 | `tools/check_p1_parity.mjs` | Checks the JS mapper equals the Python mapper on every dev CSV layout: `node showcase/tools/check_p1_parity.mjs /tmp/c.json` |
 | `tools/check_p2_parity.mjs` | Checks the page's JavaScript gate matches the Python gate: `node showcase/tools/check_p2_parity.mjs` |
 
-Every tool view also has a "Try it with your own file" panel (all processing stays in the visitor's browser) and a Write a review button that opens the GitHub issue form `.github/ISSUE_TEMPLATE/review.yml`.
+Every tool view has a guided tour (`data-tour`, steps in `TOURS`), a "Try it with your own data" panel (all processing stays in the visitor's browser), a collapsed case study, and a review ask after a run and at the end of the page that opens the GitHub issue form `.github/ISSUE_TEMPLATE/review.yml`. The overview's About section still has dashed placeholders (role, background, CV, email, LinkedIn) until the owner supplies them.
+
+## Quality checks
+
+Measured 2026-12-14 on a local static server (not the live site), Lighthouse 12.8.2 mobile profile, overview route: performance 99, accessibility 100, best practices 100, SEO 100. axe-core 4 (WCAG 2 A and AA rules) on all four routes in light and dark, with every collapsible section open: 0 violations. Re-measure after visual changes.
 
 Rules that apply here: synthetic data only; never the test or held-out split for P1 (the snapshot asserts dev); P2 scenario numbers are illustrative inputs and labelled so; P3 is a preview with simulated numbers until the product is built. Regenerate the snapshots when the pipeline or policies change.
