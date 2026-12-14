@@ -1,0 +1,49 @@
+name: Review a tool
+description: Tried one of the tools? Share what you think.
+title: "Review: "
+labels: ["review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying the tools. Reviews are public. Please don't paste real invoices, customer data or anything confidential.
+  - type: input
+    id: tool
+    attributes:
+      label: Which tool?
+      placeholder: Onboarding Copilot, Release Gate or Risk Planner
+    validations:
+      required: true
+  - type: dropdown
+    id: rating
+    attributes:
+      label: Overall, how useful does it look?
+      options:
+        - "5 - I would use this"
+        - "4 - Useful"
+        - "3 - Interesting, not sure I need it"
+        - "2 - Not convinced"
+        - "1 - Not useful"
+    validations:
+      required: true
+  - type: dropdown
+    id: data
+    attributes:
+      label: What did you try it with?
+      options:
+        - The sample data
+        - My own file
+        - Just read about it
+  - type: textarea
+    id: liked
+    attributes:
+      label: What worked well?
+  - type: textarea
+    id: improve
+    attributes:
+      label: What would you change or add?
+  - type: input
+    id: role
+    attributes:
+      label: Your role (optional)
+      placeholder: e.g. AP lead, ML engineer, hiring manager
