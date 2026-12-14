@@ -118,3 +118,8 @@ Decision: every GitHub Action is referenced by full commit SHA with the tag in a
 Consequences: updates are explicit commits (Dependabot or the script). Pinned SHAs were taken from the upstream tags on 2026-12-11.
 Reversibility: easy.
 Escalated: no (security hardening within the standards).
+
+## D-0015 · 2026-12-14 · Portfolio · Shareable static demo, public repository
+**Context:** Vipin wants to share the products with recruiters and hiring managers by link, without setup or cost for the viewer.
+**Decision:** One static demo page (`demos/site`) with a view per product, published to GitHub Pages and as a private Claude artifact Vipin can share. P1 shows real pipeline output precomputed on synthetic dev files; P2 runs the real policy with a JavaScript port of the gate checked for parity against Python; P3 is a clearly labelled prototype with simulated numbers. No AI calls and no paid services in the public demo. Vipin approved making the repository public after a secrets scan (decision card, 2026-12-14).
+**Consequences:** Snapshots must be regenerated when the pipeline or policies change. Every number on the page is either produced by repository code, labelled illustrative, or labelled simulated (`docs/standards/evaluation-integrity.md`).

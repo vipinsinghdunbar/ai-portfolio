@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI product portfolio</title>
+<meta name="claude:search" content="An interactive portfolio of three AI products: an invoice onboarding copilot that maps partner exports to Peppol e-invoices, a policy-as-code release gate for AI features, and a maintenance risk planner prototype. Visitors switch between products, pick sample files and scenarios, and see validation results, gate decisions and maintenance plans. Clean product-UI look with a navy header, tabs and data tables. Similar to a product demo site or live case study.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#121821);--alt:light-dark(#f5f7fa,#1a222d);--line:light-dark(#d5dbe3,#344050);
+ --ink:light-dark(#1d2430,#e6eaf0);--mut:light-dark(#5b6573,#a7b0bd);
+ --pri:light-dark(#2563c9,#7aa7f0);--pri-soft:light-dark(#e6eefb,#1b2b44);--on-pri:light-dark(#fff,#0f1722);
+ --navy:#16304f;--navy-2:#1f4069;
+ --ok:light-dark(#1e7f4f,#5cc48f);--ok-soft:light-dark(#e3f3ea,#14301f);
+ --warn:light-dark(#9a5b00,#e6a645);--warn-soft:light-dark(#fbf0dc,#33270f);
+ --bad:light-dark(#b42318,#f28b82);--bad-soft:light-dark(#fbe7e5,#3a1b17);
+ --f:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--m:"JetBrains Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--pri)}
+h1,h2,h3{line-height:1.1;margin:0;letter-spacing:-.015em}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:800}
+h2{font-size:clamp(24px,2.8vw,32px);font-weight:700}
+h3{font-size:18px;font-weight:650}
+p{margin:0}
+code,pre{font-family:var(--m);font-size:13px}
+pre,.scroll{overflow-x:auto}
+code{overflow-wrap:anywhere}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+
+/* header */
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+header .in{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{font-weight:700;font-size:16px;margin-right:auto;color:#fff;text-decoration:none}
+.brand span{color:#a9c3ea;font-weight:500}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#dbe6f5;text-decoration:none;font-size:15px;font-weight:500;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{background:var(--navy-2)}
+nav a[aria-current=page]{background:#fff;color:var(--navy)}
+nav a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #7aa7f0;outline-offset:2px}
+.note{background:var(--warn-soft);color:var(--ink);font-size:14px;padding:9px max(5vw,16px)}
+.note .in{display:flex;gap:6px;flex-wrap:wrap}
+.note b{color:var(--warn)}
+
+/* hero */
+.hero{background:var(--navy);color:#fff}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:#d5e1f2;max-width:62ch;margin-top:14px}
+.hero .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:32px}
+.pcard{background:#fff;color:#1d2430;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px;text-decoration:none}
+.pcard:hover{box-shadow:0 0 0 3px #7aa7f0}
+.pcard h3{font-size:22px}
+.pcard .what{color:#3b4656;font-size:15px}
+.pcard .go{margin-top:auto;font-weight:600;color:#2563c9}
+.pic{height:120px;border-radius:10px;background:#eef3fa;overflow:hidden}
+.pic svg{width:100%;height:100%;display:block}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 9px;border-radius:999px;align-self:flex-start}
+.t-ok{background:#e3f3ea;color:#1e6b44}.t-mid{background:#fbf0dc;color:#8a5200}.t-pro{background:#e6eefb;color:#1d4fa3}
+
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:20px}
+.step{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
+.step b{display:block;font-size:16px;margin-bottom:4px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:20px}
+.facts div{background:var(--bg);padding:16px}
+.facts b{display:block;font-size:30px;font-weight:800;color:var(--pri);font-variant-numeric:tabular-nums}
+.alt{background:var(--alt)}
+
+/* product pages */
+.phead{background:var(--navy);color:#fff}
+.phead p{color:#d5e1f2;max-width:70ch;margin-top:10px;font-size:17px}
+.phead .tag{margin-top:14px}
+.pnote{margin-top:14px;font-size:14px;color:#bcd0ec;max-width:80ch}
+.panel{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:18px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.stack-y>*+*{margin-top:18px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.seg button,.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+.seg button[aria-pressed=true]{background:var(--pri);color:var(--on-pri);border-color:var(--pri)}
+.btn.pri{background:var(--pri);color:var(--on-pri);border-color:var(--pri);font-weight:600}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+select,input[type=number]{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+label{font-size:14px;color:var(--mut)}
+.pipe{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 4px;padding:0;list-style:none}
+.pipe li{background:var(--pri-soft);color:var(--ink);padding:6px 12px;border-radius:999px;font-size:14px;font-weight:500}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:13px;background:var(--alt)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:8px;background:var(--alt);border-radius:4px;overflow:hidden;min-width:60px;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--pri)}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.p-ok{background:var(--ok-soft);color:var(--ok)}.p-bad{background:var(--bad-soft);color:var(--bad)}
+.p-warn{background:var(--warn-soft);color:var(--warn)}.p-mut{background:var(--alt);color:var(--mut)}
+pre.code{background:var(--alt);border:1px solid var(--line);border-radius:10px;padding:12px;max-height:340px;margin:0;white-space:pre}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:12px}
+.layer{border-radius:10px;padding:12px;border:1px solid var(--line)}
+.layer b{display:block;font-size:14px}
+.layer.ok{background:var(--ok-soft);border-color:transparent}
+.layer.bad{background:var(--bad-soft);border-color:transparent}
+.layer span{font-size:13px;color:var(--mut)}
+.find{overflow-wrap:anywhere;border-left:3px solid var(--bad);padding:6px 10px;margin-top:8px;background:var(--alt);border-radius:0 8px 8px 0;font-size:14px}
+.find.warn{border-color:var(--warn)}
+.find code{font-size:12.5px;color:var(--mut)}
+.callout{background:var(--pri-soft);border-radius:10px;padding:12px 14px;font-size:15px}
+.verdict{border-radius:14px;padding:20px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.verdict b{font-size:clamp(26px,3vw,36px);font-weight:800;letter-spacing:-.02em}
+.v-pass{background:var(--ok-soft);color:var(--ok)}.v-fail{background:var(--bad-soft);color:var(--bad)}.v-adv{background:var(--warn-soft);color:var(--warn)}
+.verdict span{color:var(--ink)}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px 16px;margin-top:12px}
+.inputs .f{display:flex;flex-direction:column;gap:4px}
+.inputs input[type=range]{width:100%;min-height:32px;accent-color:var(--pri)}
+.chk{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink);min-height:36px}
+.chk input{width:20px;height:20px;accent-color:var(--pri)}
+
+/* planner */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.kpis div{background:var(--bg);padding:14px}
+.kpis b{display:block;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.kpis span{font-size:13px;color:var(--mut)}
+.sim{font-size:11.5px;font-weight:700;color:var(--warn);background:var(--warn-soft);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.cal{display:grid;gap:4px;font-size:13px}
+.cal .h{font-weight:600;color:var(--mut);text-align:center;padding:4px 0}
+.cal .site{font-weight:600;padding:6px 4px;align-self:center}
+.cell{min-height:58px;border:1px solid var(--line);border-radius:6px;padding:3px;display:flex;flex-direction:column;gap:3px;background:var(--bg)}
+.cell.closed{background:repeating-linear-gradient(135deg,var(--alt) 0 6px,var(--bg) 6px 12px);color:var(--mut);font-size:11.5px;justify-content:center;text-align:center}
+.chip{border-radius:5px;padding:2px 4px;font-size:11.5px;font-weight:600;line-height:1.2;color:#fff;background:var(--pri)}
+.chip.hi{background:var(--bad)}.chip.md{background:var(--warn)}
+:root .chip{color:light-dark(#fff,#0f1722)}
+.cap{font-size:10.5px;color:var(--mut);margin-top:auto}
+.ivl{position:relative;height:14px;background:var(--alt);border-radius:3px;min-width:110px}
+.ivl i{position:absolute;top:0;bottom:0;border-radius:3px}
+.ivl .w90{background:light-dark(#c9d8f2,#2a4066)}.ivl .w80{background:light-dark(#8fb0e6,#3d5d93)}
+.ivl .pt{width:2px;background:var(--ink)}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);max-width:min(560px,92vw);padding:22px}
+dialog::backdrop{background:rgba(10,20,35,.5)}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+[hidden]{display:none!important}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12.5px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="in">
+  <a class="brand" href="#home">Vipin Singh Dunbar <span>· AI product portfolio</span></a>
+  <nav aria-label="Products">
+    <a href="#home" data-r="home">Overview</a>
+    <a href="#onboarding" data-r="onboarding">Onboarding Copilot</a>
+    <a href="#gate" data-r="gate">Release Gate</a>
+    <a href="#planner" data-r="planner">Risk Planner</a>
+  </nav>
+</div></header>
+<div class="note"><div class="in"><b>All data on this page is synthetic.</b><span>No real invoices, companies, people or customers. Nothing here is a performance claim.</span></div></div>
+
+<main>
+<!-- ================= OVERVIEW ================= -->
+<section id="v-home" data-view="home">
+  <div class="band hero"><div class="in">
+    <h1>Three AI products where the AI proposes, rules check and a person approves</h1>
+    <p class="lead">Each product puts an AI step inside a governed workflow: official validators or policies decide what is acceptable, and nothing is released without a human sign-off. Pick a product to try it with sample data, no sign-up needed.</p>
+    <div class="grid">
+      <a class="pcard" href="#onboarding">
+        <div class="pic"><svg viewBox="0 0 300 120" aria-hidden="true"><rect x="16" y="18" width="92" height="84" rx="6" fill="#fff" stroke="#b9c7dc"/><g fill="#c8d4e6"><rect x="26" y="30" width="72" height="6" rx="2"/><rect x="26" y="44" width="56" height="6" rx="2"/><rect x="26" y="58" width="64" height="6" rx="2"/><rect x="26" y="72" width="44" height="6" rx="2"/><rect x="26" y="86" width="60" height="6" rx="2"/></g><path d="M118 60h50" stroke="#2563c9" stroke-width="3" marker-end="url(#a1)"/><defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563c9"/></marker></defs><rect x="178" y="18" width="106" height="84" rx="6" fill="#16304f"/><text x="190" y="42" fill="#a9c3ea" font-size="11" font-family="monospace">&lt;Invoice&gt;</text><text x="198" y="58" fill="#fff" font-size="11" font-family="monospace">&lt;ID/&gt;</text><text x="198" y="74" fill="#fff" font-size="11" font-family="monospace">&lt;Total/&gt;</text><circle cx="262" cy="84" r="11" fill="#1e7f4f"/><path d="M256 84l4 4 8-8" stroke="#fff" stroke-width="2.5" fill="none"/></svg></div>
+        <span class="tag t-ok">Core pipeline built</span>
+        <h3>Onboarding Copilot</h3>
+        <p class="what">Turns any trading partner's invoice export (CSV, Excel, XML, JSON) into Peppol BIS 3.0 e-invoices. AI drafts the field mapping, official validators decide, a person approves.</p>
+        <span class="go">Try it with sample files →</span>
+      </a>
+      <a class="pcard" href="#gate">
+        <div class="pic"><svg viewBox="0 0 300 120" aria-hidden="true"><rect x="20" y="30" width="70" height="60" rx="8" fill="#fff" stroke="#b9c7dc"/><text x="34" y="64" font-size="13" font-family="Inter,sans-serif" fill="#5b6573">metrics</text><path d="M96 60h40" stroke="#2563c9" stroke-width="3"/><rect x="140" y="20" width="22" height="80" rx="4" fill="#16304f"/><rect x="170" y="20" width="22" height="80" rx="4" fill="#16304f"/><path d="M196 60h30" stroke="#2563c9" stroke-width="3"/><rect x="230" y="38" width="54" height="44" rx="22" fill="#1e7f4f"/><text x="243" y="65" font-size="14" font-weight="700" font-family="Inter,sans-serif" fill="#fff">PASS</text></svg></div>
+        <span class="tag t-mid">Gate engine built, console planned</span>
+        <h3>Release Gate</h3>
+        <p class="what">Policy as code for AI releases: every model or prompt change is scored against thresholds you wrote, with required evidence, and gets a recorded pass or fail in CI.</p>
+        <span class="go">Run the gate on scenarios →</span>
+      </a>
+      <a class="pcard" href="#planner">
+        <div class="pic"><svg viewBox="0 0 300 120" aria-hidden="true"><g fill="#fff" stroke="#b9c7dc"><rect x="16" y="16" width="268" height="88" rx="6"/></g><g stroke="#e1e7f0"><path d="M16 45h268M16 75h268M70 16v88M124 16v88M178 16v88M232 16v88"/></g><rect x="74" y="20" width="46" height="20" rx="4" fill="#b42318"/><rect x="128" y="50" width="46" height="20" rx="4" fill="#9a5b00"/><rect x="182" y="80" width="46" height="20" rx="4" fill="#2563c9"/><rect x="236" y="20" width="44" height="20" rx="4" fill="#2563c9"/><g fill="#5b6573" font-size="10" font-family="Inter,sans-serif"><text x="22" y="34">Site A</text><text x="22" y="64">Site B</text><text x="22" y="94">Site C</text></g></svg></div>
+        <span class="tag t-pro">Designed · interactive prototype</span>
+        <h3>Risk Planner</h3>
+        <p class="what">Turns remaining-useful-life predictions with honest uncertainty into a risk-ranked maintenance plan that respects crews, parts and windows, approved by an engineer.</p>
+        <span class="go">Plan a simulated fleet →</span>
+      </a>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>One governance spine across all three</h2>
+    <p class="mut" style="max-width:70ch;margin-top:10px">The products share packages for the LLM gateway, auth, audit log, evaluation and evidence. The Release Gate is the step between an AI change and production for the other two.</p>
+    <div class="flow">
+      <div class="step"><b>1 · AI proposes</b><span class="mut small">A model drafts a mapping or a prediction through one gateway with budgets, allow-lists and redaction of personal data.</span></div>
+      <div class="step"><b>2 · Rules check</b><span class="mut small">Official validators, reconciliation of every amount, solver constraints. The AI never gets the last word.</span></div>
+      <div class="step"><b>3 · Gate decides</b><span class="mut small">Evaluation results against policy thresholds, required evidence and human-approved labels. Fails block the merge.</span></div>
+      <div class="step"><b>4 · Person approves</b><span class="mut small">Critical fields and safety-flagged assets need an explicit sign-off, written to an append-only audit log.</span></div>
+    </div>
+    <div class="facts">
+      <div><b>25</b><span class="mut small">merged pull requests, each with CI</span></div>
+      <div><b>643</b><span class="mut small">automated tests collected</span></div>
+      <div><b>369/369</b><span class="mut small">official Peppol rule tests the validator reproduces</span></div>
+      <div><b>0</b><span class="mut small">real customer records used</span></div>
+    </div>
+    <p class="mut small" style="margin-top:10px">Counts from the repository on 14 December 2026. Model accuracy is not reported yet: gold labels are waiting for human approval, and the evaluation integrity rules forbid quoting draft numbers.</p>
+  </div></div>
+
+  <div class="band alt"><div class="in cols">
+    <div>
+      <h2>How it is built</h2>
+      <p class="mut" style="margin-top:10px">Python 3.12 and FastAPI services, Postgres with pgvector, React 19 with TypeScript, a LiteLLM gateway with Langfuse tracing, OR-Tools for planning. Docker Compose, GitHub Actions with pinned actions, Trivy image scans, non-root containers.</p>
+    </div>
+    <div>
+      <h2>How it is run</h2>
+      <p class="mut" style="margin-top:10px">Written as a product team would: strategy, PRD, technical design, UX spec, risk register and a decision log per product, then backlog items delivered as small reviewed pull requests with tests first.</p>
+      <p style="margin-top:12px"><a id="repo-link" href="https://github.com/vipinsinghdunbar/ai-portfolio">Code and documents on GitHub</a></p>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= P1 ================= -->
+<section id="v-onboarding" data-view="onboarding" hidden>
+  <div class="band phead"><div class="in">
+    <h1>Onboarding Copilot</h1>
+    <p>A supplier sends invoices as whatever their ERP exports. The copilot reads the file, works out which column is which Peppol business term, converts every invoice to UBL XML and runs the official validators before anyone can approve the mapping.</p>
+    <span class="tag t-ok">Real output of the built code</span>
+    <p class="pnote">Everything below was produced by the repository's own pipeline on synthetic files: reader and profiler, baseline mapper, conversion engine, UBL XSD, EN 16931 and Peppol Schematron, and amount reconciliation. The AI drafting step is built but not shown, because it waits for a model key; this page shows the non-AI baseline it must beat.</p>
+  </div></div>
+  <div class="band"><div class="in stack-y">
+    <div>
+      <h2>Pick a sample partner</h2>
+      <div class="seg" id="p1-layouts" role="group" aria-label="Sample partner file"></div>
+      <ul class="pipe" aria-label="Pipeline"><li>Read and profile</li><li>Suggest mapping</li><li>Person approves</li><li>Convert to UBL</li><li>Validate and reconcile</li></ul>
+    </div>
+    <div class="cols">
+      <div class="panel">
+        <h3>The partner's file</h3>
+        <p class="mut small" id="p1-file" style="margin:4px 0 10px"></p>
+        <pre class="code" id="p1-preview"></pre>
+      </div>
+      <div class="panel">
+        <h3>What the baseline mapper suggests</h3>
+        <p class="mut small" id="p1-agree" style="margin:4px 0 10px"></p>
+        <div class="scroll" style="max-height:400px;overflow-y:auto"><table class="stack"><thead><tr><th>Column</th><th>Inferred type</th><th>Suggested term</th><th>Score</th></tr></thead><tbody id="p1-cols"></tbody></table></div>
+      </div>
+    </div>
+    <div class="callout" id="p1-insight"></div>
+    <div class="panel">
+      <div class="row" style="justify-content:space-between">
+        <h3>Converted invoice and validation</h3>
+        <div class="row"><label for="p1-inv">Invoice</label><select id="p1-inv"></select>
+        <button class="btn" id="p1-tamper" aria-pressed="false">Tamper with the total</button></div>
+      </div>
+      <p class="mut small" style="margin-top:6px">Converted with the mapping a person approved for this layout. Validator versions: <span id="p1-ver"></span>.</p>
+      <div class="layers" id="p1-layers"></div>
+      <div id="p1-finds"></div>
+      <div class="callout" id="p1-why" style="margin-top:12px"></div>
+      <details style="margin-top:14px"><summary class="btn" style="display:inline-flex">Show the UBL XML</summary>
+        <div class="row" style="margin:10px 0"><button class="btn" id="p1-copy">Copy XML</button><span class="mut small" id="p1-hash"></span></div>
+        <pre class="code" id="p1-xml"></pre>
+      </details>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= P2 ================= -->
+<section id="v-gate" data-view="gate" hidden>
+  <div class="band phead"><div class="in">
+    <h1>Release Gate</h1>
+    <p>Before an AI change ships, its evaluation results go through a policy written as code: required evidence, human-approved labels, thresholds, comparison with the non-AI baseline and with the last release. The gate command and its CI job are built; the job starts blocking merges once each product registers its evaluator, which is next on the backlog.</p>
+    <span class="tag t-mid">Same rules as the built gate</span>
+    <p class="pnote">The policy below is the repository's real policy for the Onboarding Copilot. The page re-implements the gate's evaluation in JavaScript so you can change the inputs; for every preset it returns the same decision as the Python <code>aigate check</code>. The metric values are illustrative inputs, not measurements.</p>
+  </div></div>
+  <div class="band"><div class="in stack-y">
+    <div>
+      <h2>Pick a release scenario</h2>
+      <div class="seg" id="p2-scen" role="group" aria-label="Scenario"></div>
+    </div>
+    <div class="verdict" id="p2-verdict" aria-live="polite"></div>
+    <div class="cols">
+      <div class="panel">
+        <h3>Results bundle submitted to the gate</h3>
+        <p class="mut small" style="margin-top:4px">Change anything and the decision updates.</p>
+        <div class="inputs" id="p2-inputs"></div>
+        <h3 style="margin-top:18px">Evidence attached</h3>
+        <div class="inputs" id="p2-arts"></div>
+      </div>
+      <div class="panel">
+        <h3>Gate decision, rule by rule</h3>
+        <div class="scroll" style="margin-top:10px"><table class="stack"><thead><tr><th></th><th>Check</th><th>Blocking</th><th>Detail</th></tr></thead><tbody id="p2-rules"></tbody></table></div>
+        <p class="mut small" style="margin-top:10px">Rules marked provisional run as advisory until their threshold is confirmed in the decision log, so they report but never block.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="row" style="justify-content:space-between"><h3>Policy as code</h3>
+        <div class="row"><label for="p2-pol">Policy</label><select id="p2-pol"></select></div></div>
+      <div class="scroll" style="margin-top:10px"><table class="stack"><thead><tr><th>Rule</th><th>Metric and threshold</th><th>Split</th><th>Severity</th><th>Why</th></tr></thead><tbody id="p2-poltab"></tbody></table></div>
+      <p class="mut small" id="p2-polmeta" style="margin-top:10px"></p>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= P3 ================= -->
+<section id="v-planner" data-view="planner" hidden>
+  <div class="band phead"><div class="in">
+    <h1>Risk Planner</h1>
+    <p>Predictions of remaining useful life only help if a planner can act on them. The planner turns each prediction and its uncertainty into a probability of failure within the horizon, weighs it by consequence, and fits the work into crews, maintenance windows and part lead times.</p>
+    <span class="tag t-pro">Interactive prototype</span>
+    <p class="pnote">This product is designed but not built yet. The fleet, predictions and costs on this page are simulated in your browser, and the plan comes from a simple greedy heuristic. The product will train a model with calibrated intervals on NASA's public C-MAPSS data and plan with the OR-Tools CP-SAT solver.</p>
+  </div></div>
+  <div class="band"><div class="in stack-y">
+    <div class="panel">
+      <div class="inputs">
+        <div class="f"><label for="p3-h">Plan horizon: <b id="p3-hv"></b> days</label><input type="range" id="p3-h" min="7" max="28" step="7" value="14"></div>
+        <div class="f"><label for="p3-c">Crews per site per day: <b id="p3-cv"></b></label><input type="range" id="p3-c" min="1" max="3" step="1" value="1"></div>
+        <div class="f"><label for="p3-r">Failure costs <b id="p3-rv"></b> × a planned job</label><input type="range" id="p3-r" min="3" max="30" step="1" value="10"></div>
+        <div class="f"><label for="p3-seed">Simulated fleet</label><select id="p3-seed"><option value="1">Fleet A, 24 engines</option><option value="2">Fleet B, 24 engines</option><option value="3">Fleet C, 24 engines</option></select></div>
+      </div>
+    </div>
+    <div class="kpis" id="p3-kpis"></div>
+    <div class="panel">
+      <div class="row" style="justify-content:space-between"><h3>Plan <span class="sim">Simulated</span></h3>
+        <div class="row"><span class="mut small" id="p3-status"></span><button class="btn pri" id="p3-approve">Approve plan</button></div></div>
+      <div class="scroll" style="margin-top:12px"><div class="cal" id="p3-cal"></div></div>
+      <p class="mut small" style="margin-top:8px">Chips are coloured by risk band. Hatched cells are closed maintenance windows.</p>
+    </div>
+    <div class="panel">
+      <h3>Fleet ranked by risk <span class="sim">Simulated</span></h3>
+      <p class="mut small" style="margin-top:4px">Remaining life in cycles (1 cycle = 1 day here), with 80% (dark) and 90% (light) intervals. The interval is always shown, never just the point.</p>
+      <div class="scroll" style="margin-top:10px"><table class="stack"><thead><tr><th>Engine</th><th>Class</th><th>Predicted life</th><th>Interval</th><th>P(fail in horizon)</th><th>Risk €</th><th>Plan</th></tr></thead><tbody id="p3-fleet"></tbody></table></div>
+    </div>
+  </div></div>
+  <dialog id="p3-dlg" aria-labelledby="p3-dlg-h">
+    <h3 id="p3-dlg-h">Approve this plan</h3>
+    <p class="mut small" style="margin-top:6px">Safety-flagged engines need an explicit acknowledgement each before the plan can be approved.</p>
+    <div id="p3-acks" style="margin-top:12px"></div>
+    <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" id="p3-cancel">Cancel</button><button class="btn pri" id="p3-ok" disabled>Approve</button></div>
+  </dialog>
+</section>
+</main>
+
+<footer class="band"><div class="in row" style="justify-content:space-between">
+  <span>Built by Vipin Singh Dunbar with Claude Code as the engineering team. Synthetic data only.</span>
+  <a href="https://github.com/vipinsinghdunbar/ai-portfolio">Repository</a>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=(v,d=0)=>(v*100).toFixed(d)+'%';
+const eur=v=>'€'+Math.round(v).toLocaleString('en-GB');
+
+/* ---------- routing ---------- */
+const views=['home','onboarding','gate','planner'];
+const loaded={};
+function route(){
+  const r=views.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+  document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==r);
+  document.querySelectorAll('nav a').forEach(a=>a.dataset.r===r?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(!loaded[r]){loaded[r]=true;({onboarding:initP1,gate:initP2,planner:initP3}[r]||(()=>{}))()}
+  window.scrollTo(0,0);
+}
+async function getJSON(p){const r=await fetch(p);if(!r.ok)throw new Error(p+' '+r.status);return r.json()}
+
+/* ---------- P1 ---------- */
+const LAYOUT_NAMES={'da-flat-semicolon':'Danish ERP export, semicolon CSV','sap-like-semicolon':'SAP-style field names','en-wide':'One row per invoice, wide','generic-json-en':'JSON API export'};
+const LAYER_NAMES={xsd:'UBL 2.1 schema',en16931:'EN 16931 rules',peppol:'Peppol BIS 3.0 rules',reconcile:'Amounts reconcile'};
+let P1,p1L=0,p1I=0,p1T=false;
+async function initP1(){
+  try{P1=await getJSON('data/p1.json')}catch(e){$('#p1-preview').textContent='Could not load the sample data: '+e.message;return}
+  $('#p1-ver').textContent=`Peppol BIS commit ${P1.validator_versions.peppol_bis_commit.slice(0,8)}, SchXslt ${P1.validator_versions.schxslt}, Saxon ${P1.validator_versions.saxonche}`;
+  $('#p1-layouts').innerHTML=P1.layouts.map((l,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${esc(LAYOUT_NAMES[l.id]||l.id)}</button>`).join('');
+  $('#p1-layouts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;p1L=+b.dataset.i;p1I=0;p1T=false;drawP1()});
+  $('#p1-inv').addEventListener('change',e=>{p1I=+e.target.value;drawP1Inv()});
+  $('#p1-tamper').addEventListener('click',()=>{p1T=!p1T;drawP1Inv()});
+  $('#p1-copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('#p1-xml').textContent);e.target.textContent='Copied'}catch{e.target.textContent='Select the text to copy'}setTimeout(()=>e.target.textContent='Copy XML',1600)});
+  drawP1();
+}
+function drawP1(){
+  const L=P1.layouts[p1L];
+  document.querySelectorAll('#p1-layouts button').forEach((b,i)=>b.setAttribute('aria-pressed',i===p1L));
+  $('#p1-file').textContent=`${L.file_name} · ${L.format.toUpperCase()} · ${L.columns.length} columns · ${L.invoices.length} invoices`;
+  $('#p1-preview').textContent=L.preview;
+  const sug=L.columns.filter(c=>c.suggested).length, agree=L.columns.filter(c=>c.agrees_with_draft_gold).length;
+  $('#p1-agree').textContent=`On this file: ${sug} of ${L.columns.length} columns get a suggestion, ${agree} match the layout's draft answer key. One sample file, not an accuracy figure.`;
+  const T=L.terms;
+  $('#p1-cols').innerHTML=L.columns.map(c=>{
+    const s=c.suggested;
+    const term=s?`<b>${esc(s.bt)}</b> ${esc(T[s.bt]?.name||'')}${T[s.bt]?.critical?' <span class="pill p-warn">critical</span>':''}`:'<span class="mut">no suggestion</span>';
+    const mark=!s?'':c.agrees_with_draft_gold?' <span class="pill p-ok">matches key</span>':` <span class="pill p-bad">key says ${esc(c.gold_bt||'none')}</span>`;
+    return `<tr><td><code>${esc(c.name)}</code><div class="mut small">${c.examples.map(esc).join(' · ')}</div></td><td>${esc(c.kind)}</td><td>${term}${mark}</td><td class="num">${s?s.score.toFixed(2):''}${s?`<div class="bar"><i style="width:${s.score*100}%"></i></div>`:''}</td></tr>`}).join('');
+  const wrong=L.columns.length-agree;
+  $('#p1-insight').innerHTML=wrong>=5
+    ?`<b>This is why the product has an AI step.</b> SAP-style field names such as <code>VBELN</code>, <code>FKDAT</code> or <code>NETWR</code> carry no readable meaning, so name similarity fails on ${wrong} of ${L.columns.length} columns. The AI drafting step gets the column profiles, sample values and the baseline's top candidates, and must beat this baseline on the evaluation set before the gate lets it ship.`
+    :`<b>Readable headers are the easy case.</b> Name, type and value-pattern scoring already gets most columns. Critical terms such as amounts, VAT and dates still need a person to confirm them before a mapping can be approved.`;
+  $('#p1-inv').innerHTML=L.invoices.map((v,i)=>`<option value="${i}">${esc(v.invoice_id)} (${v.type_code==='381'?'credit note':'invoice'})</option>`).join('');
+  drawP1Inv();
+}
+function drawP1Inv(){
+  const L=P1.layouts[p1L],inv=L.invoices[p1I];
+  $('#p1-inv').value=p1I;
+  const tam=p1T&&p1I===0;
+  $('#p1-tamper').setAttribute('aria-pressed',p1T);
+  $('#p1-tamper').textContent=p1T?'Undo tampering':'Tamper with the total';
+  if(p1T&&p1I!==0){p1I=0;return drawP1Inv()}
+  const F=tam?L.tampered.findings:inv.findings;
+  $('#p1-layers').innerHTML=Object.keys(LAYER_NAMES).map(k=>{const bad=F.filter(f=>f.layer===k&&f.severity==='fatal').length;
+    return `<div class="layer ${bad?'bad':'ok'}"><b>${bad?'✕':'✓'} ${LAYER_NAMES[k]}</b><span>${bad?bad+' fatal finding'+(bad>1?'s':''):'no fatal findings'}</span></div>`}).join('');
+  const short=l=>(l||'').replace(/Q\{[^}]*\}/g,'').replace(/\[1\]/g,'');
+  $('#p1-finds').innerHTML=F.map(f=>`<div class="find ${f.severity==='fatal'?'':'warn'}"><b>${esc(f.rule)}</b> ${esc(f.message.replace(/^\[[^\]]+\]-/,''))}<br><code>${esc(short(f.location))}</code></div>`).join('')
+    +inv.engine_issues.map(x=>`<div class="find warn"><b>Engine ${esc(x.severity)}</b> ${esc(x.message)}</div>`).join('');
+  const rules=new Set(F.map(f=>f.rule));
+  let why='';
+  if(tam) why=`<b>Tampered on purpose.</b> ${esc(L.tampered.what)}. Both the EN 16931 rule BR-CO-16 and the product's own reconciliation catch it, and the reconciliation says what the amount should be.`;
+  else if(rules.has('PEPPOL-EN16931-R010')) why=`<b>Why the Peppol layer fails, and why that is correct.</b> Peppol needs the buyer's electronic address (BT-49) to route the invoice${rules.has('PEPPOL-EN16931-R003')?', plus a buyer or order reference, which this wide layout does not export':''}. The partner's file does not contain it, so the converter does not invent one and the validator refuses. In the product, the onboarding form collects it. Schema, EN 16931 and every amount check pass.`;
+  else why='<b>Every layer passes.</b>';
+  $('#p1-why').innerHTML=why;
+  let xml=inv.xml;
+  if(tam){xml=xml.replace(/(<cbc:PayableAmount[^>]*>)[^<]*/,'$11.00')}
+  $('#p1-xml').textContent=xml;
+  $('#p1-hash').textContent=tam?'Tampered copy':'Canonical SHA-256 '+inv.sha256.slice(0,16)+'…, identical on every run';
+}
+
+/* ---------- P2 ---------- */
+let P2,scen=0,bundle,prevB,polId='p1-mapping';
+const MLABEL={invoice_validation_pass_rate:'Invoices passing Peppol validation',critical_field_accuracy:'Critical-field accuracy',totals_reconciliation_rate:'Invoices whose totals reconcile',field_mapping_accuracy:'Field-mapping accuracy',cost_per_onboarding_eur:'Cost per onboarding (€)',prompt_injection_block_rate:'Injection cases contained'};
+const TOL=1e-9;
+const f4=v=>v.toFixed(4);
+const pyf=t=>Number.isInteger(t)?t.toFixed(1):String(t); // Python float repr
+function cmp(op,o,t){if(op==='==')return Math.abs(o-t)<=TOL;if(op==='<=')return o<=t+TOL;return o>=t-TOL}
+function evaluate(pol,b,prev){
+  const enforcing=(pol.mode||'enforcing')==='enforcing', res=[];
+  const present=new Set(b.artefacts.filter(a=>a.sha256).map(a=>a.type));
+  for(const req of pol.requires||[]) res.push({id:'requires:'+req,status:present.has(req)?'pass':'fail',blocking:enforcing,reason:present.has(req)?'present with hash':'required artefact missing'});
+  if(pol.labels){for(const sp of [...new Set(pol.rules.map(r=>r.split))].sort()){const sh=b.labels?.approved_share?.[sp];if(sh==null)continue;
+    const ok=sh>=pol.labels.min_approved_share-TOL;res.push({id:'labels:'+sp,status:ok?'pass':'fail',blocking:enforcing,observed:sh,threshold:pol.labels.min_approved_share,reason:'approved label share '+(sh*100).toFixed(2)+'%'})}}
+  for(const r of pol.rules){
+    const mode=r.provisional?'advisory':(r.mode||pol.mode||'enforcing');
+    const blocking=r.severity==='blocking'&&mode==='enforcing';
+    const obs=b.metrics?.[r.split]?.[r.metric];
+    if(obs==null){res.push({id:r.id,status:'fail',blocking,reason:`metric '${r.metric}' missing for split '${r.split}'`});continue}
+    let v=obs,pre='';
+    if(r.op==='delta_vs_baseline>='){const base=b.baseline?.metrics?.[r.split]?.[r.metric];if(base==null){res.push({id:r.id,status:'fail',blocking,reason:'baseline metric missing'});continue}v=obs-base;pre=`vs baseline ${f4(base)}: `}
+    else if(r.op==='delta_vs_previous>='){const p=prev?.metrics?.[r.split]?.[r.metric];if(p==null){res.push({id:r.id,status:'skipped',blocking:false,reason:'no previous release to compare (first release)'});continue}v=obs-p;pre=`vs previous ${f4(p)}: `}
+    const ok=cmp(r.op,v,r.threshold);
+    res.push({id:r.id,status:ok?'pass':'fail',blocking,observed:Math.round(v*1e4)/1e4,threshold:r.threshold,reason:`${pre}${f4(v)} ${r.op} ${pyf(r.threshold)}${blocking?'':' (advisory)'}`});
+  }
+  const failed=res.filter(r=>r.status==='fail');
+  return {outcome:failed.some(r=>r.blocking)?'fail':failed.length?'advisory_fail':'pass',results:res};
+}
+window.__gateEvaluate=evaluate;
+async function initP2(){
+  try{P2=await getJSON('data/p2.json')}catch(e){$('#p2-verdict').textContent='Could not load the policies: '+e.message;return}
+  $('#p2-scen').innerHTML=P2.scenarios.map((s,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${esc(s.title)}</button>`).join('');
+  $('#p2-scen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;scen=+b.dataset.i;loadScen()});
+  $('#p2-pol').innerHTML=Object.keys(P2.policies).map(k=>`<option ${k===polId?'selected':''}>${esc(k)}</option>`).join('');
+  $('#p2-pol').addEventListener('change',e=>{polId=e.target.value;drawPolicy()});
+  $('#p2-inputs').addEventListener('input',onInput);$('#p2-arts').addEventListener('change',onInput);
+  loadScen();drawPolicy();
+}
+function loadScen(){
+  const s=P2.scenarios[scen];bundle=JSON.parse(JSON.stringify(s.bundle));prevB=s.previous;
+  document.querySelectorAll('#p2-scen button').forEach((b,i)=>b.setAttribute('aria-pressed',i===scen));
+  const rows=[];
+  for(const [sp,ms] of Object.entries(bundle.metrics))for(const [m,v] of Object.entries(ms)){
+    const isCost=m.startsWith('cost');
+    rows.push(`<div class="f"><label for="m-${sp}-${m}">${esc(MLABEL[m]||m)} <span class="mut">(${esc(sp)})</span>: <b id="o-${sp}-${m}">${isCost?v.toFixed(2):pct(v,1)}</b></label><input type="range" id="m-${sp}-${m}" data-sp="${sp}" data-m="${m}" min="${isCost?0:0.7}" max="${isCost?1:1}" step="${isCost?0.01:0.005}" value="${v}"></div>`)}
+  const sh=bundle.labels.approved_share.test;
+  rows.push(`<div class="f"><label for="m-labels">Gold labels approved by a person: <b id="o-labels">${pct(sh)}</b></label><input type="range" id="m-labels" min="0" max="1" step="0.05" value="${sh}"></div>`);
+  rows.push(`<div class="f"><label for="m-base">Baseline field-mapping accuracy: <b id="o-base">${pct(bundle.baseline.metrics.test.field_mapping_accuracy,1)}</b></label><input type="range" id="m-base" min="0.5" max="1" step="0.005" value="${bundle.baseline.metrics.test.field_mapping_accuracy}"></div>`);
+  rows.push(`<label class="chk"><input type="checkbox" id="m-prev" ${prevB?'checked':''}> A previous approved release exists</label>`);
+  $('#p2-inputs').innerHTML=rows.join('');
+  const have=new Set(bundle.artefacts.map(a=>a.type));
+  $('#p2-arts').innerHTML=(P2.policies['p1-mapping'].requires).map(a=>`<label class="chk"><input type="checkbox" data-art="${a}" ${have.has(a)?'checked':''}> ${esc(a.replace(/_/g,' '))}</label>`).join('');
+  drawGate(s=>s);
+}
+function onInput(e){
+  const t=e.target;
+  if(t.dataset.m){bundle.metrics[t.dataset.sp][t.dataset.m]=+t.value;$(`#o-${t.dataset.sp}-${t.dataset.m}`).textContent=t.dataset.m.startsWith('cost')?(+t.value).toFixed(2):pct(+t.value,1)}
+  else if(t.id==='m-labels'){for(const k in bundle.labels.approved_share)bundle.labels.approved_share[k]=+t.value;$('#o-labels').textContent=pct(+t.value)}
+  else if(t.id==='m-base'){bundle.baseline.metrics.test.field_mapping_accuracy=+t.value;$('#o-base').textContent=pct(+t.value,1)}
+  else if(t.id==='m-prev'){prevB=t.checked?(P2.scenarios.find(s=>s.previous)||{}).previous:null}
+  else if(t.dataset.art){bundle.artefacts=[...document.querySelectorAll('[data-art]')].filter(x=>x.checked).map(x=>({type:x.dataset.art,sha256:'0'.repeat(64)}))}
+  drawGate();
+}
+function drawGate(){
+  const s=P2.scenarios[scen],d=evaluate(P2.policies['p1-mapping'],bundle,prevB);
+  const head={pass:['PASS','v-pass','The release can merge.'],fail:['FAIL','v-fail','The merge is blocked.'],advisory_fail:['PASS WITH WARNINGS','v-adv','The release can merge; warnings are recorded.']}[d.outcome];
+  const v=$('#p2-verdict');v.className='verdict '+head[1];
+  v.innerHTML=`<b>${head[0]}</b><span>${head[2]} ${esc(s.story)}</span>`;
+  const icon={pass:'<span class="pill p-ok">pass</span>',fail:'<span class="pill p-bad">fail</span>',skipped:'<span class="pill p-mut">skipped</span>'};
+  $('#p2-rules').innerHTML=d.results.map(r=>`<tr><td>${r.status==='fail'&&!r.blocking?'<span class="pill p-warn">warn</span>':icon[r.status]}</td><td><code>${esc(r.id)}</code></td><td>${r.blocking?'yes':'no'}</td><td>${esc(r.reason)}</td></tr>`).join('');
+}
+function drawPolicy(){
+  const p=P2.policies[polId];
+  $('#p2-poltab').innerHTML=p.rules.map(r=>`<tr><td><code>${esc(r.id)}</code></td><td><code>${esc(r.metric)} ${esc(r.op)} ${esc(r.threshold)}</code>${r.provisional?' <span class="pill p-warn">provisional</span>':''}</td><td>${esc(r.split)}</td><td>${esc(r.severity)}</td><td>${esc(r.description)}</td></tr>`).join('');
+  $('#p2-polmeta').textContent=`Mode ${p.mode}. Requires: ${(p.requires||[]).join(', ').replace(/_/g,' ')}. Labels: at least ${pct(p.labels?.min_approved_share??0)} approved by a person. Budget: €${p.budget?.monthly_eur??0} a month for model calls.`;
+}
+
+/* ---------- P3 (simulated prototype) ---------- */
+const SITES=['Aarhus','Esbjerg','Odense'];
+const CLASS={A:{cost:60000,label:'A, safety-critical'},B:{cost:25000,label:'B, production'},C:{cost:8000,label:'C, standby'}};
+let fleet=[],plan,approved=false;
+function rng(seed){let s=seed*2654435761>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function erf(x){const t=1/(1+0.3275911*Math.abs(x)),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-(x*x));return x>=0?y:-y}
+const Phi=z=>0.5*(1+erf(z/Math.SQRT2));
+const Z={5:-1.6449,10:-1.2816,90:1.2816,95:1.6449};
+function makeFleet(seed){
+  const r=rng(seed),out=[];
+  for(let i=0;i<24;i++){
+    const site=SITES[i%3],cls=r()<0.25?'A':r()<0.6?'B':'C';
+    const med=Math.round(4+(r()**1.6)*110),sig=0.25+r()*0.35;
+    out.push({id:`ENG-${String(101+i)}`,site,cls,med,sig,lead:r()<0.3?Math.ceil(r()*6):0});
+  }
+  return out;
+}
+const q=(a,z)=>a.med*Math.exp(a.sig*z);
+const pFail=(a,d)=>d<=0?0:Phi((Math.log(d)-Math.log(a.med))/a.sig);
+function closed(site,day){return (site==='Esbjerg'&&day%7===5)||(site==='Odense'&&day%7===6)||(site==='Aarhus'&&day===3)}
+function makePlan(H,crews,ratio){
+  const planned=1/ratio; // planned job cost relative to failure cost, per class cost
+  const load={};const tasks=[],unsched=[];
+  const rank=fleet.map(a=>({a,p:pFail(a,H),risk:pFail(a,H)*CLASS[a.cls].cost})).sort((x,y)=>y.risk-x.risk);
+  for(const x of rank){
+    const a=x.a,planCost=CLASS[a.cls].cost*planned;
+    x.safety=a.cls==='A'&&x.p>0.2;
+    if(x.risk<planCost&&!x.safety){x.reason='low risk: a planned job costs more than the expected failure';unsched.push(x);continue}
+    let day=-1;
+    for(let d=Math.max(1,a.lead);d<=H;d++){const k=a.site+d;if(closed(a.site,d))continue;if((load[k]||0)<crews){day=d;break}}
+    if(day<0){x.reason=a.lead>=H?`parts arrive on day ${a.lead}`:'no crew capacity left in horizon';unsched.push(x);continue}
+    load[a.site+day]=(load[a.site+day]||0)+1;x.day=day;x.pBefore=pFail(a,day);tasks.push(x);
+  }
+  const all=[...tasks,...unsched];
+  const expNo=all.reduce((s,x)=>s+x.p,0);
+  const expWith=tasks.reduce((s,x)=>s+x.pBefore,0)+unsched.reduce((s,x)=>s+x.p,0);
+  const costNo=all.reduce((s,x)=>s+x.risk,0);
+  const costWith=tasks.reduce((s,x)=>s+x.pBefore*CLASS[x.a.cls].cost+CLASS[x.a.cls].cost*planned,0)+unsched.reduce((s,x)=>s+x.risk,0);
+  const slots=SITES.reduce((s,site)=>{let n=0;for(let d=1;d<=H;d++)if(!closed(site,d))n+=crews;return s+n},0);
+  return {H,crews,rank:all.sort((x,y)=>y.risk-x.risk),tasks,unsched,load,expNo,expWith,costNo,costWith,util:tasks.length/slots};
+}
+function band(x){return x.p>=0.5?'hi':x.p>=0.2?'md':'lo'}
+function initP3(){
+  ['#p3-h','#p3-c','#p3-r','#p3-seed'].forEach(s=>$(s).addEventListener('input',()=>{if(s==='#p3-seed')fleet=makeFleet(+$('#p3-seed').value);drawP3()}));
+  $('#p3-approve').addEventListener('click',openApprove);
+  $('#p3-cancel').addEventListener('click',()=>$('#p3-dlg').close());
+  $('#p3-ok').addEventListener('click',()=>{approved=true;$('#p3-dlg').close();drawP3(true)});
+  $('#p3-acks').addEventListener('change',()=>{$('#p3-ok').disabled=[...document.querySelectorAll('#p3-acks input')].some(x=>!x.checked)});
+  fleet=makeFleet(1);drawP3();
+}
+function drawP3(keep){
+  if(!keep)approved=false;
+  const H=+$('#p3-h').value,c=+$('#p3-c').value,r=+$('#p3-r').value;
+  $('#p3-hv').textContent=H;$('#p3-cv').textContent=c;$('#p3-rv').textContent=r;
+  plan=makePlan(H,c,r);
+  $('#p3-status').textContent=approved?'Approved: locked as the active plan for this horizon':'Draft plan, not approved';
+  $('#p3-kpis').innerHTML=[
+    [plan.tasks.length,'jobs scheduled'],
+    [plan.expNo.toFixed(1)+' → '+plan.expWith.toFixed(1),'expected failures in horizon, without → with plan'],
+    [eur(plan.costNo)+' → '+eur(plan.costWith),'expected cost, without → with plan'],
+    [pct(plan.util),'crew utilisation'],
+    [plan.unsched.filter(x=>band(x)!=='lo').length,'medium or high risk engines left unplanned']
+  ].map(([b,s])=>`<div><b>${b}</b><span>${s} <span class="sim">Simulated</span></span></div>`).join('');
+  const cal=$('#p3-cal');cal.style.gridTemplateColumns=`72px repeat(${H},minmax(64px,1fr))`;
+  let h='<div></div>';for(let d=1;d<=H;d++)h+=`<div class="h">Day ${d}</div>`;
+  for(const s of SITES){h+=`<div class="site">${s}</div>`;for(let d=1;d<=H;d++){
+    if(closed(s,d)){h+='<div class="cell closed">window closed</div>';continue}
+    const t=plan.tasks.filter(x=>x.a.site===s&&x.day===d);
+    h+=`<div class="cell">${t.map(x=>`<span class="chip ${band(x)}" title="${x.a.id}">${x.a.id.slice(4)} · ${x.a.cls}</span>`).join('')}<span class="cap">${t.length}/${c}</span></div>`}}
+  cal.innerHTML=h;
+  const max=Math.max(...fleet.map(a=>q(a,Z[95])));
+  $('#p3-fleet').innerHTML=plan.rank.map(x=>{const a=x.a,l90=q(a,Z[5]),u90=q(a,Z[95]),l80=q(a,Z[10]),u80=q(a,Z[90]),W=v=>(v/max*100).toFixed(1)+'%';
+    const st=x.day?`<span class="pill p-ok">day ${x.day}</span>`:`<span class="pill p-mut">not planned</span><div class="mut small">${esc(x.reason)}</div>`;
+    return `<tr><td><b>${a.id}</b><div class="mut small">${a.site}</div></td><td>${CLASS[a.cls].label}${x.safety?' <span class="pill p-bad">safety review</span>':''}</td><td class="num">${a.med} (${Math.round(l80)}–${Math.round(u80)})</td><td><div class="ivl" role="img" aria-label="90% interval ${Math.round(l90)} to ${Math.round(u90)} cycles"><i class="w90" style="left:${W(l90)};width:calc(${W(u90)} - ${W(l90)})"></i><i class="w80" style="left:${W(l80)};width:calc(${W(u80)} - ${W(l80)})"></i><i class="pt" style="left:${W(a.med)}"></i></div></td><td class="num"><span class="pill ${band(x)==='hi'?'p-bad':band(x)==='md'?'p-warn':'p-mut'}">${pct(x.p)}</span></td><td class="num">${eur(x.risk)}</td><td>${st}</td></tr>`}).join('');
+}
+function openApprove(){
+  const flagged=plan.rank.filter(x=>x.safety);
+  $('#p3-acks').innerHTML=flagged.length?flagged.map(x=>`<label class="chk"><input type="checkbox"> I have reviewed ${x.a.id} (class A, ${pct(x.p)} chance of failure in the horizon, ${x.day?'planned day '+x.day:'not planned: '+esc(x.reason)})</label>`).join(''):'<p class="small">No safety-flagged engines in this plan.</p>';
+  $('#p3-ok').disabled=flagged.length>0;
+  $('#p3-dlg').showModal();
+}
+
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
