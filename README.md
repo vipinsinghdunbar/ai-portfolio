@@ -1,22 +1,57 @@
 # AI portfolio: three governed AI products
 
-Monorepo for three products built to production-grade standards:
+Three AI products built to production-grade engineering standards, where **the AI proposes, rules check, and a person approves**.
 
-| Product | Folder | What it does |
-|---------|--------|--------------|
-| P1 Onboarding Copilot | `apps/onboarding` | Maps a customer's or trading partner's invoice export to Peppol BIS Billing 3.0: AI proposes, official validators decide, a person approves. |
-| P2 Release Gate | `apps/gate` | Use-case register, evaluation runner, policy-as-code release gate, LLM gateway control, cost and value tracking, evidence packs. |
-| P3 Risk Planner | `apps/planner` | Remaining-useful-life prediction with calibrated intervals, risk scoring and capacity-constrained maintenance planning with engineer approval. |
+**Live demo, no sign-up:** https://vipinsinghdunbar.github.io/ai-portfolio/ (sample data only; runs in the browser, no AI calls)
 
-**Status:** documentation complete; implementation not started. See `project-state/PROGRESS.md`.
+![Portfolio overview](docs/images/demo-overview.png)
 
-**Honesty note:** all data is synthetic or public. Results are reported against baselines with their method; simulated business outcomes are labelled as simulated. Production-grade engineering does not imply production use.
+| Product | What it does | Status |
+|---------|--------------|--------|
+| **P1 Onboarding Copilot** (`apps/onboarding`) | Maps a trading partner's invoice export (CSV, Excel, XML, JSON) to Peppol BIS Billing 3.0 e-invoices. AI drafts the field mapping, official validators decide, a person approves. | Core pipeline built: reader and profiler, baseline mapper, AI draft agent, conversion engine, XSD + EN 16931 + Peppol Schematron validation, amount reconciliation, jobs API, first UI screens |
+| **P2 Release Gate** (`packages/evidence`, `apps/gate`) | Policy as code for AI releases: evaluation results are checked against thresholds, required evidence and human-approved labels, and get a recorded pass or fail in CI. | `aigate` CLI and policy engine built; console planned |
+| **P3 Risk Planner** (`apps/planner`) | Turns remaining-useful-life predictions with calibrated uncertainty into a risk-ranked maintenance plan that respects crews, parts and windows, with engineer approval. | Designed (PRD, technical design, UX spec); interactive prototype in the demo; build not started |
+
+## Try it
+
+### Onboarding Copilot
+Pick a sample partner file and follow it through the real pipeline: profile, suggested mapping, UBL invoice, and the verdict of each validation layer. Tamper with a total and watch two independent checks catch it.
+
+![Onboarding Copilot: mapping suggestions](docs/images/demo-onboarding.png)
+![Onboarding Copilot: validation layers](docs/images/demo-onboarding-validation.png)
+
+The data on this page was produced by the repository's own code (`demos/build/p1_snapshot.py`) on synthetic dev-split files. The Peppol layer fails on purpose: the sample exports carry no buyer electronic address, and the converter does not invent one.
+
+### Release Gate
+Pick a release scenario (regression, prompt injection, missing evidence, cost over target), change any input, and see the gate's decision rule by rule against the project's real policy file.
+
+![Release Gate decision](docs/images/demo-release-gate.png)
+
+The page's JavaScript gate is checked against the Python gate for every preset (`node demos/build/check_p2_parity.mjs`). Scenario metric values are illustrative inputs, not measurements.
+
+### Risk Planner (prototype)
+Change the horizon, crew capacity and failure cost, and see how the plan, expected failures and unplanned risk move. Approving requires acknowledging each safety-flagged asset.
+
+![Risk Planner prototype](docs/images/demo-risk-planner.png)
+
+Fleet, predictions and costs are simulated in the browser and the plan comes from a greedy heuristic. The product will use a model with conformal intervals trained on NASA C-MAPSS and the OR-Tools CP-SAT solver.
+
+## How it is built
+- **Backend:** Python 3.12 (uv workspace), FastAPI, SQLAlchemy + Alembic, Postgres 16 with pgvector, procrastinate job queue.
+- **AI:** all model calls through one LiteLLM gateway (per-use-case keys, allow-lists, budgets) with Langfuse tracing; PII redaction before any prompt; versioned prompts; replay mode for deterministic tests.
+- **Frontend:** React 19, TypeScript, Vite, Tailwind v4, a shared design system with axe accessibility checks.
+- **Quality:** 643 automated tests, Playwright end-to-end runs, evaluation harness that refuses held-out data and keeps draft labels out of headline metrics.
+- **Supply chain:** GitHub Actions pinned to commit SHAs, images pinned by digest, Trivy scans, non-root read-only containers.
+
+## Honesty note
+All data is synthetic or public. No model accuracy is reported yet: gold labels need human approval first (`docs/standards/evaluation-integrity.md`). Results will be reported against baselines with their method; simulated business outcomes are labelled as simulated. Production-grade engineering does not imply production use.
 
 ## Start here
-- Plan: `docs/portfolio/00-portfolio-roadmap.md`.
-- What changed and why: `docs/portfolio/01-critical-review.md`.
-- Rules for Claude: `CLAUDE.md`.
-- Product documents: `docs/products/`.
+- Plan: `docs/portfolio/00-portfolio-roadmap.md`
+- What changed and why: `docs/portfolio/01-critical-review.md`
+- Progress: `project-state/PROGRESS.md`
+- Product documents: `docs/products/`
+- Demo sources: `demos/`
 
 ## Local development
 ```
