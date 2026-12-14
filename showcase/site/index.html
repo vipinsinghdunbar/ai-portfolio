@@ -144,6 +144,21 @@ dialog{border:1px solid var(--line);border-radius:14px;background:var(--bg);colo
 dialog::backdrop{background:rgba(10,20,35,.5)}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 [hidden]{display:none!important}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.why div{border-top:3px solid var(--pri);padding-top:10px}
+.why b{display:block;font-size:15px;margin-bottom:4px}
+.why p{font-size:15px;color:var(--mut)}
+.hbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hbtns a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;font-weight:600;text-decoration:none;font-size:15px}
+.hbtns .b1{background:#fff;color:#16304f}.hbtns .b2{border:1px solid #7f9cc4;color:#fff}
+.own{border:2px dashed var(--line);border-radius:12px;padding:16px;background:var(--alt)}
+textarea{width:100%;min-height:130px;font:13px/1.45 var(--m);padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+input[type=file]{font:inherit;font-size:15px;max-width:100%}
+.err{color:var(--bad);font-weight:600;margin-top:8px}
+.priv{font-size:13.5px;color:var(--mut);margin-top:8px}
+.rev{background:var(--pri-soft)}
+.rev .in{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12.5px}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -177,14 +192,14 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
       </a>
       <a class="pcard" href="#gate">
         <div class="pic"><svg viewBox="0 0 300 120" aria-hidden="true"><rect x="20" y="30" width="70" height="60" rx="8" fill="#fff" stroke="#b9c7dc"/><text x="34" y="64" font-size="13" font-family="Inter,sans-serif" fill="#5b6573">metrics</text><path d="M96 60h40" stroke="#2563c9" stroke-width="3"/><rect x="140" y="20" width="22" height="80" rx="4" fill="#16304f"/><rect x="170" y="20" width="22" height="80" rx="4" fill="#16304f"/><path d="M196 60h30" stroke="#2563c9" stroke-width="3"/><rect x="230" y="38" width="54" height="44" rx="22" fill="#1e7f4f"/><text x="243" y="65" font-size="14" font-weight="700" font-family="Inter,sans-serif" fill="#fff">PASS</text></svg></div>
-        <span class="tag t-mid">Gate engine built, console planned</span>
+        <span class="tag t-mid">Gate engine built, console in design</span>
         <h3>Release Gate</h3>
         <p class="what">Policy as code for AI releases: every model or prompt change is scored against thresholds you wrote, with required evidence, and gets a recorded pass or fail in CI.</p>
         <span class="go">Run the gate on scenarios →</span>
       </a>
       <a class="pcard" href="#planner">
         <div class="pic"><svg viewBox="0 0 300 120" aria-hidden="true"><g fill="#fff" stroke="#b9c7dc"><rect x="16" y="16" width="268" height="88" rx="6"/></g><g stroke="#e1e7f0"><path d="M16 45h268M16 75h268M70 16v88M124 16v88M178 16v88M232 16v88"/></g><rect x="74" y="20" width="46" height="20" rx="4" fill="#b42318"/><rect x="128" y="50" width="46" height="20" rx="4" fill="#9a5b00"/><rect x="182" y="80" width="46" height="20" rx="4" fill="#2563c9"/><rect x="236" y="20" width="44" height="20" rx="4" fill="#2563c9"/><g fill="#5b6573" font-size="10" font-family="Inter,sans-serif"><text x="22" y="34">Site A</text><text x="22" y="64">Site B</text><text x="22" y="94">Site C</text></g></svg></div>
-        <span class="tag t-pro">Designed · interactive prototype</span>
+        <span class="tag t-pro">Designed · interactive preview</span>
         <h3>Risk Planner</h3>
         <p class="what">Turns remaining-useful-life predictions with honest uncertainty into a risk-ranked maintenance plan that respects crews, parts and windows, approved by an engineer.</p>
         <span class="go">Plan a simulated fleet →</span>
@@ -230,7 +245,14 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
     <p>A supplier sends invoices as whatever their ERP exports. The copilot reads the file, works out which column is which Peppol business term, converts every invoice to UBL XML and runs the official validators before anyone can approve the mapping.</p>
     <span class="tag t-ok">Real output of the built code</span>
     <p class="pnote">Everything below was produced by the repository's own pipeline on synthetic files: reader and profiler, baseline mapper, conversion engine, UBL XSD, EN 16931 and Peppol Schematron, and amount reconciliation. The AI drafting step is built but not shown, because it waits for a model key; this page shows the non-AI baseline it must beat.</p>
+    <div class="hbtns"><a class="b1" href="#p1-own" data-jump="p1-own">Try it with your own file</a><a class="b2" href="https://github.com/vipinsinghdunbar/ai-portfolio/issues/new?template=review.yml&amp;tool=Onboarding+Copilot&amp;title=Review:+Onboarding+Copilot">Write a review</a></div>
   </div></div>
+  <div class="band" style="padding-bottom:0"><div class="in why">
+    <div><b>What it does</b><p>Reads a trading partner's invoice export in whatever layout their ERP produces, works out which column is which Peppol business term, converts every invoice to UBL XML and runs the official validators and an amount reconciliation before anyone approves the mapping.</p></div>
+    <div><b>Why it is needed</b><p>Every new supplier or customer exports invoices differently. Mapping each layout by hand is slow specialist work, and one wrong VAT or amount column produces e-invoices that are rejected, or that pass with the wrong numbers.</p></div>
+    <div><b>Who it is for</b><p>Accounts-payable and accounts-receivable teams, e-invoicing service providers and ERP consultants who onboard trading partners to Peppol.</p></div>
+  </div></div>
+
   <div class="band"><div class="in stack-y">
     <div>
       <h2>Pick a sample partner</h2>
@@ -265,7 +287,28 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
         <pre class="code" id="p1-xml"></pre>
       </details>
     </div>
+    <div class="own" id="p1-own">
+      <h2>Try it with your own file</h2>
+      <p class="mut" style="margin-top:8px;max-width:72ch">Upload or paste a CSV invoice export (comma, semicolon, tab or pipe; one row per invoice line or per invoice). The baseline mapper runs in your browser and suggests a Peppol business term for each column. It is the same algorithm as the product, checked to give identical answers on every synthetic test layout.</p>
+      <div class="row" style="margin-top:12px">
+        <label class="btn" for="p1-file-in" style="display:inline-flex;align-items:center;color:var(--ink)">Choose a CSV file</label>
+        <input type="file" id="p1-file-in" accept=".csv,.tsv,.txt,text/csv" hidden>
+        <button class="btn" id="p1-s1">Load sample: English export</button>
+        <button class="btn" id="p1-s2">Load sample: SAP-style export</button>
+      </div>
+      <label for="p1-paste" style="display:block;margin-top:12px">Or paste CSV text</label>
+      <textarea id="p1-paste" placeholder="Invoice No;Invoice Date;Currency;Customer;Qty;Unit Price;Line Amount&#10;INV-1;2026-03-01;DKK;Example ApS;2;100,00;200,00"></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn pri" id="p1-run">Map these columns</button></div>
+      <p class="priv">Your file stays on your device: nothing is uploaded or stored. Please use test data, not real customer invoices.</p>
+      <div id="p1-own-err" class="err" role="alert"></div>
+      <div id="p1-own-out" hidden style="margin-top:14px">
+        <p id="p1-own-sum"></p>
+        <div class="scroll" style="margin-top:10px;max-height:520px;overflow-y:auto;background:var(--bg);border-radius:10px"><table class="stack"><thead><tr><th>Your column</th><th>Inferred type</th><th>Suggested term</th><th>Score</th></tr></thead><tbody id="p1-own-cols"></tbody></table></div>
+        <div class="callout" id="p1-own-next" style="margin-top:12px"></div>
+      </div>
+    </div>
   </div></div>
+  <div class="band rev"><div class="in"><div><h3>Tried Onboarding Copilot? Tell me what you think.</h3><p class="mut small" style="margin-top:4px">A short public form on GitHub: a rating, what worked, what you would change. Needs a free GitHub account.</p></div><a class="btn pri" style="text-decoration:none;display:inline-flex;align-items:center" href="https://github.com/vipinsinghdunbar/ai-portfolio/issues/new?template=review.yml&amp;tool=Onboarding+Copilot&amp;title=Review:+Onboarding+Copilot">Write a review</a></div></div>
 </section>
 
 <!-- ================= P2 ================= -->
@@ -275,7 +318,14 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
     <p>Before an AI change ships, its evaluation results go through a policy written as code: required evidence, human-approved labels, thresholds, comparison with the non-AI baseline and with the last release. The gate command and its CI job are built; the job starts blocking merges once each product registers its evaluator, which is next on the backlog.</p>
     <span class="tag t-mid">Same rules as the built gate</span>
     <p class="pnote">The policy below is the repository's real policy for the Onboarding Copilot. The page re-implements the gate's evaluation in JavaScript so you can change the inputs; for every preset it returns the same decision as the Python <code>aigate check</code>. The metric values are illustrative inputs, not measurements.</p>
+    <div class="hbtns"><a class="b1" href="#p2-own" data-jump="p2-own">Try it with your own file</a><a class="b2" href="https://github.com/vipinsinghdunbar/ai-portfolio/issues/new?template=review.yml&amp;tool=Release+Gate&amp;title=Review:+Release+Gate">Write a review</a></div>
   </div></div>
+  <div class="band" style="padding-bottom:0"><div class="in why">
+    <div><b>What it does</b><p>Checks every AI change (a new model, prompt or threshold) against a policy written as code: required evidence, human-approved test labels, minimum quality, no regression against the last release or the non-AI baseline, and cost. It records a pass or fail with reasons.</p></div>
+    <div><b>Why it is needed</b><p>AI features change faster than teams can show they are safe, effective and affordable. Evaluations live in notebooks and nobody can later say why a change went live. Customers and auditors increasingly ask for that evidence.</p></div>
+    <div><b>Who it is for</b><p>AI product owners deciding whether a change can ship, ML engineers who want a clear pass or fail in CI, and risk or compliance reviewers who need the trail.</p></div>
+  </div></div>
+
   <div class="band"><div class="in stack-y">
     <div>
       <h2>Pick a release scenario</h2>
@@ -302,7 +352,23 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
       <div class="scroll" style="margin-top:10px"><table class="stack"><thead><tr><th>Rule</th><th>Metric and threshold</th><th>Split</th><th>Severity</th><th>Why</th></tr></thead><tbody id="p2-poltab"></tbody></table></div>
       <p class="mut small" id="p2-polmeta" style="margin-top:10px"></p>
     </div>
+    <div class="own" id="p2-own">
+      <h2>Try it with your own results</h2>
+      <p class="mut" style="margin-top:8px;max-width:72ch">Paste an evaluation results bundle (JSON, bundle format 1.0) and pick a policy, or paste your own policy in YAML or JSON. The gate returns the decision rule by rule.</p>
+      <div class="cols" style="margin-top:12px">
+        <div><div class="row" style="justify-content:space-between"><label for="p2-b">Results bundle (JSON)</label><button class="btn" id="p2-fill">Fill with the current scenario</button></div><textarea id="p2-b" style="min-height:220px"></textarea></div>
+        <div><div class="row" style="justify-content:space-between"><label for="p2-pchoice">Policy</label><select id="p2-pchoice"></select></div><textarea id="p2-p" style="min-height:220px" placeholder="Paste your own policy here (YAML or JSON), or leave empty to use the policy chosen above"></textarea></div>
+      </div>
+      <div class="row" style="margin-top:10px"><label class="btn" for="p2-file" style="display:inline-flex;align-items:center;color:var(--ink)">Load bundle.json from a file</label><input type="file" id="p2-file" accept=".json,application/json" hidden><button class="btn pri" id="p2-run">Run the gate</button></div>
+      <p class="priv">Runs in your browser; nothing is uploaded.</p>
+      <div id="p2-own-err" class="err" role="alert"></div>
+      <div id="p2-own-out" hidden style="margin-top:12px">
+        <div class="verdict" id="p2-own-v"></div>
+        <div class="scroll" style="margin-top:10px;background:var(--bg);border-radius:10px"><table class="stack"><thead><tr><th></th><th>Check</th><th>Blocking</th><th>Detail</th></tr></thead><tbody id="p2-own-rules"></tbody></table></div>
+      </div>
+    </div>
   </div></div>
+  <div class="band rev"><div class="in"><div><h3>Tried Release Gate? Tell me what you think.</h3><p class="mut small" style="margin-top:4px">A short public form on GitHub: a rating, what worked, what you would change. Needs a free GitHub account.</p></div><a class="btn pri" style="text-decoration:none;display:inline-flex;align-items:center" href="https://github.com/vipinsinghdunbar/ai-portfolio/issues/new?template=review.yml&amp;tool=Release+Gate&amp;title=Review:+Release+Gate">Write a review</a></div></div>
 </section>
 
 <!-- ================= P3 ================= -->
@@ -310,9 +376,16 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
   <div class="band phead"><div class="in">
     <h1>Risk Planner</h1>
     <p>Predictions of remaining useful life only help if a planner can act on them. The planner turns each prediction and its uncertainty into a probability of failure within the horizon, weighs it by consequence, and fits the work into crews, maintenance windows and part lead times.</p>
-    <span class="tag t-pro">Interactive prototype</span>
-    <p class="pnote">This product is designed but not built yet. The fleet, predictions and costs on this page are simulated in your browser, and the plan comes from a simple greedy heuristic. The product will train a model with calibrated intervals on NASA's public C-MAPSS data and plan with the OR-Tools CP-SAT solver.</p>
+    <span class="tag t-pro">Interactive preview</span>
+    <p class="pnote">This product is in design. The fleet, predictions and costs on this page are simulated in your browser, and the plan comes from a simple greedy heuristic. The product will train a model with calibrated intervals on NASA's public C-MAPSS data and plan with the OR-Tools CP-SAT solver.</p>
+    <div class="hbtns"><a class="b1" href="#p3-own" data-jump="p3-own">Try it with your own file</a><a class="b2" href="https://github.com/vipinsinghdunbar/ai-portfolio/issues/new?template=review.yml&amp;tool=Risk+Planner&amp;title=Review:+Risk+Planner">Write a review</a></div>
   </div></div>
+  <div class="band" style="padding-bottom:0"><div class="in why">
+    <div><b>What it does</b><p>Turns each asset's predicted remaining life and its uncertainty into a probability of failure within the planning horizon, weighs it by the cost of a failure, and fits the maintenance work into crews, closed windows and part lead times. An engineer approves the plan.</p></div>
+    <div><b>Why it is needed</b><p>Predictive-maintenance projects often stop at a model. Planners cannot act on a single number without knowing how certain it is, what a failure would cost and whether the work fits the crews, so maintenance stays on fixed intervals or happens after breakdowns.</p></div>
+    <div><b>Who it is for</b><p>Maintenance planners building the next weeks of work, reliability engineers who want to challenge the model, and asset managers weighing cost against availability.</p></div>
+  </div></div>
+
   <div class="band"><div class="in stack-y">
     <div class="panel">
       <div class="inputs">
@@ -335,6 +408,16 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
       <div class="scroll" style="margin-top:10px"><table class="stack"><thead><tr><th>Engine</th><th>Class</th><th>Predicted life</th><th>Interval</th><th>P(fail in horizon)</th><th>Risk €</th><th>Plan</th></tr></thead><tbody id="p3-fleet"></tbody></table></div>
     </div>
   </div></div>
+  <div class="band" style="padding-top:0"><div class="in"><div class="own" id="p3-own">
+      <h2>Try it with your own fleet</h2>
+      <p class="mut" style="margin-top:8px;max-width:72ch">Upload or paste a CSV with one row per asset: <code>asset_id, site, class</code> (A safety-critical, B production, C standby), the predicted remaining life as <code>rul_p10, rul_p50, rul_p90</code> in days, and optionally <code>lead_days</code> until parts arrive. The planner above then uses your fleet.</p>
+      <div class="row" style="margin-top:12px"><label class="btn" for="p3-file" style="display:inline-flex;align-items:center;color:var(--ink)">Choose a CSV file</label><input type="file" id="p3-file" accept=".csv,.txt,text/csv" hidden><button class="btn" id="p3-example">Fill with an example</button></div>
+      <textarea id="p3-csv" style="margin-top:10px" placeholder="asset_id,site,class,rul_p10,rul_p50,rul_p90,lead_days"></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn pri" id="p3-use">Plan this fleet</button><button class="btn" id="p3-reset">Back to the simulated fleets</button></div>
+      <p class="priv">Runs in your browser; nothing is uploaded.</p>
+      <div id="p3-own-err" class="err" role="alert"></div>
+  </div></div></div>
+  <div class="band rev"><div class="in"><div><h3>Tried Risk Planner? Tell me what you think.</h3><p class="mut small" style="margin-top:4px">A short public form on GitHub: a rating, what worked, what you would change. Needs a free GitHub account.</p></div><a class="btn pri" style="text-decoration:none;display:inline-flex;align-items:center" href="https://github.com/vipinsinghdunbar/ai-portfolio/issues/new?template=review.yml&amp;tool=Risk+Planner&amp;title=Review:+Risk+Planner">Write a review</a></div></div>
   <dialog id="p3-dlg" aria-labelledby="p3-dlg-h">
     <h3 id="p3-dlg-h">Approve this plan</h3>
     <p class="mut small" style="margin-top:6px">Safety-flagged engines need an explicit acknowledgement each before the plan can be approved.</p>
@@ -345,10 +428,12 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 </main>
 
 <footer class="band"><div class="in row" style="justify-content:space-between">
-  <span>Built by Vipin Singh Dunbar with Claude Code as the engineering team. Synthetic data only.</span>
+  <span>© 2026 Vipin Singh Dunbar. All data shown is synthetic sample data.</span>
   <a href="https://github.com/vipinsinghdunbar/ai-portfolio">Repository</a>
 </div></footer>
 
+<script src="p1-baseline.js"></script>
+<script src="vendor/js-yaml.min.js"></script><!-- js-yaml 4.1.0, MIT, see vendor/js-yaml.LICENSE -->
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -381,6 +466,33 @@ async function initP1(){
   $('#p1-tamper').addEventListener('click',()=>{p1T=!p1T;drawP1Inv()});
   $('#p1-copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('#p1-xml').textContent);e.target.textContent='Copied'}catch{e.target.textContent='Select the text to copy'}setTimeout(()=>e.target.textContent='Copy XML',1600)});
   drawP1();
+  initP1Own();
+}
+let BL=null;
+async function initP1Own(){
+  const err=$('#p1-own-err');
+  try{BL=P1Baseline.make(await getJSON('data/p1-baseline.json'))}catch(e){err.textContent='The mapper could not load: '+e.message;return}
+  const run=bytes=>{err.textContent='';try{
+      if(bytes.length>5e6)throw new Error('Please use a file under 5 MB.');
+      const r=BL.readCSV(bytes);drawOwn(r,BL.mapColumns(r.columns))}
+    catch(e){$('#p1-own-out').hidden=true;err.textContent='Could not read that as CSV: '+e.message}};
+  $('#p1-file-in').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const b=new Uint8Array(await f.arrayBuffer());$('#p1-paste').value='';run(b)});
+  $('#p1-run').addEventListener('click',()=>{const t=$('#p1-paste').value;if(!t.trim()){err.textContent='Paste some CSV text or choose a file first.';return}run(new TextEncoder().encode(t))});
+  const sample=async n=>{try{const r=await fetch('samples/'+n+'.csv');const t=await r.text();$('#p1-paste').value=t;run(new TextEncoder().encode(t))}catch(e){err.textContent='Could not load the sample: '+e.message}};
+  $('#p1-s1').addEventListener('click',()=>sample('en-flat-comma'));
+  $('#p1-s2').addEventListener('click',()=>sample('sap-like-semicolon'));
+}
+function drawOwn(r,res){
+  const T=BL.terms,by={};res.mapped.forEach(m=>by[m.column]=m);
+  const dn={',':'comma',';':'semicolon','\t':'tab','|':'pipe'}[r.delim]||r.delim;
+  $('#p1-own-sum').innerHTML=`<b>${r.columns.length} columns</b>, ${r.rows} data rows, ${dn}-separated. The mapper suggests a term for <b>${res.mapped.length}</b> of them.`;
+  $('#p1-own-cols').innerHTML=r.columns.map(c=>{const m=by[c.name];
+    const term=m?`<b>${esc(m.bt)}</b> ${esc(T[m.bt].name)}${T[m.bt].critical?' <span class="pill p-warn">critical</span>':''}<div class="mut small">name ${m.name.toFixed(2)} · type ${m.type.toFixed(2)} · values ${m.pattern.toFixed(2)}</div>`:'<span class="mut">no confident match</span>';
+    return `<tr><td><code>${esc(c.name)}</code><div class="mut small">${c.examples.slice(0,3).map(esc).join(' · ')}</div></td><td>${esc(c.kind)}</td><td>${term}</td><td class="num">${m?m.score.toFixed(2)+`<div class="bar"><i style="width:${m.score*100}%"></i></div>`:''}</td></tr>`}).join('');
+  const miss=res.unmappedMandatory.map(id=>`${esc(id)} ${esc(T[id].name)}`);
+  const crit=res.mapped.filter(m=>T[m.bt].critical).length;
+  $('#p1-own-next').innerHTML=`<b>What the product does next.</b> A person confirms the ${crit} critical suggestions (amounts, VAT, dates, party IDs), fixes any wrong ones, and the onboarding form collects what no column provides${miss.length?`: ${miss.slice(0,8).join(', ')}${miss.length>8?` and ${miss.length-8} more`:''}`:''}. Then every invoice is converted to UBL and checked by the official validators, as in the sample above. Where names are cryptic, the AI drafting step proposes the mapping instead.`;
+  $('#p1-own-out').hidden=false;
 }
 function drawP1(){
   const L=P1.layouts[p1L];
@@ -463,6 +575,32 @@ async function initP2(){
   $('#p2-pol').addEventListener('change',e=>{polId=e.target.value;drawPolicy()});
   $('#p2-inputs').addEventListener('input',onInput);$('#p2-arts').addEventListener('change',onInput);
   loadScen();drawPolicy();
+  $('#p2-pchoice').innerHTML=Object.keys(P2.policies).map(k=>`<option>${esc(k)}</option>`).join('');
+  $('#p2-fill').addEventListener('click',()=>{$('#p2-pchoice').value='p1-mapping';$('#p2-b').value=JSON.stringify(bundle,null,2)});
+  $('#p2-file').addEventListener('change',async e=>{const f=e.target.files[0];if(f)$('#p2-b').value=await f.text()});
+  $('#p2-run').addEventListener('click',runOwnGate);
+  $('#p2-b').value=JSON.stringify(bundle,null,2);
+}
+function runOwnGate(){
+  const err=$('#p2-own-err');err.textContent='';$('#p2-own-out').hidden=true;
+  let b,pol;
+  try{b=JSON.parse($('#p2-b').value)}catch(e){err.textContent='The bundle is not valid JSON: '+e.message;return}
+  const pt=$('#p2-p').value.trim();
+  try{pol=pt?(window.jsyaml?jsyaml.load(pt):JSON.parse(pt)):P2.policies[$('#p2-pchoice').value]}catch(e){err.textContent='The policy could not be read: '+e.message;return}
+  const problems=[];
+  if(!pol||!Array.isArray(pol.rules)||!pol.rules.length)problems.push('the policy needs a non-empty rules list');
+  else pol.rules.forEach((r,i)=>{for(const k of ['id','metric','op','threshold','split','severity'])if(r[k]==null)problems.push(`rule ${i+1} has no ${k}`);if(r.op&&!['>=','<=','==','delta_vs_baseline>=','delta_vs_previous>='].includes(r.op))problems.push(`rule ${r.id} has an unknown op ${r.op}`)});
+  if(!b||typeof b!=='object')problems.push('the bundle must be a JSON object');
+  else{if(!b.use_case_id)problems.push('the bundle has no use_case_id');if(!Array.isArray(b.artefacts||[]))problems.push('artefacts must be a list')}
+  if(!problems.length&&b.use_case_id!==pol.use_case_id)problems.push(`the bundle is for '${b.use_case_id}', the policy for '${pol.use_case_id}'`);
+  if(problems.length){err.textContent='Input error (the gate exits with code 2): '+problems.join('; ')+'.';return}
+  b.artefacts=b.artefacts||[];
+  const d=evaluate(pol,b,null);
+  const head={pass:['PASS','v-pass','The release can merge.'],fail:['FAIL','v-fail','The merge is blocked.'],advisory_fail:['PASS WITH WARNINGS','v-adv','The release can merge; warnings are recorded.']}[d.outcome];
+  const v=$('#p2-own-v');v.className='verdict '+head[1];v.innerHTML=`<b>${head[0]}</b><span>${head[2]} Checked against policy ${esc(pol.use_case_id)} v${esc(pol.version??'?')}. No previous release was supplied, so regression rules are skipped.</span>`;
+  const icon={pass:'<span class="pill p-ok">pass</span>',fail:'<span class="pill p-bad">fail</span>',skipped:'<span class="pill p-mut">skipped</span>'};
+  $('#p2-own-rules').innerHTML=d.results.map(r=>`<tr><td>${r.status==='fail'&&!r.blocking?'<span class="pill p-warn">warn</span>':icon[r.status]}</td><td><code>${esc(r.id)}</code></td><td>${r.blocking?'yes':'no'}</td><td>${esc(r.reason)}</td></tr>`).join('');
+  $('#p2-own-out').hidden=false;
 }
 function loadScen(){
   const s=P2.scenarios[scen];bundle=JSON.parse(JSON.stringify(s.bundle));prevB=s.previous;
@@ -503,8 +641,10 @@ function drawPolicy(){
   $('#p2-polmeta').textContent=`Mode ${p.mode}. Requires: ${(p.requires||[]).join(', ').replace(/_/g,' ')}. Labels: at least ${pct(p.labels?.min_approved_share??0)} approved by a person. Budget: €${p.budget?.monthly_eur??0} a month for model calls.`;
 }
 
-/* ---------- P3 (simulated prototype) ---------- */
-const SITES=['Aarhus','Esbjerg','Odense'];
+/* ---------- P3 (simulated preview) ---------- */
+const SIM_SITES=['Aarhus','Esbjerg','Odense'];
+let custom=false;
+const sitesOf=()=>[...new Set(fleet.map(a=>a.site))];
 const CLASS={A:{cost:60000,label:'A, safety-critical'},B:{cost:25000,label:'B, production'},C:{cost:8000,label:'C, standby'}};
 let fleet=[],plan,approved=false;
 function rng(seed){let s=seed*2654435761>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
@@ -514,7 +654,7 @@ const Z={5:-1.6449,10:-1.2816,90:1.2816,95:1.6449};
 function makeFleet(seed){
   const r=rng(seed),out=[];
   for(let i=0;i<24;i++){
-    const site=SITES[i%3],cls=r()<0.25?'A':r()<0.6?'B':'C';
+    const site=SIM_SITES[i%3],cls=r()<0.25?'A':r()<0.6?'B':'C';
     const med=Math.round(4+(r()**1.6)*110),sig=0.25+r()*0.35;
     out.push({id:`ENG-${String(101+i)}`,site,cls,med,sig,lead:r()<0.3?Math.ceil(r()*6):0});
   }
@@ -541,12 +681,36 @@ function makePlan(H,crews,ratio){
   const expWith=tasks.reduce((s,x)=>s+x.pBefore,0)+unsched.reduce((s,x)=>s+x.p,0);
   const costNo=all.reduce((s,x)=>s+x.risk,0);
   const costWith=tasks.reduce((s,x)=>s+x.pBefore*CLASS[x.a.cls].cost+CLASS[x.a.cls].cost*planned,0)+unsched.reduce((s,x)=>s+x.risk,0);
-  const slots=SITES.reduce((s,site)=>{let n=0;for(let d=1;d<=H;d++)if(!closed(site,d))n+=crews;return s+n},0);
+  const slots=sitesOf().reduce((s,site)=>{let n=0;for(let d=1;d<=H;d++)if(!closed(site,d))n+=crews;return s+n},0);
   return {H,crews,rank:all.sort((x,y)=>y.risk-x.risk),tasks,unsched,load,expNo,expWith,costNo,costWith,util:tasks.length/slots};
+}
+function useOwnFleet(){
+  const err=$('#p3-own-err');err.textContent='';
+  const lines=$('#p3-csv').value.trim().split(/\r?\n/).filter(l=>l.trim()&&!l.startsWith('#'));
+  if(lines.length<2){err.textContent='Add a header row and at least one asset.';return}
+  const d=[';','\t',','].find(c=>lines[0].includes(c))||',';
+  const head=lines[0].split(d).map(h=>h.trim().toLowerCase());
+  const need=['asset_id','site','class','rul_p10','rul_p50','rul_p90'],miss=need.filter(n=>!head.includes(n));
+  if(miss.length){err.textContent='Missing columns: '+miss.join(', ')+'.';return}
+  const ix=n=>head.indexOf(n),out=[],bad=[];
+  lines.slice(1).forEach((l,k)=>{const c=l.split(d).map(x=>x.trim()),num=n=>parseFloat((c[ix(n)]||'').replace(',','.'));
+    const p10=num('rul_p10'),p50=num('rul_p50'),p90=num('rul_p90'),cls=(c[ix('class')]||'').toUpperCase(),lead=ix('lead_days')>=0?Math.max(0,Math.round(num('lead_days')||0)):0;
+    if(!c[ix('asset_id')]||!c[ix('site')]||!CLASS[cls]||!(p10>0&&p10<=p50&&p50<=p90)){bad.push(k+2);return}
+    const sig=p90>p10?(Math.log(p90)-Math.log(p10))/(2*1.2816):0.05;
+    out.push({id:c[ix('asset_id')].slice(0,24),site:c[ix('site')].slice(0,20),cls,med:Math.round(p50),sig:Math.max(sig,0.05),lead});});
+  if(bad.length){err.textContent=`Rows ${bad.slice(0,10).join(', ')} need an asset_id, a site, class A/B/C and 0 < rul_p10 ≤ rul_p50 ≤ rul_p90.`;if(!out.length)return}
+  if(out.length>300){err.textContent='Please keep it to 300 assets or fewer.';return}
+  if(new Set(out.map(a=>a.site)).size>12){err.textContent='Please keep it to 12 sites or fewer.';return}
+  custom=true;fleet=out;drawP3();$('#p3-kpis').scrollIntoView();
 }
 function band(x){return x.p>=0.5?'hi':x.p>=0.2?'md':'lo'}
 function initP3(){
-  ['#p3-h','#p3-c','#p3-r','#p3-seed'].forEach(s=>$(s).addEventListener('input',()=>{if(s==='#p3-seed')fleet=makeFleet(+$('#p3-seed').value);drawP3()}));
+  ['#p3-h','#p3-c','#p3-r','#p3-seed'].forEach(s=>$(s).addEventListener('input',()=>{if(s==='#p3-seed'){custom=false;fleet=makeFleet(+$('#p3-seed').value)}drawP3()}));
+  const EX='asset_id,site,class,rul_p10,rul_p50,rul_p90,lead_days\nPUMP-01,North,A,9,18,35,0\nPUMP-02,North,B,4,9,20,2\nFAN-07,North,C,30,60,110,0\nPRESS-3,South,A,40,75,130,0\nPRESS-4,South,B,6,12,26,5\nCONV-11,South,B,15,28,50,0\nCONV-12,South,C,3,7,15,0\nCOMP-21,West,A,5,11,22,3\nCOMP-22,West,B,25,45,80,0';
+  $('#p3-example').addEventListener('click',()=>{$('#p3-csv').value=EX});
+  $('#p3-file').addEventListener('change',async e=>{const f=e.target.files[0];if(f)$('#p3-csv').value=await f.text()});
+  $('#p3-use').addEventListener('click',useOwnFleet);
+  $('#p3-reset').addEventListener('click',()=>{custom=false;$('#p3-own-err').textContent='';fleet=makeFleet(+$('#p3-seed').value);drawP3();$('#p3-kpis').scrollIntoView()});
   $('#p3-approve').addEventListener('click',openApprove);
   $('#p3-cancel').addEventListener('click',()=>$('#p3-dlg').close());
   $('#p3-ok').addEventListener('click',()=>{approved=true;$('#p3-dlg').close();drawP3(true)});
@@ -568,23 +732,24 @@ function drawP3(keep){
   ].map(([b,s])=>`<div><b>${b}</b><span>${s} <span class="sim">Simulated</span></span></div>`).join('');
   const cal=$('#p3-cal');cal.style.gridTemplateColumns=`72px repeat(${H},minmax(64px,1fr))`;
   let h='<div></div>';for(let d=1;d<=H;d++)h+=`<div class="h">Day ${d}</div>`;
-  for(const s of SITES){h+=`<div class="site">${s}</div>`;for(let d=1;d<=H;d++){
+  for(const s of sitesOf()){h+=`<div class="site">${esc(s)}</div>`;for(let d=1;d<=H;d++){
     if(closed(s,d)){h+='<div class="cell closed">window closed</div>';continue}
     const t=plan.tasks.filter(x=>x.a.site===s&&x.day===d);
-    h+=`<div class="cell">${t.map(x=>`<span class="chip ${band(x)}" title="${x.a.id}">${x.a.id.slice(4)} · ${x.a.cls}</span>`).join('')}<span class="cap">${t.length}/${c}</span></div>`}}
+    h+=`<div class="cell">${t.map(x=>`<span class="chip ${band(x)}" title="${esc(x.a.id)}">${esc(custom?x.a.id:x.a.id.slice(4))} · ${x.a.cls}</span>`).join('')}<span class="cap">${t.length}/${c}</span></div>`}}
   cal.innerHTML=h;
   const max=Math.max(...fleet.map(a=>q(a,Z[95])));
   $('#p3-fleet').innerHTML=plan.rank.map(x=>{const a=x.a,l90=q(a,Z[5]),u90=q(a,Z[95]),l80=q(a,Z[10]),u80=q(a,Z[90]),W=v=>(v/max*100).toFixed(1)+'%';
     const st=x.day?`<span class="pill p-ok">day ${x.day}</span>`:`<span class="pill p-mut">not planned</span><div class="mut small">${esc(x.reason)}</div>`;
-    return `<tr><td><b>${a.id}</b><div class="mut small">${a.site}</div></td><td>${CLASS[a.cls].label}${x.safety?' <span class="pill p-bad">safety review</span>':''}</td><td class="num">${a.med} (${Math.round(l80)}–${Math.round(u80)})</td><td><div class="ivl" role="img" aria-label="90% interval ${Math.round(l90)} to ${Math.round(u90)} cycles"><i class="w90" style="left:${W(l90)};width:calc(${W(u90)} - ${W(l90)})"></i><i class="w80" style="left:${W(l80)};width:calc(${W(u80)} - ${W(l80)})"></i><i class="pt" style="left:${W(a.med)}"></i></div></td><td class="num"><span class="pill ${band(x)==='hi'?'p-bad':band(x)==='md'?'p-warn':'p-mut'}">${pct(x.p)}</span></td><td class="num">${eur(x.risk)}</td><td>${st}</td></tr>`}).join('');
+    return `<tr><td><b>${esc(a.id)}</b><div class="mut small">${esc(a.site)}</div></td><td>${CLASS[a.cls].label}${x.safety?' <span class="pill p-bad">safety review</span>':''}</td><td class="num">${a.med} (${Math.round(l80)}–${Math.round(u80)})</td><td><div class="ivl" role="img" aria-label="90% interval ${Math.round(l90)} to ${Math.round(u90)} cycles"><i class="w90" style="left:${W(l90)};width:calc(${W(u90)} - ${W(l90)})"></i><i class="w80" style="left:${W(l80)};width:calc(${W(u80)} - ${W(l80)})"></i><i class="pt" style="left:${W(a.med)}"></i></div></td><td class="num"><span class="pill ${band(x)==='hi'?'p-bad':band(x)==='md'?'p-warn':'p-mut'}">${pct(x.p)}</span></td><td class="num">${eur(x.risk)}</td><td>${st}</td></tr>`}).join('');
 }
 function openApprove(){
   const flagged=plan.rank.filter(x=>x.safety);
-  $('#p3-acks').innerHTML=flagged.length?flagged.map(x=>`<label class="chk"><input type="checkbox"> I have reviewed ${x.a.id} (class A, ${pct(x.p)} chance of failure in the horizon, ${x.day?'planned day '+x.day:'not planned: '+esc(x.reason)})</label>`).join(''):'<p class="small">No safety-flagged engines in this plan.</p>';
+  $('#p3-acks').innerHTML=flagged.length?flagged.map(x=>`<label class="chk"><input type="checkbox"> I have reviewed ${esc(x.a.id)} (class A, ${pct(x.p)} chance of failure in the horizon, ${x.day?'planned day '+x.day:'not planned: '+esc(x.reason)})</label>`).join(''):'<p class="small">No safety-flagged engines in this plan.</p>';
   $('#p3-ok').disabled=flagged.length>0;
   $('#p3-dlg').showModal();
 }
 
+document.addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(!a)return;e.preventDefault();document.getElementById(a.dataset.jump)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 window.addEventListener('hashchange',route);
 route();
 }
