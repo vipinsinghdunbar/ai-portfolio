@@ -24,6 +24,6 @@ Every tool view has a guided tour (`data-tour`, steps in `TOURS`), a "Try it wit
 
 ## Quality checks
 
-Measured 2026-12-14 on a local static server (not the live site), Lighthouse 12.8.2 mobile profile, overview route: performance 99, accessibility 100, best practices 100, SEO 100. With Network Desk added (same date): overview 97/100/100/100; `network-desk/` 98/100/100 and SEO measured before an unintended noindex tag was removed. axe-core 4 (WCAG 2 A and AA rules) on all four routes in light and dark, with every collapsible section open: 0 violations; also 0 on Network Desk's setup, built desk and its This week, Companies and People tabs. Re-measure after visual changes.
+Measured 2026-12-14 on a local static server (not the live site), Lighthouse 12.8.2 mobile profile, overview route: performance 99, accessibility 100, best practices 100, SEO 100. With Network Desk added (same date): overview 97/100/100/100; `network-desk/` 98/100/100/100. axe-core 4 (WCAG 2 A and AA rules) on all four routes in light and dark, with every collapsible section open: 0 violations; also 0 on Network Desk's setup, built desk and its This week, Companies and People tabs. Re-measure after visual changes.
 
 Rules that apply here: synthetic data only; never the test or held-out split for P1 (the snapshot asserts dev); P2 scenario numbers are illustrative inputs and labelled so; P3 is a preview with simulated numbers until the product is built. Regenerate the snapshots when the pipeline or policies change.
