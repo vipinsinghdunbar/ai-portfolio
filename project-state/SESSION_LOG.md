@@ -134,3 +134,9 @@ Done: `demos/site` page with overview, Onboarding Copilot, Release Gate and Risk
 Evidence: JS gate equals Python gate on 6/6 presets (outcome, status, blocking, reason); P1 snapshot uses dev layouts only (asserted); Playwright at 1280 and 400 px in light and dark: no horizontal overflow, no console errors. Secrets scan of all history with gitleaks 8.28.0: one false positive (empty variable names in `.env.example`).
 Problems: 25 squash-merge commits carry Vipin's personal e-mail as author; asked Vipin before the repository goes public. Gate CI job still skips until evaluators are registered, so the page says so.
 Next: make the repository public and enable Pages once Vipin answers; then P1-11 when a provider key exists.
+
+## 2026-12-14 · Demo: try with your own data, reviews
+Goal: Vipin wants visitors to read what each tool does and why, run it on sample data or their own file, and leave a review.
+Done: repo public and Pages live (Vipin changed the settings; this session's proxy refuses settings writes); history rewritten so no commit carries his personal e-mail. Each tool view has What / Why / Who, a "Try it with your own file" panel and a review band. P1: `site/p1-baseline.js`, a browser port of the baseline mapper (CSV reader, unpivot, type inference, rapidfuzz token-set ratio, scipy's shortest-augmenting-path assignment). P2: paste a bundle and a policy (YAML via vendored js-yaml 4.1.0). P3: upload a fleet CSV with p10/p50/p90. Reviews go to the GitHub issue form `review.yml` (Vipin's choice). `.gitignore` no longer hides `demos/build` (PR 26 shipped without its scripts).
+Evidence: `check_p1_parity.mjs` 9/9 dev CSV layouts identical (columns, kinds, pairs, scores); `check_p2_parity.mjs` 6/6; Playwright at 1280 and 400 px: own-data flows work, no overflow, no console errors.
+Next: P1-11 when a provider key exists.

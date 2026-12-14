@@ -12,6 +12,7 @@ htmlcov/
 node_modules/
 dist/
 build/
+!demos/build/
 *.egg-info/
 data/raw/
 data/heldout/

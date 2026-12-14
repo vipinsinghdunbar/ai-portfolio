@@ -15,7 +15,7 @@ Three AI products built to production-grade engineering standards, where **the A
 ## Try it
 
 ### Onboarding Copilot
-Pick a sample partner file and follow it through the real pipeline: profile, suggested mapping, UBL invoice, and the verdict of each validation layer. Tamper with a total and watch two independent checks catch it.
+Pick a sample partner file and follow it through the real pipeline: profile, suggested mapping, UBL invoice, and the verdict of each validation layer. Tamper with a total and watch two independent checks catch it. Or upload your own CSV export: the baseline mapper runs in your browser (a port checked to give the Python mapper's exact answers on every synthetic dev layout).
 
 ![Onboarding Copilot: mapping suggestions](docs/images/demo-onboarding.png)
 ![Onboarding Copilot: validation layers](docs/images/demo-onboarding-validation.png)
@@ -23,18 +23,21 @@ Pick a sample partner file and follow it through the real pipeline: profile, sug
 The data on this page was produced by the repository's own code (`demos/build/p1_snapshot.py`) on synthetic dev-split files. The Peppol layer fails on purpose: the sample exports carry no buyer electronic address, and the converter does not invent one.
 
 ### Release Gate
-Pick a release scenario (regression, prompt injection, missing evidence, cost over target), change any input, and see the gate's decision rule by rule against the project's real policy file.
+Pick a release scenario (regression, prompt injection, missing evidence, cost over target), change any input, and see the gate's decision rule by rule against the project's real policy file. Or paste your own results bundle and policy.
 
 ![Release Gate decision](docs/images/demo-release-gate.png)
 
 The page's JavaScript gate is checked against the Python gate for every preset (`node demos/build/check_p2_parity.mjs`). Scenario metric values are illustrative inputs, not measurements.
 
 ### Risk Planner (prototype)
-Change the horizon, crew capacity and failure cost, and see how the plan, expected failures and unplanned risk move. Approving requires acknowledging each safety-flagged asset.
+Change the horizon, crew capacity and failure cost, and see how the plan, expected failures and unplanned risk move. Approving requires acknowledging each safety-flagged asset. Or upload your own fleet as a CSV of predicted remaining life (p10, p50, p90).
 
 ![Risk Planner prototype](docs/images/demo-risk-planner.png)
 
 Fleet, predictions and costs are simulated in the browser and the plan comes from a greedy heuristic. The product will use a model with conformal intervals trained on NASA C-MAPSS and the OR-Tools CP-SAT solver.
+
+## Reviews
+Tried a tool? [Write a review](https://github.com/vipinsinghdunbar/ai-portfolio/issues/new?template=review.yml): a short public form with a rating and what you would change.
 
 ## How it is built
 - **Backend:** Python 3.12 (uv workspace), FastAPI, SQLAlchemy + Alembic, Postgres 16 with pgvector, procrastinate job queue.
