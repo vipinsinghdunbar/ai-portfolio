@@ -2,7 +2,7 @@
 
 **Phase:** 0 — Foundation (all buildable items merged; F0-10 staging blocked on Q-001) · P1 M1 in progress
 **Active product:** P1 Onboarding Copilot
-**Last updated:** 2026-12-14
+**Last updated:** 2026-12-15
 
 **Mode:** plug-and-play first, data later (D-0012, `docs/portfolio/04-plug-and-play.md`).
 
@@ -58,6 +58,7 @@
 | P1-10 Draft agent | done | Core (PR 23): versioned prompt `apps/onboarding/prompts/draft_mapping.md` (`p1.draft_mapping@1.0.0`), `ai/draft.py` (model picks term/column/transforms with confidence and rationale; source block, derivations and unmapped list deterministic; no constants from the model; one retry, then baseline fallback with the reason), `draft_provider` (replay by default, live mode records responses), A-0110. Job + API: Alembic 0007 `draft_run`; `POST /onboardings/{id}/mappings:draft` → 202, `GET /jobs/{id}` (conversion or draft, with stage), `GET /draft-runs/{id}`; the draft is stored as a `draft` mapping with model, prompt version, input hashes, tokens, cost, critical terms needing confirmation; worker queue `drafts`. 39 unit + 5 integration tests with scripted answers |
 | P1-16 UI: list, new, samples (S1–S3) | done (pending merge) | `web/onboarding`: hash routes `#/onboardings` and `#/onboardings/{id}` (gold labels stay at `#/labels`); S1 table with status filter, partner search, archive with confirmation, empty/8-row loading/error-with-request-id states, sign-in on 401/403, write actions hidden from viewers; S2 dialog (`FormDialog` added to `@portfolio/ui`) with ISO country check, document types, ERP suggestions, notes; S3 dropzone with inline rejections and XHR upload progress, files table, profile panel (columns, formats, examples, level correction), structure banner with Correct / Looks right (PATCH with If-Match), Draft mapping button enabled once every file's structure is confirmed, job polling with stage and an honest fallback message. A-0111. 16 new component tests (axe), Playwright run in CI (14 steps, light + dark, axe 0 serious) |
 | Shareable demo (D-0015) | done (merged #26; own-data panels and reviews pending merge) | `showcase/site` static page: overview + P1 (real pipeline snapshot on 4 synthetic dev layouts, validator verdicts, tamper check), P2 (real p1-mapping policy, 6 scenarios, JS gate matches Python on all 6 via `check_p2_parity.mjs`), P3 prototype (simulated fleet, greedy plan, labelled); GitHub Pages workflow; README with screenshots. Checked at 1280 and 400 px, light and dark, no console errors |
+| Sample data runs for P2 and P3 (D-0016) | done (pending merge) | `showcase/site/p3-model.js`: synthetic engines, ridge baseline, boosted trees, split-conformal intervals, PSI drift, plan verifier, all in the browser. P3 page: one-click train → score on answer key → plan → approve. P2 page: three sample release candidates scored and gated with the real `p3-rul` policy (pass / pass with warnings / fail). `check_release_parity.py` 6/6 identical to the Python gate, now run in CI with `check_p2_parity.mjs`. Playwright: both flows and both tours, 0 console errors |
 | F0-S2 LiteLLM + Langfuse spike | done | `spikes/f0-s2-gateway/`, CI run 48810315308: keyless 401, allow-list 403, budget 422, traces visible with Langfuse v3 only; D-0007, Q-004 |
 
 ## Next

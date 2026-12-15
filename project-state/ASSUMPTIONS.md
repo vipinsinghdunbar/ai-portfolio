@@ -101,3 +101,10 @@ Statement: S1 omits the "Current step" and "Validation x/y" columns, the owner f
 Evidence: `web/onboarding/src/onboarding.test.tsx`, `web/onboarding/scripts/e2e.mjs`.
 Impact if wrong: add the fields and endpoints, then the columns and controls.
 Check by: P1-17 (workbench) and P1-19 (approval).
+
+## A-0112 · P3 · Site model: synthetic engines, features and drift measure
+Status: open
+Statement: for the public site (not the product), engines are generated with eight sensors (six respond to wear, two are noise), life 130 to 350 cycles and wear that accelerates towards failure; one cycle counts as one day. Features are the 10-cycle mean and 30-cycle slope per sensor plus cycles run; the training target is capped at 130 cycles. Intervals use log-scale residuals so they widen with the prediction. Drift PSI compares each sensor's first 30 cycles (healthy state) between the fleet and the training engines, so wear is not counted as drift.
+Evidence: `showcase/site/p3-model.js`, `showcase/tools/check_release_parity.py`.
+Impact if wrong: page numbers change; nothing in the product depends on it.
+Check by: when P3 is built, replace with the product's own pipeline output (C-MAPSS, LightGBM, MAPIE, CP-SAT per the technical design).

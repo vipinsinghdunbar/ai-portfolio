@@ -11,6 +11,8 @@
 | `tools/p1_snapshot.py` | Regenerates `p1.json`: `VALIDATION_ROOT=<artefacts> uv run python showcase/tools/p1_snapshot.py showcase/site/data/p1.json` |
 | `tools/p2_snapshot.py` | Regenerates `p2.json`: `uv run python showcase/tools/p2_snapshot.py showcase/site/data/p2.json` |
 | `site/p1-baseline.js`, `site/data/p1-baseline.json` | Browser port of the P1 baseline mapper and its data (terms, synonyms, code lists), for visitors' own CSV files |
+| `site/p3-model.js` | Risk Planner model for the page: synthetic run-to-failure engines, ridge baseline, gradient-boosted trees, split-conformal intervals, PSI drift, greedy plan and an independent constraint check. Used by `#planner` and by the sample release checks in `#gate` |
+| `tools/release_check_bundles.mjs`, `tools/check_release_parity.py` | Builds the `#gate` sample release bundles exactly as the page does and checks the Python gate decides the same: `uv run python showcase/tools/check_release_parity.py` (runs in CI) |
 | `site/samples/*.csv` | Synthetic dev-layout sample exports visitors can load |
 | `site/vendor/js-yaml.min.js` | js-yaml 4.1.0 (MIT) for pasted YAML policies |
 | `site/fonts/` | Self-hosted Inter (variable), Space Grotesk (variable) and JetBrains Mono, latin subset, SIL Open Font License 1.1 (from Fontsource 5.3) |
@@ -26,4 +28,4 @@ Every tool view has a guided tour (`data-tour`, steps in `TOURS`), a "Try it wit
 
 Measured 2026-12-14 on a local static server (not the live site), Lighthouse 12.8.2 mobile profile, overview route: performance 99, accessibility 100, best practices 100, SEO 100. With Network Desk added (same date): overview 97/100/100/100; `network-desk/` 98/100/100/100. axe-core 4 (WCAG 2 A and AA rules) on all four routes in light and dark, with every collapsible section open: 0 violations; also 0 on Network Desk's setup, built desk and its This week, Companies and People tabs. Re-measure after visual changes.
 
-Rules that apply here: synthetic data only; never the test or held-out split for P1 (the snapshot asserts dev); P2 scenario numbers are illustrative inputs and labelled so; P3 is a preview with simulated numbers until the product is built. Regenerate the snapshots when the pipeline or policies change.
+Rules that apply here: synthetic data only; never the test or held-out split for P1 (the snapshot asserts dev); P2 what-if scenario numbers are illustrative inputs and labelled so; the P2 sample release checks and the P3 page train and score a model on synthetic engines in the visitor's browser, labelled "Synthetic" (D-0016). Regenerate the snapshots when the pipeline or policies change.
