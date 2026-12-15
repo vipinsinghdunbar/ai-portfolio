@@ -126,3 +126,11 @@ Decision: One static demo page (`demos/site`) with a view per product, published
 Consequences: Snapshots must be regenerated when the pipeline or policies change. Every number on the page is either produced by repository code, labelled illustrative, or labelled simulated (`docs/standards/evaluation-integrity.md`).
 Reversibility: the page is easy to change; making the repository public is hard to undo (clones and caches).
 Escalated: yes, Vipin chose it.
+
+## D-0016 · 2026-12-15 · Portfolio · Release Gate and Risk Planner run for real on sample data in the browser
+Status: accepted
+Context: Vipin wants each tool on the public site to run on sample data with one click and show how it works step by step, with no AI key or server. P2 only had illustrative metric values and P3 was a simulation.
+Decision: `showcase/site/p3-model.js` generates synthetic run-to-failure engines from a seed and, in the browser, trains the ridge-regression baseline and a gradient-boosted tree model, calibrates split-conformal intervals on held-back engines, scores both on test engines with known remaining life, measures sensor drift (PSI) and checks every plan against its constraints. The Risk Planner page plans the fleet from those predictions. The Release Gate page scores three sample release candidates this way and runs the real `p3-rul` policy on the resulting bundle; `check_release_parity.py` (in CI) proves the page and the Python gate agree. P1-mapping scenarios stay as labelled what-if inputs. The planner is still greedy, not CP-SAT, and says so.
+Consequences: numbers on these pages are measured on synthetic data in the visitor's browser and labelled "Synthetic"; none is a claim about real engines or about the product's future C-MAPSS results. Drift is measured on healthy-state sensor readings (first 30 cycles) so wear does not count as drift (A-0112).
+Reversibility: easy.
+Escalated: no (within D-0015 and Vipin's 2026-12-15 request).
