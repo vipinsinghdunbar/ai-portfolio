@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Desk · Vipin Singh Dunbar</title>
+<meta name="description" content="Network Desk: a LinkedIn network strategy tool. It shows who can hire you, who can refer you and where you already have a way in, on a fictional sample network or your own export read in the browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E7376'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23fff'/%3E%3C/svg%3E">
+<style>@font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url(../fonts/inter-var-latin.woff2) format("woff2")}@font-face{font-family:"Space Grotesk";font-weight:300 700;font-display:swap;src:url(../fonts/space-grotesk-var-latin.woff2) format("woff2")}</style>
+<style>
+/* VOICE: premium, calm work tool; the next step is always obvious.
+   IDEA: a shipped product: onboarding card, a build moment, then a desk with a market map and a side panel per company.
+   PICTURE: the working desk: dark summary band with the four numbers, company cards with a monogram and status, the search panel.
+   COLOUR and TYPE: deep ink and warm paper, one mint-teal accent for people related to you, amber for channels; Space Grotesk numbers and titles, Inter text.
+   LAYOUT: sticky header; content up to 1240px; card grid; panel slides in from the right, full screen on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#F3F6F6,#0C1016);--panel:light-dark(#FFFFFF,#131922);--soft:light-dark(#EFEDE8,#18202C);--ink:light-dark(#14161C,#ECEEF3);--muted:light-dark(#5B6070,#A3A9B7);--line:light-dark(#E4E1DA,#1F2A3A);--deep:#0E131B;--deep2:#141C26;--acc:light-dark(#0E7376,#5CD3D0);--accbg:light-dark(#DCF1F1,#113334);--amb:light-dark(#9E3822,#FF8E73);--ambbg:light-dark(#FBE5DF,#3A1D16);--gapbg:light-dark(#ECEAE5,#1D2735);--onacc:light-dark(#FFFFFF,#0C1016);--shadow:0 1px 2px rgba(17,19,24,.05),0 10px 30px rgba(17,19,24,.08)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+input[type=radio],input[type=checkbox]{accent-color:var(--acc)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,.num{font-family:'Space Grotesk',Arial,sans-serif;margin:0;line-height:1.1;letter-spacing:-.01em}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:12px;border:0;background:var(--acc);color:var(--onacc);font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.btn:hover{box-shadow:0 6px 18px rgba(14,115,118,.28)}.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}.btn.ghost:hover{box-shadow:none;background:var(--accbg)}
+.btn.sm{min-height:36px;padding:0 14px;font-size:14px;border-radius:10px}
+.muted{color:var(--muted)}.hidden{display:none!important}.small{font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:var(--deep);color:#ECEEF3;border-bottom:0}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:20px}
+.mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(140deg,#9BE6E3,#0E7376);display:grid;place-items:center}
+.top .who{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px;color:#A3A9B7}
+.top .who b{color:#ECEEF3;font-weight:600}
+.top .back{color:#ECEEF3;text-decoration:none;font-weight:600;min-height:36px;display:inline-flex;align-items:center;padding:0 12px;border:1px solid #2F3F56;border-radius:10px}.embedded .top .back{display:none}
+.top .edit{flex:none;min-height:36px;padding:0 14px;border-radius:10px;border:1px solid #2F3F56;background:transparent;color:#ECEEF3;cursor:pointer}
+</style>
+<header class="top"><div class="wrap"><div class="logo"><span class="mark"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="3" fill="#0E131B"/><circle cx="3" cy="4" r="2" fill="#0E131B"/><circle cx="15" cy="5" r="2" fill="#0E131B"/><circle cx="13" cy="15" r="2" fill="#0E131B"/><path d="M9 9L3 4M9 9l6-4M9 9l4 6" stroke="#0E131B" stroke-width="1.4"/></svg></span>Network Desk</div><div class="who" id="who"><span>Preview · nothing you enter leaves this page</span></div><a class="back" href="../#network" target="_top">← Portfolio</a></div></header>
+
+<style>
+.setup{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;padding-top:48px;padding-bottom:72px;align-items:start}
+.intro{position:sticky;top:104px}
+.intro h1{font-size:clamp(34px,4.4vw,52px);line-height:1.05;text-wrap:balance}
+.intro p{color:var(--muted);font-size:17px;margin:16px 0 0;max-width:44ch}
+.steps3{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.steps3 li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}
+.steps3 .n{width:36px;height:36px;border-radius:50%;background:var(--accbg);color:var(--acc);display:grid;place-items:center;font-weight:700;font-family:'Space Grotesk',Arial,sans-serif}
+.steps3 b{display:block}.steps3 span.t{color:var(--muted);font-size:15px}
+.form{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:8px 28px 28px}
+.q{padding:20px 0;border-bottom:1px solid var(--line)}.q:last-of-type{border-bottom:0}
+.q>.lab{display:flex;justify-content:space-between;gap:8px;font-weight:600;margin-bottom:4px}.q .hint{margin:0 0 10px;color:var(--muted);font-size:14px}
+.opt{font-weight:400;color:var(--muted);font-size:13px}
+.ms{position:relative}
+.ms .box{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:50px;padding:6px 8px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:text;transition:border-color .15s,box-shadow .15s}
+.ms .box:focus-within{border-color:var(--acc);box-shadow:0 0 0 4px var(--accbg)}
+.ms input{flex:1 1 160px;border:0;background:transparent;min-height:36px;font-size:16px;outline:none}
+.chip{display:inline-flex;align-items:center;gap:2px;background:var(--accbg);color:var(--acc);border-radius:999px;padding:4px 4px 4px 12px;font-size:15px;font-weight:500}
+.chip button{border:0;background:none;color:inherit;cursor:pointer;min-width:28px;min-height:28px;font-size:18px;line-height:1;border-radius:50%}
+.ms ul{position:absolute;z-index:8;left:0;right:0;top:calc(100% + 6px);max-height:300px;overflow:auto;margin:0;padding:6px;list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.ms li{padding:10px 12px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;gap:12px}.ms li.act,.ms li:hover{background:var(--accbg)}
+.ms li small{color:var(--muted);font-size:13px;text-align:right}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg button{min-height:70px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;cursor:pointer;padding:10px 12px;text-align:left;transition:border-color .15s,background .15s}
+.seg button b{display:block}.seg button span{font-size:13px;color:var(--muted)}
+.seg button[aria-pressed=true]{border-color:var(--acc);background:var(--accbg)}
+.src{display:flex;flex-wrap:wrap;gap:8px}.src label{display:flex;gap:8px;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer}
+.src label:has(input:checked){border-color:var(--acc);background:var(--accbg)}
+.err{color:var(--amb);font-weight:600;margin:12px 0 0}
+.go{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:18px}
+@media(max-width:900px){.setup{grid-template-columns:1fr;gap:24px;padding-top:28px}.intro{position:static}.seg{grid-template-columns:1fr}.form{padding:4px 18px 22px}}
+.wz{display:grid;grid-template-columns:250px minmax(0,1fr);gap:44px;padding-top:44px;padding-bottom:72px;align-items:start;max-width:1080px}
+.rail-in{position:sticky;top:96px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+#rail{list-style:none;margin:0 0 22px;padding:0}
+#rail li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:0 0 22px;position:relative}
+#rail li:not(:last-child)::before{content:"";position:absolute;left:15px;top:36px;bottom:4px;width:2px;background:var(--line);border-radius:2px;transition:background .3s}
+#rail li.done:not(:last-child)::before{background:var(--acc)}
+#rail .dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--muted);background:var(--panel);transition:all .25s}
+#rail .dot svg{display:none}#rail li.done .dot svg{display:block}#rail li.done .num{display:none}
+#rail li.now .dot{border-color:var(--acc);color:var(--acc);box-shadow:0 0 0 5px var(--accbg)}
+#rail li.done .dot{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+#rail li.done,#rail li.ok{cursor:pointer}
+#rail b{display:block;font-weight:600;padding-top:5px;font-size:15px}#rail li:not(.now):not(.done) b{color:var(--muted)}
+#rail small{display:block;color:var(--muted);font-size:13px}
+.privacy{display:flex;gap:10px;align-items:flex-start;padding:14px;border-radius:14px;background:var(--accbg);font-size:13px;line-height:1.5}.privacy svg{flex:none;color:var(--acc);margin-top:1px}
+.wzf{padding:0;overflow:hidden}
+.wzhead{display:flex;align-items:center;gap:16px;padding:18px 32px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.wzbar{flex:1;height:6px;border-radius:6px;background:var(--soft);overflow:hidden}.wzbar i{display:block;height:100%;width:0;background:var(--acc);border-radius:6px;transition:width .4s ease}
+.stp{display:none;padding:30px 32px 6px}.stp.on{display:block;animation:stIn .3s ease}
+@keyframes stIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sh{font-size:28px;line-height:1.15;margin:0;outline:0}.sh.big{font-size:clamp(30px,3.4vw,40px)}
+.ss{color:var(--muted);margin:10px 0 10px;font-size:16px;max-width:56ch}
+.wel-ic{width:60px;height:60px;border-radius:18px;background:linear-gradient(135deg,#9BE6E3,#0E7376);display:grid;place-items:center;margin-bottom:22px;box-shadow:0 10px 24px rgba(14,115,118,.25)}
+.feat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0 18px}
+.feat3 div{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}.feat3 b{display:block;font-size:20px;font-family:'Space Grotesk',Arial,sans-serif;color:var(--acc);margin-bottom:4px}.feat3 span{font-size:14px;color:var(--muted)}
+.need{border-radius:14px;padding:16px 18px;background:var(--soft);margin-bottom:18px}.need ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}.need li{display:flex;gap:10px;font-size:15px}.need li svg{flex:none;color:var(--acc);margin-top:3px}
+.optc{display:grid;gap:10px;margin:18px 0 6px}
+.optc label{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:14px;align-items:start;padding:16px 18px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;background:var(--bg);transition:border-color .15s,background .15s}
+.optc label:hover{border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
+.optc label:has(input:checked){border-color:var(--acc);background:var(--accbg)}
+.optc input{margin-top:4px}.optc b{display:block}.optc small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.optc label.off{opacity:.55;cursor:not-allowed}.optc label.off:hover{border-color:var(--line)}
+.badge{font-style:normal;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--muted);white-space:nowrap}.badge.rec{background:var(--acc);color:var(--onacc)}
+#ownBox{margin-top:16px;padding:18px;border:1px solid var(--line);border-radius:14px}
+.drop{display:grid;justify-items:center;gap:4px;text-align:center;padding:26px 16px;border:2px dashed var(--line);border-radius:14px;cursor:pointer;background:var(--bg);margin-top:14px;transition:all .15s}.drop svg{color:var(--acc);margin-bottom:4px}.drop span{font-size:14px;color:var(--muted)}.drop u{color:var(--acc)}
+.drop:hover,.drop.over{border-color:var(--acc);background:var(--accbg)}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.fchips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:12px 0 0}.fchips li{font-size:13px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}.fchips em{font-style:normal;opacity:.75}.fchips li.ok{border-color:var(--acc);color:var(--acc);background:var(--accbg);font-weight:600}.fchips li.ok::before{content:"✓ "}
+details.more{border:1px solid var(--line);border-radius:14px;margin:12px 0;padding:0 18px}details.more summary{cursor:pointer;font-weight:600;padding:15px 0;list-style:none;display:flex;align-items:center;gap:10px}details.more summary .opt{margin-right:auto}details.more summary::-webkit-details-marker{display:none}details.more summary::after{content:"+";color:var(--acc);font-size:20px;line-height:1}details.more[open] summary::after{content:"–"}details.more .q{padding-top:0}details.more .q>.lab{display:none}
+.rev{list-style:none;padding:0;margin:18px 0 4px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.rev li{display:grid;grid-template-columns:180px minmax(0,1fr) auto;gap:12px;padding:12px 16px;border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent);align-items:center}.rev li:first-child{border-top:0}
+.rev span{color:var(--muted);font-size:14px}.rev i{font-style:normal;color:var(--muted)}
+.rev button{background:none;border:0;color:var(--acc);font-weight:600;cursor:pointer;min-height:32px;padding:0 4px;font:inherit;font-weight:600}
+#apiBox{margin-top:16px;padding:20px;border:1px solid var(--line);border-radius:14px}
+.api-top{display:flex;gap:16px;justify-content:space-between;align-items:flex-start}.api-top p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.api-prog{flex:none;font-size:13px;font-weight:700;color:var(--acc);background:var(--accbg);padding:5px 11px;border-radius:999px;white-space:nowrap}
+.guide2{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.gs{border:1px solid var(--line);border-radius:12px;background:var(--bg);transition:border-color .2s}
+.gs-h{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer}.gs-h b{flex:1}
+.gs-n{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;border:2px solid var(--line);color:var(--muted)}
+.gs.open{border-color:var(--acc)}.gs.open .gs-n{border-color:var(--acc);color:var(--acc)}
+.gs.done .gs-n{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-size:0}.gs.done .gs-n::after{content:"✓";font-size:14px}
+.gs.done:not(.open) b{color:var(--muted)}
+.gs-done{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;font:inherit;font-size:13px;font-weight:600;padding:5px 12px;cursor:pointer;min-height:32px}
+.gs-done[aria-pressed=true]{background:var(--accbg);border-color:var(--acc);color:var(--acc)}
+.gs-b{display:none;padding:0 14px 14px 54px;font-size:15px}.gs.open .gs-b{display:block}.gs-b p{margin:0 0 8px}
+.mini{margin:0 0 4px;padding-left:18px;display:grid;gap:6px}
+.gs-a{margin-top:12px}.gs-a .btn{text-decoration:none}
+.gs code{font-size:13px;background:var(--soft);padding:2px 6px;border-radius:6px}
+.copy{border:0;background:none;color:var(--acc);font:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:0 4px}
+.tok{display:flex;gap:8px;margin-top:8px}.tok input{flex:1;min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;background:var(--panel);color:var(--ink);font:inherit}.tok input:focus{outline:0;border-color:var(--acc)}
+.tokmsg{margin:8px 0 0;font-size:14px;font-weight:600;min-height:1em}.tokmsg.ok{color:var(--acc)}.tokmsg.bad{color:var(--amb)}
+.api-note{margin:14px 0 0}
+@media(max-width:900px){.api-top{flex-direction:column}.gs-b{padding-left:14px}.tok{flex-direction:column}.gs-h{flex-wrap:wrap}.gs-h b{flex:1 1 calc(100% - 44px)}.gs-done{margin-left:40px}}
+.wznav{display:flex;align-items:center;gap:12px;padding:18px 32px 24px;border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent);margin-top:14px}.wznav .grow{flex:1}
+.wzf .err{margin:6px 32px 0}
+@media(max-width:900px){.wz{grid-template-columns:1fr;padding-top:18px;gap:0}.rail{display:none}.stp{padding:22px 18px 4px}.wzhead,.wznav{padding-left:18px;padding-right:18px}.wzf .err{margin:6px 18px 0}.feat3{grid-template-columns:1fr}.rev li{grid-template-columns:minmax(0,1fr) auto}.rev li span{grid-column:1/-1}.wznav .small{display:none}.optc label{grid-template-columns:20px minmax(0,1fr)}.optc .badge{grid-column:2;justify-self:start}}
+</style>
+<main id="setupView"><div class="wrap wz">
+<aside class="rail" aria-label="Setup steps"><div class="rail-in"><p class="eyebrow">Setup · about 3 minutes</p><ol id="rail"><li data-s="0"><span class="dot"><span class="num">1</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><span><b>Welcome</b><small>What you need</small></span></li><li data-s="1"><span class="dot"><span class="num">2</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><span><b>Connect your network</b><small>Sample or your export</small></span></li><li data-s="2"><span class="dot"><span class="num">3</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><span><b>About you</b><small>Field and current role</small></span></li><li data-s="3"><span class="dot"><span class="num">4</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><span><b>Where next</b><small>Next role and goal</small></span></li><li data-s="4"><span class="dot"><span class="num">5</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><span><b>Places and preferences</b><small>Where, and what you like</small></span></li><li data-s="5"><span class="dot"><span class="num">6</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><span><b>Review and build</b><small>Check, then build</small></span></li></ol>
+<div class="privacy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Private by design.</b> Your network stays in this browser. You never give your LinkedIn password.</span></div></div></aside>
+<form class="form wzf" id="sf" novalidate>
+<div class="wzhead"><span id="wzc">Step 1 of 6</span><div class="wzbar" role="progressbar" aria-label="Setup progress"><i id="wzb"></i></div></div>
+<section class="stp" data-s="0"><div class="wel-ic"><svg width="30" height="30" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="3" fill="#0E131B"/><circle cx="3" cy="4" r="2" fill="#0E131B"/><circle cx="15" cy="5" r="2" fill="#0E131B"/><circle cx="13" cy="15" r="2" fill="#0E131B"/><path d="M9 9 3 4M9 9l6-4M9 9l4 6" stroke="#0E131B" stroke-width="1.4"/></svg></div><h1 class="sh big" tabindex="-1">Set up your Network Desk</h1><p class="ss">Nothing to install. It runs in your browser, and you can pin it to your dock or home screen later.</p>
+<div class="feat3"><div><b>3 min</b><span>Five short screens. Most answers are a click.</span></div><div><b>Private</b><span>Your network never leaves this browser.</span></div><div><b>No login</b><span>You never share your LinkedIn password.</span></div></div>
+<div class="need"><b>What you need</b><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Your LinkedIn data export. No export yet? Start with the sample network and switch later.</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>A rough idea of the role you want next.</span></li></ul></div></section>
+<section class="stp" data-s="1"><h2 class="sh" tabindex="-1">Connect your network</h2><p class="ss">The desk reads your connections to find who can hire you, who can refer you and where you already have a way in.</p>
+<div class="optc"><label><input type="radio" name="src" value="sample" checked><span><b>Try the sample network</b><small>528 fictional connections. The quickest way to see how it works.</small></span><em class="badge">Instant</em></label>
+
+<label><input type="radio" name="src" value="api"><span><b>Connect to LinkedIn automatically</b><small>A one-time setup of about 10 minutes, then your network stays in sync. For members in the EU, EEA and Switzerland.</small></span><em class="badge rec">Recommended</em></label>
+<label><input type="radio" name="src" value="own"><span><b>Upload your LinkedIn export</b><small>Your real network, from LinkedIn's data download. Works in every country; LinkedIn sends the files within minutes to a day.</small></span><em class="badge">Works everywhere</em></label></div><div id="apiBox" class="hidden"><div class="api-top"><div><b>Set up your LinkedIn connection</b><p>LinkedIn lets members in the EU, EEA and Switzerland fetch their own data through an official API. You create a small personal app on LinkedIn once; the desk then reads your network with your permission.</p></div><span class="api-prog" id="apiProg">0 of 5 done</span></div><ol class="guide2"><li class="gs" data-n="1"><div class="gs-h"><span class="gs-n">1</span><b>Check that you can use it</b><button type="button" class="gs-done" aria-pressed="false">Mark done</button></div><div class="gs-b"><p>Your LinkedIn account must be located in the EU, the EEA or Switzerland. Denmark qualifies. You also need to be signed in to LinkedIn in this browser.</p></div></li><li class="gs" data-n="2"><div class="gs-h"><span class="gs-n">2</span><b>Create your personal LinkedIn app</b><button type="button" class="gs-done" aria-pressed="false">Mark done</button></div><div class="gs-b"><ol class="mini"><li>Open LinkedIn Developers and choose <b>Create app</b>.</li><li>App name: anything you like, for example <code>Network Desk – your name</code>.</li><li>LinkedIn Page: search for and pick <b>Member Data Portability (Member) Default Company</b>. Do not create a page of your own; LinkedIn only gives access with this default page.</li><li>Add any logo, accept the terms and choose <b>Create app</b>.</li></ol><div class="gs-a"><a class="btn sm" href="https://www.linkedin.com/developers/apps/new" target="_blank" rel="noopener">Open LinkedIn Developers <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4 10 14M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a></div></div></li><li class="gs" data-n="3"><div class="gs-h"><span class="gs-n">3</span><b>Turn on the data API for your app</b><button type="button" class="gs-done" aria-pressed="false">Mark done</button></div><div class="gs-b"><ol class="mini"><li>In your new app, open the <b>Products</b> tab.</li><li>Find <b>Member Data Portability API (Member)</b> and choose <b>Request access</b>.</li><li>Accept the terms. Access is granted to your app once you agree.</li></ol></div></li><li class="gs" data-n="4"><div class="gs-h"><span class="gs-n">4</span><b>Create your access token</b><button type="button" class="gs-done" aria-pressed="false">Mark done</button></div><div class="gs-b"><ol class="mini"><li>Open the <b>OAuth Token Generator</b> (Docs and tools → OAuth Token Tools → Create token).</li><li>Select the app you just made.</li><li>Tick the scope <code id="scope">r_dma_portability_self_serve</code> <button type="button" class="copy" data-copy="r_dma_portability_self_serve">Copy</button></li><li>Choose <b>Request access token</b>, sign in and choose <b>Allow</b>.</li><li>Choose <b>Copy token</b>.</li></ol><div class="gs-a"><a class="btn sm" href="https://www.linkedin.com/developers/tools/oauth/token-generator" target="_blank" rel="noopener">Open the Token Generator <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4 10 14M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a></div></div></li><li class="gs" data-n="5"><div class="gs-h"><span class="gs-n">5</span><b>Paste your token and connect</b><button type="button" class="gs-done" aria-pressed="false">Mark done</button></div><div class="gs-b"><p>The token stays in this browser. It is sent only to LinkedIn to fetch your own data, and you can remove it at any time.</p><div class="tok"><input type="password" id="tokIn" placeholder="Paste your access token" autocomplete="off" spellcheck="false" aria-label="LinkedIn access token"><button type="button" class="btn" id="tokGo">Connect</button></div><p class="tokmsg" id="tokMsg"></p></div></li></ol><p class="small api-note">Preview: the connection is simulated and loads the sample network. In the real product the desk fetches your connections, messages, positions and education from LinkedIn.</p></div>
+<div id="ownBox" class="hidden" style="margin-top:10px"><ol class="guide"><li>On LinkedIn, open <b>Settings → Data privacy → Get a copy of your data</b>.</li><li>Choose the files you want: <b>Connections, Messages, Positions, Education, Company Follows</b>.</li><li>LinkedIn emails a download link, usually within minutes for chosen files and up to a day for the full archive.</li><li>Unzip it and select the CSV files below.</li></ol><label class="drop" id="drop" for="fileIn"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>Drop your CSV files here</b><span>or <u>browse your computer</u></span></label><ul class="fchips" id="fchips"><li data-f="connections">Connections <em>· required</em></li><li data-f="messages">Messages</li><li data-f="positions">Positions</li><li data-f="education">Education</li><li data-f="follow">Company follows</li></ul><input type="file" class="vh" id="fileIn" accept=".csv" multiple aria-label="Connections.csv, messages.csv, Positions.csv and Education.csv"><p class="hint" id="fileMsg" style="margin-top:6px">Connections.csv is required. Messages.csv shows who has replied and who you owe a reply. Positions.csv and Education.csv fill in your past employers and schools.</p></div></section>
+<section class="stp" data-s="2"><h2 class="sh" tabindex="-1">About you</h2><p class="ss">Two answers. Start typing: every field and job title is covered.</p><div class="q"><span class="lab" id="l-fields">Your field</span><p class="hint">One or two. Not listed? Type it and press Enter.</p><div class="ms" id="m-fields"></div></div><div class="q"><span class="lab" id="l-role">Your current role</span><div class="ms" id="m-role"></div></div></section>
+<section class="stp" data-s="3"><h2 class="sh" tabindex="-1">Where you want to go</h2><p class="ss">From this the desk works out who can hire you and who can refer you.</p><div class="q"><span class="lab" id="l-next">Your next role</span><p class="hint">Up to three roles.</p><div class="ms" id="m-next"></div></div><div class="q"><span class="lab">Your goal right now</span><div class="seg" id="goal"><button type="button" data-g="job" aria-pressed="true"><b>A new job</b><span>Hiring and referring people first</span></button><button type="button" data-g="both" aria-pressed="false"><b>Both</b><span>Job first, network close behind</span></button><button type="button" data-g="network" aria-pressed="false"><b>Stronger network</b><span>Peers and senior people first</span></button></div></div></section>
+<section class="stp" data-s="4"><h2 class="sh" tabindex="-1">Places and preferences</h2><p class="ss">Only the place is needed. The rest sharpens the ranking and can be added later.</p><div class="q"><span class="lab" id="l-loc">Where you want to work</span><div class="ms" id="m-loc"></div></div><details class="more"><summary>Sectors and companies you prefer <span class="opt">optional</span></summary><div class="q"><span class="lab" id="l-sec">Sectors and companies you prefer <span class="opt">optional</span></span><p class="hint">Sectors and companies you prefer rank higher. The desk still shows the whole market.</p><div class="ms" id="m-sec" style="margin-bottom:8px"></div><div class="ms" id="m-cos"></div></div></details><details class="more"><summary>Past employers and schools <span class="opt">optional</span></summary><div class="q"><span class="lab" id="l-past">Past employers and schools <span class="opt">optional</span></span><p class="hint">Finds former colleagues in your network, and lets each company search look for people who share your background.</p><div class="ms" id="m-past" style="margin-bottom:8px"></div><div class="ms" id="m-schools"></div></div></details></section>
+<section class="stp" data-s="5"><h2 class="sh" tabindex="-1">Review and build</h2><p class="ss">Check your answers. You can change any of them later from Edit.</p><ul class="rev" id="rev"></ul><div class="q"><span class="lab">How do you want to work?</span><div class="seg" id="planSeg" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button type="button" data-p="1" aria-pressed="true"><b>Smart plan</b><span>A 12-week vision and a roadmap. Your weekly list follows it.</span></button><button type="button" data-p="0" aria-pressed="false"><b>Weekly list only</b><span>Just this week's people and companies. You can add a plan later.</span></button></div></div></section>
+<p class="err hidden" id="err" role="alert"></p>
+<div class="wznav"><button type="button" class="btn ghost" id="wzBack">← Back</button><span class="grow"></span><span class="small" id="wzHint"></span><button type="button" class="btn" id="wzNext">Get started →</button><button class="btn hidden" type="submit" id="wzBuild">Build my desk →</button></div>
+</form></div></main>
+
+<style>
+.loader{position:fixed;inset:0;z-index:40;background:color-mix(in srgb,var(--deep) 92%,transparent);display:grid;place-items:center;padding:16px;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.lcard{width:min(540px,100%);background:var(--panel);border-radius:20px;padding:30px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.lcard h3{font-size:26px;margin-bottom:6px}.lcard>p{margin:0 0 16px;color:var(--muted)}
+.lcard ol{list-style:none;margin:0;padding:0}.lcard li{display:flex;gap:12px;align-items:baseline;padding:8px 0;color:var(--muted);opacity:.3;transition:opacity .35s}
+.lcard li.on{opacity:1;color:var(--ink)}.lcard .tk{width:22px;height:22px;flex:none;border-radius:50%;background:var(--accbg);color:var(--acc);display:grid;place-items:center;font-size:13px;font-weight:700;transform:translateY(4px)}
+.prog{height:6px;border-radius:3px;background:var(--soft);margin-top:18px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9BE6E3,#0E7376);transition:width .45s}
+</style>
+<div class="loader hidden" id="loader" role="status" aria-live="polite"><div class="lcard"><h3>Building your desk</h3><p id="lsub"></p><ol id="lsteps"></ol><div class="prog"><i id="lbar"></i></div></div></div>
+
+<style>
+.tabs{background:var(--deep);position:sticky;top:64px;z-index:25}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+.tabs button{flex:none;min-height:46px;padding:0 16px;border:0;background:none;color:#7D8696;cursor:pointer;border-bottom:2px solid transparent;font-weight:500;transition:color .15s}.tabs button:hover{color:#C9D0DA}
+.tabs button[aria-selected=true]{color:#fff;border-bottom-color:#5CD3D0}
+.band{background:var(--deep2);color:#ECEEF3;padding:30px 0 34px}
+.band h2{font-size:clamp(28px,3.6vw,42px);text-wrap:balance;max-width:24ch}
+.band p{margin:10px 0 0;color:#A3A9B7;max-width:72ch;font-size:17px}
+.bignums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:26px;background:#232F41;border-radius:16px;overflow:hidden}
+.bignums>div{background:#1A2431;padding:18px 20px}.bignums .num{font-size:clamp(30px,4vw,46px);font-weight:700;color:#fff}.bignums .num.m{color:#7FDCD8}.bignums p{margin:4px 0 0;font-size:14px;color:#9AA1B0}
+.sec{padding:30px 0 0}.sec>h3{font-size:24px}.sec>.sub{margin:6px 0 16px;color:var(--muted)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow)}
+.gh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.gh h4{font-size:19px}.gh .num{font-size:30px;font-weight:700;color:var(--acc)}
+.card .sub{margin:2px 0 12px;color:var(--muted);font-size:14px}
+.tchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.tchips span{font-size:13px;background:var(--soft);border-radius:999px;padding:3px 10px}
+.plist{list-style:none;margin:0;padding:0}.plist li{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent);font-size:15px}
+.av{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff}
+.plist small{display:block;color:var(--muted);font-size:13px}
+.rep{color:var(--acc);font-weight:600;font-size:12px;background:var(--accbg);border-radius:999px;padding:1px 8px;margin-left:4px;white-space:nowrap}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.co{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;cursor:pointer;text-align:left;transition:transform .15s,border-color .15s}
+.co:hover{transform:translateY(-2px);border-color:var(--acc)}
+.coh{display:flex;gap:12px;align-items:center}.mono{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:18px;color:#fff}
+.coh b{display:block;font-size:17px}.coh small{color:var(--muted);font-size:13px}
+.costats{display:flex;gap:16px;font-size:14px;color:var(--muted)}.costats b{color:var(--ink);font-variant-numeric:tabular-nums}
+.way{font-size:14px;background:var(--soft);border-radius:10px;padding:8px 10px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap;margin-left:auto}
+.tag.strong{background:var(--accbg);color:var(--acc)}.tag.thin{background:var(--ambbg);color:var(--amb)}.tag.gap{background:var(--gapbg);color:var(--muted)}
+.chan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.chan .num{color:var(--amb)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.scope{display:inline-flex;background:var(--soft);border-radius:12px;padding:4px;gap:2px;flex-wrap:wrap}
+.scope button{min-height:38px;padding:0 14px;border:0;border-radius:9px;background:none;cursor:pointer;color:var(--muted);font-weight:500}
+.scope button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+.bar select,.bar input{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:0 12px;font-size:16px}
+.count{margin-left:auto;font-size:14px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;color:var(--muted);font-weight:600;padding:10px;border-bottom:2px solid var(--line)}td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td select{min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:14px}
+.scroll{overflow-x:auto}.why{font-size:13px;color:var(--muted)}
+.prof dl{display:grid;grid-template-columns:220px minmax(0,1fr);gap:10px 18px;margin:0}.prof dt{color:var(--muted)}.prof dd{margin:0}
+@media(max-width:600px){.top .who>span{display:none}}
+@media(max-width:900px){.bignums{grid-template-columns:repeat(2,minmax(0,1fr))}.three,.chan{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--muted)}.prof dl{grid-template-columns:1fr}.count{margin-left:0;width:100%}}
+</style>
+<section id="desk" class="hidden">
+<nav class="tabs" role="tablist" aria-label="Desk"><div class="wrap"><button role="tab" data-t="home" aria-selected="true">Home</button><button role="tab" data-t="plan" aria-selected="false">Smart plan</button><button role="tab" data-t="week" aria-selected="false">This week</button><button role="tab" data-t="cos" aria-selected="false">Companies</button><button role="tab" data-t="ppl" aria-selected="false">People</button><button role="tab" data-t="prof" aria-selected="false">My profile</button></div></nav>
+<div id="p-home"></div>
+<div id="p-plan" class="hidden"></div>
+<div id="p-week" class="hidden"></div>
+<div id="p-cos" class="hidden"><div class="wrap sec"><h3>The market, ranked for you</h3><p class="sub" id="mktsub"></p>
+<div class="bar"><div class="scope" id="scope"><button data-s="all" aria-pressed="true">All companies</button><button data-s="picks" aria-pressed="false">Your picks</button><button data-s="net" aria-pressed="false">You know people</button><button data-s="new" aria-pressed="false">New to you</button></div>
+<select id="fsec" aria-label="Sector"></select><select id="fcity" aria-label="City"></select><select id="fsize" aria-label="Size"><option value="">Any size</option><option value="1">50+ employees</option><option value="2">250+ employees</option><option value="3">1,000+ employees</option></select><input id="fco" type="search" placeholder="Search companies" aria-label="Search companies"><span class="count" id="ccount"></span></div>
+<div class="cgrid" id="cgrid"></div><p class="small" id="cmore" style="margin-top:12px"></p></div></div>
+<div id="p-ppl" class="hidden"><div class="wrap sec"><h3>People</h3><p class="sub">Wrong group? Move the title: it becomes a rule and every count updates.</p><div class="bar"><select id="fg" aria-label="Group"></select><input id="fq" type="search" placeholder="Search name, title or company" aria-label="Search people"></div><div class="card scroll" style="padding:4px 10px"><table class="stack"><thead><tr><th>Name</th><th>Title</th><th>Company</th><th>Group and why</th><th>Move this title to</th></tr></thead><tbody id="pb"></tbody></table></div><p class="why" id="pc"></p><p id="rules"></p></div></div>
+<div id="p-prof" class="hidden"></div>
+</section>
+
+<style>
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(10,11,15,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:51;width:min(620px,100%);background:var(--bg);box-shadow:-20px 0 60px rgba(0,0,0,.25);transform:translateX(102%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s;display:flex;flex-direction:column}
+.drawer.on{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.dh{background:var(--deep);color:#ECEEF3;padding:20px 22px;display:flex;gap:14px;align-items:center}
+.dh h3{font-size:24px}.dh small{color:#9AA1B0}.dh .x{margin-left:auto;min-width:44px;min-height:44px;border-radius:12px;border:1px solid #2F3F56;background:transparent;color:#fff;font-size:22px;cursor:pointer}
+.db{overflow:auto;padding:18px 22px 40px;display:grid;gap:16px}
+.dstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.dstats>div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.dstats .num{font-size:24px;font-weight:700}.dstats p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+.blk h4{font-size:17px;margin-bottom:8px}
+.ask{font-size:14px;color:var(--muted);margin-top:2px}
+.sb{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.sb .row{margin-top:12px}.sb .row>b{display:block;font-size:14px;margin-bottom:6px}
+.checks{display:flex;flex-wrap:wrap;gap:6px}.checks label{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;font-size:14px}
+.checks label:has(input:checked){border-color:var(--acc);background:var(--accbg);color:var(--acc)}.checks input{accent-color:var(--acc)}
+.qbox{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--deep);color:#CDEFEE;border-radius:12px;padding:12px 14px;overflow-wrap:anywhere;margin-top:12px}
+.howto{margin:0;padding-left:20px;color:var(--muted);font-size:14px}.howto li{margin:4px 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+</style>
+<style>
+.pr{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent);align-items:start;list-style:none}
+.pr b{font-weight:600}.pr .pm{display:block;color:var(--muted);font-size:13px}
+.stt{font-size:13px;color:var(--muted);margin:4px 0 0}
+.pacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.pacts button{min-height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:13px;font-weight:600;color:var(--ink)}
+.pacts button.pri{background:var(--acc);color:var(--onacc);border-color:var(--acc)}.pacts button.on{background:var(--accbg);color:var(--acc);border-color:var(--acc)}
+.pacts input{min-height:36px;border:1px solid var(--line);border-radius:9px;padding:0 10px;font-size:16px;background:var(--bg)}
+.dbox textarea,.cnote{width:100%;min-height:150px;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:14px/1.5 Inter,Arial,sans-serif;background:var(--bg);color:var(--ink);resize:vertical}.cnote{min-height:80px}
+.tagx{font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:4px;background:var(--ambbg);color:var(--amb);white-space:nowrap}
+.lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.res .num{font-size:34px;font-weight:700}.res .sub{margin:4px 0 0}
+.nudge{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--ambbg);color:var(--ink);border-left:4px solid var(--amb)}
+.whys{display:flex;flex-wrap:wrap;gap:4px}.whys span{font-size:12px;background:var(--accbg);color:var(--acc);border-radius:999px;padding:2px 9px;font-weight:600}
+.unsure{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}.unsure label{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.unsure select{min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:15px;max-width:55%}
+.comm{text-decoration:none;color:inherit;display:block}.comm:hover{border-color:var(--acc)}.comm h4{font-size:18px;color:var(--acc)}
+.guide{margin:0 0 10px;padding-left:20px;font-size:14px;color:var(--muted)}.guide li{margin:3px 0}
+.pnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.btn.onband{color:#CDEFEE;border-color:#344762}.btn.onband:hover{background:#202B3B}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px}.pgh{display:flex;justify-content:space-between;gap:10px;font-size:15px;margin-bottom:6px}.pgh b{font-variant-numeric:tabular-nums}
+.pbar{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}.pbar i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .5s}
+.cov{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px}.cov .s{background:var(--acc)}.cov .t{background:var(--amb)}.cov .g{background:var(--gapbg);outline:1px solid var(--line)}
+.vis{display:grid;gap:16px}.vrow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px;align-items:center}.vrow label,.vrow .lab{font-weight:600}.vrow select{min-height:44px;max-width:200px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px}
+.vgoals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.vgoals label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}.vgoals input{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:20px;font-weight:600;color:var(--ink)}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.phase{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel)}.phase b{display:block;font-family:'Space Grotesk',Arial,sans-serif;font-size:18px;margin-top:4px}.phase.now{border:2px solid var(--acc);background:var(--accbg)}
+.clist{list-style:none;margin:0;padding:0}.clist li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent)}.acts2{display:flex;gap:6px}
+.lnk{border:0;background:none;padding:0;color:var(--acc);font-weight:600;cursor:pointer;text-align:left;min-height:32px}
+table.path{font-size:14px}table.path td.mi{white-space:nowrap;color:var(--muted)}table.path td.ok{color:var(--acc);font-weight:600}table.path td.nx{color:var(--amb);font-weight:700}
+.planbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--accbg);border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:15px}.planbar span{color:var(--muted)}
+.planintro{display:grid;gap:10px;justify-items:start}
+@media(max-width:900px){.pgrid,.phases,.vgoals{grid-template-columns:1fr 1fr}.vrow{grid-template-columns:1fr}}
+@media(max-width:560px){.pgrid,.phases,.vgoals{grid-template-columns:1fr}}
+@media(max-width:900px){.lanes,.unsure{grid-template-columns:1fr}.res{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Company" aria-hidden="true"></aside>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lc=s=>String(s||'').toLowerCase().trim();
+const reCache={};const wre=t=>reCache[t]||(reCache[t]=new RegExp('(^|[^\\p{L}\\p{N}])'+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^\\p{L}\\p{N}])','u'));
+const has=(text,t)=>wre(lc(t)).test(lc(text));
+const UP={cto:'CTO',cfo:'CFO',cio:'CIO',ciso:'CISO',cmo:'CMO',coo:'COO',cpo:'CPO',chro:'CHRO',ceo:'CEO',vp:'VP',qa:'QA',ux:'UX',ui:'UI',it:'IT',bi:'BI',hr:'HR','r&d':'R&D',seo:'SEO',pmo:'PMO',soc:'SOC',phd:'PhD',pr:'PR'};
+const cap=t=>String(t).split(' ').map((w,i)=>UP[w]||(i&&['of','and','for','in'].includes(w)?w:w.charAt(0).toUpperCase()+w.slice(1))).join(' ');
+const HUES=['#0E7376','#2F4A6B','#8A4B2B','#5B4A9B','#2F6B5E','#9B3D5C','#4A5568','#7A5A1F'];
+const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return HUES[h%HUES.length]};
+const ini=s=>String(s).split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+
+const TAX=[
+['Software development',['developer','software engineer','backend developer','frontend developer','full stack developer','mobile developer','qa engineer','test engineer','devops engineer'],['senior software engineer','senior developer','tech lead','lead developer','staff engineer','principal engineer','test lead','software architect'],['engineering manager','development manager','qa manager'],['head of engineering','director of engineering','vp engineering','cto']],
+['Data and analytics',['data analyst','bi analyst','data engineer','data scientist','analytics engineer'],['senior data scientist','senior data engineer','lead data engineer','data architect','analytics lead'],['analytics manager','data science manager','bi manager'],['head of data','director of analytics','chief data officer']],
+['IT infrastructure and cloud',['system administrator','it supporter','cloud engineer','network engineer','it consultant'],['senior cloud engineer','infrastructure architect','it architect','platform lead'],['it manager','infrastructure manager','it operations manager'],['head of it','it director','cio']],
+['Cybersecurity',['security analyst','soc analyst','security engineer'],['senior security engineer','security architect','security lead'],['security manager','information security manager'],['head of security','ciso']],
+['Product management',['product owner','product manager','product analyst','associate product manager'],['senior product manager','senior product owner','group product manager'],['product lead','principal product manager'],['head of product','director of product','vp product','cpo']],
+['Project and programme management',['project coordinator','project manager','scrum master','project controller'],['senior project manager','programme manager','agile coach'],['pmo manager','portfolio manager','delivery manager'],['head of pmo','director of delivery']],
+['UX and design',['ux designer','ui designer','product designer','graphic designer','service designer','ux researcher'],['senior product designer','lead designer','design lead'],['design manager','ux manager'],['head of design','design director']],
+['Supply chain and logistics',['supply chain planner','demand planner','logistics coordinator','supply chain analyst','warehouse coordinator'],['senior supply chain planner','supply chain specialist','logistics specialist'],['supply chain manager','logistics manager','warehouse manager','planning manager'],['head of supply chain','supply chain director','vp supply chain']],
+['Procurement',['buyer','purchaser','procurement specialist','sourcing specialist'],['senior buyer','category manager','strategic buyer'],['procurement manager','sourcing manager'],['head of procurement','procurement director','chief procurement officer']],
+['Manufacturing and production',['production operator','production technician','process technician','production planner'],['production engineer','process engineer','shift lead'],['production manager','plant manager'],['head of production','manufacturing director','vp manufacturing']],
+['Quality and regulatory',['quality specialist','regulatory affairs specialist','quality technician','validation specialist'],['senior quality specialist','quality engineer','regulatory affairs lead'],['quality manager','regulatory affairs manager'],['head of quality','quality director','vp quality']],
+['Mechanical and electrical engineering',['mechanical engineer','electrical engineer','design engineer','automation engineer','hardware engineer'],['senior mechanical engineer','senior electrical engineer','systems engineer','r&d engineer'],['r&d manager','technical manager'],['head of r&d','r&d director','technical director']],
+['Sales',['sales representative','account executive','sales associate','business developer','inside sales'],['senior account executive','key account manager','sales lead'],['sales manager','regional sales manager'],['head of sales','sales director','vp sales','chief commercial officer']],
+['Marketing',['marketing coordinator','marketing specialist','content specialist','seo specialist','digital marketing specialist'],['senior marketing specialist','marketing lead','brand lead','growth lead'],['marketing manager','brand manager','digital marketing manager'],['head of marketing','marketing director','cmo']],
+['Customer success and support',['customer service agent','support specialist','customer success specialist'],['customer success manager','senior support specialist','support lead'],['customer service manager','support manager'],['head of customer success','director of customer success','vp customer success']],
+['Finance and accounting',['accountant','bookkeeper','financial analyst','accounts payable specialist'],['financial controller','senior accountant','finance business partner'],['finance manager','accounting manager','treasury manager'],['head of finance','finance director','cfo']],
+['HR and people',['hr assistant','hr generalist','recruiter','talent acquisition partner','payroll specialist'],['hr business partner','people partner','senior recruiter','talent acquisition lead'],['hr manager','talent acquisition manager'],['head of people','hr director','chro','vp people']],
+['Legal and compliance',['paralegal','legal counsel','lawyer','compliance specialist'],['senior legal counsel','senior lawyer','compliance lead'],['legal manager','compliance manager'],['general counsel','head of legal','legal director']],
+['Operations and business',['operations coordinator','business analyst','operations analyst'],['senior business analyst','operations specialist','process lead'],['operations manager','business operations manager'],['head of operations','operations director','coo']],
+['Consulting and advisory',['consultant','business consultant','associate consultant'],['senior consultant','managing consultant','principal consultant'],['engagement manager','senior manager'],['partner','associate partner']],
+['Healthcare and nursing',['nurse','healthcare assistant','physiotherapist','medical secretary'],['specialist nurse','clinical nurse specialist','senior physiotherapist'],['ward manager','nursing manager','clinic manager'],['head of nursing','chief physician','medical director']],
+['Pharma and life science research',['laboratory technician','research associate','scientist','clinical research associate'],['senior scientist','principal scientist','clinical trial lead'],['research manager','lab manager','clinical operations manager'],['head of research','research director','vp r&d']],
+['Education and teaching',['teacher','lecturer','pedagogue','teaching assistant'],['senior lecturer','lead teacher'],['head of department','deputy head'],['school principal','school leader','dean']],
+['Construction and architecture',['architect','site engineer','construction engineer','quantity surveyor','draftsman'],['senior architect','project architect'],['construction manager','construction project manager','site manager'],['head of construction','construction director']],
+['Energy and utilities',['energy analyst','energy consultant','wind turbine technician','grid engineer'],['senior energy analyst','energy specialist','power systems engineer'],['energy manager','grid operations manager'],['head of energy','energy director']],
+['Banking and investment',['bank advisor','credit analyst','investment analyst','risk analyst'],['senior credit analyst','senior risk analyst','investment associate'],['credit manager','risk manager','branch manager','portfolio manager'],['head of risk','head of credit','chief risk officer','investment director']],
+['Insurance',['claims handler','underwriter','insurance advisor','actuary'],['senior underwriter','senior actuary','claims specialist'],['claims manager','underwriting manager','actuarial manager'],['head of claims','head of underwriting','chief actuary']],
+['Hospitality and tourism',['receptionist','waiter','chef','guest service agent','event coordinator'],['sous chef','senior event coordinator','shift supervisor'],['restaurant manager','front office manager','head chef'],['hotel manager','hotel director']],
+['Retail and stores',['sales assistant','store associate','cashier','visual merchandiser'],['assistant store manager','department lead'],['store manager','area manager'],['retail director','head of retail']],
+['Public administration',['caseworker','administrative officer','case officer','policy officer','fuldmægtig','sagsbehandler'],['senior advisor','senior policy officer','specialkonsulent','chefkonsulent'],['head of section','kontorchef'],['department director','afdelingschef','vicedirektør']],
+['Communications and PR',['communications specialist','press officer','content writer','communications advisor'],['senior communications advisor','communications lead'],['communications manager','pr manager'],['head of communications','communications director']],
+['Facility and real estate',['facility coordinator','property administrator','service technician'],['senior facility coordinator','facility specialist'],['facility manager','property manager'],['head of facilities','real estate director']],
+['Research and academia',['phd student','postdoc','research assistant'],['assistant professor','associate professor','senior researcher'],['professor','research group leader'],['head of institute','vice dean']],
+['Administration and office',['office assistant','secretary','administrative assistant','executive assistant'],['office coordinator','senior executive assistant'],['office manager','administration manager'],['head of administration']]];
+const LEAD=['ceo','managing director','founder','co-founder','general manager','country manager'];
+const IDX=[];TAX.forEach(([f,...lv])=>lv.forEach((ts,l)=>ts.forEach(t=>IDX.push([t,f,l]))));LEAD.forEach(t=>IDX.push([t,'Company leadership',3]));
+IDX.sort((a,b)=>b[0].length-a[0].length);
+
+const STOP=new Set(['senior','junior','lead','head','of','chief','director','manager','principal','staff','associate','assistant','the','and','for','in','vp','team','leader','specialist']);
+function levelWords(t){if(/\b(head of|director|chief|vp|vice president|partner)\b/.test(t)||/\bc[a-z]{1,2}o\b/.test(t))return 3;if(/\b(manager|team lead|teamlead|supervisor|leder)\b/.test(t))return 2;if(/\b(senior|lead|principal|staff|architect|specialist)\b/.test(t))return 1;return 0}
+const CUSTOM={kw:[],phr:[]};
+function classify(title){const t=lc(title);for(const [k,l] of CUSTOM.phr){if(has(t,k))return {f:'__custom',l}}for(const [k,f,l] of IDX){if(has(t,k))return {f,l}}for(const k of CUSTOM.kw){if(has(t,k))return {f:'__custom',l:levelWords(t)}}return {f:null,l:levelWords(t)}}
+const levelOf=t=>{const c=classify(t);return c.f?c.l:levelWords(lc(t))};
+
+// ---- sample data: a fictional market of companies, and a fictional network ----
+const SECT={'Tech and software':['Software development','Data and analytics','Product management','UX and design','IT infrastructure and cloud','Cybersecurity'],'Finance and banking':['Banking and investment','Finance and accounting','Data and analytics','Legal and compliance','Software development'],'Insurance':['Insurance','Finance and accounting','Customer success and support','Data and analytics'],'Logistics and shipping':['Supply chain and logistics','Operations and business','Procurement','Software development'],'Manufacturing':['Manufacturing and production','Mechanical and electrical engineering','Quality and regulatory','Supply chain and logistics','Procurement'],'Pharma and life science':['Pharma and life science research','Quality and regulatory','Manufacturing and production','Supply chain and logistics','Data and analytics'],'Healthcare':['Healthcare and nursing','Administration and office','Public administration'],'Energy and utilities':['Energy and utilities','Mechanical and electrical engineering','Project and programme management','Data and analytics'],'Retail and consumer':['Retail and stores','Supply chain and logistics','Marketing','Customer success and support'],'Food and agriculture':['Manufacturing and production','Supply chain and logistics','Quality and regulatory','Procurement'],'Public sector':['Public administration','IT infrastructure and cloud','Communications and PR','Project and programme management'],'Consulting':['Consulting and advisory','Project and programme management','Data and analytics','Operations and business'],'Recruitment':['HR and people','Sales'],'Hospitality':['Hospitality and tourism','Sales','Facility and real estate'],'Construction':['Construction and architecture','Project and programme management','Facility and real estate'],'Education':['Education and teaching','Research and academia','Administration and office'],'Media':['Communications and PR','Marketing','UX and design','Sales'],'Aviation':['Operations and business','Customer success and support','Mechanical and electrical engineering']};
+const WORDS={'Tech and software':['Software','Systems','Cloud','Labs','Data'],'Finance and banking':['Bank','Capital','Invest','Pension','Finans'],'Insurance':['Forsikring','Insurance','Assurance'],'Logistics and shipping':['Logistics','Shipping','Freight','Transport'],'Manufacturing':['Industries','Pumps','Robotics','Components','Metal'],'Pharma and life science':['Pharma','Bio','Diagnostics','Therapeutics'],'Healthcare':['Hospital','Klinik','Care','Health'],'Energy and utilities':['Energy','Wind','Power','Forsyning'],'Retail and consumer':['Retail','Stores','Home','Fashion'],'Food and agriculture':['Foods','Mejeri','Agro','Bakery'],'Public sector':['Kommune','Agency','Styrelse','Region'],'Consulting':['Consulting','Advisory','Partners'],'Recruitment':['Recruitment','Staffing','Talent'],'Hospitality':['Hotel','Hospitality','Restaurants'],'Construction':['Byg','Construction','Arkitekter','Engineering'],'Education':['Academy','Campus','Skole'],'Media':['Media','Studio','Kommunikation'],'Aviation':['Air','Aviation','Airport Services']};
+const PRE=['Nordlys','Havn','Fjord','Kyst','Bølge','Tårn','Lys','Vind','Bro','Mølle','Spor','Kilde','Grøn','Stål','Klinge','Celle','Fyr','Blæst','Torv','Tegl','Sund','Krone','Bælt','Øresund','Dal','Eng','Skov','Sø','Næs','Hav','Strand','Bakke','Lund','Ager','Ravn','Storm','Rune','Nord','Vest','Øst'];
+const CITIES=['Copenhagen','Aarhus','Odense','Aalborg','Kolding','Esbjerg','Vejle','Roskilde','Malmö','Lund'];
+const SIZES=['10–49','50–249','250–999','1,000+'];
+const FIRST=['Anna','Søren','Mia','Jonas','Ida','Emil','Sara','Lars','Nina','Karl','Priya','Omar','Lea','Mads','Freja','Ravi','Julia','Tobias','Aisha','Henrik','Sofie','Mikkel','Elena','Rasmus','Maja','Ali','Clara','Jakob','Hanna','Viktor','Fatima','Oliver','Yusuf','Ingrid','Marco'];
+const LAST=['Berg','Holm','Lund','Dahl','Friis','Vang','Krogh','Bech','Moe','Sund','Lind','Patel','Nielsen','Hansen','Okafor','Kaur','Larsen','Schmidt','Rossi','Madsen','Kjær','Novak','Juhl','Thorsen','Andersen','Svensson'];
+let seed=19;const r=()=>(seed=(seed*16807)%2147483647)/2147483647,pk=a=>a[Math.floor(r()*a.length)];
+const MARKET=[];const used=new Set();
+for(const sec in SECT){const n=sec==='Aviation'?3:sec==='Recruitment'?4:7;for(let i=0;i<n;i++){let name;do{name=pk(PRE)+' '+pk(WORDS[sec])}while(used.has(name));used.add(name);
+ const x=r(),city=x<.42?'Copenhagen':x<.6?'Aarhus':pk(CITIES);const sz=Math.floor(r()*4);
+ MARKET.push({name,sector:sec,city,size:sz,type:sec==='Consulting'?'consulting':sec==='Recruitment'?'agency':'product'})}}
+const CI=Object.fromEntries(MARKET.map(c=>[c.name,c]));
+function sampleNetwork(){seed=23;const TX=Object.fromEntries(TAX.map(([f,...lv])=>[f,lv]));const COMMON=['Sales','Marketing','Finance and accounting','HR and people','Operations and business','IT infrastructure and cloud','Customer success and support','Project and programme management'];const out=[];
+ const inNet=MARKET.filter(()=>r()<.55);
+ for(const c of inNet){const n=2+Math.floor(r()*(4+c.size*4));for(let i=0;i<n;i++){const f=r()<.65?pk(SECT[c.sector]):pk(COMMON);const x=r(),l=x<.45?0:x<.75?1:x<.92?2:3;out.push({name:pk(FIRST)+' '+pk(LAST),title:cap(pk(TX[f][l])),company:c.name,warm:r()<.28})}
+  if(r()<.35)out.push({name:pk(FIRST)+' '+pk(LAST),title:cap(pk(LEAD)),company:c.name,warm:r()<.3});
+  if(['Tech and software','Finance and banking','Insurance'].includes(c.sector)&&r()<.6)out.push({name:pk(FIRST)+' '+pk(LAST),title:pk(['Chapter Lead','Tribe Lead','Udviklingschef','Teamleder','Konsulent','IT-chef']),company:c.name,warm:r()<.3});
+  if(c.sector==='Aviation')['Captain','First Officer','Chief Pilot','Cabin Crew Member','Head of Aviation Safety'].forEach(t=>out.push({name:pk(FIRST)+' '+pk(LAST),title:t,company:c.name,warm:r()<.3}))}
+ for(let i=0;i<50;i++){const f=pk(TAX)[0];out.push({name:pk(FIRST)+' '+pk(LAST),title:cap(pk(TX[f][Math.floor(r()*3)])),company:pk(['Freelance','Self-employed','Startup in stealth']),warm:r()<.25})}
+ out.forEach(p=>{if(p.warm&&r()<.12)p.owed=true});return out}
+
+function parseCSV(text){const rows=[];let row=[],f='',q=false;for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}if(f!==''||row.length){row.push(f);rows.push(row)}return rows.filter(r=>r.some(v=>v.trim()))}
+const dec=s=>{s=(s||'').trim();if(!/%[0-9A-Fa-f]{2}/.test(s))return s;try{return decodeURIComponent(s)}catch{return s}};
+function readConnections(text){const rows=parseCSV(text.replace(/^﻿/,''));const h=rows.findIndex(r=>lc(r[0])==='first name');if(h<0)throw new Error('This file has no "First Name" header. Is it Connections.csv?');const H=rows[h].map(lc),ix=n=>H.indexOf(n);
+ return rows.slice(h+1).map(r=>({name:(dec(r[ix('first name')])+' '+dec(r[ix('last name')])).trim(),title:(r[ix('position')]||'').trim(),company:(r[ix('company')]||'').trim(),url:(r[ix('url')]||'').trim(),warm:false}))}
+function readMessages(text,people){const rows=parseCSV(text.replace(/^﻿/,''));if(!rows.length)return 0;const H=rows[0].map(lc),iF=H.indexOf('from');const names=new Set(people.map(p=>lc(p.name)));const repl=new Set();for(const r of rows.slice(1)){const n=lc(r[iF]);if(names.has(n))repl.add(n)}people.forEach(p=>{if(repl.has(lc(p.name)))p.warm=true});return repl.size}
+
+
+// ---- state ----
+const STORE='nd.preview.v4';if(window.top!==window)document.documentElement.classList.add('embedded');
+const S={src:'sample',own:null,fields:[],role:[],next:[],goal:'job',loc:['Copenhagen'],sec:[],cos:[],past:[],schools:[],rules:{},sent:new Set(),out:{},shift:0,built:false,wantPlan:true,plan:null,vt:[],follows:null};
+try{const v=JSON.parse(localStorage.getItem(STORE)||'null');if(v){Object.assign(S,v);S.sent=new Set(v.sent||[])}}catch{}
+let PEOPLE=[],ROWS=[],PLAN=null,COS=[],scope='all',openName=null;
+
+// ---- multi-select ----
+function multi(key,{opts,max=9,custom=true,ph='Type to search'}){const root=$('m-'+key);root.innerHTML=`<div class="box"><span class="chips"></span><input type="text" placeholder="${esc(ph)}" aria-labelledby="l-${key==='cos'?'sec':key==='schools'?'past':key}" autocomplete="off"></div><ul role="listbox" class="hidden"></ul>`;
+ const box=root.querySelector('.box'),inp=root.querySelector('input'),ul=root.querySelector('ul');let act=0,list=[];const val=()=>S[key];
+ const draw=()=>{root.querySelector('.chips').innerHTML=val().map((v,i)=>`<span class="chip">${esc(v)}<button type="button" data-i="${i}" aria-label="Remove ${esc(v)}">×</button></span>`).join('');inp.placeholder=val().length>=max?'':ph};
+ const hide=()=>ul.classList.add('hidden');
+ const add=v=>{v=v.trim();if(!v||val().includes(v))return;S[key]=max===1?[v]:[...val().slice(0,max-1),v].slice(-max);inp.value='';draw();hide();save()};
+ const show=()=>{const q=lc(inp.value),all=opts().filter(o=>!val().includes(o.v));let hit=all.filter(o=>!q||lc(o.v).includes(q));if(q&&!hit.length)hit=all.filter(o=>lc(o.d||'').includes(q));if(q)hit.sort((a,b)=>(lc(b.v).startsWith(q)-lc(a.v).startsWith(q))||(lc(b.v).split(' ').some(w=>w.startsWith(q))-lc(a.v).split(' ').some(w=>w.startsWith(q))));list=hit.slice(0,50);
+  if(q&&custom&&!all.some(o=>lc(o.v)===q))list.push({v:inp.value.trim(),d:'use what you typed'});act=0;
+  ul.innerHTML=list.map((o,i)=>`<li role="option" data-i="${i}" class="${i?'':'act'}"><span>${esc(o.v)}</span>${o.d?`<small>${esc(o.d)}</small>`:''}</li>`).join('')||'<li class="muted">No matches</li>';ul.classList.remove('hidden')};
+ const mark=()=>ul.querySelectorAll('li').forEach((li,i)=>li.classList.toggle('act',i===act));
+ box.addEventListener('click',()=>inp.focus());inp.addEventListener('focus',show);inp.addEventListener('input',show);inp.addEventListener('blur',()=>setTimeout(hide,150));
+ inp.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){act=Math.min(act+1,list.length-1);mark()}else if(e.key==='ArrowUp'){act=Math.max(act-1,0);mark()}else if(e.key==='Enter'){e.preventDefault();if(list[act])add(list[act].v);else if(custom)add(inp.value)}else if(e.key==='Backspace'&&!inp.value&&val().length){S[key]=val().slice(0,-1);draw()}else if(e.key==='Escape')hide()});
+ ul.addEventListener('mousedown',e=>{const li=e.target.closest('li[data-i]');if(li){e.preventDefault();add(list[+li.dataset.i].v)}});
+ root.querySelector('.chips').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;e.stopPropagation();S[key]=val().filter((_,i)=>i!==+b.dataset.i);draw();save()});
+ draw()}
+const LVL=['doing the work','senior or lead','manager','head or director'];
+const roleOpts=()=>{const fs=S.fields.filter(f=>TAX.some(t=>t[0]===f));const src=fs.length?TAX.filter(t=>fs.includes(t[0])):TAX;return src.flatMap(([f,...lv])=>lv.flatMap((ts,l)=>ts.map(t=>({v:cap(t),d:(fs.length===1?'':f+' · ')+LVL[l]}))))};
+multi('fields',{opts:()=>TAX.map(t=>({v:t[0]})),max:2,ph:'Software development, Nursing, Sales …'});
+multi('role',{opts:roleOpts,max:1,ph:'Your job title'});
+multi('next',{opts:roleOpts,max:3,ph:'The role or roles you are aiming for'});
+multi('loc',{opts:()=>[...CITIES,'Anywhere in Denmark'].map(v=>({v})),max:6,ph:'City or area',custom:false});
+multi('sec',{opts:()=>Object.keys(SECT).map(v=>({v})),max:5,ph:'Preferred sectors',custom:false});
+multi('cos',{opts:()=>[...new Set([...MARKET.map(c=>c.name),...(S.own||[]).map(p=>p.company)].filter(Boolean))].sort().map(v=>({v,d:CI[v]?CI[v].sector+' · '+CI[v].city:'from your network'})),max:25,ph:'Companies you prefer'});
+multi('past',{opts:()=>[...new Set([...MARKET.map(c=>c.name)])].sort().map(v=>({v})),max:6,ph:'Companies you have worked for'});
+multi('schools',{opts:()=>['University of Copenhagen','Aarhus University','DTU','CBS','IT University of Copenhagen','Aalborg University','Lund University','Malmö University'].map(v=>({v})),max:4,ph:'Schools and universities'});
+$('goal').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.g===S.goal));
+if(S.src==='own'){const r0=document.querySelector('input[name=src][value=own]');if(r0)r0.checked=true;$('ownBox').classList.remove('hidden');if(S.own)$('fileMsg').textContent=`Using your saved export: ${S.own.length} connections.`}
+$('planSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',(x.dataset.p==='1')===S.wantPlan));
+$('planSeg').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;S.wantPlan=b.dataset.p==='1';save();$('planSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('goal').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;S.goal=b.dataset.g;save();$('goal').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+document.querySelectorAll('input[name=src]').forEach(x=>x.addEventListener('change',()=>{S.src=x.value;$('ownBox').classList.toggle('hidden',S.src!=='own');$('apiBox').classList.toggle('hidden',S.src!=='api');save()}));
+function readMsgs(text,people){const rows=parseCSV(text.replace(/^﻿/,''));if(!rows.length)return 0;const H=rows[0].map(lc),iF=H.indexOf('from'),iT=H.indexOf('to'),iD=H.indexOf('date');
+ const freq={};rows.slice(1).forEach(r=>{const f=lc(r[iF]);freq[f]=(freq[f]||0)+1});const owner=Object.entries(freq).sort((a,b)=>b[1]-a[1])[0]?.[0];
+ const names=new Map(people.map(p=>[lc(p.name),p])),mine={},theirs={};
+ for(const r of rows.slice(1)){const f=lc(r[iF]),d=r[iD]||'';if(f===owner){lc(r[iT]).split(/\s*,\s*/).forEach(t=>{if(names.has(t)&&d>(mine[t]||''))mine[t]=d})}else if(names.has(f)&&d>(theirs[f]||''))theirs[f]=d}
+ let n=0;for(const [k,p] of names){if(theirs[k]){p.warm=true;n++;p.owed=theirs[k]>(mine[k]||'')}}return n}
+function readCol(text,col){const rows=parseCSV(text.replace(/^﻿/,''));const h=rows.findIndex(r=>r.map(lc).includes(col));if(h<0)return[];const i=rows[h].map(lc).indexOf(col);return [...new Set(rows.slice(h+1).map(r=>(r[i]||'').trim()).filter(Boolean))]}
+$('fileIn').addEventListener('change',async e=>{try{let ppl=null,msgs=null,pos=null,edu=null;for(const f of e.target.files){const t=await f.text(),n=lc(f.name);if(n.includes('connections'))ppl=readConnections(t);else if(n.includes('messages'))msgs=t;else if(n.includes('positions'))pos=t;else if(n.includes('education'))edu=t;else if(n.includes('follow'))S.follows=readCol(t,'organization')}
+ if(!ppl)throw new Error('Please include Connections.csv.');const rep=msgs?readMsgs(msgs,ppl):0;S.own=ppl;
+ if(pos){S.past=readCol(pos,'company name').slice(0,6)}
+ if(edu){S.schools=readCol(edu,'school name').slice(0,4)}
+ multi('past',{opts:()=>MARKET.map(c=>({v:c.name})),max:6,ph:'Companies you have worked for'});multi('schools',{opts:()=>[],max:4,ph:'Schools and universities'});
+ save();$('fileMsg').textContent=`Loaded ${ppl.length} connections${msgs?`, ${rep} who have written to you`:''}${pos?`, ${S.past.length} past employers`:''}${edu?`, ${S.schools.length} schools`:''}. Nothing was uploaded.`}catch(err){$('fileMsg').textContent=err.message}});
+
+// ---- plan: who can hire, refer, peers, from the answers ----
+function makePlan(){const fs=S.fields.filter(f=>TAX.some(t=>t[0]===f)),custom=S.fields.filter(f=>!fs.includes(f));CUSTOM.kw=[];CUSTOM.phr=[];
+ const role=lc(S.role[0]||''),nx=S.next.map(lc);let T,C,T2;
+ if(fs.length){T=Math.min(...S.next.map(levelOf));C=levelOf(role);const lv=TAX.filter(t=>fs.includes(t[0])).map(t=>t.slice(1));T2=l=>[...new Set(lv.flatMap(x=>x[l]||[]))]}
+ else{const f=lc(custom[0]||role);C=levelWords(role);T=Math.min(...nx.map(levelWords));if(T<=C)T=Math.min(C+1,3);
+  CUSTOM.phr=[[role,C],...nx.map(n=>[n,T])].filter(x=>x[0]).sort((a,b)=>b[0].length-a[0].length);
+  CUSTOM.kw=[...new Set(custom.flatMap(x=>lc(x).split(/[^\p{L}\p{N}&]+/u)).filter(w=>w.length>2&&!STOP.has(w)))];
+  T2=l=>l>T?['head of '+f,f+' manager',f+' director']:l===T?nx:l===C?[role]:['senior '+role]}
+ const hireMin=T>=3?4:Math.max(T+1,2);
+ const can_hire=T>=3?['ceo','managing director','coo']:[...new Set([...T2(hireMin),...(hireMin===2?T2(3):[])])];
+ const can_refer=[...new Set([...T2(Math.max(T,1)),...nx.filter(t=>levelOf(t)>=1||!fs.length)])].filter(t=>!can_hire.includes(t));
+ let peers=T2(C).filter(t=>!can_hire.includes(t)&&!can_refer.includes(t));if(!peers.length)peers=T2(0).filter(t=>!can_refer.includes(t)&&!can_hire.includes(t));
+ return {fs,custom:fs.length?[]:custom,T,C,hireMin,can_hire,can_refer,peers}}
+const GROUPS={can_hire:'Can hire you',can_refer:'Can refer you',peer:'Peers',leaders:'Company leaders',hr:'HR and recruiters',agency:'Recruitment agencies',consulting:'Consulting firms',other:'Other fields'};
+const REL=['can_hire','can_refer','peer'];
+function groupOf(p){const t=lc(p.title);for(const k in S.rules)if(has(t,k))return [S.rules[k],'Your rule for “'+k+'”'];
+ const ci=CI[p.company]||{},c=classify(t),mine=c.f&&(PLAN.fs.includes(c.f)||c.f==='__custom');
+ if(ci.type==='agency'&&!PLAN.fs.includes('HR and people'))return ['agency','Works at a recruitment agency'];
+ if(mine){const why=c.f==='__custom'?'Title matches your field':'Same field: '+c.f;
+  if(c.l>=PLAN.hireMin)return ['can_hire',why+', senior to your next role'];
+  if(c.l>=Math.max(PLAN.T,1))return ci.type==='consulting'&&!PLAN.fs.includes('Consulting and advisory')?['consulting','At a consultancy, in your field']:['can_refer',why+', at or above your next level'];
+  return ['peer',why]}
+ if(c.f==='Company leadership')return PLAN.T>=3?['can_hire','Company leader']:['leaders','Founder or chief executive: can open doors'];
+ if(c.f==='HR and people')return ['hr','HR or recruiter'];
+ if(ci.type==='consulting')return ['consulting','Works at a consultancy'];
+ return ['other',c.f?'Other field: '+c.f:'No match with your profile']}
+function compute(){const PAST=new Set(S.past.map(normCo));ROWS=PEOPLE.map(p=>{const [g,why]=groupOf(p),c=classify(p.title);return {...p,g,why,k:pkey(p),former:!!p.company&&PAST.has(normCo(p.company)),unk:!c.f&&!Object.keys(S.rules).some(r=>has(lc(p.title),r))}});ROWMAP=new Map(ROWS.map(x=>[x.k,x]))}
+
+// ---- companies: whole market + network, ranked by fit ----
+function buildCompanies(){const byCo={};ROWS.forEach(x=>{if(!x.company)return;(byCo[x.company]=byCo[x.company]||[]).push(x)});
+ const names=new Set([...MARKET.map(c=>c.name),...Object.keys(byCo),...S.cos]);const locs=S.loc.filter(l=>l!=='Anywhere in Denmark'),dk=S.loc.includes('Anywhere in Denmark');
+ const myF=new Set(PLAN.fs);const out=[];
+ for(const name of names){if(['Freelance','Self-employed','Startup in stealth'].includes(name))continue;const ci=CI[name]||{name,sector:null,city:null,size:null,type:'product'};const here=byCo[name]||[];
+  const rel=here.filter(x=>REL.includes(x.g)),warm=rel.filter(x=>x.warm),hire=rel.filter(x=>x.g==='can_hire');
+  let fit=0;const why=[];
+  if(S.cos.includes(name)){fit+=30;why.push('your pick')}
+  if(S.past.some(p=>normCo(p)===normCo(name))){fit+=6;why.push('your former employer')}
+  if(ci.sector&&S.sec.includes(ci.sector)){fit+=10;why.push('your sector')}
+  if(ci.sector&&SECT[ci.sector]&&SECT[ci.sector].some(f=>myF.has(f))){fit+=8;why.push('hires your field')}else if(ci.sector&&myF.size&&!S.sec.includes(ci.sector))fit-=8;
+  if(ci.city){if(locs.includes(ci.city)){fit+=8;why.push(ci.city)}else if(dk&&!['Malmö','Lund'].includes(ci.city))fit+=4;else if(locs.length||dk)fit-=20}
+  if(ci.size!=null)fit+=ci.size*.75;
+  fit+=rel.length*3+warm.length*5+hire.length*5;if(rel.length)why.push(rel.length+' related');
+  if(ci.type==='agency')fit-=12;if(ci.type==='consulting'&&!myF.has('Consulting and advisory'))fit-=4;
+  out.push({name,ci,people:here.length,rel:rel.length,warm:warm.length,hire:hire.length,v:rel.length>=2&&warm.length?'strong':rel.length?'thin':'gap',fit,why,inside:here.slice().sort((a,b)=>b.warm-a.warm||REL.indexOf(a.g)-REL.indexOf(b.g))})}
+ return out.sort((a,b)=>b.fit-a.fit)}
+
+// ---- the LinkedIn search: role titles + company + location + connection degree ----
+const DK_GEO='104514075';// LinkedIn's location id for Denmark, as used in people-search links; verify before release
+function searchURL(titles,company,degree){const t=titles.slice(0,5).map(x=>`"${cap(x)}"`);const kw=(t.length>1?'('+t.join(' OR ')+')':t[0]||'')+(company?` AND "${company}"`:'');
+ const p=new URLSearchParams({keywords:kw,origin:'FACETED_SEARCH'});if(degree!=='all')p.set('network',JSON.stringify(degree==='2'?['S']:['F']));
+ const dkOnly=S.loc.some(l=>l!=='Malmö'&&l!=='Lund');if(dkOnly)p.set('geoUrn',JSON.stringify([DK_GEO]));
+ return {kw,url:'https://www.linkedin.com/search/results/people/?'+p.toString(),geo:dkOnly}}
+
+// ---- company names: one key per company, whatever the suffix ----
+const normCo=s=>lc(s).replace(/[.,()]/g,' ').replace(/\b(a\/s|aps|as|a s|ab|gmbh|ltd|limited|inc|group|holding|denmark|danmark|i\/s|k\/s|plc|llc)\b/g,' ').replace(/\s+/g,' ').trim();
+const DAY=864e5,now=()=>Date.now()+S.shift*DAY,since=t=>Math.floor((now()-t)/DAY);
+const O=k=>S.out[k]||(S.out[k]={});
+const pkey=x=>lc(x.name)+'|'+normCo(x.company);
+let ROWMAP=new Map();const UI={draft:null,ref:null,del:false};
+
+// ---- saving ----
+function save(){try{localStorage.setItem(STORE,JSON.stringify({...S,sent:[...S.sent]}))}catch{}}
+
+// ---- build flow ----
+function prepare(){let ppl=S.src==='own'?S.own:sampleNetwork();if(S.follows==null&&S.src==='sample')S.follows=MARKET.filter((c,i)=>(i*7)%5===1).map(c=>c.name);if(S.follows==null)S.follows=[];
+ if(S.src==='own'){const cnt={};ppl.forEach(p=>{const k=normCo(p.company);if(!k)return;(cnt[k]=cnt[k]||{})[p.company]=(cnt[k][p.company]||0)+1});
+  const disp=Object.fromEntries(Object.entries(cnt).map(([k,v])=>[k,Object.entries(v).sort((a,b)=>b[1]-a[1])[0][0]]));ppl=ppl.map(p=>({...p,company:disp[normCo(p.company)]||p.company}))}
+ PEOPLE=ppl;PLAN=makePlan();compute();COS=buildCompanies()}
+function build(){const err=[];if(!S.fields.length)err.push('your field');if(!S.role.length)err.push('your current role');if(!S.next.length)err.push('where you want to go next');if(!S.loc.length)err.push('where');if(S.src==='own'&&!S.own)err.push('your Connections.csv');
+ if(err.length){$('err').textContent='Please add '+err.join(', ')+'.';$('err').classList.remove('hidden');return}$('err').classList.add('hidden');
+ prepare();S.built=true;if(S.wantPlan&&!S.plan)createPlan();save();
+ const nh=ROWS.filter(x=>x.g==='can_hire').length;
+ const steps=[`Reading your network: ${PEOPLE.length} connections`,`Placing every title in ${TAX.length} fields and four levels`,`Finding who can hire a ${S.next[0]}: ${nh} in your network`,'Finding who can refer you, your peers and former colleagues',`Ranking ${COS.length} companies across the market`,...(S.wantPlan?['Drafting your 12-week vision and roadmap']:[]),'Planning your first week','Your desk is ready'];
+ $('lsub').textContent=`${S.role[0]} → ${S.next.join(', ')}`;$('lsteps').innerHTML=steps.map(s=>`<li><span class="tk">✓</span><span>${esc(s)}</span></li>`).join('');$('loader').classList.remove('hidden');
+ const fast=matchMedia('(prefers-reduced-motion: reduce)').matches;let i=0;const tick=()=>{const li=$('lsteps').children;if(i<li.length){li[i].classList.add('on');$('lbar').style.width=((i+1)/li.length*100)+'%';i++;setTimeout(tick,fast?0:400)}else setTimeout(()=>{$('loader').classList.add('hidden');showDesk(S.plan?'plan':'home')},fast?0:350)};tick()}
+function showDesk(t){$('setupView').classList.add('hidden');$('desk').classList.remove('hidden');renderDesk();tab(t);scrollTo(0,0)}
+$('sf').addEventListener('submit',e=>{e.preventDefault();if(cur<WZ-1)$('wzNext').click();else build()});
+
+// ---- people: actions and drafts ----
+const av=n=>`<span class="av" style="background:${hue(n)}">${esc(ini(n))}</span>`;
+const person=x=>`<li>${av(x.name)}<span>${esc(x.name)}${x.warm?'<span class="rep">replied</span>':''}${x.former?'<span class="tagx">former colleague</span>':''}<small>${esc(x.title)} · ${esc(x.company||'No company')}</small></span></li>`;
+const hire0=()=>PLAN.can_hire[0]?cap(PLAN.can_hire[0]):'team lead';
+function draft(x){const f=x.name.split(' ')[0],me=S.role[0],nx=S.next[0],loc=S.loc[0]==='Anywhere in Denmark'?'Denmark':S.loc[0],co=x.company;
+ if(x.owed)return `Hi ${f},\n\nThank you for your message, and sorry for the slow reply. [Answer what they wrote.]\n\nI'm currently looking at ${nx} roles in ${loc}. If you have 15 minutes in the coming weeks, I'd value your view on how things work at ${co}.\n\nBest regards`;
+ if(x.g==='can_hire')return `Hi ${f},\n\nI'm a ${me} moving towards a ${nx} role in ${loc}, and ${co} is high on my list. ${x.warm?'Good to be in touch again. ':''}Would you have 15 minutes for a short call about how your team works, and whether a ${nx} could be useful to you?\n\nBest regards`;
+ if(x.former)return `Hi ${f},\n\nIt's been a while since we worked together. I hope things are going well at ${co}.\n\nI'm now looking for a ${nx} role in ${loc}. Do you know the ${hire0()} at ${co}, and would you be open to introducing me? I can send a short note you can forward.\n\nBest regards`;
+ if(x.g==='can_refer'||x.g==='peer')return `Hi ${f},\n\n${x.warm?'Good to be in touch again. ':''}I'm a ${me} looking for my next step as a ${nx} in ${loc}, and ${co} is one of the companies I'm most interested in.\n\nDo you know who the ${hire0()} is there, and would you be open to introducing me? Happy to send a short note you can forward.\n\nBest regards`;
+ return `Hi ${f},\n\nI'm a ${me} looking for a ${nx} role in ${loc}. As you know ${co} well, could you point me to the person who leads ${PLAN.fs[0]||'this area'} there? A name would help a lot.\n\nBest regards`}
+function pRow(x){const o=S.out[x.k]||{};let st='',b='';
+ if(o.o==='stop'){st='Stopped. The desk will not suggest this person again.';b=`<button data-act="undo">Undo</button>`}
+ else if(!o.m){st=x.owed?'They wrote to you last: you owe a reply.':'';b=`<button data-act="draft" class="${UI.draft===x.k?'on':''}">Draft message</button><button data-act="msg" class="pri">Mark messaged</button>`}
+ else if(!o.o){const d=since(o.m);st=`Messaged ${d===0?'today':d===1?'yesterday':d+' days ago'}.${d>=7?' Any reply?':''}`;b=`<button data-act="reply" class="pri">Got a reply</button><button data-act="nothing">Nothing</button><button data-act="stop">Stop showing</button>`}
+ else if(o.o==='nothing'){st='No reply. The desk will not suggest a second message.';b=`<button data-act="undo">Undo</button>`}
+ else{st=[o.t?'Talked':'Replied',o.r?'gave a name: '+o.r:'',o.a?'applied with their name':''].filter(Boolean).join(' · ');b=`<button data-act="talk" class="${o.t?'on':''}">${o.t?'Talked ✓':'We talked'}</button><button data-act="ref" class="${o.r?'on':''}">${o.r?'Name given ✓':'Gave a name'}</button><button data-act="app" class="${o.a?'on':''}">${o.a?'Applied ✓':'Applied with their name'}</button>`}
+ const box=UI.draft===x.k?`<div class="dbox"><textarea aria-label="Draft message to ${esc(x.name)}">${esc(draft(x))}</textarea><div class="pacts"><button data-act="copy">Copy</button><span class="stt">Edit it, send it on LinkedIn yourself, then mark it messaged.</span></div></div>`:'';
+ const ref=UI.ref===x.k?`<div class="pacts"><input class="refin" placeholder="Name they gave you" aria-label="Name they gave you" value="${esc(o.r||'')}"><button data-act="refsave" class="pri">Save</button></div>`:'';
+ return `<li class="pr" data-k="${esc(x.k)}">${av(x.name)}<div><b>${esc(x.name)}</b>${x.warm?'<span class="rep">replied</span>':''}${x.former?'<span class="tagx">former colleague</span>':''}<small class="pm">${esc(x.title)} · ${esc(x.company||'No company')} · ${esc(GROUPS[x.g])}</small>${st?`<p class="stt">${esc(st)}</p>`:''}<div class="pacts">${b}</div>${box}${ref}</div></li>`}
+
+// ---- way in ----
+function wayIn(c){const w=c.inside.find(x=>REL.includes(x.g)&&x.warm)||c.inside.find(x=>x.former)||c.inside.find(x=>x.warm)||c.inside.find(x=>REL.includes(x.g))||c.inside[0];
+ if(!w)return {who:null,line:'You know nobody here yet. Search for people you share a connection with.'};
+ const f=w.name.split(' ')[0],tag=w.former?', former colleague':w.warm?', replied before':'';return {who:w,line:w.g==='can_hire'?`Talk to ${f} (${w.title}${tag}) directly: they can hire for this role.`:`Ask ${f} (${w.title}${tag}) to introduce you to the ${hire0()}.`}}
+const statusL={strong:'Strong',thin:'Thin',gap:'Gap'};
+const sizeL=s=>s==null?'':SIZES[s]+' employees';
+function coCard(c){const w=wayIn(c);return `<button class="co" data-co="${esc(c.name)}"><span class="coh"><span class="mono" style="background:${hue(c.name)}">${esc(ini(c.name))}</span><span><b>${esc(c.name)}</b><small>${esc([c.ci.sector,c.ci.city,sizeL(c.ci.size)].filter(Boolean).join(' · ')||'From your network')}</small></span><span class="tag ${c.v}">${statusL[c.v]}</span></span>
+ ${c.why.length?`<span class="whys">${c.why.slice(0,4).map(y=>`<span>${esc(y)}</span>`).join('')}</span>`:''}
+ <span class="costats"><span><b>${c.rel}</b> related</span><span><b>${c.hire}</b> can hire</span><span><b>${c.warm}</b> replied</span></span><span class="way">${esc(w.line)}</span>${S.sent.has(c.name)?'<span class="stt">Search done</span>':''}</button>`}
+
+// ---- results: the numbers that matter ----
+function results(){const outs=Object.entries(S.out).map(([k,o])=>({k,...o}));const in30=t=>t&&since(t)<=30;
+ const talks=outs.filter(o=>in30(o.t)).length,refs=outs.filter(o=>o.r&&in30(o.rd)).length,apps=outs.filter(o=>in30(o.a)).length,sent=outs.filter(o=>o.m&&since(o.m)<7).length,msg=outs.filter(o=>o.m).length;
+ const top=COS.filter(c=>c.ci.type!=='agency').slice(0,20),cov=top.filter(c=>c.warm>0||c.inside.some(x=>(S.out[x.k]||{}).t)).length;
+ return {talks,refs,apps,sent,msg,cov,refsAll:outs.filter(o=>o.r).length}}
+function resultsHTML(){const r=results();return `<div class="res"><div class="card"><div class="num">${r.talks}</div><p class="sub">conversations, last 30 days</p></div><div class="card"><div class="num">${r.refs}</div><p class="sub">names given to you, last 30 days</p></div><div class="card"><div class="num">${r.apps}</div><p class="sub">applications with a named contact</p></div><div class="card"><div class="num">${r.cov}/20</div><p class="sub">top companies with a warm way in</p></div></div>
+ ${r.msg>=10&&r.refsAll===0?`<p class="nudge">${r.msg} messages and no names yet. Change the ask, not the volume: ask each warm contact for one named person at one company.</p>`:''}<p class="small" style="margin:8px 0 0">Reply rate is not shown on purpose: it is easy to raise without getting closer to a job. ${r.sent} messages marked this week.</p>`}
+
+// ---- this week ----
+function lanes(){const order=S.plan?[...S.vt,...COS.map(c=>c.name).filter(n=>!S.vt.includes(n))]:COS.map(c=>c.name),rank=new Map(order.map((n,i)=>[n,i])),gi=g=>(S.goal==='network'?['peer','can_refer','can_hire']:['can_hire','can_refer','peer']).indexOf(g);
+ const free=x=>{const o=S.out[x.k]||{};return !o.m&&!o.o};
+ const owed=ROWS.filter(x=>x.owed&&free(x)).sort((a,b)=>(REL.includes(b.g)-REL.includes(a.g))).slice(0,8);
+ const check=ROWS.filter(x=>{const o=S.out[x.k]||{};return o.m&&!o.o&&since(o.m)>=7}).slice(0,5);
+ const waiting=ROWS.filter(x=>{const o=S.out[x.k]||{};return o.m&&!o.o&&since(o.m)<7}).length;
+ const warm=ROWS.filter(x=>(REL.includes(x.g)||x.former)&&(x.warm||x.former)&&!x.owed&&free(x)&&x.company&&rank.has(x.company)).sort((a,b)=>rank.get(a.company)-rank.get(b.company)||gi(a.g)-gi(b.g)||b.warm-a.warm).filter((x,i,arr)=>arr.slice(0,i).filter(y=>y.company===x.company).length<2).slice(0,S.goal==='network'?6:8);
+ const fresh=(S.plan?planTargets().filter(c=>!c.rel):COS.filter(c=>c.people===0&&c.fit>0&&c.ci.type!=='agency')).filter(c=>!S.sent.has(c.name)).slice(0,3);
+ const follow=S.plan?planTargets().filter(c=>!isFollowed(c.name)).slice(0,phase()===1?5:3):[];
+ const conv=ROWS.filter(x=>{const o=S.out[x.k]||{};return o.o==='reply'&&!(o.r&&o.a)}).slice(0,8);
+ return {owed,check,waiting,warm,fresh,conv,follow}}
+function renderWeek(){const L=lanes();const lane=(t,sub,items,empty)=>`<div class="card lane"><div class="gh"><h4>${t}</h4><span class="num">${items.length}</span></div><p class="sub">${sub}</p><ul class="plist">${items.map(pRow).join('')||`<li class="muted">${empty}</li>`}</ul></div>`;
+ $('p-week').innerHTML=`<div class="wrap sec"><h3>This week</h3><p class="sub">Work the lanes in this order. When they are empty, your networking for the week is done.</p>${S.plan?`<div class="planbar"><b>Smart plan · week ${planWeek()} of ${S.plan.weeks}: ${PH[phase()][0]}.</b> <span>${PH[phase()][1]} Your target companies come first.</span> <button class="btn ghost sm" data-go="plan">See the roadmap</button></div>`:`<div class="planbar"><span>Working without a plan. A smart plan gives these lanes a destination.</span> <button class="btn ghost sm" data-act="mkplan">Create a smart plan</button></div>`}${resultsHTML()}
+ <div class="lanes" style="margin-top:16px">${lane('1. Replies you owe','They wrote to you last.',L.owed,'Nothing owed.')}${lane('2. Did they reply?',`Messaged a week or more ago. ${L.waiting} more are waiting less than a week.`,L.check,'Nothing to check yet.')}${lane('3. In conversation','They replied. Record the call, the name they give you, and any application.',L.conv,'No open conversations yet.')}${lane('4. Warm people at your top companies','People who replied before, or former colleagues, at your best-fit companies.',L.warm,'Nobody warm left this week.')}
+ <div class="card lane"><div class="gh"><h4>5. New companies</h4><span class="num">${L.fresh.length}</span></div><p class="sub">Good fits where you know nobody. Run one search each.</p><div class="cgrid" style="grid-template-columns:1fr">${L.fresh.map(coCard).join('')||'<p class="muted">All searched this week.</p>'}</div></div>${S.plan?`<div class="card lane"><div class="gh"><h4>6. Companies to follow</h4><span class="num">${L.follow.length}</span></div><p class="sub">Target companies you do not follow yet.</p><ul class="clist">${L.follow.map(c=>`<li><span>${esc(c.name)}</span><span class="acts2"><a class="btn ghost sm" href="https://www.linkedin.com/search/results/companies/?keywords=${encodeURIComponent(c.name)}" target="_blank" rel="noopener">Find ↗</a><button class="btn sm" data-act="follow" data-co2="${esc(c.name)}">Mark followed</button></span></li>`).join('')||'<li class="muted">You follow all your targets.</li>'}</ul></div>`:''}</div>
+ <p class="small" style="margin-top:14px">Rules the desk follows: never a second message to someone who did not reply, a promise or a reply you owe comes first, and nobody you marked Stop comes back. <button class="btn ghost sm" data-act="shift">Preview: move a week ahead</button></p></div>`}
+
+// ---- desk ----
+function unsure(){const top=new Set(COS.slice(0,40).map(c=>c.name)),cnt={};ROWS.forEach(x=>{if(x.unk&&x.title&&top.has(x.company))cnt[lc(x.title)]=(cnt[lc(x.title)]||0)+1});return Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,8)}
+function renderDesk(){const rel=ROWS.filter(x=>REL.includes(x.g)),h=ROWS.filter(x=>x.g==='can_hire').length,L=lanes();
+ $('who').innerHTML=`<span><b>${esc(S.role[0])}</b> → ${esc(S.next.join(', '))}</span><button class="edit" id="edit">Edit</button>`;
+ const order=S.goal==='network'?[['peer','peers','Same field and level as you today'],['can_refer','can_refer','In the role you want, or senior in your field'],['can_hire','can_hire','Senior to the role you want']]:[['can_hire','can_hire','Senior to the role you want'],['can_refer','can_refer','In the role you want, or senior in your field'],['peer','peers','Same field and level as you today']];
+ const card=([g,k,sub])=>{const rs=ROWS.filter(x=>x.g===g).sort((a,b)=>b.warm-a.warm);return `<div class="card"><div class="gh"><h4>${GROUPS[g]}</h4><span class="num">${rs.length}</span></div><p class="sub">${esc(sub)}</p><div class="tchips">${PLAN[k].slice(0,7).map(t=>`<span>${esc(cap(t))}</span>`).join('')}</div><ul class="plist">${rs.slice(0,4).map(person).join('')||'<li class="muted">Nobody yet. Open a company to search.</li>'}</ul></div>`};
+ const pool=COS.filter(c=>c.ci.type!=='agency'),withIn=pool.filter(c=>c.rel>0).slice(0,3),fresh=pool.filter(c=>c.people===0).slice(0,6-withIn.length),top=[...withIn,...fresh];
+ const todo=L.owed.length+L.check.length+L.warm.length+L.fresh.length+L.conv.length+L.follow.length,un=unsure(),f0=S.fields[0]||'',city=(S.loc.find(l=>l!=='Anywhere in Denmark')||'Denmark');
+ const keys=Object.keys(GROUPS);
+ $('p-home').innerHTML=`<div class="band"><div class="wrap"><h2>This is your desk now</h2><p>You are ${/^[aeiou]/i.test(S.role[0])?'an':'a'} ${esc(S.role[0])} aiming for ${esc(S.next.join(' or '))} in ${esc(S.loc.join(', '))}. Of your ${ROWS.length} connections, ${rel.length} matter for that and ${h} can hire you.</p>
+ ${PLAN.custom.length?`<p>${esc(PLAN.custom.join(', '))} is not in the built-in job map yet, so the desk matched titles containing: ${esc([...CUSTOM.phr.map(x=>x[0]),...CUSTOM.kw].join(', '))}.</p>`:''}
+ <div class="bignums"><div><div class="num m">${rel.length}</div><p>related to your profile</p></div><div><div class="num m">${h}</div><p>can hire you</p></div><div><div class="num">${ROWS.filter(x=>x.former).length}</div><p>former colleagues in your network</p></div><div><div class="num">${todo}</div><p>things to do this week</p></div></div>
+ <p style="margin-top:18px"><button class="btn" data-go="week">Open this week's plan →</button></p></div></div>
+ <div class="wrap">${S.plan?`<div class="sec"><h3>Your smart plan</h3><p class="sub">Week ${planWeek()} of ${S.plan.weeks}: ${PH[phase()][0]}.</p>${bars(progress())}<p style="margin-top:12px"><button class="btn ghost sm" data-go="plan">Open the plan</button></p></div>`:`<div class="sec"><div class="card planintro"><h3>Want a destination?</h3><p class="sub">A smart plan drafts a 12-week vision of the network you need and a roadmap to get there.</p><button class="btn" data-act="mkplan">Create my smart plan</button></div></div>`}<div class="sec"><h3>Your results</h3><p class="sub">The numbers that lead to a job.</p>${resultsHTML()}</div>
+ ${un.length?`<div class="sec"><h3>Help the desk with these titles</h3><p class="sub">These titles at your top companies did not match the job map. Place them once and every count updates.</p><div class="card"><div class="unsure">${un.map(([t,n])=>`<label><span>${esc(cap(t))} <span class="small">· ${n}</span></span><select data-t="${esc(t)}" aria-label="Group for ${esc(t)}"><option value="">Not sure</option>${keys.map(k=>`<option value="${k}">${esc(GROUPS[k])}</option>`).join('')}</select></label>`).join('')}</div></div></div>`:''}
+ <div class="sec"><h3>Start here</h3><p class="sub">Your best fits across the whole market: first where you already have a way in, then good fits where you know nobody yet.</p><div class="cgrid">${top.map(coCard).join('')}</div><p style="margin-top:14px"><button class="btn ghost sm" data-go="cos">See all ${COS.length} companies</button></p></div>
+ <div class="sec"><h3>Who matters for you</h3><p class="sub">Worked out from your field and your next role.</p><div class="three">${order.map(card).join('')}</div></div>
+ <div class="sec"><h3>Where your field meets</h3><p class="sub">${S.goal==='job'?'Useful even when the goal is a job: people you meet at events reply far more often than strangers.':'For a stronger network, communities and events come first.'}</p><div class="chan" style="grid-template-columns:repeat(2,minmax(0,1fr))"><a class="card comm" href="https://www.linkedin.com/search/results/groups/?keywords=${encodeURIComponent(f0+' Denmark')}" target="_blank" rel="noopener"><h4>Groups for ${esc(f0)} ↗</h4><p class="sub">LinkedIn groups search. Join one or two that are active, and post or comment there.</p></a><a class="card comm" href="https://www.linkedin.com/search/results/events/?keywords=${encodeURIComponent(f0+' '+city)}" target="_blank" rel="noopener"><h4>Events in ${esc(city)} ↗</h4><p class="sub">LinkedIn events search for your field. One event a month beats twenty cold messages.</p></a></div></div>
+ <div class="sec"><h3>Channels</h3><p class="sub">Good for leads and introductions, not the people who hire for this role.</p><div class="chan">${['leaders','hr','agency','consulting'].map(k=>`<div class="card"><div class="gh"><h4>${GROUPS[k]}</h4><span class="num">${ROWS.filter(x=>x.g===k).length}</span></div></div>`).join('')}</div>
+ <p class="small" style="margin:12px 0 0">${ROWS.filter(x=>x.g==='other').length} people in other fields are kept, but not shown here.${S.src==='sample'?' Every person and company in this preview is fictional.':' The company list beyond your network is sample data until the desk is connected to the business register.'}</p></div></div>`;
+ const fs=$('fsec');fs.innerHTML='<option value="">All sectors</option>'+Object.keys(SECT).map(s=>`<option>${esc(s)}</option>`).join('');
+ const fc=$('fcity');fc.innerHTML='<option value="">All cities</option>'+CITIES.map(s=>`<option>${esc(s)}</option>`).join('');
+ $('mktsub').textContent=`${COS.length} companies: your picks, the ones where you know people, and the rest of the market in your sectors and cities. Ranked by fit with your field, preferences and network.`;
+ renderCos();renderWeek();renderPlan();const fg=$('fg'),gv=fg.value;fg.innerHTML='<option value="">All groups</option><option value="rel">Related to my profile</option><option value="former">Former colleagues</option>'+Object.entries(GROUPS).map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('');fg.value=gv||'rel';renderPeople();renderProfile()}
+function renderCos(){const sec=$('fsec').value,city=$('fcity').value,sz=+$('fsize').value||0,q=lc($('fco').value);
+ const list=COS.filter(c=>(scope==='all'||(scope==='picks'&&S.cos.includes(c.name))||(scope==='net'&&c.people>0)||(scope==='new'&&c.people===0))&&(!sec||c.ci.sector===sec)&&(!city||c.ci.city===city)&&(!sz||(c.ci.size??0)>=sz)&&(!q||lc(c.name).includes(q)));
+ $('ccount').textContent=`${list.length} companies`;$('cgrid').innerHTML=list.slice(0,60).map(coCard).join('')||'<p class="muted">No companies match these filters.</p>';
+ $('cmore').textContent=list.length>60?`Showing the top 60 by fit. Narrow with the filters to see more.`:''}
+function renderPeople(){const g=$('fg').value,q=lc($('fq').value),keys=Object.keys(GROUPS);
+ const list=ROWS.filter(x=>(!g||(g==='rel'?REL.includes(x.g):g==='former'?x.former:x.g===g))&&(!q||lc(x.name+' '+x.title+' '+x.company).includes(q))).sort((a,b)=>keys.indexOf(a.g)-keys.indexOf(b.g)||b.warm-a.warm);
+ $('pb').innerHTML=list.slice(0,150).map(x=>`<tr><td>${esc(x.name)}${x.warm?'<span class="rep">replied</span>':''}${x.former?'<span class="tagx">former colleague</span>':''}</td><td>${esc(x.title)}</td><td>${esc(x.company)}</td><td>${esc(GROUPS[x.g])}<br><span class="why">${esc(x.why)}</span></td><td><select data-t="${esc(lc(x.title))}" aria-label="Move ${esc(x.title)}">${keys.map(k=>`<option value="${k}" ${k===x.g?'selected':''}>${esc(GROUPS[k])}</option>`).join('')}</select></td></tr>`).join('');
+ $('pc').textContent=`Showing ${Math.min(list.length,150)} of ${list.length}.`;
+ $('rules').innerHTML=Object.keys(S.rules).length?'<b>Your rules:</b> '+Object.entries(S.rules).map(([t,k])=>`“${esc(t)}” → ${esc(GROUPS[k])} <button class="btn ghost sm" data-undo="${esc(t)}">Undo</button>`).join(' '):''}
+function renderProfile(){const d=[['Field',S.fields.join(', ')],['Current role',S.role.join('')],['Next',S.next.join(', ')],['Goal',{job:'A new job',both:'Both, job first',network:'Stronger network'}[S.goal]],['Where',S.loc.join(', ')],['Preferred sectors',S.sec.join(', ')||'None, whole market'],['Preferred companies',S.cos.join(', ')||'None, whole market'],['Past employers',S.past.join(', ')||'None given'],['Schools',S.schools.join(', ')||'None given'],['Can hire you (worked out)',(PLAN.can_hire.map(cap).join(', ')||'None found')+(S.next.length>1?' · judged from your nearest next step, '+S.next.reduce((a,b)=>levelOf(b)<levelOf(a)?b:a):'')],['Can refer you (worked out)',PLAN.can_refer.map(cap).join(', ')],['Peers (worked out)',PLAN.peers.map(cap).join(', ')]];
+ $('p-prof').innerHTML=`<div class="wrap sec"><div class="card prof"><dl>${d.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl><div class="go"><button class="btn" data-edit>Change my answers</button><span class="small">The desk rebuilds; your marks and results are kept.</span></div></div>
+ <div class="card prof" style="margin-top:16px"><h4>Your data</h4><p class="small">Everything is saved in this browser only: your answers, your marks and your results. Nothing is sent anywhere.</p><div class="go"><button class="btn ghost" data-act="export">Copy my data</button><button class="btn ghost" data-act="wipe">${UI.del?'Click again to delete everything':'Delete everything'}</button><span class="small" id="dmsg"></span></div><textarea id="exportBox" class="hidden" aria-label="Your data as text" style="width:100%;min-height:120px;margin-top:10px"></textarea></div></div>`}
+function tab(t){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));['home','plan','week','cos','ppl','prof'].forEach(k=>$('p-'+k).classList.toggle('hidden',k!==t))}
+
+// ---- company panel ----
+const SB={};let opener=null;
+function searchURL2(titles,company,degree,bg){const s=searchURL(titles,company,degree);if(!bg)return s;const kw=s.kw+` AND "${bg}"`;const u=new URL(s.url);u.searchParams.set('keywords',kw);return {...s,kw,url:u.toString()}}
+const jobsURL=c=>'https://www.linkedin.com/jobs/search/?'+new URLSearchParams({keywords:`${S.next[0]} ${c}`,location:S.loc.every(l=>l==='Malmö'||l==='Lund')?'Sweden':'Denmark'}).toString();
+function note(name){return `Hi [first name], I'm a ${S.role[0]} in ${S.loc[0]==='Anywhere in Denmark'?'Denmark':S.loc[0]} moving towards ${S.next[0]}. I'm interested in how ${name} works, and would be glad to connect.`}
+function openCo(name,keepFocus){openName=name;const c=COS.find(x=>x.name===name);if(!c)return;
+ const st=SB[name]||(SB[name]={deg:c.people?'1':'2',groups:S.goal==='network'?['peers','can_refer']:['can_hire','can_refer'],titles:null,bg:''});
+ const pool=[...new Set(st.groups.flatMap(g=>PLAN[g]))];if(!st.titles)st.titles=pool.slice(0,5);
+ const s=searchURL2(st.titles,name,st.deg,st.bg);const w0=wayIn(c).who,inside=[...new Set([w0,...c.inside.filter(x=>x.g!=='other'||x.former)].filter(Boolean))].slice(0,5);const bgs=[...S.schools.map(v=>['Studied at '+v,v]),...S.past.map(v=>['Worked at '+v,v])];
+ $('drawer').innerHTML=`<div class="dh"><span class="mono" style="background:${hue(name)}">${esc(ini(name))}</span><span><h3>${esc(name)}</h3><small>${esc([c.ci.sector,c.ci.city,sizeL(c.ci.size)].filter(Boolean).join(' · ')||'From your network')}</small></span><button class="x" data-close aria-label="Close">×</button></div>
+ <div class="db"><div class="dstats"><div><div class="num">${c.people}</div><p>you know</p></div><div><div class="num">${c.rel}</div><p>related</p></div><div><div class="num">${c.hire}</div><p>can hire</p></div><div><div class="num">${c.warm}</div><p>replied</p></div></div>
+ ${c.why.length?`<span class="whys">${c.why.map(y=>`<span>${esc(y)}</span>`).join('')}</span>`:''}
+ <div class="blk card"><h4>Your way in</h4>${inside.length?`<ul class="plist">${inside.map(pRow).join('')}</ul>`:`<p class="muted" style="margin:0">You know nobody here yet. The search below starts with people you share a connection with, so LinkedIn shows who can introduce you.</p>`}</div>
+ <div class="sb"><h4>Find people on LinkedIn</h4><p class="small" style="margin:4px 0 0">The desk builds the search; LinkedIn finds the people. You connect and write there yourself.</p>
+ <div class="row"><b>Who</b><div class="checks">${['can_hire','can_refer','peers'].map(g=>`<label><input type="checkbox" data-grp="${g}" ${st.groups.includes(g)?'checked':''}> ${g==='peers'?'Peers':GROUPS[g]}</label>`).join('')}</div></div>
+ <div class="row"><b>Titles in this search</b><div class="checks">${pool.map(t=>`<label><input type="checkbox" data-ttl="${esc(t)}" ${st.titles.includes(t)?'checked':''}> ${esc(cap(t))}</label>`).join('')}</div><p class="small" style="margin:6px 0 0">Up to five: LinkedIn's free search limits how many OR terms one search can hold.</p></div>
+ <div class="row"><b>Connection</b><div class="scope">${[['2','2nd degree: shared connection'],['1','People you know'],['all','Everyone']].map(([v,l])=>`<button type="button" data-deg="${v}" aria-pressed="${st.deg===v}">${l}</button>`).join('')}</div></div>
+ <div class="row"><b>Shared background</b>${bgs.length?`<div class="scope"><button type="button" data-bg="" aria-pressed="${!st.bg}">Any</button>${bgs.map(([l,v])=>`<button type="button" data-bg="${esc(v)}" aria-pressed="${st.bg===v}">${esc(l)}</button>`).join('')}</div><p class="small" style="margin:6px 0 0">Adds the name to the search, so you find people whose profile mentions it. Shared schools and employers make cold messages warmer.</p>`:`<p class="small" style="margin:0">Add your past employers and schools in your answers to search for people who share them.</p>`}</div>
+ <div class="qbox">${esc(s.kw)}<br><span style="color:#9AA1B0">+ ${s.geo?'location: Denmark':'no location filter'} · ${st.deg==='2'?'2nd-degree connections':st.deg==='1'?'1st-degree connections':'all connection degrees'}</span></div>
+ <div class="acts"><a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener">Open on LinkedIn ↗</a><button class="btn ghost" data-copy>Copy search</button><a class="btn ghost" href="${esc(jobsURL(name))}" target="_blank" rel="noopener">Open jobs here ↗</a><button class="btn ghost" data-sent>${S.sent.has(name)?'Search done ✓':'Mark search done'}</button></div>
+ <div class="row"><b>Connection note</b><textarea class="cnote" aria-label="Connection note">${esc(note(name))}</textarea><p class="small" style="margin:4px 0 0">Keep it short and specific. Free accounts can send only a few personalised notes a month, so save them for the people who matter most.</p></div>
+ <ol class="howto"><li>The titles become one search: each in quotes, joined with OR, so every way the role is written counts.</li><li>AND plus the company name finds people at ${esc(name)}; it can also catch people who only mention it, so check each result.</li><li>The connection filter puts people you share a contact with first; LinkedIn names that contact on each result.</li><li>Free LinkedIn accounts have a monthly limit on people searches. A few sharp searches beat many broad ones.</li></ol></div></div>`;
+ if(!$('drawer').classList.contains('on')){opener=document.activeElement}
+ $('drawer').classList.add('on');$('drawer').setAttribute('aria-hidden','false');$('scrim').classList.add('on');if(!keepFocus)$('drawer').querySelector('[data-close]').focus()}
+function closeCo(){if(!openName)return;$('drawer').classList.remove('on');$('drawer').setAttribute('aria-hidden','true');$('scrim').classList.remove('on');openName=null;if(opener&&opener.focus)try{opener.focus()}catch{}}
+$('drawer').addEventListener('click',async e=>{const n=openName,st=SB[n];if(!st)return;
+ if(e.target.closest('[data-close]'))return closeCo();
+ const d=e.target.closest('[data-deg]');if(d){st.deg=d.dataset.deg;return openCo(n,true)}
+ const b=e.target.closest('[data-bg]');if(b){st.bg=b.dataset.bg;return openCo(n,true)}
+ if(e.target.closest('[data-copy]')){try{await navigator.clipboard.writeText(searchURL2(st.titles,n,st.deg,st.bg).kw);e.target.textContent='Copied'}catch{e.target.textContent='Select the text above'}return}
+ if(e.target.closest('[data-sent]')){S.sent.has(n)?S.sent.delete(n):S.sent.add(n);save();renderDesk();return openCo(n,true)}});
+$('drawer').addEventListener('change',e=>{const n=openName,st=SB[n];if(!st)return;const g=e.target.dataset.grp,t=e.target.dataset.ttl;
+ if(g){st.groups=e.target.checked?[...st.groups,g]:st.groups.filter(x=>x!==g);st.titles=[...new Set(st.groups.flatMap(x=>PLAN[x]))].slice(0,5);openCo(n,true)}
+ if(t){if(e.target.checked){st.titles=[...st.titles,t].slice(-5)}else st.titles=st.titles.filter(x=>x!==t);openCo(n,true)}});
+$('scrim').addEventListener('click',closeCo);
+document.addEventListener('keydown',e=>{if(!openName)return;if(e.key==='Escape')return closeCo();
+ if(e.key==='Tab'){const f=[...$('drawer').querySelectorAll('button,a[href],input,select,textarea')].filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+
+// ---- person actions (anywhere) ----
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const act=b.dataset.act,li=b.closest('[data-k]'),k=li&&li.dataset.k;
+ if(act==='shift'){S.shift+=7;save();renderDesk();tab('week');return}
+ if(act==='export'){const box=$('exportBox');box.value=JSON.stringify({answers:{fields:S.fields,role:S.role,next:S.next,goal:S.goal,loc:S.loc,sec:S.sec,cos:S.cos,past:S.past,schools:S.schools},rules:S.rules,marks:S.out,searched:[...S.sent]},null,1);box.classList.remove('hidden');box.select();try{await navigator.clipboard.writeText(box.value);$('dmsg').textContent='Copied.'}catch{$('dmsg').textContent='Select the text below and copy it.'}return}
+ if(act==='wipe'){if(!UI.del){UI.del=true;renderProfile();return}try{localStorage.removeItem(STORE)}catch{}location.reload();return}
+ if(act==='mkplan'){createPlan();renderDesk();tab('plan');scrollTo(0,0);return}
+ if(act==='follow'){const y=scrollY,cur=document.querySelector('.tabs [aria-selected=true]').dataset.t;S.follows=[...(S.follows||[]),b.dataset.co2];save();renderDesk();tab(cur);scrollTo(0,y);return}
+ if(act==='vsave'){S.plan.weeks=+$('v-weeks').value||12;document.querySelectorAll('[data-goal]').forEach(i=>{S.plan.goals[i.dataset.goal]=Math.max(0,+i.value||0)});save();renderDesk();tab('plan');$('pl-vis').scrollIntoView();$('vmsg').textContent='Saved. The roadmap and your weekly plan are updated.';return}
+ if(!k)return;const o=O(k);
+ if(act==='draft'){UI.draft=UI.draft===k?null:k}
+ else if(act==='copy'){const ta=li.querySelector('textarea');try{await navigator.clipboard.writeText(ta.value);b.textContent='Copied'}catch{ta.select();b.textContent='Select and copy'}return}
+ else if(act==='msg'){o.m=now();UI.draft=null}
+ else if(act==='reply'){o.o='reply'}else if(act==='nothing'){o.o='nothing'}else if(act==='stop'){o.o='stop'}
+ else if(act==='undo'){delete S.out[k]}
+ else if(act==='talk'){o.t=o.t?0:now()}else if(act==='app'){o.a=o.a?0:now()}
+ else if(act==='ref'){UI.ref=UI.ref===k?null:k}
+ else if(act==='refsave'){const v=li.querySelector('.refin').value.trim();o.r=v;o.rd=v?now():0;UI.ref=null}
+ save();const y=scrollY;renderDesk();scrollTo(0,y);if(openName)openCo(openName,true)});
+
+
+// ---- smart plan: current profile, vision, roadmap ----
+const PH=[['Activate what you have','Reach the people you already know at your target companies.'],['Fill the gaps','Follow and search where you know nobody yet.'],['Convert','Turn warm contacts into conversations, names and applications.']];
+const isFollowed=n=>(S.follows||[]).some(f=>normCo(f)===normCo(n));
+function createPlan(){const ok=c=>c.ci.type!=='agency'&&c.fit>0&&(c.rel>0||c.why.includes('hires your field')||c.why.includes('your sector')),pool=COS.filter(ok);const t=[...new Set([...S.cos,...pool.map(c=>c.name),...COS.filter(c=>c.ci.type!=='agency').map(c=>c.name)])].slice(0,20);S.vt=t;
+ S.plan={weeks:12,start:now(),goals:{warm:Math.min(15,Math.round(t.length*.75)),hire:5,talks:12,names:4}};save()}
+const planTargets=()=>S.vt.map(n=>COS.find(c=>c.name===n)).filter(Boolean);
+const planWeek=()=>Math.min(S.plan.weeks,Math.floor(since(S.plan.start)/7)+1);
+const phase=()=>{const w=planWeek(),t=S.plan.weeks/3;return w<=t?0:w<=2*t?1:2};
+function miles(c){const o=x=>S.out[x.k]||{};const rel=c.inside.filter(x=>REL.includes(x.g)||x.former);
+ const warmP=c.inside.find(x=>x.warm&&(REL.includes(x.g)||x.former))||c.inside.find(x=>o(x).o==='reply');
+ const hireP=c.inside.find(x=>x.g==='can_hire');const talkP=c.inside.find(x=>o(x).t);const fresh=rel.find(x=>!o(x).m&&!x.warm);
+ const m=[['follow','Follow',isFollowed(c.name)],['know','Know someone',rel.length>0],['warm','Warm route',!!warmP],['hire','Hiring contact',!!hireP],['talk','Talked',!!talkP]];
+ const nx=[1,2,3,4].find(i=>!m[i][2])??-1;let step;
+ if(nx<0)step=`Ask ${talkP.name.split(' ')[0]} for a name, or apply with their name.`;
+ else step={know:'Run the search: 2nd-degree people in your target roles.',warm:fresh?`Message ${fresh.name} (${fresh.title}), related but never contacted.`:'Get a reply from someone inside.',follow:'',hire:warmP?`Ask ${warmP.name.split(' ')[0]} to introduce you to the ${hire0()}.`:`Search for the ${hire0()} and connect.`,talk:`Book 15 minutes with ${(warmP||hireP||rel[0]||{name:'your contact'}).name.split(' ')[0]}.`}[m[nx][0]];
+ if(nx>=0&&!m[0][2])step+=' Also follow the company page.';
+ return {m,nx,step,warmP,hireP,talkP,fresh}}
+function progress(){const T=planTargets(),M=T.map(miles),st=S.plan.start,outs=Object.values(S.out);
+ return [['Companies with a warm way in',M.filter(x=>x.m[2][2]).length,S.plan.goals.warm],['Companies with a hiring contact',M.filter(x=>x.m[3][2]).length,S.plan.goals.hire],['Conversations',outs.filter(o=>o.t&&o.t>=st).length,S.plan.goals.talks],['Names given to you',outs.filter(o=>o.r&&o.rd>=st).length,S.plan.goals.names]]}
+const bars=P=>`<div class="pgrid">${P.map(([l,v,g])=>`<div class="pg"><div class="pgh"><span>${esc(l)}</span><b>${v} of ${g}</b></div><div class="pbar"><i style="width:${Math.min(100,g?v/g*100:0)}%"></i></div></div>`).join('')}</div>`;
+function renderPlan(){const el=$('p-plan');if(!S.plan){el.innerHTML=`<div class="wrap sec"><div class="card planintro"><h3>Make a smart plan</h3><p class="sub">The desk looks at your network today, drafts a 12-week vision of the network you need, and turns the gap into a roadmap. Your weekly plan then follows the roadmap.</p><button class="btn" data-act="mkplan">Create my smart plan</button></div></div>`;return}
+ const T=planTargets(),M=T.map(c=>({c,...miles(c)})),w=planWeek(),ph=phase(),end=new Date(S.plan.start+S.plan.weeks*7*DAY);
+ const rel=ROWS.filter(x=>REL.includes(x.g)),pot=ROWS.filter(x=>REL.includes(x.g)&&!x.warm&&!(S.out[x.k]||{}).m),fol=(S.follows||[]).map(n=>COS.find(c=>normCo(c.name)===normCo(n))||{name:n,rel:0,v:'gap',ci:{}});
+ const cov={strong:T.filter(c=>c.v==='strong').length,thin:T.filter(c=>c.v==='thin').length,gap:T.filter(c=>c.v==='gap').length};
+ const focus=M.filter(x=>x.m[1][2]&&x.nx>=0),tofollow=M.filter(x=>!x.m[0][2]);
+ const reach=[];M.forEach(x=>{const p=x.fresh||(!(S.out[(x.warmP||{}).k]||{}).m&&x.warmP);if(p&&!reach.includes(p))reach.push(p)});
+ const sl=Math.round(S.plan.weeks/3),ranges=[[1,sl],[sl+1,2*sl],[2*sl+1,S.plan.weeks]];
+ el.innerHTML=`<div class="band"><div class="wrap"><h2>Your ${S.plan.weeks}-week network plan</h2><p>Week ${w} of ${S.plan.weeks}, ending ${end.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}. Now: <b style="color:#fff">${PH[ph][0]}</b>. ${PH[ph][1]}</p>
+ <div class="pnav"><button class="btn sm ghost onband" data-jump="pl-cur">Current profile</button><button class="btn sm ghost onband" data-jump="pl-vis">Vision</button><button class="btn sm ghost onband" data-jump="pl-road">Roadmap</button></div></div></div>
+ <div class="wrap">
+ <div class="sec"><h3>Progress towards your vision</h3><p class="sub">Counted from the day the plan started.</p>${bars(progress())}</div>
+
+ <div class="sec" id="pl-cur"><h3>1. Current profile</h3><p class="sub">Your network today, measured against where you want to go.</p>
+ <div class="res">${[[rel.length,'related to your profile'],[ROWS.filter(x=>x.g==='can_hire').length,'can hire you'],[ROWS.filter(x=>x.former).length,'former colleagues'],[rel.filter(x=>x.warm).length,'related and have replied']].map(([n,l])=>`<div class="card"><div class="num">${n}</div><p class="sub">${esc(l)}</p></div>`).join('')}</div>
+ <div class="three" style="margin-top:16px">
+ <div class="card"><div class="gh"><h4>Potential connections</h4><span class="num">${pot.length}</span></div><p class="sub">Related to your direction, in your network, never contacted.</p><ul class="plist">${pot.slice(0,4).map(person).join('')||'<li class="muted">None.</li>'}</ul></div>
+ <div class="card"><div class="gh"><h4>Companies you follow</h4><span class="num">${fol.length}</span></div><p class="sub">${fol.filter(c=>c.rel>0).length} where you know related people, ${fol.filter(c=>!c.rel).length} where you know nobody.${S.src==='sample'?' Sample follows.':''}</p><div class="tchips">${fol.slice(0,12).map(c=>`<span>${esc(c.name)} · ${statusL[c.v]||'Gap'}</span>`).join('')}</div></div>
+ <div class="card"><div class="gh"><h4>Your ${T.length} target companies</h4></div><p class="sub">How strong your way in is today.</p><div class="cov"><i class="s" style="flex:${cov.strong||0.001}"></i><i class="t" style="flex:${cov.thin||0.001}"></i><i class="g" style="flex:${cov.gap||0.001}"></i></div><p class="small" style="margin:8px 0 0">Strong ${cov.strong} · Thin ${cov.thin} · Gap ${cov.gap}</p></div></div></div>
+
+ <div class="sec" id="pl-vis"><h3>2. Vision</h3><p class="sub">The desk drafted this from your network. Change anything, then save: the roadmap and your weekly plan follow.</p>
+ <div class="card vis"><div class="vrow"><label for="v-weeks">Timeframe</label><select id="v-weeks">${[8,12,16].map(n=>`<option value="${n}" ${n===S.plan.weeks?'selected':''}>${n} weeks</option>`).join('')}</select></div>
+ <div class="vrow wide"><span class="lab" id="l-vt">Target companies</span><div class="ms" id="m-vt"></div></div>
+ <div class="vgoals">${[['warm','Companies with a warm way in'],['hire','Companies with a hiring contact'],['talks','Conversations'],['names','Names given to you']].map(([k,l])=>`<label>${esc(l)}<input type="number" min="0" max="99" data-goal="${k}" value="${S.plan.goals[k]}"></label>`).join('')}</div>
+ <div class="go"><button class="btn" data-act="vsave">Save my vision</button><span class="small" id="vmsg"></span></div></div></div>
+
+ <div class="sec" id="pl-road"><h3>3. Roadmap</h3><p class="sub">The gap between today and your vision, broken into phases and next steps.</p>
+ <div class="phases">${PH.map(([t,d],i)=>`<div class="phase ${i===ph?'now':''}"><span class="small">Weeks ${ranges[i][0]}–${ranges[i][1]}${i===ph?' · now':''}</span><b>${esc(t)}</b><p class="small" style="margin:4px 0 0">${esc(d)}</p></div>`).join('')}</div>
+ <div class="three" style="margin-top:16px">
+ <div class="card"><div class="gh"><h4>Companies to focus on</h4><span class="num">${focus.length}</span></div><p class="sub">Targets where you already know someone.</p><ul class="clist">${focus.slice(0,8).map(x=>`<li><button class="lnk" data-co="${esc(x.c.name)}">${esc(x.c.name)}</button><span class="tag ${x.c.v}">${statusL[x.c.v]}</span></li>`).join('')||'<li class="muted">None yet.</li>'}</ul></div>
+ <div class="card"><div class="gh"><h4>Companies to follow</h4><span class="num">${tofollow.length}</span></div><p class="sub">Targets you do not follow yet. Following shows you their posts and jobs.</p><ul class="clist">${tofollow.slice(0,8).map(x=>`<li><span>${esc(x.c.name)}</span><span class="acts2"><a class="btn ghost sm" href="https://www.linkedin.com/search/results/companies/?keywords=${encodeURIComponent(x.c.name)}" target="_blank" rel="noopener">Find ↗</a><button class="btn sm" data-act="follow" data-co2="${esc(x.c.name)}">Mark followed</button></span></li>`).join('')||'<li class="muted">You follow all your targets.</li>'}</ul></div>
+ <div class="card"><div class="gh"><h4>People to reach</h4><span class="num">${reach.length}</span></div><p class="sub">The next person at each target company.</p><ul class="plist">${reach.slice(0,6).map(pRow).join('')||'<li class="muted">Nobody new. Use the searches.</li>'}</ul></div></div>
+ <div class="card scroll" style="margin-top:16px;padding:6px 10px"><table class="path"><thead><tr><th>Company</th>${M[0]?M[0].m.map(x=>`<th>${x[1]}</th>`).join(''):''}<th>Next step</th><th></th></tr></thead><tbody>${M.map(x=>`<tr><td><b>${esc(x.c.name)}</b></td>${x.m.map((y,i)=>`<td class="mi ${y[2]?'ok':i===x.nx?'nx':''}">${y[2]?'✓ Done':i===x.nx?'Next':'·'}</td>`).join('')}<td class="small">${esc(x.step)}</td><td><button class="btn ghost sm" data-co="${esc(x.c.name)}">Open</button></td></tr>`).join('')}</tbody></table></div>
+ <p class="small" style="margin-top:10px">Your This week plan now draws from this roadmap: your target companies come first, and follows and searches follow the phase you are in.</p></div></div>`;
+ multi('vt',{opts:()=>COS.filter(c=>c.ci.type!=='agency').map(c=>({v:c.name,d:[c.ci.sector,c.ci.city].filter(Boolean).join(' · ')})),max:30,ph:'Add a company',custom:false})}
+document.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(j){const t=$(j.dataset.jump);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
+
+// ---- events ----
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)tab(b.dataset.t)});
+$('desk').addEventListener('click',e=>{if(e.target.closest('[data-act]'))return;const c=e.target.closest('[data-co]');if(c)return openCo(c.dataset.co);
+ const g=e.target.closest('[data-go]');if(g){tab(g.dataset.go);scrollTo(0,0);return}
+ const u=e.target.closest('[data-undo]');if(u){delete S.rules[u.dataset.undo];save();compute();COS=buildCompanies();renderDesk();tab('ppl');return}
+ if(e.target.closest('[data-edit]'))edit()});
+function edit(){closeCo();wz(WZ-1,false);$('desk').classList.add('hidden');$('setupView').classList.remove('hidden');$('who').innerHTML='<span>Edit your answers, then rebuild</span>';scrollTo(0,0)}
+$('who').addEventListener('click',e=>{if(e.target.id==='edit')edit()});
+$('scope').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;scope=b.dataset.s;$('scope').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderCos()});
+['fsec','fcity','fsize'].forEach(id=>$(id).addEventListener('change',renderCos));$('fco').addEventListener('input',renderCos);
+const setRule=(t,v,where)=>{if(!v)return;S.rules[t]=v;save();compute();COS=buildCompanies();const g=$('fg').value,q=$('fq').value;renderDesk();$('fg').value=g;$('fq').value=q;renderPeople();tab(where)};
+$('pb').addEventListener('change',e=>{const s=e.target.closest('select[data-t]');if(s)setRule(s.dataset.t,s.value,'ppl')});
+$('p-home').addEventListener('change',e=>{const s=e.target.closest('select[data-t]');if(s)setRule(s.dataset.t,s.value,'home')});
+$('fg').addEventListener('change',renderPeople);$('fq').addEventListener('input',renderPeople);
+
+// ---- open where the person left off ----
+const WZ=6,GOALS={job:'A new job',both:'Both',network:'Stronger network'};let cur=0;
+function need(n){const e=[];if(n===1&&S.src==='own'&&!S.own)e.push('your Connections.csv');if(n===1&&S.src==='api'&&!S.apiOK)e.push('a working LinkedIn connection (step 5 of the guide)');if(n===2){if(!S.fields.length)e.push('your field');if(!S.role.length)e.push('your current role')}if(n===3&&!S.next.length)e.push('your next role');if(n===4&&!S.loc.length)e.push('where you want to work');return e}
+function reach(n){for(let i=0;i<n;i++)if(need(i).length)return false;return true}
+const HINT=['About 3 minutes','Your data stays in this browser','Type to search','Up to three roles','Optional parts can wait','Takes a few seconds'];
+function wz(n,focus=true){cur=n;document.querySelectorAll('.stp').forEach(x=>x.classList.toggle('on',+x.dataset.s===n));
+ document.querySelectorAll('#rail li').forEach(li=>{const i=+li.dataset.s;li.classList.toggle('now',i===n);li.classList.toggle('done',i<n);li.classList.toggle('ok',i>n&&reach(i));if(i===n)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')});
+ $('wzc').textContent=`Step ${n+1} of ${WZ}`;$('wzb').style.width=((n+1)/WZ*100)+'%';$('wzBack').classList.toggle('hidden',n===0);
+ $('wzNext').textContent=n===0?'Get started →':'Continue →';$('wzNext').classList.toggle('hidden',n===WZ-1);$('wzBuild').classList.toggle('hidden',n!==WZ-1);$('wzHint').textContent=HINT[n];
+ $('err').classList.add('hidden');if(n===WZ-1)renderRev();if(focus){const h=document.querySelector('.stp.on .sh');h&&h.focus({preventScroll:true});scrollTo({top:0})}}
+function renderRev(){const j=a=>a&&a.length?esc(a.join(', ')):'<i>None</i>';const rows=[['Network',S.src==='own'&&S.own?`Your export · ${S.own.length} connections`:S.src==='api'&&S.apiOK?'LinkedIn, connected automatically (sample data)':'Sample network (fictional)',1],['Field',j(S.fields),2],['Current role',j(S.role),2],['Next role',j(S.next),3],['Goal',GOALS[S.goal]||'A new job',3],['Where',j(S.loc),4],['Preferences',(S.sec.length||S.cos.length)?esc([...S.sec,...S.cos].join(', ')):'<i>None. The whole market, ranked for you.</i>',4],['Background',(S.past.length||S.schools.length)?esc([...S.past,...S.schools].join(', ')):'<i>None</i>',4]];
+ $('rev').innerHTML=rows.map(([k,v,g])=>`<li><span>${k}</span><div>${v}</div><button type="button" data-go="${g}">Edit</button></li>`).join('')}
+$('rev').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)wz(+b.dataset.go)});
+$('wzNext').addEventListener('click',()=>{const e=need(cur);if(e.length){$('err').textContent='Please add '+e.join(' and ')+' to continue.';$('err').classList.remove('hidden');return}wz(cur+1)});
+$('wzBack').addEventListener('click',()=>wz(Math.max(0,cur-1)));
+$('rail').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;const n=+li.dataset.s;if(n<cur||reach(n))wz(n)});
+function chips(){const have=new Set();for(const f of $('fileIn').files||[]){const n=lc(f.name);['connections','messages','positions','education','follow'].forEach(k=>{if(n.includes(k))have.add(k)})}if(S.own)have.add('connections');document.querySelectorAll('#fchips li').forEach(li=>li.classList.toggle('ok',have.has(li.dataset.f)))}
+$('fileIn').addEventListener('change',()=>setTimeout(()=>{chips();if(S.own)$('err').classList.add('hidden')},80));
+const dz=$('drop');['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('over')}));['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('over')}));
+dz.addEventListener('drop',e=>{const fi=$('fileIn');fi.files=e.dataTransfer.files;fi.dispatchEvent(new Event('change'))});
+['click','keyup','change'].forEach(t=>$('sf').addEventListener(t,()=>setTimeout(()=>{if(!$('err').classList.contains('hidden')&&cur<WZ-1&&!need(cur).length)$('err').classList.add('hidden')},60)));
+function gsRender(){const d=S.gsDone||[];let open=null;document.querySelectorAll('.gs').forEach(li=>{const n=+li.dataset.n,on=d.includes(n)||(n===5&&!!S.apiOK);li.classList.toggle('done',on);const b=li.querySelector('.gs-done');b.setAttribute('aria-pressed',on);b.textContent=on?'Done':'Mark done';if(n===5)b.classList.add('hidden')});
+ const k=document.querySelectorAll('.gs.done').length;$('apiProg').textContent=`${k} of 5 done`;if(!document.querySelector('.gs.open')){const f=[...document.querySelectorAll('.gs')].find(x=>!x.classList.contains('done'));if(f)f.classList.add('open')}}
+$('apiBox').addEventListener('click',e=>{const c=e.target.closest('.copy');if(c){navigator.clipboard&&navigator.clipboard.writeText(c.dataset.copy).catch(()=>{});c.textContent='Copied';setTimeout(()=>c.textContent='Copy',1400);return}
+ const dn=e.target.closest('.gs-done');if(dn){const li=dn.closest('.gs'),n=+li.dataset.n;S.gsDone=S.gsDone||[];if(S.gsDone.includes(n))S.gsDone=S.gsDone.filter(x=>x!==n);else{S.gsDone.push(n);li.classList.remove('open');const nx=li.nextElementSibling;if(nx){document.querySelectorAll('.gs.open').forEach(x=>x.classList.remove('open'));nx.classList.add('open')}}save();gsRender();return}
+ const h=e.target.closest('.gs-h');if(h){const li=h.closest('.gs'),was=li.classList.contains('open');document.querySelectorAll('.gs.open').forEach(x=>x.classList.remove('open'));if(!was)li.classList.add('open')}});
+$('tokGo').addEventListener('click',()=>{const t=$('tokIn').value.trim(),m=$('tokMsg');m.className='tokmsg';if(t.length<20||/\s/.test(t)){m.textContent='That does not look like a LinkedIn access token. Copy it again from the Token Generator.';m.classList.add('bad');return}
+ $('tokGo').disabled=true;m.textContent='Checking with LinkedIn…';setTimeout(()=>{S.apiOK=true;$('tokIn').value='';$('tokGo').disabled=false;m.textContent='Connected. 528 connections found (sample data).';m.classList.add('ok');save();gsRender();$('err').classList.add('hidden')},900)});
+if(S.src==='api'){const r=document.querySelector('input[name=src][value=api]');if(r)r.checked=true;$('apiBox').classList.remove('hidden');if(S.apiOK)$('tokMsg').textContent='Connected (sample data).',$('tokMsg').classList.add('ok')}
+gsRender();
+chips();wz(0,false);
+if(S.built){try{prepare();showDesk('home')}catch(err){S.built=false}}
+}
+
+</script>
+</body>
+</html>
