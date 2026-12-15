@@ -11,7 +11,7 @@ body:
     id: tool
     attributes:
       label: Which tool?
-      placeholder: Onboarding Copilot, Release Gate or Risk Planner
+      placeholder: Onboarding Copilot, Release Gate, Risk Planner or Network Desk
     validations:
       required: true
   - type: dropdown
