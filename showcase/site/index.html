@@ -156,6 +156,8 @@ pre.code{background:var(--alt);border:1px solid var(--line);border-radius:10px;p
 .chip.hi{background:var(--bad)}.chip.md{background:var(--warn)}
 :root .chip{color:light-dark(#fff,#0f1722)}
 .cap{font-size:10.5px;color:var(--mut);margin-top:auto}
+.sn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--pri);color:var(--on-pri);font-size:13px;font-weight:700;margin-right:6px;vertical-align:1px}
+.spark{margin:0}.spark svg{width:100%;height:auto;display:block}.spark figcaption{font-size:13px;color:var(--mut);margin-top:4px}
 .ivl{position:relative;height:14px;background:var(--alt);border-radius:3px;min-width:110px}
 .ivl i{position:absolute;top:0;bottom:0;border-radius:3px}
 .ivl .w90{background:light-dark(#c9d8f2,#2a4066)}.ivl .w80{background:light-dark(#8fb0e6,#3d5d93)}
@@ -260,14 +262,14 @@ input[type=file]{font:inherit;font-size:15px;max-width:100%}
         <span class="tag t-mid">Gate engine built, console in design</span>
         <h2 class="ct">Release Gate</h2>
         <p class="what">Policy as code for AI releases: every model or prompt change is scored against thresholds you wrote, with required evidence, and gets a recorded pass or fail in CI.</p>
-        <span class="go">Run the gate on scenarios →</span>
+        <span class="go">Check a model release on sample data →</span>
       </a>
       <a class="pcard" href="#planner">
         <div class="pic"><picture><source srcset="img/card-p3-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/card-p3-light.webp" alt="Fourteen-day maintenance calendar for three sites, with jobs coloured by risk and closed windows hatched" width="760" height="475" loading="lazy"></picture></div>
-        <span class="tag t-pro">Designed · interactive preview</span>
+        <span class="tag t-mid">Designed · model and plan run in your browser</span>
         <h2 class="ct">Risk Planner</h2>
         <p class="what">Turns remaining-useful-life predictions with honest uncertainty into a risk-ranked maintenance plan that respects crews, parts and windows, approved by an engineer.</p>
-        <span class="go">Plan a simulated fleet →</span>
+        <span class="go">Train and plan on a sample fleet →</span>
       </a>
       <a class="pcard" href="#network">
         <div class="pic"><picture><source srcset="img/card-p4-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/card-p4-light.webp" alt="Network Desk company cards: each company with its sector, how many people you know there, who can hire and a suggested way in" width="760" height="475" loading="lazy"></picture></div>
@@ -405,15 +407,51 @@ input[type=file]{font:inherit;font-size:15px;max-width:100%}
   <div class="band phead"><div class="in">
     <h1>Release Gate</h1>
     <p>Decides whether an AI change may ship. Evaluation results are checked against a policy written as code, and every pass or fail is recorded with its reasons.</p>
-    <div class="honest"><span class="tag t-mid">Same rules as the built gate</span><span>with illustrative metric values.</span><details class="how"><summary>How real is this?</summary><p class="pnote">The policy below is the repository's real policy for the Onboarding Copilot. The page re-implements the gate's evaluation in JavaScript so you can change the inputs; for every preset it returns the same decision as the Python <code>aigate check</code>. The metric values are illustrative inputs, not measurements.</p></details></div>
+    <div class="honest"><span class="tag t-ok">Real gate, real scoring in your browser</span><span>on synthetic sample data.</span><details class="how"><summary>How real is this?</summary><p class="pnote">The first section trains a remaining-life model on synthetic engines in your browser, scores it against the true answers, builds a results bundle with hashed evidence and runs the repository's real <code>p3-rul</code> policy on it. The page re-implements the gate's evaluation in JavaScript; for each sample release below it returns the same decision as the Python <code>aigate check</code>. The what-if scenarios further down use the real Onboarding Copilot policy with illustrative metric values, not measurements.</p></details></div>
+
     <div class="hbtns"><button class="b1" data-tour="p2">Take the 1-minute tour</button><a class="tl" href="#p2-own" data-jump="p2-own">or try it with your own data</a></div>
   </div></div>
 
   <div class="band"><div class="in stack-y">
     <div>
-      <h2>Pick a release scenario</h2>
-      <ol class="steps"><li>Pick a scenario</li><li>Read the decision and the rules behind it</li><li>Change the inputs or paste your own results</li></ol>
-      <div class="seg" id="p2-scen" role="group" aria-label="Scenario"></div>
+      <h2>Check a model release on sample data</h2>
+      <ol class="steps"><li>Pick a release candidate</li><li>Score it against the answer key</li><li>Collect the evidence</li><li>The gate decides</li></ol>
+      <p class="mut" style="margin-top:10px;max-width:72ch">Each candidate is a Risk Planner remaining-life model. Your browser trains it on synthetic engines, scores it on test engines whose true remaining life is known, measures sensor drift on the fleet and checks the maintenance plan, then hands the results to the gate.</p>
+      <div class="seg" id="p2-cands" role="group" aria-label="Release candidate">
+        <button data-c="ok" aria-pressed="true">Boosted trees, calibrated intervals</button>
+        <button data-c="deep" aria-pressed="false">Deeper trees, intervals from training data</button>
+        <button data-c="drift" aria-pressed="false">Same model, fleet with a recalibrated sensor</button>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="btn pri" id="p2-go">Run the release check</button><span class="mut small" id="p2-go-st" aria-live="polite"></span></div>
+    </div>
+    <div id="p2-real" hidden class="stack-y">
+      <div class="panel" id="p2-scores">
+        <div class="kh"><h3><span class="sn">1</span> Scores against the answer key</h3><span class="sim">Synthetic</span></div>
+        <p class="mut small" id="p2-scores-sum" style="margin-top:6px"></p>
+        <div class="scroll" style="margin-top:10px"><table class="stack"><thead><tr><th>Metric</th><th>Value</th><th>How it was measured</th></tr></thead><tbody id="p2-mtab"></tbody></table></div>
+      </div>
+      <div class="panel" id="p2-evid">
+        <h3><span class="sn">2</span> Evidence in the results bundle</h3>
+        <p class="mut small" style="margin-top:6px">The gate only accepts evidence it can pin to a SHA-256 hash. Four documents were written by this run; the risk assessment is written by a person.</p>
+        <div class="scroll" style="margin-top:10px"><table class="stack"><thead><tr><th>Evidence</th><th>SHA-256</th><th>Source</th></tr></thead><tbody id="p2-etab"></tbody></table></div>
+        <label class="chk" style="margin-top:8px"><input type="checkbox" id="p2-risk" checked> Attach the risk assessment (untick it to see what the gate does without it)</label>
+      </div>
+      <div>
+        <h3 style="margin-bottom:8px"><span class="sn">3</span> Gate decision, policy <code>p3-rul</code></h3>
+        <div class="verdict" id="p2-rv" aria-live="polite"></div>
+      </div>
+      <div class="panel">
+        <div class="scroll"><table class="stack"><thead><tr><th></th><th>Check</th><th>Blocking</th><th>Detail</th></tr></thead><tbody id="p2-rrules"></tbody></table></div>
+        <div class="row" style="margin-top:10px"><a class="btn" id="p2-dl" download="bundle.json" style="text-decoration:none;display:inline-flex;align-items:center">Download bundle.json</a><button class="btn" id="p2-toown">Open it in the editor below</button></div>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band" style="padding-top:0"><div class="in stack-y">
+    <div>
+      <h2>What if? Release scenarios <span class="sim">Illustrative values</span></h2>
+      <p class="mut" style="margin-top:8px;max-width:72ch">Six release candidates for the Onboarding Copilot's AI mapping step, checked against its real policy. The metric values are made-up inputs, so you can move them and watch the decision change.</p>
+            <div class="seg" id="p2-scen" role="group" aria-label="Scenario"></div>
     </div>
     <div class="verdict" id="p2-verdict" aria-live="polite"></div>
     <details class="more" id="p2-tune"><summary>Change the inputs: metrics, labels and evidence</summary><div>
@@ -462,31 +500,55 @@ input[type=file]{font:inherit;font-size:15px;max-width:100%}
   <div class="band phead"><div class="in">
     <h1>Risk Planner</h1>
     <p>Turns predicted remaining life, with its uncertainty, into a maintenance plan that fits crews, closed windows and part lead times, and that an engineer approves.</p>
-    <div class="honest"><span class="tag t-pro">Interactive preview</span><span>with a simulated fleet.</span><details class="how"><summary>How real is this?</summary><p class="pnote">This product is in design. The fleet, predictions and costs on this page are simulated in your browser, and the plan comes from a simple greedy heuristic. The product will train a model with calibrated intervals on NASA's public C-MAPSS data and plan with the OR-Tools CP-SAT solver.</p></details></div>
+    <div class="honest"><span class="tag t-mid">Trains and plans in your browser</span><span>on synthetic engine data.</span><details class="how"><summary>How real is this?</summary><p class="pnote">The engine sensor histories are synthetic, generated in your browser from a seed and shaped like the public turbofan run-to-failure benchmarks. Everything after that really runs here: a ridge-regression baseline and a gradient-boosted tree model are trained, intervals are calibrated on held-back engines (split conformal), both are scored against the true remaining life, and the plan is re-checked against every constraint. The built product will train on NASA's C-MAPSS data and plan with the OR-Tools CP-SAT solver; this page uses a greedy scheduler. Numbers here describe synthetic data, not real engines.</p></details></div>
     <div class="hbtns"><button class="b1" data-tour="p3">Take the 1-minute tour</button><a class="tl" href="#p3-own" data-jump="p3-own">or try it with your own data</a></div>
   </div></div>
 
   <div class="band"><div class="in stack-y">
-    <div class="panel">
-      <div class="inputs">
+    <div>
+      <h2>Run it on a sample fleet</h2>
+      <ol class="steps"><li>Load the sample data</li><li>Train and check against the answer key</li><li>Predict and plan the fleet</li><li>Approve the plan</li></ol>
+      <div class="row" style="margin-top:14px"><label for="p3-seed">Sample fleet</label><select id="p3-seed"><option value="1">Fleet A, 24 engines</option><option value="2" selected>Fleet B, 24 engines</option><option value="3">Fleet C, 24 engines</option></select><button class="btn pri" id="p3-go">Load sample data and train</button></div>
+      <ul class="pipe" aria-label="Pipeline"><li>Sensor history</li><li>Train model and baseline</li><li>Calibrate intervals</li><li>Score on test engines</li><li>Plan</li><li>Engineer approves</li></ul>
+    </div>
+    <div id="p3-run" hidden class="stack-y">
+    <div class="panel" id="p3-data">
+      <div class="kh"><h3><span class="sn">1</span> The sample data</h3><span class="sim">Synthetic</span></div>
+      <p class="mut small" id="p3-data-sum" style="margin-top:6px"></p>
+      <div class="cols" style="margin-top:10px">
+        <figure class="spark" id="p3-spark"></figure>
+        <div><table class="stack"><thead><tr><th>Set</th><th>Engines</th><th>Used for</th></tr></thead><tbody id="p3-sets"></tbody></table></div>
+      </div>
+    </div>
+    <div class="panel" id="p3-eval">
+      <div class="kh"><h3><span class="sn">2</span> Train, then check against the answer key</h3><span class="sim">Synthetic</span></div>
+      <p class="mut small" style="margin-top:6px">Both models see the same features: the last 10-cycle mean and 30-cycle slope of each sensor, and cycles run. The test engines were cut off at a random point, so their true remaining life is known.</p>
+      <div class="kpis" id="p3-ekpis" style="margin-top:12px"></div>
+      <div class="scroll" style="margin-top:12px;max-height:340px;overflow-y:auto"><table class="stack"><thead><tr><th>Test engine</th><th>True life left</th><th>Baseline</th><th>Model</th><th>90% interval</th><th>Inside?</th></tr></thead><tbody id="p3-items"></tbody></table></div>
+      <p class="mut small" style="margin-top:8px">Measured on synthetic test engines in your browser. Not a performance claim about real engines.</p>
+    </div>
+    <div class="panel" id="p3-ctl">
+      <h3><span class="sn">3</span> Predict and plan the fleet in service</h3>
+      <div class="inputs" style="margin-top:10px">
         <div class="f"><label for="p3-h">Plan horizon: <b id="p3-hv"></b> days</label><input type="range" id="p3-h" min="7" max="28" step="7" value="14"></div>
         <div class="f"><label for="p3-c">Crews per site per day: <b id="p3-cv"></b></label><input type="range" id="p3-c" min="1" max="3" step="1" value="1"></div>
         <div class="f"><label for="p3-r">Failure costs <b id="p3-rv"></b> × a planned job</label><input type="range" id="p3-r" min="3" max="30" step="1" value="10"></div>
-        <div class="f"><label for="p3-seed">Simulated fleet</label><select id="p3-seed"><option value="1">Fleet A, 24 engines</option><option value="2">Fleet B, 24 engines</option><option value="3">Fleet C, 24 engines</option></select></div>
       </div>
     </div>
-    <div><div class="kh"><h3>Expected outcome of this plan</h3><span class="sim">Simulated</span></div><div class="kpis" id="p3-kpis"></div></div>
+    <div><div class="kh"><h3>Expected outcome of this plan</h3><span class="sim" id="p3-src1">Synthetic</span></div><div class="kpis" id="p3-kpis"></div></div>
     <div class="panel">
-      <div class="row" style="justify-content:space-between"><h3>Plan <span class="sim">Simulated</span></h3>
+      <div class="row" style="justify-content:space-between"><h3><span class="sn">4</span> Plan</h3>
         <div class="row"><span class="mut small" id="p3-status"></span><button class="btn pri" id="p3-approve">Approve plan</button></div></div>
+      <p class="small" id="p3-check" style="margin-top:6px"></p>
       <div class="scroll" style="margin-top:12px"><div class="cal" id="p3-cal"></div></div>
-      <p class="mut small" style="margin-top:8px">Chips are coloured by risk band. Hatched cells are closed maintenance windows.</p>
+      <p class="mut small" style="margin-top:8px">Chips are coloured by risk band. Hatched cells are closed maintenance windows. One cycle counts as one day of running.</p>
     </div>
     <div class="panel">
-      <h3>Fleet ranked by risk <span class="sim">Simulated</span></h3>
-      <p class="mut small" style="margin-top:4px">Remaining life in cycles (1 cycle = 1 day here), with 80% (dark) and 90% (light) intervals. The interval is always shown, never just the point.</p>
+      <h3>Fleet ranked by risk <span class="sim" id="p3-src2">Synthetic</span></h3>
+      <p class="mut small" style="margin-top:4px">Predicted remaining life with 80% (dark) and 90% (light) intervals from the calibration step. The chance of failing within the horizon comes from the same calibration residuals. The interval is always shown, never just the point.</p>
       <div class="scroll" style="margin-top:10px"><table class="stack" id="p3-tab"><thead><tr><th>Engine</th><th>Class</th><th>Predicted life</th><th>Interval</th><th>P(fail in horizon)</th><th>Risk €</th><th>Plan</th></tr></thead><tbody id="p3-fleet"></tbody></table></div>
       <button class="btn" id="p3-all" style="margin-top:10px" aria-expanded="false"></button>
+    </div>
     </div>
   </div></div>
   <div class="band" style="padding-top:0"><div class="in"><div class="own" id="p3-own">
@@ -494,7 +556,7 @@ input[type=file]{font:inherit;font-size:15px;max-width:100%}
       <p class="mut" style="margin-top:8px;max-width:72ch">Upload or paste a CSV with one row per asset: <code>asset_id, site, class</code> (A safety-critical, B production, C standby), the predicted remaining life as <code>rul_p10, rul_p50, rul_p90</code> in days, and optionally <code>lead_days</code> until parts arrive. The planner above then uses your fleet.</p>
       <div class="row" style="margin-top:12px"><label class="btn" for="p3-file" style="display:inline-flex;align-items:center;color:var(--ink)">Choose a CSV file</label><input type="file" id="p3-file" accept=".csv,.txt,text/csv" hidden><button class="btn" id="p3-example">Fill with an example</button></div>
       <textarea id="p3-csv" style="margin-top:10px" placeholder="asset_id,site,class,rul_p10,rul_p50,rul_p90,lead_days"></textarea>
-      <div class="row" style="margin-top:8px"><button class="btn pri" id="p3-use">Plan this fleet</button><button class="btn" id="p3-reset">Back to the simulated fleets</button></div>
+      <div class="row" style="margin-top:8px"><button class="btn pri" id="p3-use">Plan this fleet</button><button class="btn" id="p3-reset">Back to the sample fleet</button></div>
       <p class="priv">Runs in your browser; nothing is uploaded.</p>
       <div id="p3-own-err" class="err" role="alert"></div>
   </div></div></div>
@@ -502,7 +564,7 @@ input[type=file]{font:inherit;font-size:15px;max-width:100%}
     <details class="more"><summary>What it does, why it is needed, who it is for</summary><div class="why"><div><b>What it does</b><p>Turns each asset's predicted remaining life and its uncertainty into a probability of failure within the planning horizon, weighs it by the cost of a failure, and fits the maintenance work into crews, closed windows and part lead times. An engineer approves the plan.</p></div>
     <div><b>Why it is needed</b><p>Predictive-maintenance projects often stop at a model. Planners cannot act on a single number without knowing how certain it is, what a failure would cost and whether the work fits the crews, so maintenance stays on fixed intervals or happens after breakdowns.</p></div>
     <div><b>Who it is for</b><p>Maintenance planners building the next weeks of work, reliability engineers who want to challenge the model, and asset managers weighing cost against availability.</p></div></div></details>
-    <details class="more"><summary>Case study: problem, approach, key decisions, status</summary><div class="case"><div><h4>Problem</h4><p>Predictive-maintenance projects often stop at a model. Planners cannot act on a single number without its uncertainty, its cost and whether the work fits the crews.</p></div><div><h4>Approach</h4><p>Calibrated intervals give a probability of failure in the horizon, weighted by consequence. A constraint solver fits the jobs into crews, windows and lead times. An engineer approves, with an explicit acknowledgement for safety-critical assets.</p></div><div><h4>Key decisions</h4><ul><li>No LLM in the risk or planning path (<a href="https://github.com/vipinsinghdunbar/ai-portfolio/blob/main/docs/products/p3-risk-planner/adr/0001-no-llm-in-critical-path.md">ADR 0001</a>)</li><li>Conformal intervals as the basis for failure probability (<a href="https://github.com/vipinsinghdunbar/ai-portfolio/blob/main/docs/products/p3-risk-planner/12-context-decision-log.md">D-P3-02</a>)</li><li>Ridge regression as the baseline the model must beat (<a href="https://github.com/vipinsinghdunbar/ai-portfolio/blob/main/docs/products/p3-risk-planner/12-context-decision-log.md">D-P3-06</a>)</li></ul></div><div><h4>Status</h4><p>Designed, not built yet. This page simulates the fleet and uses a simple greedy heuristic in place of the solver. <a href="https://github.com/vipinsinghdunbar/ai-portfolio/tree/main/docs/products/p3-risk-planner">All product documents →</a></p></div></div></details>
+    <details class="more"><summary>Case study: problem, approach, key decisions, status</summary><div class="case"><div><h4>Problem</h4><p>Predictive-maintenance projects often stop at a model. Planners cannot act on a single number without its uncertainty, its cost and whether the work fits the crews.</p></div><div><h4>Approach</h4><p>Calibrated intervals give a probability of failure in the horizon, weighted by consequence. A constraint solver fits the jobs into crews, windows and lead times. An engineer approves, with an explicit acknowledgement for safety-critical assets.</p></div><div><h4>Key decisions</h4><ul><li>No LLM in the risk or planning path (<a href="https://github.com/vipinsinghdunbar/ai-portfolio/blob/main/docs/products/p3-risk-planner/adr/0001-no-llm-in-critical-path.md">ADR 0001</a>)</li><li>Conformal intervals as the basis for failure probability (<a href="https://github.com/vipinsinghdunbar/ai-portfolio/blob/main/docs/products/p3-risk-planner/12-context-decision-log.md">D-P3-02</a>)</li><li>Ridge regression as the baseline the model must beat (<a href="https://github.com/vipinsinghdunbar/ai-portfolio/blob/main/docs/products/p3-risk-planner/12-context-decision-log.md">D-P3-06</a>)</li></ul></div><div><h4>Status</h4><p>Designed; the service is not built yet. This page trains the baseline and model and calibrates the intervals in your browser on synthetic engines, and uses a greedy scheduler in place of the solver. <a href="https://github.com/vipinsinghdunbar/ai-portfolio/tree/main/docs/products/p3-risk-planner">All product documents →</a></p></div></div></details>
   </div></div>
   <div class="band rev"><div class="in"><div><h3>Tried Risk Planner? Tell me what you think.</h3><p class="mut small" style="margin-top:4px">A short public form on GitHub: a rating, what worked, what you would change. Needs a free GitHub account.</p></div><a class="btn pri" style="text-decoration:none;display:inline-flex;align-items:center" href="https://github.com/vipinsinghdunbar/ai-portfolio/issues/new?template=review.yml&amp;tool=Risk+Planner&amp;title=Review:+Risk+Planner">Write a review</a></div></div>
   <dialog id="p3-dlg" aria-labelledby="p3-dlg-h">
@@ -541,6 +603,7 @@ input[type=file]{font:inherit;font-size:15px;max-width:100%}
 </div></footer>
 
 <script src="p1-baseline.js"></script>
+<script src="p3-model.js"></script>
 <script src="vendor/js-yaml.min.js"></script><!-- js-yaml 4.1.0, MIT, see vendor/js-yaml.LICENSE -->
 <script>
 {
@@ -697,6 +760,68 @@ async function initP2(){
   $('#p2-file').addEventListener('change',async e=>{const f=e.target.files[0];if(f)$('#p2-b').value=await f.text()});
   $('#p2-run').addEventListener('click',runOwnGate);
   $('#p2-b').value=JSON.stringify(bundle,null,2);
+  initReal();
+}
+/* ---------- P2: a release check on a model scored in the browser ---------- */
+const CANDS={ok:{candidate:'conformal',drift:false,name:'Boosted trees, calibrated intervals'},deep:{candidate:'deep_trees',drift:false,name:'Deeper trees, intervals from training data'},drift:{candidate:'conformal',drift:true,name:'Same model, fleet with a recalibrated sensor'}};
+let cand='ok',real=null;
+async function sha256(text){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+const r4=v=>Math.round(v*1e4)/1e4;
+function releaseCheck(c){ // shared with showcase/tools/check_p3_gate_parity.mjs
+  const o=CANDS[c],res=P3Model.run({candidate:o.candidate,drift:o.drift,fleet:2});
+  const p=P3Model.plan(P3Model.assetsOf(res),{H:14,crews:1,ratio:10}),viol=P3Model.verify(p);
+  const m=res.metrics;
+  const metrics={test:{rmse_reduction_vs_baseline:r4(m.rmse_reduction_vs_baseline),interval_coverage_90:r4(m.interval_coverage_90),late_prediction_rate_critical:r4(m.late_prediction_rate_critical),plan_constraint_violations:viol.length},monitoring:{drift_psi_max:r4(m.drift_psi_max)}};
+  const docs={
+    evaluation_report:{kind:'evaluation_report',data_kind:'sample',candidate:o.name,split:'test',engines:res.sizes.test,metrics:metrics.test,rmse:{baseline:r4(m.rmse_baseline),model:r4(m.rmse_model)},items:res.items.map(i=>({id:i.id,truth:i.truth,baseline:r4(i.base),pred:r4(i.pred),lo:r4(i.lo),hi:r4(i.hi)}))},
+    model_card:{kind:'model_card',model:o.candidate==='deep_trees'?'gradient-boosted trees, depth 8, 80 trees, learning rate 0.3':'gradient-boosted trees, depth 3, 120 trees, learning rate 0.1',baseline:'ridge regression, same features',intervals:o.candidate==='deep_trees'?'quantiles of training residuals':'split conformal on 25 held-back engines',target:'remaining life in cycles, capped at 130 for training',seed:res.seed},
+    data_card:{kind:'data_card',data_kind:'synthetic',generator:'showcase/site/p3-model.js',seed:res.seed,engines:res.sizes,sensors:res.sensors.map(s=>s.name),personal_data:false},
+    drift_report:{kind:'drift_report',split:'monitoring',reference:'first 30 cycles of the training engines',current:'first 30 cycles of the 24 engines in service',psi:res.drift_by_feature.map(f=>({sensor:f.name,psi:r4(f.psi)}))},
+  };
+  return {o,res,plan:p,viol,metrics,docs};
+}
+window.__releaseCheck=releaseCheck;
+async function runReal(){
+  const st=$('#p2-go-st');$('#p2-go').disabled=true;st.textContent='Training and scoring in your browser…';
+  await new Promise(r=>setTimeout(r,30));
+  const t0=performance.now(),R=releaseCheck(cand),m=R.res.metrics;
+  const hashes={};for(const [k,v] of Object.entries(R.docs))hashes[k]=await sha256(JSON.stringify(v));
+  hashes.risk_assessment=await sha256('docs/products/p3-risk-planner/09-ai-governance-security.md');
+  real={R,hashes};st.textContent=`Done in ${((performance.now()-t0)/1000).toFixed(1)} s.`;$('#p2-go').disabled=false;
+  const top=R.res.drift_by_feature[0];
+  $('#p2-scores-sum').textContent=`${R.o.name}. Trained on ${R.res.sizes.train} synthetic engines, scored on ${R.res.sizes.test} test engines with known remaining life.`;
+  $('#p2-mtab').innerHTML=[
+    ['rmse_reduction_vs_baseline',m.rmse_reduction_vs_baseline.toFixed(2)+' cycles',`Baseline RMSE ${m.rmse_baseline.toFixed(2)} minus model RMSE ${m.rmse_model.toFixed(2)}, ridge regression on the same features`],
+    ['interval_coverage_90',pct(m.interval_coverage_90,1),`Share of test engines whose true remaining life falls inside the 90% interval`],
+    ['late_prediction_rate_critical',pct(m.late_prediction_rate_critical,1),`Of ${m.n_near} test engines with under 30 cycles left, the share predicted more than 15 cycles late`],
+    ['drift_psi_max',m.drift_psi_max.toFixed(3),`Largest population stability index across sensors, fleet vs training engines in healthy state (highest: ${top.name})`],
+    ['plan_constraint_violations',String(R.viol.length),`The 14-day plan for the fleet, re-checked against crews, closed windows and parts`],
+  ].map(r=>`<tr><td><code>${r[0]}</code></td><td class="num"><b>${r[1]}</b></td><td>${esc(r[2])}</td></tr>`).join('');
+  $('#p2-real').hidden=false;drawReal();
+}
+function realBundle(){
+  const {R,hashes}=real,risk=$('#p2-risk').checked;
+  const artefacts=['evaluation_report','model_card','data_card','drift_report'].map(t=>({type:t,sha256:hashes[t]}));
+  if(risk)artefacts.push({type:'risk_assessment',sha256:hashes.risk_assessment});
+  return {bundle_version:'1.0',use_case_id:'p3-rul',commit:'sample',data_kind:'sample',artefacts,labels:{approved_share:{test:1.0}},metrics:R.metrics,baseline:{metrics:{test:{rmse:r4(R.res.metrics.rmse_baseline)}}},runs:1,items_path:'items.jsonl'};
+}
+function drawReal(){
+  const b=realBundle(),{hashes}=real,risk=$('#p2-risk').checked;
+  const src={evaluation_report:'Written by this run',model_card:'Written by this run',data_card:'Written by this run',drift_report:'Written by this run',risk_assessment:'<a href="https://github.com/vipinsinghdunbar/ai-portfolio/blob/main/docs/products/p3-risk-planner/09-ai-governance-security.md">Governance and risk document</a>'};
+  $('#p2-etab').innerHTML=Object.keys(src).map(k=>{const on=k!=='risk_assessment'||risk;return `<tr><td>${esc(k.replace(/_/g,' '))}</td><td><code class="small">${on?hashes[k].slice(0,16)+'…':'missing'}</code></td><td>${src[k]}</td></tr>`}).join('');
+  const d=evaluate(P2.policies['p3-rul'],b,null);
+  const head={pass:['PASS','v-pass','The model can be promoted.'],fail:['FAIL','v-fail','Promotion is blocked.'],advisory_fail:['PASS WITH WARNINGS','v-adv','The model can be promoted; warnings are recorded.']}[d.outcome];
+  const why=d.results.filter(r=>r.status==='fail').map(r=>r.id+(r.blocking?'':' (advisory)'));
+  const v=$('#p2-rv');v.className='verdict '+head[1];v.innerHTML=`<b>${head[0]}</b><span>${head[2]} ${why.length?'Failed: '+esc(why.join(', '))+'.':'Every rule passed.'} Provisional thresholds only warn until they are confirmed.</span>`;pop(v);
+  const icon={pass:'<span class="pill p-ok">pass</span>',fail:'<span class="pill p-bad">fail</span>',skipped:'<span class="pill p-mut">skipped</span>'};
+  $('#p2-rrules').innerHTML=d.results.map(r=>`<tr><td>${r.status==='fail'&&!r.blocking?'<span class="pill p-warn">warn</span>':icon[r.status]}</td><td><code>${esc(r.id)}</code></td><td>${r.blocking?'yes':'no'}</td><td>${esc(r.reason)}</td></tr>`).join('');
+  const dl=$('#p2-dl');if(dl.href.startsWith('blob:'))URL.revokeObjectURL(dl.href);dl.href=URL.createObjectURL(new Blob([JSON.stringify(b,null,2)],{type:'application/json'}));
+}
+function initReal(){
+  $('#p2-cands').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cand=b.dataset.c;document.querySelectorAll('#p2-cands button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(real)runReal()});
+  $('#p2-go').addEventListener('click',runReal);
+  $('#p2-risk').addEventListener('change',()=>real&&drawReal());
+  $('#p2-toown').addEventListener('click',()=>{$('#p2-b').value=JSON.stringify(realBundle(),null,2);$('#p2-pchoice').value='p3-rul';$('#p2-p').value='';$('#p2-own').scrollIntoView({behavior:'smooth'})});
 }
 function runOwnGate(){
   const err=$('#p2-own-err');err.textContent='';$('#p2-own-out').hidden=true;
@@ -760,49 +885,14 @@ function drawPolicy(){
   $('#p2-polmeta').textContent=`Mode ${p.mode}. Requires: ${(p.requires||[]).join(', ').replace(/_/g,' ')}. Labels: at least ${pct(p.labels?.min_approved_share??0)} approved by a person. Budget: €${p.budget?.monthly_eur??0} a month for model calls.`;
 }
 
-/* ---------- P3 (simulated preview) ---------- */
-const SIM_SITES=['Aarhus','Esbjerg','Odense'];
-let custom=false;
-const sitesOf=()=>[...new Set(fleet.map(a=>a.site))];
-const CLASS={A:{cost:60000,label:'A, safety-critical'},B:{cost:25000,label:'B, production'},C:{cost:8000,label:'C, standby'}};
+/* ---------- P3: model trained in the browser on synthetic engines (p3-model.js) ---------- */
+const M3=window.P3Model,CLASS=M3.CLASS,closed=M3.closed;
+let custom=false,run3=null,modelAssets=[];
 let fleet=[],plan,approved=false,showAll=false;
-function rng(seed){let s=seed*2654435761>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
 function erf(x){const t=1/(1+0.3275911*Math.abs(x)),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-(x*x));return x>=0?y:-y}
 const Phi=z=>0.5*(1+erf(z/Math.SQRT2));
-const Z={5:-1.6449,10:-1.2816,90:1.2816,95:1.6449};
-function makeFleet(seed){
-  const r=rng(seed),out=[];
-  for(let i=0;i<24;i++){
-    const site=SIM_SITES[i%3],cls=r()<0.25?'A':r()<0.6?'B':'C';
-    const med=Math.round(4+(r()**1.6)*110),sig=0.25+r()*0.35;
-    out.push({id:`ENG-${String(101+i)}`,site,cls,med,sig,lead:r()<0.3?Math.ceil(r()*6):0});
-  }
-  return out;
-}
-const q=(a,z)=>a.med*Math.exp(a.sig*z);
-const pFail=(a,d)=>d<=0?0:Phi((Math.log(d)-Math.log(a.med))/a.sig);
-function closed(site,day){return (site==='Esbjerg'&&day%7===5)||(site==='Odense'&&day%7===6)||(site==='Aarhus'&&day===3)}
-function makePlan(H,crews,ratio){
-  const planned=1/ratio; // planned job cost relative to failure cost, per class cost
-  const load={};const tasks=[],unsched=[];
-  const rank=fleet.map(a=>({a,p:pFail(a,H),risk:pFail(a,H)*CLASS[a.cls].cost})).sort((x,y)=>y.risk-x.risk);
-  for(const x of rank){
-    const a=x.a,planCost=CLASS[a.cls].cost*planned;
-    x.safety=a.cls==='A'&&x.p>0.2;
-    if(x.risk<planCost&&!x.safety){x.reason='low risk: a planned job costs more than the expected failure';unsched.push(x);continue}
-    let day=-1;
-    for(let d=Math.max(1,a.lead);d<=H;d++){const k=a.site+d;if(closed(a.site,d))continue;if((load[k]||0)<crews){day=d;break}}
-    if(day<0){x.reason=a.lead>=H?`parts arrive on day ${a.lead}`:'no crew capacity left in horizon';unsched.push(x);continue}
-    load[a.site+day]=(load[a.site+day]||0)+1;x.day=day;x.pBefore=pFail(a,day);tasks.push(x);
-  }
-  const all=[...tasks,...unsched];
-  const expNo=all.reduce((s,x)=>s+x.p,0);
-  const expWith=tasks.reduce((s,x)=>s+x.pBefore,0)+unsched.reduce((s,x)=>s+x.p,0);
-  const costNo=all.reduce((s,x)=>s+x.risk,0);
-  const costWith=tasks.reduce((s,x)=>s+x.pBefore*CLASS[x.a.cls].cost+CLASS[x.a.cls].cost*planned,0)+unsched.reduce((s,x)=>s+x.risk,0);
-  const slots=sitesOf().reduce((s,site)=>{let n=0;for(let d=1;d<=H;d++)if(!closed(site,d))n+=crews;return s+n},0);
-  return {H,crews,rank:all.sort((x,y)=>y.risk-x.risk),tasks,unsched,load,expNo,expWith,costNo,costWith,util:tasks.length/slots};
-}
+const Z={0.05:-1.6449,0.1:-1.2816,0.9:1.2816,0.95:1.6449};
+function lognormalAsset(o){return {...o,pf:d=>d<=0?0:Phi((Math.log(d)-Math.log(o.med))/o.sig),qf:p=>o.med*Math.exp(o.sig*Z[p])}}
 function useOwnFleet(){
   const err=$('#p3-own-err');err.textContent='';
   const lines=$('#p3-csv').value.trim().split(/\r?\n/).filter(l=>l.trim()&&!l.startsWith('#'));
@@ -816,32 +906,69 @@ function useOwnFleet(){
     const p10=num('rul_p10'),p50=num('rul_p50'),p90=num('rul_p90'),cls=(c[ix('class')]||'').toUpperCase(),lead=ix('lead_days')>=0?Math.max(0,Math.round(num('lead_days')||0)):0;
     if(!c[ix('asset_id')]||!c[ix('site')]||!CLASS[cls]||!(p10>0&&p10<=p50&&p50<=p90)){bad.push(k+2);return}
     const sig=p90>p10?(Math.log(p90)-Math.log(p10))/(2*1.2816):0.05;
-    out.push({id:c[ix('asset_id')].slice(0,24),site:c[ix('site')].slice(0,20),cls,med:Math.round(p50),sig:Math.max(sig,0.05),lead});});
+    out.push(lognormalAsset({id:c[ix('asset_id')].slice(0,24),site:c[ix('site')].slice(0,20),cls,med:p50,sig:Math.max(sig,0.05),lead}));});
   if(bad.length){err.textContent=`Rows ${bad.slice(0,10).join(', ')} need an asset_id, a site, class A/B/C and 0 < rul_p10 ≤ rul_p50 ≤ rul_p90.`;if(!out.length)return}
   if(out.length>300){err.textContent='Please keep it to 300 assets or fewer.';return}
   if(new Set(out.map(a=>a.site)).size>12){err.textContent='Please keep it to 12 sites or fewer.';return}
-  custom=true;fleet=out;drawP3();$('#p3-own-err').innerHTML=`<span style="color:var(--ok)">Planned your ${out.length} assets above.</span>`+fb('Risk Planner');$('#p3-kpis').scrollIntoView();
+  custom=true;fleet=out;$('#p3-run').hidden=false;srcLabels();drawP3();$('#p3-own-err').innerHTML=`<span style="color:var(--ok)">Planned your ${out.length} assets above.</span>`+fb('Risk Planner');$('#p3-kpis').scrollIntoView();
 }
+function srcLabels(){['#p3-src1','#p3-src2'].forEach(s=>$(s).textContent=custom?'Your data':'Synthetic')}
 function band(x){return x.p>=0.5?'hi':x.p>=0.2?'md':'lo'}
+function spark(e,sensors){
+  const pick=[3,4,5],W=520,H=150,L=e.life,cols=['var(--pri)','var(--bad)','var(--ok)'];
+  const lines=pick.map((j,c)=>{const raw=e.sens[j],v=raw.map((_,t)=>{let a=0,n=0;for(let k=Math.max(0,t-7);k<=t;k++){a+=raw[k];n++}return a/n});let lo=Infinity,hi=-Infinity;for(const x of v){lo=Math.min(lo,x);hi=Math.max(hi,x)}
+    const pts=[];for(let t=0;t<L;t+=2)pts.push(`${(t/(L-1)*W).toFixed(1)},${(H-6-(v[t]-lo)/(hi-lo||1)*(H-12)).toFixed(1)}`);
+    return `<polyline fill="none" stroke="${cols[c]}" stroke-width="1.4" points="${pts.join(' ')}"/>`}).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Three sensors of one training engine over its ${L} cycles: flat at first, then drifting faster towards failure">${lines}<line x1="${W-1}" y1="0" x2="${W-1}" y2="${H}" stroke="var(--bad)" stroke-dasharray="4 3"/></svg><figcaption>Training engine ${esc(e.id)}, ${L} cycles to failure (dashed line). ${pick.map((j,c)=>`<span style="color:${cols[c]}">■</span> ${esc(sensors[j].name)}`).join(' · ')}, each scaled to its own range and smoothed over 8 cycles.</figcaption>`;
+}
+let items3All=false;
+function drawEval(){
+  const r=run3,m=r.metrics,S=r.sizes;
+  $('#p3-data-sum').textContent=`Generated in your browser from seed ${r.seed}: ${S.train+S.cal+S.test} engines run until they fail, with 8 sensors each, plus 24 engines still in service. One cycle is one day of running.`;
+  $('#p3-spark').innerHTML=spark(r.example,r.sensors);
+  $('#p3-sets').innerHTML=[[`Training`,S.train,`Fit the baseline and the model (${S.rows.toLocaleString('en-GB')} snapshots)`],['Calibration',S.cal,`Held back; ${S.residuals} residuals set the interval width`],['Test',S.test,'Cut off at a random point; true life left is the answer key'],['In service',24,'Three sites; true life unknown, this is what gets planned']].map(x=>`<tr><td><b>${x[0]}</b></td><td class="num">${x[1]}</td><td>${x[2]}</td></tr>`).join('');
+  $('#p3-ekpis').innerHTML=[
+    [m.rmse_baseline.toFixed(1),'baseline error (RMSE, cycles), ridge regression'],
+    [m.rmse_model.toFixed(1),'model error (RMSE, cycles), boosted trees'],
+    [pct(m.interval_coverage_90),'test engines inside their 90% interval'],
+    [`${Math.round(m.late_prediction_rate_critical*m.n_near)} of ${m.n_near}`,'engines near failure predicted more than 15 cycles late'],
+  ].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+  const rows=items3All?r.items:r.items.slice(0,10);
+  $('#p3-items').innerHTML=rows.map(it=>{const ok=it.truth>=it.lo&&it.truth<=it.hi;return `<tr><td>${esc(it.id)}</td><td class="num"><b>${it.truth}</b></td><td class="num">${Math.round(it.base)}</td><td class="num">${Math.round(it.pred)}</td><td class="num">${Math.round(it.lo)}–${Math.round(it.hi)}</td><td>${ok?'<span class="pill p-ok">yes</span>':'<span class="pill p-bad">no</span>'}</td></tr>`}).join('')+(items3All?'':`<tr><td colspan="6"><button class="btn" id="p3-items-all">Show all ${r.items.length} test engines</button></td></tr>`);
+}
+function train3(){
+  const b=$('#p3-go');b.disabled=true;b.textContent='Training…';
+  return new Promise(done=>setTimeout(()=>{
+    run3=M3.run({fleet:+$('#p3-seed').value});modelAssets=M3.assetsOf(run3);
+    custom=false;fleet=modelAssets;srcLabels();
+    $('#p3-run').hidden=false;drawEval();drawP3();
+    b.disabled=false;b.textContent='Train again on this fleet';pop($('#p3-ekpis'));done();
+  },30));
+}
 function initP3(){
-  ['#p3-h','#p3-c','#p3-r','#p3-seed'].forEach(s=>$(s).addEventListener('input',()=>{if(s==='#p3-seed'){custom=false;fleet=makeFleet(+$('#p3-seed').value)}drawP3()}));
+  ['#p3-h','#p3-c','#p3-r'].forEach(s=>$(s).addEventListener('input',()=>drawP3()));
+  $('#p3-seed').addEventListener('change',train3);
+  $('#p3-go').addEventListener('click',()=>{train3()});
+  $('#p3-items').addEventListener('click',e=>{if(e.target.id==='p3-items-all'){items3All=true;drawEval()}});
   const EX='asset_id,site,class,rul_p10,rul_p50,rul_p90,lead_days\nPUMP-01,North,A,9,18,35,0\nPUMP-02,North,B,4,9,20,2\nFAN-07,North,C,30,60,110,0\nPRESS-3,South,A,40,75,130,0\nPRESS-4,South,B,6,12,26,5\nCONV-11,South,B,15,28,50,0\nCONV-12,South,C,3,7,15,0\nCOMP-21,West,A,5,11,22,3\nCOMP-22,West,B,25,45,80,0';
   $('#p3-example').addEventListener('click',()=>{$('#p3-csv').value=EX});
   $('#p3-file').addEventListener('change',async e=>{const f=e.target.files[0];if(f)$('#p3-csv').value=await f.text()});
   $('#p3-use').addEventListener('click',useOwnFleet);
-  $('#p3-reset').addEventListener('click',()=>{custom=false;$('#p3-own-err').textContent='';fleet=makeFleet(+$('#p3-seed').value);drawP3();$('#p3-kpis').scrollIntoView()});
+  $('#p3-reset').addEventListener('click',()=>{$('#p3-own-err').textContent='';if(run3){custom=false;fleet=modelAssets;srcLabels();drawP3()}else train3();$('#p3-kpis').scrollIntoView()});
   $('#p3-approve').addEventListener('click',openApprove);
   $('#p3-all').addEventListener('click',()=>{showAll=!showAll;drawP3(true)});
   $('#p3-cancel').addEventListener('click',()=>$('#p3-dlg').close());
   $('#p3-ok').addEventListener('click',()=>{approved=true;$('#p3-dlg').close();drawP3(true)});
   $('#p3-acks').addEventListener('change',()=>{$('#p3-ok').disabled=[...document.querySelectorAll('#p3-acks input')].some(x=>!x.checked)});
-  fleet=makeFleet(1);drawP3();
 }
 function drawP3(keep){
+  if(!fleet.length)return;
   if(!keep)approved=false;
   const H=+$('#p3-h').value,c=+$('#p3-c').value,r=+$('#p3-r').value;
   $('#p3-hv').textContent=H;$('#p3-cv').textContent=c;$('#p3-rv').textContent=r;
-  plan=makePlan(H,c,r);
+  plan=M3.plan(fleet,{H,crews:c,ratio:r});
+  const viol=M3.verify(plan);
+  $('#p3-check').innerHTML=viol.length?`<span class="pill p-bad">${viol.length} constraint violations</span> ${esc(viol.slice(0,3).join('; '))}`:`<span class="pill p-ok">0 constraint violations</span> <span class="mut">Re-checked independently: crews per site and day, closed windows, parts arrival, horizon.</span>`;
   $('#p3-status').textContent=approved?'✓ Approved and locked as the active plan for this horizon':'Draft plan, not approved';
   $('#p3-status').classList.toggle('ok',approved);
   $('#p3-approve').textContent=approved?'Approved':'Approve plan';$('#p3-approve').disabled=approved;
@@ -855,18 +982,18 @@ function drawP3(keep){
   ].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
   const cal=$('#p3-cal');cal.style.gridTemplateColumns=`72px repeat(${H},minmax(64px,1fr))`;
   let h='<div></div>';for(let d=1;d<=H;d++)h+=`<div class="h">Day ${d}</div>`;
-  for(const s of sitesOf()){h+=`<div class="site">${esc(s)}</div>`;for(let d=1;d<=H;d++){
+  for(const s of plan.sites){h+=`<div class="site">${esc(s)}</div>`;for(let d=1;d<=H;d++){
     if(closed(s,d)){h+='<div class="cell closed">window closed</div>';continue}
     const t=plan.tasks.filter(x=>x.a.site===s&&x.day===d);
     h+=`<div class="cell">${t.map(x=>`<span class="chip ${band(x)}" title="${esc(x.a.id)}">${esc(custom?x.a.id:x.a.id.slice(4))} · ${x.a.cls}</span>`).join('')}<span class="cap">${t.length}/${c}</span></div>`}}
   cal.innerHTML=h;
-  const max=Math.max(...fleet.map(a=>q(a,Z[95])));
-  const nPlan=plan.rank.filter(x=>x.day).length,rows=showAll?plan.rank:plan.rank.filter(x=>x.day||x.safety||band(x)!=='lo');
+  const max=Math.max(...fleet.map(a=>a.qf(0.95)));
+  const rows=showAll?plan.rank:plan.rank.filter(x=>x.day||x.safety||band(x)!=='lo');
   $('#p3-all').textContent=showAll?`Show only planned and at-risk engines`:`Show all ${plan.rank.length} engines (${plan.rank.length-rows.length} low-risk, not planned)`;
   $('#p3-all').hidden=rows.length===plan.rank.length&&!showAll;$('#p3-all').setAttribute('aria-expanded',showAll);
-  $('#p3-fleet').innerHTML=rows.map(x=>{const a=x.a,l90=q(a,Z[5]),u90=q(a,Z[95]),l80=q(a,Z[10]),u80=q(a,Z[90]),W=v=>(v/max*100).toFixed(1)+'%';
+  $('#p3-fleet').innerHTML=rows.map(x=>{const a=x.a,l90=a.qf(0.05),u90=a.qf(0.95),l80=a.qf(0.1),u80=a.qf(0.9),W=v=>(Math.min(v,max)/max*100).toFixed(1)+'%';
     const st=x.day?`<span class="pill p-ok">day ${x.day}</span>`:`<span class="pill p-mut">not planned</span><div class="mut small">${esc(x.reason)}</div>`;
-    return `<tr><td><b>${esc(a.id)}</b><div class="mut small">${esc(a.site)}</div></td><td>${CLASS[a.cls].label}${x.safety?' <span class="pill p-bad">safety review</span>':''}</td><td class="num">${a.med} (${Math.round(l80)}–${Math.round(u80)})</td><td><div class="ivl" role="img" aria-label="90% interval ${Math.round(l90)} to ${Math.round(u90)} cycles"><i class="w90" style="left:${W(l90)};width:calc(${W(u90)} - ${W(l90)})"></i><i class="w80" style="left:${W(l80)};width:calc(${W(u80)} - ${W(l80)})"></i><i class="pt" style="left:${W(a.med)}"></i></div></td><td class="num"><span class="pill ${band(x)==='hi'?'p-bad':band(x)==='md'?'p-warn':'p-mut'}">${pct(x.p)}</span></td><td class="num">${eur(x.risk)}</td><td>${st}</td></tr>`}).join('');
+    return `<tr><td><b>${esc(a.id)}</b><div class="mut small">${esc(a.site)}</div></td><td>${CLASS[a.cls].label}${x.safety?' <span class="pill p-bad">safety review</span>':''}</td><td class="num">${Math.round(a.med)} (${Math.round(l80)}–${Math.round(u80)})</td><td><div class="ivl" role="img" aria-label="90% interval ${Math.round(l90)} to ${Math.round(u90)} cycles"><i class="w90" style="left:${W(l90)};width:calc(${W(u90)} - ${W(l90)})"></i><i class="w80" style="left:${W(l80)};width:calc(${W(u80)} - ${W(l80)})"></i><i class="pt" style="left:${W(a.med)}"></i></div></td><td class="num"><span class="pill ${band(x)==='hi'?'p-bad':band(x)==='md'?'p-warn':'p-mut'}">${pct(x.p)}</span></td><td class="num">${eur(x.risk)}</td><td>${st}</td></tr>`}).join('');
 }
 function openApprove(){
   const flagged=plan.rank.filter(x=>x.safety);
@@ -883,21 +1010,28 @@ const TOURS={
      ['#p1-why','Every invoice is converted to UBL XML and checked by schema, EN 16931, Peppol rules and amount reconciliation.'],
      ['#p1-tamper','Tamper with the total and watch the validators and the reconciliation catch the wrong amount.'],
      ['#p1-own','Now try your own CSV export. It runs in your browser and nothing is uploaded.']],
- p2:[['#p2-scen','Each scenario is a release candidate for the Onboarding Copilot\'s AI mapping step. Pick one.'],
-     ['#p2-verdict','The decision: pass, fail, or pass with warnings, with the reason in plain words.'],
-     ['#p2-rules','Every rule in the policy, whether it blocks the merge, and the evidence behind each result.'],
-     ['#p2-tune','Open this to move the metrics or remove evidence. The decision updates as you change them.'],
+ p2:[['#p2-cands','Each button is a release candidate for the Risk Planner\'s remaining-life model. Start with the first one.'],
+     ['#p2-go','One click trains the candidate on synthetic engines and scores it. It all runs in your browser.'],
+     ['#p2-scores','The scores, measured against the true remaining life of test engines. Each one is a metric in the policy.'],
+     ['#p2-evid','The results go into a bundle, each document pinned by its hash. Untick the risk assessment to see the gate refuse.'],
+     ['#p2-rv','The gate applies the real policy and returns pass, fail or pass with warnings, with the reasons.'],
+     ['#p2-scen','What if? These scenarios use the Onboarding Copilot\'s policy with made-up values you can move.'],
      ['#p2-own','Paste your own results bundle or policy. The gate runs in your browser.']],
- p3:[['#p3-kpis','Expected failures and cost with and without the plan, for a simulated fleet of 24 engines.'],
-     ['#p3-cal','The plan: each chip is a job, coloured by risk, placed around closed windows and crew limits.'],
-     ['#p3-fleet','Every engine ranked by risk, always shown with its uncertainty interval, never just one number.'],
+ p3:[['#p3-go','One click generates the sample data and trains the model in your browser.'],
+     ['#p3-data','Synthetic engines run until they fail. The sensors drift slowly at first, then faster near the end.'],
+     ['#p3-eval','The model is checked against the answer key, test engines whose true remaining life is known, and compared with a simple baseline.'],
+     ['#p3-kpis','The model then predicts the 24 engines in service. Expected failures and cost, without and with the plan.'],
+     ['#p3-cal','The plan: each chip is a job, placed around closed windows, crew limits and parts arrival, then re-checked.'],
+     ['#p3-fleet','Every engine ranked by risk, always with its uncertainty interval, never just one number.'],
      ['#p3-approve','An engineer approves the plan. Each safety-critical engine needs its own acknowledgement first.'],
-     ['#p3-own','Upload your own fleet as a CSV and the planner plans it in your browser.']]};
+     ['#p3-own','Bring your own fleet as a CSV with predicted life ranges, and the planner plans it.']]};
+const PREP={p2:()=>runReal(),p3:()=>train3()};
 let tour=null;
 function endTour(){if(!tour)return;document.querySelector('.tour-on')?.classList.remove('tour-on');$('#tour')?.remove();tour.from?.focus();tour=null}
 function showTour(){
   const [sel,text]=TOURS[tour.id][tour.i],n=TOURS[tour.id].length,last=tour.i===n-1;
   document.querySelector('.tour-on')?.classList.remove('tour-on');
+  if($(sel).closest('[hidden]')&&PREP[tour.id]){const id=tour.id;PREP[id]().then(()=>{if(tour&&tour.id===id)showTour()});return}
   let t=$(sel);if(t.tagName==='TBODY')t=t.closest('.panel');if(t.tagName==='DETAILS')t.open=true;
   t.classList.add('tour-on');t.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
   let box=$('#tour');if(!box){box=document.createElement('div');box.id='tour';box.setAttribute('role','dialog');box.setAttribute('aria-label','Guided tour');document.body.append(box)}

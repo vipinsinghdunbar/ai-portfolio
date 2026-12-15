@@ -63,6 +63,10 @@ jobs:
         env:
           BIS_DIR: /tmp/bis
           VALIDATION_ROOT: /tmp/validation
+      - name: Site checks (the page's JavaScript gate and release checks match the Python gate)
+        run: |
+          node showcase/tools/check_p2_parity.mjs
+          uv run python showcase/tools/check_release_parity.py
       - run: uv run pip-audit
 
   web:
