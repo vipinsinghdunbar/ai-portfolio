@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI product portfolio</title>
-<meta name="claude:search" content="An interactive portfolio of three AI products: an invoice onboarding copilot that maps partner exports to Peppol e-invoices, a policy-as-code release gate for AI features, and a maintenance risk planner prototype. Visitors switch between products, pick sample files and scenarios, and see validation results, gate decisions and maintenance plans. Clean product-UI look with a navy header, tabs and data tables. Similar to a product demo site or live case study.">
-<meta name="description" content="Four working products by Vipin Singh Dunbar: an e-invoicing onboarding copilot, a release gate for AI changes, a LinkedIn network strategy desk and a maintenance risk planner. Try each one in your browser on sample data.">
+<meta name="description" content="Vipin Singh Dunbar builds AI products that ship with proof: four products for e-invoicing, AI release decisions, maintenance planning and careers, each one runnable in your browser on sample data.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vipin Singh Dunbar · AI product portfolio">
 <meta property="og:description" content="Four working products where software proposes, rules check and a person approves. Try each one in your browser on sample data.">
@@ -223,82 +222,114 @@ input[type=file]{font:inherit;font-size:15px;max-width:100%}
 @media(max-width:1080px){header .in{flex-wrap:nowrap;padding-block:6px;gap:10px}.brand{white-space:nowrap;flex:none;margin-right:0}nav{flex:1;min-width:0}.brand span{display:none}nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap;flex:none;padding:8px 10px;font-size:14px}}
 @media(max-width:600px){#p3-tab td:has(.ivl),#p3-tab td:nth-child(2):not(:has(.pill)){display:none}.kpis{grid-template-columns:1fr 1fr}.kpis b{font-size:20px}}
 .ndf{display:block;width:100%;height:min(860px,calc(100vh - 120px));min-height:560px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
-/* personal portfolio: home */
+/* personal portfolio */
 @font-face{font-family:"Space Grotesk";font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/space-grotesk-var-latin.woff2) format("woff2")}
-h1,h2,.me h1,.pc h3,.me-facts b,.tline h3,.uc h3{font-family:"Space Grotesk",var(--f)}
-.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pri);margin-bottom:8px}
-.sh{max-width:70ch;margin-bottom:26px}.sh .mut{margin-top:10px;font-size:17px}
-.me{background:radial-gradient(1200px 500px at 85% -10%,#2d5a96 0%,transparent 60%),radial-gradient(800px 400px at -10% 110%,#1d3d66 0%,transparent 60%),linear-gradient(160deg,#0f2238,#16304f 60%,#132a46);color:#fff;position:relative;overflow:hidden;padding-block:clamp(40px,6vw,88px)}
-.me::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
-.me-in{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px 48px;align-items:center}
-.me .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#cfe0f7;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:6px 12px;border-radius:999px}
-.me .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.18)}
-.me .eyebrow .ph{background:rgba(255,200,80,.18);color:#fff;outline-color:#f5b94a}
-.me h1{font-size:clamp(34px,4.8vw,58px);font-weight:700;letter-spacing:-.025em;margin-top:18px;max-width:18ch}
+h1,h2,.pc h3,.me-facts dt,.tline h3,.uc h3,.spine b{font-family:"Space Grotesk",var(--f)}
+h2{font-size:clamp(28px,3.4vw,44px);font-weight:700;letter-spacing:-.025em}
+.sh{max-width:60ch;margin-bottom:40px}.sh .mut{margin-top:12px;font-size:18px}
+#v-home>.band{padding-block:clamp(64px,8vw,112px)}
+.me{background:radial-gradient(900px 500px at 80% 0%,#25528c 0%,transparent 65%),linear-gradient(165deg,#0c1d31,#132a46);color:#fff}
+#v-home>.me{padding-block:clamp(48px,7vw,96px)}
+.me-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px 56px;align-items:center}
+.who{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-size:16px;color:#c9d8ec}.who b{color:#fff;font-weight:650}.who span::before{content:"·";margin-right:12px;color:#6f8db3}
+.me h1{font-size:clamp(40px,5.6vw,72px);font-weight:700;letter-spacing:-.035em;line-height:1.02;margin-top:18px;max-width:13ch}
 .me h1 em{font-style:normal;background:linear-gradient(90deg,#8fc1ff,#7ee0c3);-webkit-background-clip:text;background-clip:text;color:transparent}
-.me .lead{color:#c3d3e8;font-size:clamp(17px,1.5vw,20px);max-width:54ch;margin-top:18px}
-.me .hbtns{margin-top:26px}
-.me .hbtns .b1{background:#fff;color:#16304f}
-.hbtns .b3{border:1px solid rgba(255,255,255,.3);color:#fff;gap:8px}.hbtns .b3:hover{background:rgba(255,255,255,.08)}
-.me-stack{position:relative;height:340px}
-.me-stack img{position:absolute;width:78%;height:auto;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18);background:#fff}
-.me-stack img:nth-child(1){left:0;top:0;transform:rotate(-4deg)}
-.me-stack img:nth-child(2){right:0;top:60px;transform:rotate(3deg)}
-.me-stack img:nth-child(3){left:10%;top:150px;transform:rotate(-1deg)}
-.me-facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);border-radius:14px;overflow:hidden;margin-top:12px}
-.me-facts a{background:rgba(11,26,44,.55);padding:16px 18px;color:#fff;text-decoration:none;backdrop-filter:blur(4px)}.me-facts a:hover{background:rgba(255,255,255,.08)}
-.me-facts b{display:block;font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}.me-facts span{font-size:14px;color:#b9cbe3}
-@media(max-width:900px){.me-in{grid-template-columns:minmax(0,1fr)}.me-stack{display:none}.me-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-@media(max-width:820px){.pgrid{grid-template-columns:minmax(0,1fr)}}
-.pc{--ac:var(--pri);display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg);color:var(--ink);text-decoration:none;transition:box-shadow .2s,transform .2s,border-color .2s;position:relative}
-.pc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ac)}
-.pc:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(16,32,60,.14);border-color:color-mix(in srgb,var(--ac) 50%,var(--line))}
-.pc .pic{height:230px;border:0;border-bottom:1px solid var(--line);border-radius:0;position:relative;background:color-mix(in srgb,var(--ac) 10%,var(--alt))}
-.pc .pic img{object-position:left top}
-.pc .pic .tag{position:absolute;left:12px;bottom:12px;background:rgba(15,25,40,.78);color:#fff;border:0;backdrop-filter:blur(4px)}
-.pc .pic .tag.new{background:#0b7562}
-.pc-b{padding:22px 24px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
-.pc .prso{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.pc .prso{grid-template-columns:1fr}}
-.pc .dom{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}
-.pc h3{font-size:24px;font-weight:700}
-.pc .pr,.pc .so{font-size:15px;color:var(--mut)}
-.pc .pr b,.pc .so b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-bottom:2px}
-.pc .so b{color:var(--ac)}
-.pc .go{margin-top:auto;padding-top:6px;font-weight:650;color:var(--ac)}.pc .go i{font-style:normal;display:inline-block;transition:transform .2s}.pc:hover .go i{transform:translateX(4px)}
-@media(max-width:560px){.pc .pic{height:190px}}
-.ugrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
-.uc{border:1.5px dashed var(--line);border-radius:16px;padding:22px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
-.uc h3{font-size:20px}.uc.nx{border-style:solid}.uc ul{margin:0;padding-left:18px;color:var(--mut);font-size:15px}.uc li+li{margin-top:6px}
-.tag.soon{background:var(--warn-soft);color:var(--warn);border:0}
-.step{position:relative}.step .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--pri-soft);color:var(--pri);font-weight:800;font-size:14px;margin-bottom:10px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:10px 0 0}.chips li{font-size:14px;padding:5px 11px;border-radius:999px;background:var(--alt);border:1px solid var(--line)}
-#approach .chips li{background:var(--bg)}
+.me .lead{color:#c3d3e8;font-size:clamp(17px,1.5vw,20px);max-width:44ch;margin-top:20px}
+.me .hbtns{margin-top:30px;gap:12px}
+.hbtns a.b1,.hbtns a.b3{min-height:48px;padding:10px 22px;font-size:16px;border-radius:12px}
+.me .hbtns .b1{background:#fff;color:#0f2238}.me .hbtns .b1:hover{background:#e6eefb}
+.hbtns .b3{border:1px solid rgba(255,255,255,.28);color:#fff}.hbtns .b3:hover{background:rgba(255,255,255,.08)}
+.hbtns .b3.ico{width:48px;padding:0;justify-content:center}
+.me-facts{display:flex;flex-wrap:wrap;gap:16px 0;margin:40px 0 0}
+.me-facts div{padding-right:28px;margin-right:28px;border-right:1px solid rgba(255,255,255,.16)}.me-facts div:last-child{border:0;margin:0;padding:0}
+.me-facts dt{font-size:clamp(28px,2.6vw,38px);font-weight:600;line-height:1;font-variant-numeric:tabular-nums}.me-facts dd{margin:6px 0 0;font-size:13px;color:#a9bed9}
+.me-shot{position:relative;display:block;border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 40px 80px -24px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12);color:inherit;text-decoration:none;transition:transform .25s ease-out}
+.me-shot:hover{transform:translateY(-4px)}
+@media(prefers-color-scheme:dark){.me-shot{background:#121821}}
+.me-shot .bar{display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;background:light-dark(#eef2f7,#1a222d);border-bottom:1px solid var(--line);font-size:12px;color:var(--mut)}
+.me-shot .bar i{width:10px;height:10px;border-radius:50%;background:light-dark(#cfd6df,#3a4656)}.me-shot .bar span{margin-left:10px}
+.me-shot img{display:block;width:100%;height:auto}
+.me-shot .chip{position:absolute;right:16px;bottom:16px;background:#0f2238;color:#fff;font-size:13px;font-weight:600;padding:8px 12px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+@media(max-width:900px){.me-in{grid-template-columns:minmax(0,1fr)}.me h1{max-width:none}}
+@media(max-width:520px){.me .hbtns a.b1,.me .hbtns a.b3:not(.ico){flex:1 1 auto;justify-content:center}.me-facts div{padding-right:16px;margin-right:16px}}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:760px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.pc{--ac:var(--pri);display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg);color:var(--ink);text-decoration:none;transition:box-shadow .25s ease-out,transform .25s ease-out,border-color .25s}
+.pc:hover{transform:translateY(-4px);box-shadow:0 24px 48px -16px rgba(16,32,60,.22);border-color:color-mix(in srgb,var(--ac) 45%,var(--line))}
+.pc .pic{aspect-ratio:16/10;height:auto;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--alt);overflow:hidden}
+.pc .pic img{width:100%;height:100%;object-fit:cover;object-position:left top;transition:transform .4s ease-out}
+.pc:hover .pic img{transform:scale(1.03)}
+.pc-b{padding:24px 26px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
+.dom{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ac,var(--pri))}.dom span{color:var(--mut);font-weight:600;letter-spacing:.02em;text-transform:none;font-size:13px}
+.pc h3{font-size:26px;font-weight:700;letter-spacing:-.02em}
+.pc .hook{font-size:17px;color:var(--mut);line-height:1.5}
+.pc .go{margin-top:auto;padding-top:10px;font-weight:650;color:var(--ac)}.pc .go i{font-style:normal;display:inline-block;transition:transform .2s}.pc:hover .go i{transform:translateX(4px)}
+.ugrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.uc{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--bg);display:flex;flex-direction:column;gap:8px}.uc h3{font-size:22px}
+.spine{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:sp}
+.spine li{counter-increment:sp;position:relative;padding:20px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+.spine li::before{content:counter(sp);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--pri);color:var(--on-pri);font-weight:800;font-size:14px;margin-bottom:12px}
+.spine li:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:22px;width:12px;text-align:center;color:var(--mut);font-weight:700}
+.spine b{display:block;font-size:19px;margin-bottom:4px}.spine span{color:var(--mut);font-size:15px}
+@media(max-width:860px){.spine{grid-template-columns:repeat(2,minmax(0,1fr))}.spine li::after{display:none}}
+@media(max-width:480px){.spine{grid-template-columns:minmax(0,1fr)}}
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.proof a{display:block;padding:16px 18px;border-radius:14px;text-decoration:none;color:var(--mut);font-size:14px;background:var(--bg);border:1px solid var(--line);transition:border-color .2s}
+.proof a:hover{border-color:var(--pri)}.proof b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}.proof b::after{content:" ↗";color:var(--pri)}
+@media(max-width:860px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:24px 0 0}.chips li{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--mut)}
 .tline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);margin-left:6px}
-.tline li{position:relative;display:grid;grid-template-columns:160px minmax(0,1fr);gap:6px 24px;padding:0 0 26px 26px}
+.tline li{position:relative;display:grid;grid-template-columns:160px minmax(0,1fr);gap:6px 24px;padding:0 0 28px 26px}
 .tline li::before{content:"";position:absolute;left:-8px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--pri)}
-.tline .when{font-weight:600;color:var(--mut);font-size:15px}.tline h3{font-size:19px}.tline p.mut{margin-top:4px}
+.tline .when{font-weight:600;color:var(--mut)}.tline h3{font-size:20px}
 @media(max-width:640px){.tline li{grid-template-columns:minmax(0,1fr)}}
-.contact{background:linear-gradient(135deg,#16304f,#1f4069);color:#fff}
-.contact .in{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
-.contact .kicker{color:#9cc2f5}.contact p{color:#c3d3e8;margin-top:8px}
-.contact .links{margin-top:0}.contact .links a{color:#fff;border-color:rgba(255,255,255,.3)}.contact .links a.pri{background:#fff;color:#16304f;border-color:#fff}
-.contact .ph{background:rgba(255,200,80,.18);outline-color:#f5b94a}
-/* product page intro */
-.crumbs{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:14px;margin-bottom:16px}
-.crumbs a{color:var(--mut);text-decoration:none;font-weight:600}.crumbs a:hover{color:var(--pri)}
-.phead .kicker{color:var(--pri);font-size:13px;margin-top:0}
-.crumbs a{padding:6px 10px;border-radius:999px}@media(max-width:640px){.crumbs a:not(.back){display:none}}.crumbs a[aria-current]{color:var(--pri);background:var(--pri-soft)}.crumbs a.back{padding-left:0}.crumbs .back{color:var(--pri);margin-right:8px}
-.pitch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
-@media(max-width:860px){.pitch{grid-template-columns:minmax(0,1fr)}}
-.pitch>div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;border-top:4px solid var(--c)}
-.pitch b{display:block;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--c);margin-bottom:6px}
-.pitch p{font-size:15px;color:var(--ink);margin:0;max-width:none}.pitch ul{margin:0;padding-left:18px;font-size:15px}.pitch li+li{margin-top:4px}
-.pitch .p1{--c:var(--bad)}.pitch .p2{--c:var(--pri)}.pitch .p3{--c:var(--ok)}
+.about .ab{margin-top:14px;font-size:clamp(18px,1.7vw,22px);line-height:1.5;max-width:52ch}
+.contact{background:radial-gradient(700px 300px at 50% 0%,#25528c,transparent 70%),#0f2238;color:#fff;text-align:center}
+.contact h2{font-size:clamp(32px,4.4vw,56px);letter-spacing:-.03em}
+.contact .links{justify-content:center;margin-top:32px;gap:12px}
+.contact .links a{color:#fff;border-color:rgba(255,255,255,.3);min-height:52px;padding:10px 22px;font-size:16px;border-radius:12px;gap:10px}.contact .links a.pri{background:#fff;color:#0f2238;border-color:#fff}
+.rv{opacity:1}
+@media(prefers-reduced-motion:no-preference){.js .rv{opacity:0;transform:translateY(16px);transition:opacity .5s ease-out,transform .5s ease-out}.js .rv.in-view{opacity:1;transform:none}}
+/* product page */
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;font-size:14px;margin-bottom:28px}
+.crumbs a{color:var(--mut);text-decoration:none;font-weight:600;padding:6px 12px;border-radius:999px}.crumbs a:hover{color:var(--pri)}
+.crumbs a[aria-current]{color:var(--pri);background:var(--pri-soft)}.crumbs a.back{color:var(--pri);padding-left:0;margin-right:10px}
+@media(max-width:640px){.crumbs a:not(.back){display:none}}
+.phead.band{padding-block:clamp(32px,5vw,72px)}
+.ph2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px 56px;align-items:center}
+@media(max-width:900px){.ph2{grid-template-columns:minmax(0,1fr)}}
+.phead h1{font-size:clamp(36px,4.6vw,60px);letter-spacing:-.03em;margin-top:6px}
+.phead p.promise{font-size:clamp(19px,1.8vw,23px);color:var(--ink);margin-top:14px;max-width:30ch;line-height:1.35}
+.phead .dom{color:var(--pri)}
+.gets{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.gets li{display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.gets li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--ok-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' stroke='%2318693f' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.phead .hbtns{margin-top:28px}
+.hbtns .try{background:var(--pri);color:var(--on-pri);font-size:16px;min-height:48px;padding:10px 22px;border-radius:12px;box-shadow:0 8px 20px -6px color-mix(in srgb,var(--pri) 55%,transparent)}
+.hbtns .b2{gap:8px;min-height:48px;border-radius:12px}
 .hbtns button.tl{background:none}
-.hbtns .try{background:var(--pri);color:var(--on-pri);font-size:16px;padding:10px 20px;box-shadow:0 6px 18px color-mix(in srgb,var(--pri) 35%,transparent)}
-.hbtns .b2{gap:8px}
+.phead .honest{margin-top:18px;font-size:13px}
+.pshot{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -24px rgba(16,32,60,.35);background:var(--bg)}
+.pshot .bar{display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;background:var(--alt);border-bottom:1px solid var(--line)}.pshot .bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.pshot img{display:block;width:100%;height:auto}
+.whyx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 40px;margin-top:clamp(32px,4vw,56px);padding-top:28px;border-top:1px solid var(--line)}
+.whyx b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}.whyx p{font-size:16px;color:var(--ink);max-width:48ch}
+@media(max-width:700px){.whyx{grid-template-columns:minmax(0,1fr)}}
 .tryh{display:flex;align-items:center;gap:12px}.tryh .kicker{margin:0}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pri);margin-bottom:8px}
+.steps li::before{background:var(--pri);color:var(--on-pri)}
+
+.cid{display:block;font-size:12px;color:var(--mut);white-space:nowrap;margin-top:2px}
+.pc .pic img,.pshot img{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+.pc .pic::after{content:none}
+.phead .honest .tag{background:none;border:0;padding:0;color:var(--ink);font-weight:600;font-size:14px}
+.phead .honest{gap:4px 8px}
+.phead .dom span{white-space:nowrap}
+@media(max-width:560px){.phead .dom span{display:block;margin-top:4px}.phead .hbtns .tl{display:none}}
+@media(max-width:520px){nav{-webkit-mask-image:none!important}nav a{padding:8px 8px!important;font-size:14px}.brand{font-size:15px}
+ .me .hbtns{display:grid;grid-template-columns:1fr 1fr auto}.me .hbtns a{white-space:nowrap;padding-inline:12px!important;font-size:15px!important}.me-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}.me-facts div{padding-right:10px;margin-right:10px}.me-facts dt{font-size:26px}.me-facts dd{font-size:12px}}
+#p1-preview{max-height:320px;font-size:12px}
+.verdict{animation:vin .35s ease-out}@keyframes vin{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -307,10 +338,7 @@ h1,h2,.me h1,.pc h3,.me-facts b,.tline h3,.uc h3{font-family:"Space Grotesk",var
 <header><div class="in">
   <a class="brand" href="#home">Vipin Singh Dunbar <span>· AI products</span></a>
   <nav aria-label="Site">
-    <a href="#home" data-r="home">Home</a>
     <a href="#products" data-r="products">Products</a>
-    <a href="#upcoming" data-r="upcoming">Upcoming</a>
-    <a href="#experience" data-r="experience">Experience</a>
     <a href="#about" data-r="about">About</a>
     <a href="#contact" data-r="contact">Contact</a>
   </nav>
@@ -320,124 +348,116 @@ h1,h2,.me h1,.pc h3,.me-facts b,.tline h3,.uc h3{font-family:"Space Grotesk",var
 <!-- ================= OVERVIEW ================= -->
 <section id="v-home" data-view="home">
   <div class="band me"><div class="in me-in">
-    <div class="me-txt">
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Vipin Singh Dunbar · <span class="ph" title="Placeholder: target role">[target role]</span></p>
-      <h1>I build AI products that do the tedious work, with <em>rules and people</em> in control.</h1>
-      <p class="lead">Four working products, from strategy and requirements to tested code. Open any of them and try it right here on sample data. No sign-up, nothing to install.</p>
-      <div class="hbtns"><a class="b1" href="#products" data-jump="products">Explore my products</a><a class="b3" href="#contact" data-jump="contact">Get in touch</a><a class="b3 gh" href="https://github.com/vipinsinghdunbar/ai-portfolio"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Code on GitHub</a></div>
+    <div class="me-txt rv">
+      <p class="who"><b>Vipin Singh Dunbar</b><span class="ph-role" data-fill="role">AI product builder</span></p>
+      <h1>I build AI products that <em>ship with proof.</em></h1>
+      <p class="lead">Four products for e-invoicing, AI releases, maintenance and careers. Pick one and run it. No sign-up.</p>
+      <div class="hbtns"><a class="b1" href="#products" data-jump="products">Try a product</a><a class="b3" href="#contact" data-jump="contact">Contact me</a><a class="b3 ico" href="https://github.com/vipinsinghdunbar/ai-portfolio" aria-label="Code on GitHub" title="Code on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></div>
+      <dl class="me-facts">
+        <div class="f4"><dt>643</dt><dd>automated tests</dd></div>
+        <div><dt>4</dt><dd>products you can run</dd></div>
+        <div><dt>369/369</dt><dd>Peppol rule tests reproduced</dd></div>
+      </dl>
     </div>
-    <div class="me-stack" aria-hidden="true">
-      <img src="img/card-p1-light.webp" alt="" width="760" height="475">
-      <img src="img/card-p3-light.webp" alt="" width="760" height="475">
-      <img src="img/card-p2-light.webp" alt="" width="760" height="475">
-    </div>
-    <div class="me-facts">
-      <a href="#products" data-jump="products"><b>4</b><span>products you can try</span></a>
-      <a href="https://github.com/vipinsinghdunbar/ai-portfolio/pulls?q=is%3Apr+is%3Amerged"><b>30</b><span>merged pull requests, each with CI</span></a>
-      <a href="https://github.com/vipinsinghdunbar/ai-portfolio/actions/workflows/ci.yml"><b>643</b><span>automated tests</span></a>
-      <a href="https://github.com/vipinsinghdunbar/ai-portfolio/blob/main/spikes/f0-s1-peppol-validation/README.md"><b>369/369</b><span>official Peppol rule tests reproduced</span></a>
-    </div>
+    <a class="me-shot rv" href="#gate" aria-label="Open Release Gate">
+      <span class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Release Gate · sample release</span></span>
+      <picture><source srcset="img/hero-gate-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/hero-gate-light.webp" alt="Release Gate result: PASS, with every policy rule listed as passed" width="1040" height="608"></picture>
+      <span class="chip" aria-hidden="true">Runs in your browser</span>
+    </a>
   </div></div>
 
   <div class="band" id="products"><div class="in">
-    <div class="sh"><p class="kicker">My products</p><h2>Four products, each solving one expensive problem</h2><p class="mut">Pick one to see the problem, what it delivers, and then try it yourself on sample data.</p></div>
+    <div class="sh rv"><h2>Pick a problem. Watch it get solved.</h2></div>
     <div class="pgrid">
-      <a class="pc" href="#onboarding" style="--ac:light-dark(#2563c9,#7aa7f0)">
-        <div class="pic"><picture><source srcset="img/card-p1-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/card-p1-light.webp" alt="Validation results for a converted sample invoice" width="760" height="475" loading="lazy"></picture><span class="tag">Core pipeline built</span></div>
+      <a class="pc rv" href="#onboarding" style="--ac:light-dark(#2563c9,#7aa7f0)">
+        <div class="pic"><picture><source srcset="img/card-p1-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/card-p1-light.webp" alt="Validation results for a converted sample invoice" width="760" height="475" loading="lazy"></picture></div>
         <div class="pc-b">
-          <p class="dom">E-invoicing</p>
+          <p class="dom">E-invoicing <span>· Core pipeline built</span></p>
           <h3>Onboarding Copilot</h3>
-          <div class="prso"><p class="pr"><b>Problem</b>Every trading partner exports invoices in its own layout. Mapping each one to Peppol by hand is slow specialist work, and one wrong column gets invoices rejected.</p>
-          <p class="so"><b>Solution</b>AI drafts the field mapping, the official validators check every invoice, and a person approves.</p></div>
-          <span class="go">See how it works <i aria-hidden="true">→</i></span>
+          <p class="hook">New supplier, new invoice layout? Valid Peppol e-invoices without hand-mapping.</p>
+          <span class="go">Try it <i aria-hidden="true">→</i></span>
         </div>
       </a>
-      <a class="pc" href="#gate" style="--ac:light-dark(#6d43c4,#b59cf0)">
-        <div class="pic"><picture><source srcset="img/card-p2-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/card-p2-light.webp" alt="Release Gate decision table, rule by rule" width="760" height="475" loading="lazy"></picture><span class="tag">Gate engine built</span></div>
+      <a class="pc rv" href="#gate" style="--ac:light-dark(#6d43c4,#b59cf0)">
+        <div class="pic"><picture><source srcset="img/card-p2-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/card-p2-light.webp" alt="Release Gate decision table, rule by rule" width="760" height="475" loading="lazy"></picture></div>
         <div class="pc-b">
-          <p class="dom">AI governance</p>
+          <p class="dom">AI governance <span>· Gate engine built</span></p>
           <h3>Release Gate</h3>
-          <div class="prso"><p class="pr"><b>Problem</b>Models and prompts change every week, and nobody can later show why a change was safe to ship.</p>
-          <p class="so"><b>Solution</b>A policy written as code scores every release and records a pass or fail with its evidence, right in CI.</p></div>
-          <span class="go">See how it works <i aria-hidden="true">→</i></span>
+          <p class="hook">Can you prove this AI change was safe to ship? Now you can.</p>
+          <span class="go">Try it <i aria-hidden="true">→</i></span>
         </div>
       </a>
-      <a class="pc" href="#planner" style="--ac:light-dark(#b23c0a,#f29a6b)">
-        <div class="pic"><picture><source srcset="img/card-p3-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/card-p3-light.webp" alt="Maintenance calendar with jobs coloured by risk" width="760" height="475" loading="lazy"></picture><span class="tag">Runs in your browser</span></div>
+      <a class="pc rv" href="#planner" style="--ac:light-dark(#b23c0a,#f29a6b)">
+        <div class="pic"><picture><source srcset="img/card-p3-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/card-p3-light.webp" alt="Maintenance calendar with jobs coloured by risk" width="760" height="475" loading="lazy"></picture></div>
         <div class="pc-b">
-          <p class="dom">Predictive maintenance</p>
+          <p class="dom">Predictive maintenance <span>· Model runs in your browser</span></p>
           <h3>Risk Planner</h3>
-          <div class="prso"><p class="pr"><b>Problem</b>A failure prediction without its uncertainty does not tell a planner what to fix first, or whether the crews can do it.</p>
-          <p class="so"><b>Solution</b>Turns predicted remaining life into a risk-ranked plan that fits crews, parts and windows, signed off by an engineer.</p></div>
-          <span class="go">See how it works <i aria-hidden="true">→</i></span>
+          <p class="hook">Which machine do you fix first, and do the crews fit?</p>
+          <span class="go">Try it <i aria-hidden="true">→</i></span>
         </div>
       </a>
-      <a class="pc" href="#network" style="--ac:light-dark(#0b7562,#5fd1b8)">
-        <div class="pic"><picture><source srcset="img/card-p4-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/card-p4-light.webp" alt="Network Desk company cards with a suggested way in" width="760" height="475" loading="lazy"></picture><span class="tag new">Latest</span></div>
+      <a class="pc rv" href="#network" style="--ac:light-dark(#0b7562,#5fd1b8)">
+        <div class="pic"><picture><source srcset="img/card-p4-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/card-p4-light.webp" alt="Network Desk company cards with a suggested way in" width="760" height="475" loading="lazy"></picture></div>
         <div class="pc-b">
-          <p class="dom">Careers and networking</p>
+          <p class="dom">Careers <span>· Latest</span></p>
           <h3>Network Desk</h3>
-          <div class="prso"><p class="pr"><b>Problem</b>Hundreds of LinkedIn connections, and no view of who can actually hire you or refer you.</p>
-          <p class="so"><b>Solution</b>Ranks companies by how warm your way in is and turns the gaps into a 12-week plan.</p></div>
-          <span class="go">See how it works <i aria-hidden="true">→</i></span>
+          <p class="hook">500 connections. Who can actually get you hired?</p>
+          <span class="go">Try it <i aria-hidden="true">→</i></span>
         </div>
       </a>
     </div>
-    <p class="badge">All data on this site is synthetic or fictional sample data. Nothing here is a performance claim.</p>
   </div></div>
 
-  <div class="band alt" id="upcoming"><div class="in">
-    <div class="sh"><p class="kicker">Upcoming products</p><h2>What I am building next</h2><p class="mut">Products in planning. Each one will get the same treatment: a clear problem, a working version you can try, and the code in the open.</p></div>
-    <!-- Upcoming: names and lines wait for Vipin. -->
+  <!-- Upcoming products: shown once Vipin sends names. Remove `hidden` and fill the cards. -->
+  <div class="band alt" id="upcoming" hidden><div class="in">
+    <div class="sh rv"><h2>Coming next</h2></div>
     <div class="ugrid">
-      <div class="uc"><span class="tag soon">In planning</span><h3><span class="ph" title="Placeholder: upcoming product name">[Product name]</span></h3><p class="mut"><span class="ph" title="Placeholder: problem and idea">[One line on the problem it solves and for whom.]</span></p></div>
-      <div class="uc"><span class="tag soon">In planning</span><h3><span class="ph" title="Placeholder: upcoming product name">[Product name]</span></h3><p class="mut"><span class="ph" title="Placeholder: problem and idea">[One line on the problem it solves and for whom.]</span></p></div>
-      <div class="uc nx"><h3>Next on the existing products</h3><ul><li>Onboarding Copilot: the AI mapping step measured against the baseline, then the mapping workbench</li><li>Release Gate: a review console for decisions and evidence</li><li>Risk Planner: the planning service with a constraint solver</li></ul></div>
+      <div class="uc rv"><p class="dom">In planning</p><h3 data-fill="upcoming-1-name">Product name</h3><p class="mut" data-fill="upcoming-1-line">One line on the problem it solves.</p></div>
+      <div class="uc rv"><p class="dom">In planning</p><h3 data-fill="upcoming-2-name">Product name</h3><p class="mut" data-fill="upcoming-2-line">One line on the problem it solves.</p></div>
     </div>
   </div></div>
 
-  <div class="band" id="approach"><div class="in">
-    <div class="sh"><p class="kicker">How I build</p><h2>One governance spine across the AI products</h2><p class="mut">The products share packages for the LLM gateway, auth, audit log, evaluation and evidence. The AI never gets the last word.</p></div>
-    <div class="flow">
-      <div class="step"><span class="n">1</span><b>AI proposes</b><span class="mut small">A model drafts a mapping or a prediction through one gateway with budgets, allow-lists and redaction of personal data.</span></div>
-      <div class="step"><span class="n">2</span><b>Rules check</b><span class="mut small">Official validators, reconciliation of every amount, solver constraints.</span></div>
-      <div class="step"><span class="n">3</span><b>Gate decides</b><span class="mut small">Evaluation results against policy thresholds, required evidence and human-approved labels. Fails block the merge.</span></div>
-      <div class="step"><span class="n">4</span><b>Person approves</b><span class="mut small">Critical fields and safety-flagged assets need an explicit sign-off, written to an append-only audit log.</span></div>
+  <div class="band alt" id="approach"><div class="in">
+    <div class="sh rv"><h2>How I make AI safe to ship</h2><p class="mut">AI suggests. Rules check. A gate decides. A person signs off.</p></div>
+    <ol class="spine rv">
+      <li><b>AI proposes</b><span>Through one gateway, with budgets and redaction.</span></li>
+      <li><b>Rules check</b><span>Official validators, reconciliation, solver constraints.</span></li>
+      <li><b>Gate decides</b><span>Thresholds and evidence. A fail blocks the merge.</span></li>
+      <li><b>Person approves</b><span>Explicit sign-off, written to an audit log.</span></li>
+    </ol>
+    <div class="proof rv">
+      <a href="https://github.com/vipinsinghdunbar/ai-portfolio/actions/workflows/ci.yml"><b>CI</b>every change tested</a>
+      <a href="https://github.com/vipinsinghdunbar/ai-portfolio/blob/main/project-state/DECISIONS.md"><b>Decision log</b>why each choice was made</a>
+      <a href="https://github.com/vipinsinghdunbar/ai-portfolio/tree/main/docs/products"><b>PRDs and designs</b>for every product</a>
+      <a href="https://github.com/vipinsinghdunbar/ai-portfolio"><b>Source</b>all of it, open</a>
     </div>
-    <div class="cols" style="margin-top:28px">
-      <div><h3>Stack</h3><ul class="chips"><li>Python 3.12</li><li>FastAPI</li><li>Postgres + pgvector</li><li>React 19</li><li>TypeScript</li><li>LiteLLM gateway</li><li>Langfuse</li><li>OR-Tools</li><li>Gradient-boosted trees</li><li>Conformal prediction</li><li>Docker Compose</li><li>GitHub Actions</li><li>Trivy</li></ul></div>
-      <div><h3>Way of working</h3><p class="mut" style="margin-top:8px">Written as a product team would: strategy, PRD, technical design, UX spec, risk register and a decision log per product, then backlog items delivered as small reviewed pull requests with tests first. Counts above are from the repository on 16 December 2026; model accuracy is not reported until gold labels are human-approved.</p><p style="margin-top:10px"><a id="repo-link" href="https://github.com/vipinsinghdunbar/ai-portfolio/tree/main/docs">Read the product documents →</a></p></div>
-    </div>
+    <ul class="chips rv"><li>Python</li><li>FastAPI</li><li>Postgres + pgvector</li><li>React + TypeScript</li><li>LiteLLM</li><li>OR-Tools</li><li>GitHub Actions</li></ul>
   </div></div>
 
-  <!-- Previous work: entries wait for Vipin's CV. -->
-  <div class="band alt" id="experience"><div class="in">
-    <div class="sh"><p class="kicker">Previous work</p><h2>Where I have worked</h2></div>
+  <!-- Previous work: shown once Vipin sends his roles or CV. Remove `hidden` and fill the entries. -->
+  <div class="band" id="experience" hidden><div class="in">
+    <div class="sh rv"><h2>Previous work</h2></div>
     <ol class="tline">
-      <li><p class="when"><span class="ph" title="Placeholder: years">[2023 – now]</span></p><div><h3><span class="ph" title="Placeholder: role and company">[Role · Company]</span></h3><p class="mut"><span class="ph" title="Placeholder: what you delivered">[One or two lines on what you owned and delivered.]</span></p></div></li>
-      <li><p class="when"><span class="ph" title="Placeholder: years">[2020 – 2023]</span></p><div><h3><span class="ph" title="Placeholder: role and company">[Role · Company]</span></h3><p class="mut"><span class="ph" title="Placeholder: what you delivered">[One or two lines on what you owned and delivered.]</span></p></div></li>
-      <li><p class="when"><span class="ph" title="Placeholder: years">[Years]</span></p><div><h3><span class="ph" title="Placeholder: education">[Degree · University]</span></h3><p class="mut"><span class="ph" title="Placeholder: detail">[Focus or thesis, if relevant.]</span></p></div></li>
+      <li><p class="when" data-fill="exp-1-years">Years</p><div><h3 data-fill="exp-1-role">Role · Company</h3><p class="mut" data-fill="exp-1-line">What you owned and delivered.</p></div></li>
+      <li><p class="when" data-fill="exp-2-years">Years</p><div><h3 data-fill="exp-2-role">Role · Company</h3><p class="mut" data-fill="exp-2-line">What you owned and delivered.</p></div></li>
+      <li><p class="when" data-fill="edu-years">Years</p><div><h3 data-fill="edu">Degree · University</h3></div></li>
     </ol>
   </div></div>
 
-  <!-- About: placeholders wait for Vipin's role, background, CV, LinkedIn and email. -->
-  <div class="band" id="about"><div class="in about">
+  <div class="band" id="about"><div class="in about rv">
     <div class="avatar" aria-hidden="true">VD</div>
     <div>
-      <p class="kicker">About me</p>
-      <h2>Vipin Singh Dunbar</h2>
-      <p style="margin-top:8px;font-size:18px"><span class="ph" title="Placeholder: target role">[target role]</span></p>
-      <p class="mut" style="margin-top:12px;max-width:68ch"><span class="ph" title="Placeholder: background">[Two sentences on your background and the kind of team or role you are looking for.]</span> This site shows four products taken from strategy and requirements through evaluation rules to working, tested code, with every decision recorded in a public repository.</p>
+      <h2>About me</h2>
+      <p class="ab" data-fill="about">I take AI products from the problem to tested, governed code: strategy, requirements, evaluation rules and the build. Every decision is in the open on GitHub.</p>
     </div>
   </div></div>
 
-  <div class="band contact" id="contact"><div class="in">
-    <div><p class="kicker">Contact</p><h2>Let's talk</h2><p>Hiring, a project, or feedback on one of the products. I read every message.</p></div>
+  <div class="band contact" id="contact"><div class="in rv">
+    <h2>Hiring for AI product work?<br>Let's talk.</h2>
     <div class="links">
-      <a class="pri ph" href="#contact" data-todo="email">Email me</a>
-      <a class="ph" href="#contact" data-todo="linkedin">LinkedIn</a>
-      <a class="ph" href="#contact" data-todo="cv">Download CV (PDF)</a>
-      <a href="https://github.com/vipinsinghdunbar">GitHub</a>
+      <!-- Email, LinkedIn and CV buttons: add once Vipin sends them. -->
+      <a class="pri" href="https://github.com/vipinsinghdunbar"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> GitHub</a>
+      <a href="https://github.com/vipinsinghdunbar/ai-portfolio/issues/new?template=review.yml&amp;tool=Portfolio&amp;title=Review:+Portfolio">Send feedback</a>
     </div>
   </div></div>
 </section>
@@ -446,12 +466,18 @@ h1,h2,.me h1,.pc h3,.me-facts b,.tline h3,.uc h3{font-family:"Space Grotesk",var
 <section id="v-onboarding" data-view="onboarding" hidden>
   <div class="band phead"><div class="in">
     <nav class="crumbs" aria-label="Products"><a class="back" href="#products">← All products</a><a href="#onboarding" aria-current="page">Onboarding Copilot</a><a href="#gate">Release Gate</a><a href="#planner">Risk Planner</a><a href="#network">Network Desk</a></nav>
-    <p class="kicker">E-invoicing</p>
-    <h1>Onboarding Copilot</h1>
-    <p>Turns a trading partner's invoice export into valid Peppol e-invoices, so a new supplier or customer can be onboarded without mapping every layout by hand.</p>
-    <div class="honest"><span class="tag t-ok">Real output of the built code</span><span>on synthetic sample files.</span><details class="how"><summary>How real is this?</summary><p class="pnote">Everything below was produced by the repository's own pipeline on synthetic files: reader and profiler, baseline mapper, conversion engine, UBL XSD, EN 16931 and Peppol Schematron, and amount reconciliation. The AI drafting step is built but not shown, because it waits for a model key; this page shows the non-AI baseline it must beat.</p></details></div>
-    <div class="pitch"><div class="p1"><b>The problem</b><p>Every trading partner exports invoices in its own layout. Mapping each layout to Peppol by hand is slow specialist work, and one wrong VAT or amount column produces rejected invoices, or invoices that pass with the wrong numbers.</p></div><div class="p2"><b>How it solves it</b><p>The AI only proposes which column is which business term. A deterministic engine converts, the official Peppol validators and an amount reconciliation decide, and a person approves critical fields.</p></div><div class="p3"><b>What it delivers</b><ul><li>Valid Peppol BIS 3.0 UBL invoices</li><li>A reusable, approved mapping per partner</li><li>A validation report that explains every failure</li></ul><p class="mut small" style="margin-top:8px">For accounts-payable teams, e-invoicing providers and ERP consultants.</p></div></div>
-    <div class="hbtns"><a class="try" href="#p1-try" data-jump="p1-try">▶&nbsp; Try it out</a><a class="b2" href="https://github.com/vipinsinghdunbar/ai-portfolio/tree/main/apps/onboarding"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View the code</a><button class="tl" data-tour="p1">or take the 1-minute tour</button></div>
+    <div class="ph2">
+      <div>
+        <p class="dom">E-invoicing <span>· for AP teams and ERP consultants</span></p>
+        <h1>Onboarding Copilot</h1>
+        <p class="promise">Any invoice export in. Valid Peppol e-invoices out.</p>
+        <ul class="gets"><li>Valid Peppol BIS 3.0 invoices</li><li>A reusable mapping per partner</li><li>A plain-language error report</li></ul>
+        <div class="hbtns"><a class="try" href="#p1-try" data-jump="p1-try">▶&nbsp; Try it now</a><a class="b2" href="https://github.com/vipinsinghdunbar/ai-portfolio/tree/main/apps/onboarding"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View the code</a><button class="tl" data-tour="p1">1-minute tour</button></div>
+        <div class="honest"><span class="tag t-ok">Runs the real code</span><span>on synthetic sample files.</span><details class="how"><summary>How real is this?</summary><p class="pnote">Everything below was produced by the repository's own pipeline on synthetic files: reader and profiler, baseline mapper, conversion engine, UBL XSD, EN 16931 and Peppol Schematron, and amount reconciliation. The AI drafting step is built but not shown, because it waits for a model key; this page shows the non-AI baseline it must beat.</p></details></div>
+      </div>
+      <a class="pshot" href="#p1-try" data-jump="p1-try" aria-label="Try Onboarding Copilot"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><picture><source srcset="img/card-p1-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/card-p1-light.webp" alt="" width="760" height="475"></picture></a>
+    </div>
+    <div class="whyx"><div><b>Why it exists</b><p>Every partner's export looks different. One wrong column and invoices are rejected.</p></div><div><b>How it works</b><p>AI suggests the mapping. Official validators check it. A person approves.</p></div></div>
   </div></div>
 
   <div class="band"><div class="in stack-y">
@@ -511,21 +537,27 @@ h1,h2,.me h1,.pc h3,.me-facts b,.tline h3,.uc h3{font-family:"Space Grotesk",var
     </div>
   </div></div>
   <div class="band" style="padding-top:0"><div class="in">
-    <details class="more"><summary>Case study: problem, approach, key decisions, status</summary><div class="case"><div><h4>Problem</h4><p>Every trading partner exports invoices in its own layout. Mapping each layout to Peppol by hand is slow specialist work, and one wrong VAT or amount column produces rejected invoices, or invoices that pass with the wrong numbers.</p></div><div><h4>Approach</h4><p>The AI only proposes a mapping, as a declarative spec using allow-listed functions. A deterministic engine converts, the official Peppol validators and an amount reconciliation decide, and a person approves critical fields.</p></div><div><h4>Key decisions</h4><ul><li>AI proposes, a deterministic engine decides (<a href="https://github.com/vipinsinghdunbar/ai-portfolio/blob/main/project-state/DECISIONS.md">D-0002</a>)</li><li>Declarative mapping spec instead of generated code (<a href="https://github.com/vipinsinghdunbar/ai-portfolio/blob/main/docs/products/p1-onboarding-copilot/adr/0001-declarative-mapping-spec.md">ADR 0001</a>)</li><li>Official Schematron run in-process, matching 369/369 Peppol tests (<a href="https://github.com/vipinsinghdunbar/ai-portfolio/blob/main/project-state/DECISIONS.md">D-0006</a>)</li></ul></div><div><h4>Status</h4><p>Reader, profiler, baseline mapper, converter, validators, reconciliation, conversion jobs and the AI drafting step are built and tested. Next: run the AI step against the baseline on the evaluation set, then the mapping workbench. <a href="https://github.com/vipinsinghdunbar/ai-portfolio/tree/main/docs/products/p1-onboarding-copilot">All product documents →</a></p></div></div></details>
+    <details class="more"><summary>Key decisions and status</summary><div class="case"><div><h4>Key decisions</h4><ul><li>AI proposes, a deterministic engine decides (<a href="https://github.com/vipinsinghdunbar/ai-portfolio/blob/main/project-state/DECISIONS.md">D-0002</a>)</li><li>Declarative mapping spec instead of generated code (<a href="https://github.com/vipinsinghdunbar/ai-portfolio/blob/main/docs/products/p1-onboarding-copilot/adr/0001-declarative-mapping-spec.md">ADR 0001</a>)</li><li>Official Schematron run in-process, matching 369/369 Peppol tests (<a href="https://github.com/vipinsinghdunbar/ai-portfolio/blob/main/project-state/DECISIONS.md">D-0006</a>)</li></ul></div><div><h4>Status</h4><p>Reader, profiler, baseline mapper, converter, validators, reconciliation, conversion jobs and the AI drafting step are built and tested. Next: run the AI step against the baseline on the evaluation set, then the mapping workbench. <a href="https://github.com/vipinsinghdunbar/ai-portfolio/tree/main/docs/products/p1-onboarding-copilot">All product documents →</a></p></div></div></details>
   </div></div>
-  <div class="band rev"><div class="in"><div><h3>Tried Onboarding Copilot? Tell me what you think.</h3><p class="mut small" style="margin-top:4px">A short public form on GitHub: a rating, what worked, what you would change. Needs a free GitHub account.</p></div><a class="btn pri" style="text-decoration:none;display:inline-flex;align-items:center" href="https://github.com/vipinsinghdunbar/ai-portfolio/issues/new?template=review.yml&amp;tool=Onboarding+Copilot&amp;title=Review:+Onboarding+Copilot">Write a review</a></div></div>
+  <div class="band rev"><div class="in"><div><h3>Tried it? Tell me what to fix.</h3><p class="mut small" style="margin-top:4px">One minute, on GitHub.</p></div><a class="btn pri" style="text-decoration:none;display:inline-flex;align-items:center" href="https://github.com/vipinsinghdunbar/ai-portfolio/issues/new?template=review.yml&amp;tool=Onboarding+Copilot&amp;title=Review:+Onboarding+Copilot">Write a review</a></div></div>
 </section>
 
 <!-- ================= P2 ================= -->
 <section id="v-gate" data-view="gate" hidden>
   <div class="band phead"><div class="in">
     <nav class="crumbs" aria-label="Products"><a class="back" href="#products">← All products</a><a href="#onboarding">Onboarding Copilot</a><a href="#gate" aria-current="page">Release Gate</a><a href="#planner">Risk Planner</a><a href="#network">Network Desk</a></nav>
-    <p class="kicker">AI governance</p>
-    <h1>Release Gate</h1>
-    <p>Decides whether an AI change may ship. Evaluation results are checked against a policy written as code, and every pass or fail is recorded with its reasons.</p>
-    <div class="honest"><span class="tag t-ok">Real gate, real scoring in your browser</span><span>on synthetic sample data.</span><details class="how"><summary>How real is this?</summary><p class="pnote">The first section trains a remaining-life model on synthetic engines in your browser, scores it against the true answers, builds a results bundle with hashed evidence and runs the repository's real <code>p3-rul</code> policy on it. The page re-implements the gate's evaluation in JavaScript; for each sample release below it returns the same decision as the Python <code>aigate check</code>. The what-if scenarios further down use the real Onboarding Copilot policy with illustrative metric values, not measurements.</p></details></div>
-    <div class="pitch"><div class="p1"><b>The problem</b><p>AI features change faster than teams can show they are safe, effective and affordable. Evaluations live in notebooks, and later nobody can say why a change went live.</p></div><div class="p2"><b>How it solves it</b><p>A YAML policy lists required evidence, human-approved labels, thresholds, regression checks and cost. One command evaluates a results bundle in CI and blocks the merge on a fail.</p></div><div class="p3"><b>What it delivers</b><ul><li>A pass or fail per release, rule by rule, with reasons</li><li>A hashed evidence bundle for auditors</li><li>A CI check that stops bad releases</li></ul><p class="mut small" style="margin-top:8px">For AI product owners, ML engineers and risk or compliance reviewers.</p></div></div>
-    <div class="hbtns"><a class="try" href="#p2-try" data-jump="p2-try">▶&nbsp; Try it out</a><a class="b2" href="https://github.com/vipinsinghdunbar/ai-portfolio/tree/main/apps/gate"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View the code</a><button class="tl" data-tour="p2">or take the 1-minute tour</button></div>
+    <div class="ph2">
+      <div>
+        <p class="dom">AI governance <span>· for AI product owners and ML teams</span></p>
+        <h1>Release Gate</h1>
+        <p class="promise">A pass or fail for every AI release, with the evidence attached.</p>
+        <ul class="gets"><li>A decision per rule, with reasons</li><li>A hashed evidence bundle for auditors</li><li>Unsafe releases blocked in CI</li></ul>
+        <div class="hbtns"><a class="try" href="#p2-try" data-jump="p2-try">▶&nbsp; Try it now</a><a class="b2" href="https://github.com/vipinsinghdunbar/ai-portfolio/tree/main/apps/gate"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View the code</a><button class="tl" data-tour="p2">1-minute tour</button></div>
+        <div class="honest"><span class="tag t-ok">Real gate, real scoring in your browser</span><span>on synthetic sample data.</span><details class="how"><summary>How real is this?</summary><p class="pnote">The first section trains a remaining-life model on synthetic engines in your browser, scores it against the true answers, builds a results bundle with hashed evidence and runs the repository's real <code>p3-rul</code> policy on it. The page re-implements the gate's evaluation in JavaScript; for each sample release below it returns the same decision as the Python <code>aigate check</code>. The what-if scenarios further down use the real Onboarding Copilot policy with illustrative metric values, not measurements.</p></details></div>
+      </div>
+      <a class="pshot" href="#p2-try" data-jump="p2-try" aria-label="Try Release Gate"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><picture><source srcset="img/card-p2-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/card-p2-light.webp" alt="" width="760" height="475"></picture></a>
+    </div>
+    <div class="whyx"><div><b>Why it exists</b><p>Nobody can show why an AI change went live, or that it was safe.</p></div><div><b>How it works</b><p>A policy written as code scores each release in CI and records the decision.</p></div></div>
   </div></div>
 
   <div class="band"><div class="in stack-y">
@@ -603,21 +635,27 @@ h1,h2,.me h1,.pc h3,.me-facts b,.tline h3,.uc h3{font-family:"Space Grotesk",var
     </div>
   </div></div>
   <div class="band" style="padding-top:0"><div class="in">
-    <details class="more"><summary>Case study: problem, approach, key decisions, status</summary><div class="case"><div><h4>Problem</h4><p>AI features change faster than teams can show they are safe, effective and affordable. Evaluations live in notebooks, and later nobody can say why a change went live.</p></div><div><h4>Approach</h4><p>A policy in YAML lists required evidence, human-approved labels, thresholds, regression checks and cost. One command evaluates a results bundle in CI and records the decision.</p></div><div><h4>Key decisions</h4><ul><li>Own small YAML evaluator, offline-first command line (<a href="https://github.com/vipinsinghdunbar/ai-portfolio/blob/main/docs/products/p2-release-gate/adr/0002-offline-first-cli.md">ADR 0002</a>)</li><li>Policy is read from the base branch, so a pull request cannot approve its own threshold change (<a href="https://github.com/vipinsinghdunbar/ai-portfolio/blob/main/docs/products/p2-release-gate/12-context-decision-log.md">D-P2-06</a>)</li><li>Unconfirmed thresholds run as advisory and never block (<a href="https://github.com/vipinsinghdunbar/ai-portfolio/blob/main/docs/products/p2-release-gate/12-context-decision-log.md">decision log</a>)</li></ul></div><div><h4>Status</h4><p>The gate engine and its CI job are built. The job starts blocking merges once each product registers its evaluator. The review console is in design. <a href="https://github.com/vipinsinghdunbar/ai-portfolio/tree/main/docs/products/p2-release-gate">All product documents →</a></p></div></div></details>
+    <details class="more"><summary>Key decisions and status</summary><div class="case"><div><h4>Key decisions</h4><ul><li>Own small YAML evaluator, offline-first command line (<a href="https://github.com/vipinsinghdunbar/ai-portfolio/blob/main/docs/products/p2-release-gate/adr/0002-offline-first-cli.md">ADR 0002</a>)</li><li>Policy is read from the base branch, so a pull request cannot approve its own threshold change (<a href="https://github.com/vipinsinghdunbar/ai-portfolio/blob/main/docs/products/p2-release-gate/12-context-decision-log.md">D-P2-06</a>)</li><li>Unconfirmed thresholds run as advisory and never block (<a href="https://github.com/vipinsinghdunbar/ai-portfolio/blob/main/docs/products/p2-release-gate/12-context-decision-log.md">decision log</a>)</li></ul></div><div><h4>Status</h4><p>The gate engine and its CI job are built. The job starts blocking merges once each product registers its evaluator. The review console is in design. <a href="https://github.com/vipinsinghdunbar/ai-portfolio/tree/main/docs/products/p2-release-gate">All product documents →</a></p></div></div></details>
   </div></div>
-  <div class="band rev"><div class="in"><div><h3>Tried Release Gate? Tell me what you think.</h3><p class="mut small" style="margin-top:4px">A short public form on GitHub: a rating, what worked, what you would change. Needs a free GitHub account.</p></div><a class="btn pri" style="text-decoration:none;display:inline-flex;align-items:center" href="https://github.com/vipinsinghdunbar/ai-portfolio/issues/new?template=review.yml&amp;tool=Release+Gate&amp;title=Review:+Release+Gate">Write a review</a></div></div>
+  <div class="band rev"><div class="in"><div><h3>Tried it? Tell me what to fix.</h3><p class="mut small" style="margin-top:4px">One minute, on GitHub.</p></div><a class="btn pri" style="text-decoration:none;display:inline-flex;align-items:center" href="https://github.com/vipinsinghdunbar/ai-portfolio/issues/new?template=review.yml&amp;tool=Release+Gate&amp;title=Review:+Release+Gate">Write a review</a></div></div>
 </section>
 
 <!-- ================= P3 ================= -->
 <section id="v-planner" data-view="planner" hidden>
   <div class="band phead"><div class="in">
     <nav class="crumbs" aria-label="Products"><a class="back" href="#products">← All products</a><a href="#onboarding">Onboarding Copilot</a><a href="#gate">Release Gate</a><a href="#planner" aria-current="page">Risk Planner</a><a href="#network">Network Desk</a></nav>
-    <p class="kicker">Predictive maintenance</p>
-    <h1>Risk Planner</h1>
-    <p>Turns predicted remaining life, with its uncertainty, into a maintenance plan that fits crews, closed windows and part lead times, and that an engineer approves.</p>
-    <div class="honest"><span class="tag t-mid">Trains and plans in your browser</span><span>on synthetic engine data.</span><details class="how"><summary>How real is this?</summary><p class="pnote">The engine sensor histories are synthetic, generated in your browser from a seed and shaped like the public turbofan run-to-failure benchmarks. Everything after that really runs here: a ridge-regression baseline and a gradient-boosted tree model are trained, intervals are calibrated on held-back engines (split conformal), both are scored against the true remaining life, and the plan is re-checked against every constraint. The built product will train on NASA's C-MAPSS data and plan with the OR-Tools CP-SAT solver; this page uses a greedy scheduler. Numbers here describe synthetic data, not real engines.</p></details></div>
-    <div class="pitch"><div class="p1"><b>The problem</b><p>Predictive-maintenance projects often stop at a model. Planners cannot act on a single number without knowing how certain it is, what a failure would cost and whether the work fits the crews.</p></div><div class="p2"><b>How it solves it</b><p>Calibrated intervals give each asset a probability of failure in the horizon, weighted by its cost. A scheduler fits the jobs into crews, windows and lead times, and an engineer signs off.</p></div><div class="p3"><b>What it delivers</b><ul><li>A fleet ranked by risk in euros</li><li>A day-by-day maintenance calendar that respects every constraint</li><li>Explicit sign-off for safety-critical assets</li></ul><p class="mut small" style="margin-top:8px">For maintenance planners, reliability engineers and asset managers.</p></div></div>
-    <div class="hbtns"><a class="try" href="#p3-try" data-jump="p3-try">▶&nbsp; Try it out</a><a class="b2" href="https://github.com/vipinsinghdunbar/ai-portfolio/tree/main/apps/planner"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View the code</a><button class="tl" data-tour="p3">or take the 1-minute tour</button></div>
+    <div class="ph2">
+      <div>
+        <p class="dom">Predictive maintenance <span>· for maintenance planners</span></p>
+        <h1>Risk Planner</h1>
+        <p class="promise">From predicted failures to a plan your crews can actually run.</p>
+        <ul class="gets"><li>The fleet ranked by risk in euros</li><li>A day-by-day plan that fits crews and parts</li><li>Sign-off for safety-critical assets</li></ul>
+        <div class="hbtns"><a class="try" href="#p3-try" data-jump="p3-try">▶&nbsp; Try it now</a><a class="b2" href="https://github.com/vipinsinghdunbar/ai-portfolio/tree/main/apps/planner"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View the code</a><button class="tl" data-tour="p3">1-minute tour</button></div>
+        <div class="honest"><span class="tag t-mid">Trains and plans in your browser</span><span>on synthetic engine data.</span><details class="how"><summary>How real is this?</summary><p class="pnote">The engine sensor histories are synthetic, generated in your browser from a seed and shaped like the public turbofan run-to-failure benchmarks. Everything after that really runs here: a ridge-regression baseline and a gradient-boosted tree model are trained, intervals are calibrated on held-back engines (split conformal), both are scored against the true remaining life, and the plan is re-checked against every constraint. The built product will train on NASA's C-MAPSS data and plan with the OR-Tools CP-SAT solver; this page uses a greedy scheduler. Numbers here describe synthetic data, not real engines.</p></details></div>
+      </div>
+      <a class="pshot" href="#p3-try" data-jump="p3-try" aria-label="Try Risk Planner"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><picture><source srcset="img/card-p3-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/card-p3-light.webp" alt="" width="760" height="475"></picture></a>
+    </div>
+    <div class="whyx"><div><b>Why it exists</b><p>A failure prediction alone doesn't say what to fix first.</p></div><div><b>How it works</b><p>Risk with honest uncertainty, scheduled into crews, windows and lead times.</p></div></div>
   </div></div>
 
   <div class="band"><div class="in stack-y">
@@ -677,9 +715,9 @@ h1,h2,.me h1,.pc h3,.me-facts b,.tline h3,.uc h3{font-family:"Space Grotesk",var
       <div id="p3-own-err" class="err" role="alert"></div>
   </div></div></div>
   <div class="band" style="padding-top:0"><div class="in">
-    <details class="more"><summary>Case study: problem, approach, key decisions, status</summary><div class="case"><div><h4>Problem</h4><p>Predictive-maintenance projects often stop at a model. Planners cannot act on a single number without its uncertainty, its cost and whether the work fits the crews.</p></div><div><h4>Approach</h4><p>Calibrated intervals give a probability of failure in the horizon, weighted by consequence. A constraint solver fits the jobs into crews, windows and lead times. An engineer approves, with an explicit acknowledgement for safety-critical assets.</p></div><div><h4>Key decisions</h4><ul><li>No LLM in the risk or planning path (<a href="https://github.com/vipinsinghdunbar/ai-portfolio/blob/main/docs/products/p3-risk-planner/adr/0001-no-llm-in-critical-path.md">ADR 0001</a>)</li><li>Conformal intervals as the basis for failure probability (<a href="https://github.com/vipinsinghdunbar/ai-portfolio/blob/main/docs/products/p3-risk-planner/12-context-decision-log.md">D-P3-02</a>)</li><li>Ridge regression as the baseline the model must beat (<a href="https://github.com/vipinsinghdunbar/ai-portfolio/blob/main/docs/products/p3-risk-planner/12-context-decision-log.md">D-P3-06</a>)</li></ul></div><div><h4>Status</h4><p>Designed; the service is not built yet. This page trains the baseline and model and calibrates the intervals in your browser on synthetic engines, and uses a greedy scheduler in place of the solver. <a href="https://github.com/vipinsinghdunbar/ai-portfolio/tree/main/docs/products/p3-risk-planner">All product documents →</a></p></div></div></details>
+    <details class="more"><summary>Key decisions and status</summary><div class="case"><div><h4>Key decisions</h4><ul><li>No LLM in the risk or planning path (<a href="https://github.com/vipinsinghdunbar/ai-portfolio/blob/main/docs/products/p3-risk-planner/adr/0001-no-llm-in-critical-path.md">ADR 0001</a>)</li><li>Conformal intervals as the basis for failure probability (<a href="https://github.com/vipinsinghdunbar/ai-portfolio/blob/main/docs/products/p3-risk-planner/12-context-decision-log.md">D-P3-02</a>)</li><li>Ridge regression as the baseline the model must beat (<a href="https://github.com/vipinsinghdunbar/ai-portfolio/blob/main/docs/products/p3-risk-planner/12-context-decision-log.md">D-P3-06</a>)</li></ul></div><div><h4>Status</h4><p>Designed; the service is not built yet. This page trains the baseline and model and calibrates the intervals in your browser on synthetic engines, and uses a greedy scheduler in place of the solver. <a href="https://github.com/vipinsinghdunbar/ai-portfolio/tree/main/docs/products/p3-risk-planner">All product documents →</a></p></div></div></details>
   </div></div>
-  <div class="band rev"><div class="in"><div><h3>Tried Risk Planner? Tell me what you think.</h3><p class="mut small" style="margin-top:4px">A short public form on GitHub: a rating, what worked, what you would change. Needs a free GitHub account.</p></div><a class="btn pri" style="text-decoration:none;display:inline-flex;align-items:center" href="https://github.com/vipinsinghdunbar/ai-portfolio/issues/new?template=review.yml&amp;tool=Risk+Planner&amp;title=Review:+Risk+Planner">Write a review</a></div></div>
+  <div class="band rev"><div class="in"><div><h3>Tried it? Tell me what to fix.</h3><p class="mut small" style="margin-top:4px">One minute, on GitHub.</p></div><a class="btn pri" style="text-decoration:none;display:inline-flex;align-items:center" href="https://github.com/vipinsinghdunbar/ai-portfolio/issues/new?template=review.yml&amp;tool=Risk+Planner&amp;title=Review:+Risk+Planner">Write a review</a></div></div>
   <dialog id="p3-dlg" aria-labelledby="p3-dlg-h">
     <h3 id="p3-dlg-h">Approve this plan</h3>
     <p class="mut small" style="margin-top:6px">Safety-flagged engines need an explicit acknowledgement each before the plan can be approved.</p>
@@ -691,12 +729,18 @@ h1,h2,.me h1,.pc h3,.me-facts b,.tline h3,.uc h3{font-family:"Space Grotesk",var
 <section id="v-network" data-view="network" hidden>
   <div class="band phead"><div class="in">
     <nav class="crumbs" aria-label="Products"><a class="back" href="#products">← All products</a><a href="#onboarding">Onboarding Copilot</a><a href="#gate">Release Gate</a><a href="#planner">Risk Planner</a><a href="#network" aria-current="page">Network Desk</a></nav>
-    <p class="kicker">Careers and networking</p>
-    <h1>Network Desk</h1>
-    <p>A LinkedIn network strategy desk. It reads your connections and shows who can hire you, who can refer you and where you already have a way in, then turns that into a 12-week plan.</p>
-    <div class="honest"><span class="tag t-pro">Interactive preview</span><span>with a fictional sample network.</span><details class="how"><summary>How real is this?</summary><p class="pnote">The whole tool runs in your browser. The sample network of 528 connections and the market of companies are fictional and generated in the page. You can load your own LinkedIn Connections.csv instead: it is read in the browser, never uploaded, and kept only in this browser&#39;s storage. The automatic LinkedIn connection step is simulated in this preview.</p></details></div>
-    <div class="pitch"><div class="p1"><b>The problem</b><p>Most people have hundreds of connections and no view of which of them matter for the next role. Job searches fall back on cold applications, while a warm introduction was one message away.</p></div><div class="p2"><b>How it solves it</b><p>Every title is sorted by field and seniority, companies are ranked by fit and by how strong your way in is, and each company gets one suggested next step.</p></div><div class="p3"><b>What it delivers</b><ul><li>Your network grouped by field and seniority</li><li>Companies ranked by how warm your way in is</li><li>A weekly action list for 12 weeks</li></ul><p class="mut small" style="margin-top:8px">For people changing jobs or fields, and the coaches who help them.</p></div></div>
-    <div class="hbtns"><a class="try" href="#p4-try" data-jump="p4-try">▶&nbsp; Try it out</a><a class="b2" href="https://github.com/vipinsinghdunbar/ai-portfolio/tree/main/showcase/site/network-desk"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View the code</a><a class="tl" href="network-desk/" target="_blank" rel="noopener">or open it full screen</a></div>
+    <div class="ph2">
+      <div>
+        <p class="dom">Careers <span>· for anyone changing jobs</span></p>
+        <h1>Network Desk</h1>
+        <p class="promise">See who can hire you, who can refer you, and what to do this week.</p>
+        <ul class="gets"><li>Your network sorted by field and seniority</li><li>Companies ranked by how warm your way in is</li><li>A 12-week action list</li></ul>
+        <div class="hbtns"><a class="try" href="#p4-try" data-jump="p4-try">▶&nbsp; Try it now</a><a class="b2" href="https://github.com/vipinsinghdunbar/ai-portfolio/tree/main/showcase/site/network-desk"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View the code</a><a class="tl" href="network-desk/" target="_blank" rel="noopener">Open full screen</a></div>
+        <div class="honest"><span class="tag t-pro">Interactive preview</span><span>with a fictional sample network.</span><details class="how"><summary>How real is this?</summary><p class="pnote">The whole tool runs in your browser. The sample network of 528 connections and the market of companies are fictional and generated in the page. You can load your own LinkedIn Connections.csv instead: it is read in the browser, never uploaded, and kept only in this browser&#39;s storage. The automatic LinkedIn connection step is simulated in this preview.</p></details></div>
+      </div>
+      <a class="pshot" href="#p4-try" data-jump="p4-try" aria-label="Try Network Desk"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><picture><source srcset="img/card-p4-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/card-p4-light.webp" alt="" width="760" height="475"></picture></a>
+    </div>
+    <div class="whyx"><div><b>Why it exists</b><p>Job searches go cold while a warm introduction sits one message away.</p></div><div><b>How it works</b><p>Sorts every contact by field and seniority and ranks companies by warmth.</p></div></div>
   </div></div>
   <div class="band"><div class="in stack-y">
     <div>
@@ -706,9 +750,9 @@ h1,h2,.me h1,.pc h3,.me-facts b,.tline h3,.uc h3{font-family:"Space Grotesk",var
     <iframe id="nd-frame" class="ndf" src="network-desk/" title="Network Desk, interactive" loading="lazy"></iframe>
   </div></div>
   <div class="band" style="padding-top:0"><div class="in">
-    <details class="more"><summary>Case study: problem, approach, key decisions, status</summary><div class="case"><div><h4>Problem</h4><p>LinkedIn shows a flat list of connections. It does not say who can hire you for the role you want, who can refer you, or which companies you can reach warmly.</p></div><div><h4>Approach</h4><p>A taxonomy of 34 fields and four seniority levels classifies every title. Companies are ranked by fit with your direction and by how many related, hiring and replying contacts you have there. A plan turns the gaps into a weekly list.</p></div><div><h4>Key decisions</h4><ul><li>Runs entirely in the browser: your network never leaves it and you never give a LinkedIn password</li><li>Uses only official data routes: the LinkedIn data export, or the member data portability API for the EU, EEA and Switzerland</li><li>Rule-based and correctable: moving a title to another group becomes a rule and every count updates</li></ul></div><div><h4>Status</h4><p>A working single-page preview on fictional data that also reads a real Connections.csv. The live LinkedIn connection is simulated. <a href="https://github.com/vipinsinghdunbar/ai-portfolio/tree/main/showcase/site/network-desk">Source in the repository →</a></p></div></div></details>
+    <details class="more"><summary>Key decisions and status</summary><div class="case"><div><h4>Key decisions</h4><ul><li>Runs entirely in the browser: your network never leaves it and you never give a LinkedIn password</li><li>Uses only official data routes: the LinkedIn data export, or the member data portability API for the EU, EEA and Switzerland</li><li>Rule-based and correctable: moving a title to another group becomes a rule and every count updates</li></ul></div><div><h4>Status</h4><p>A working single-page preview on fictional data that also reads a real Connections.csv. The live LinkedIn connection is simulated. <a href="https://github.com/vipinsinghdunbar/ai-portfolio/tree/main/showcase/site/network-desk">Source in the repository →</a></p></div></div></details>
   </div></div>
-  <div class="band rev"><div class="in"><div><h3>Tried Network Desk? Tell me what you think.</h3><p class="mut small" style="margin-top:4px">A short public form on GitHub: a rating, what worked, what you would change. Needs a free GitHub account.</p></div><a class="btn pri" style="text-decoration:none;display:inline-flex;align-items:center" href="https://github.com/vipinsinghdunbar/ai-portfolio/issues/new?template=review.yml&amp;tool=Network+Desk&amp;title=Review:+Network+Desk">Write a review</a></div></div>
+  <div class="band rev"><div class="in"><div><h3>Tried it? Tell me what to fix.</h3><p class="mut small" style="margin-top:4px">One minute, on GitHub.</p></div><a class="btn pri" style="text-decoration:none;display:inline-flex;align-items:center" href="https://github.com/vipinsinghdunbar/ai-portfolio/issues/new?template=review.yml&amp;tool=Network+Desk&amp;title=Review:+Network+Desk">Write a review</a></div></div>
 </section>
 </main>
 
@@ -728,6 +772,7 @@ const pct=(v,d=0)=>(v*100).toFixed(d)+'%';
 const eur=v=>'€'+Math.round(v).toLocaleString('en-GB');
 
 /* ---------- routing ---------- */
+document.documentElement.classList.add('js');
 const views=['home','onboarding','gate','planner','network'];
 const HOMEPARTS=['products','upcoming','experience','about','contact'];
 const loaded={};
@@ -741,7 +786,7 @@ function route(){
   document.title=TITLES[r];
   endTour();
   document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==r);
-  document.querySelectorAll('nav a').forEach(a=>a.dataset.r===(about||(r==='home'?'home':'products'))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.querySelectorAll('nav a').forEach(a=>a.dataset.r===(about||(r==='home'?'':'products'))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(!loaded[r]){loaded[r]=true;({onboarding:initP1,gate:initP2,planner:initP3}[r]||(()=>{}))()}
   const cur=document.querySelector('nav a[aria-current]');if(cur){const n=cur.parentElement;n.scrollLeft=cur.offsetLeft-n.offsetLeft-16}
   if(about)document.getElementById(about).scrollIntoView();else window.scrollTo(0,0);
@@ -783,7 +828,7 @@ function drawOwn(r,res){
   $('#p1-own-sum').innerHTML=`<b>${r.columns.length} columns</b>, ${r.rows} data rows, ${dn}-separated. The mapper suggests a term for <b>${res.mapped.length}</b> of them.`;
   $('#p1-own-cols').innerHTML=r.columns.map(c=>{const m=by[c.name];
     const term=m?`<b>${esc(m.bt)}</b> ${esc(T[m.bt].name)}${T[m.bt].critical?' <span class="pill p-warn">critical</span>':''}<div class="mut small">name ${m.name.toFixed(2)} · type ${m.type.toFixed(2)} · values ${m.pattern.toFixed(2)}</div>`:'<span class="mut">no confident match</span>';
-    return `<tr><td><code>${esc(c.name)}</code><div class="mut small">${c.examples.slice(0,3).map(esc).join(' · ')}</div></td><td>${esc(c.kind)}</td><td>${term}</td><td class="num">${m?m.score.toFixed(2)+`<div class="bar"><i style="width:${m.score*100}%"></i></div>`:''}</td></tr>`}).join('');
+    return `<tr><td><code>${esc(c.name)}</code><div class="mut small">${[...new Set(c.examples)].slice(0,3).map(esc).join(' · ')}</div></td><td>${esc(c.kind)}</td><td>${term}</td><td class="num">${m?m.score.toFixed(2)+`<div class="bar"><i style="width:${m.score*100}%"></i></div>`:''}</td></tr>`}).join('');
   const miss=res.unmappedMandatory.map(id=>`${esc(id)} ${esc(T[id].name)}`);
   const crit=res.mapped.filter(m=>T[m.bt].critical).length;
   $('#p1-own-next').innerHTML=`<b>What the product does next.</b> A person confirms the ${crit} critical suggestions (amounts, VAT, dates, party IDs), fixes any wrong ones, and the onboarding form collects what no column provides${miss.length?`: ${miss.slice(0,8).join(', ')}${miss.length>8?` and ${miss.length-8} more`:''}`:''}. Then every invoice is converted to UBL and checked by the official validators, as in the sample above. Where names are cryptic, the AI drafting step proposes the mapping instead.`+fb('Onboarding Copilot');
@@ -801,7 +846,7 @@ function drawP1(){
     const s=c.suggested;
     const term=s?`<b>${esc(s.bt)}</b> ${esc(T[s.bt]?.name||'')}${T[s.bt]?.critical?' <span class="pill p-warn">critical</span>':''}`:'<span class="mut">no suggestion</span>';
     const mark=!s?'':c.agrees_with_draft_gold?' <span class="pill p-ok">matches key</span>':` <span class="pill p-bad">key says ${esc(c.gold_bt||'none')}</span>`;
-    return `<tr><td><code>${esc(c.name)}</code><div class="mut small">${c.examples.map(esc).join(' · ')}</div></td><td>${esc(c.kind)}</td><td>${term}${mark}</td><td class="num">${s?s.score.toFixed(2):''}${s?`<div class="bar"><i style="width:${s.score*100}%"></i></div>`:''}</td></tr>`}).join('');
+    return `<tr><td><code>${esc(c.name)}</code><div class="mut small">${[...new Set(c.examples)].slice(0,3).map(esc).join(' · ')}</div></td><td>${esc(c.kind)}</td><td>${term}${mark}</td><td class="num">${s?s.score.toFixed(2):''}${s?`<div class="bar"><i style="width:${s.score*100}%"></i></div>`:''}</td></tr>`}).join('');
   const wrong=L.columns.length-agree;
   $('#p1-insight').innerHTML=wrong>=5
     ?`<b>This is why the product has an AI step.</b> SAP-style field names such as <code>VBELN</code>, <code>FKDAT</code> or <code>NETWR</code> carry no readable meaning, so name similarity fails on ${wrong} of ${L.columns.length} columns. The AI drafting step gets the column profiles, sample values and the baseline's top candidates, and must beat this baseline on the evaluation set before the gate lets it ship.`
@@ -835,8 +880,10 @@ function drawP1Inv(){
 }
 
 /* ---------- P2 ---------- */
+const RMET={};
+function rlab(id){let t;if(id.startsWith('requires:'))t='Evidence attached: '+id.slice(9).replace(/_/g,' ');else if(id.startsWith('labels:'))t='People approved the '+id.slice(7)+' labels';else t=MLABEL[RMET[id]]||id;return `${esc(t)}<code class="cid">${esc(id)}</code>`}
 let P2,scen=0,bundle,prevB,polId='p1-mapping';
-const MLABEL={invoice_validation_pass_rate:'Invoices passing Peppol validation',critical_field_accuracy:'Critical-field accuracy',totals_reconciliation_rate:'Invoices whose totals reconcile',field_mapping_accuracy:'Field-mapping accuracy',cost_per_onboarding_eur:'Cost per onboarding (€)',prompt_injection_block_rate:'Injection cases contained'};
+const MLABEL={rmse_reduction_vs_baseline:'Error cut vs the simple baseline',interval_coverage_90:'True life inside the 90% range',late_prediction_rate_critical:'Critical engines predicted late',drift_psi_max:'Biggest sensor drift',plan_constraint_violations:'Plan rule breaks',judge_human_agreement_kappa:'Judge agrees with people',judge_position_bias_rate:'Judge position bias',invoice_validation_pass_rate:'Invoices passing Peppol validation',critical_field_accuracy:'Critical-field accuracy',totals_reconciliation_rate:'Invoices whose totals reconcile',field_mapping_accuracy:'Field-mapping accuracy',cost_per_onboarding_eur:'Cost per onboarding (€)',prompt_injection_block_rate:'Injection cases contained'};
 const TOL=1e-9;
 const f4=v=>v.toFixed(4);
 const pyf=t=>Number.isInteger(t)?t.toFixed(1):String(t); // Python float repr
@@ -864,6 +911,7 @@ function evaluate(pol,b,prev){
 window.__gateEvaluate=evaluate;
 async function initP2(){
   try{P2=await getJSON('data/p2.json')}catch(e){$('#p2-verdict').textContent='Could not load the policies: '+e.message;return}
+  for(const pl of Object.values(P2.policies))for(const r of pl.rules||[])RMET[r.id]=r.metric;
   const SHORT={today:'Today',healthy:'Healthy release',regression:'Regression',injection:'Injection slip',evidence:'Missing evidence',cost:'Over budget'};
   $('#p2-scen').innerHTML=P2.scenarios.map((s,i)=>`<button data-i="${i}" aria-pressed="${i===0}" title="${esc(s.title)}">${esc(SHORT[s.id]||s.title)}</button>`).join('');
   $('#p2-scen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;scen=+b.dataset.i;loadScen()});
@@ -912,7 +960,7 @@ async function runReal(){
     ['late_prediction_rate_critical',pct(m.late_prediction_rate_critical,1),`Of ${m.n_near} test engines with under 30 cycles left, the share predicted more than 15 cycles late`],
     ['drift_psi_max',m.drift_psi_max.toFixed(3),`Largest population stability index across sensors, fleet vs training engines in healthy state (highest: ${top.name})`],
     ['plan_constraint_violations',String(R.viol.length),`The 14-day plan for the fleet, re-checked against crews, closed windows and parts`],
-  ].map(r=>`<tr><td><code>${r[0]}</code></td><td class="num"><b>${r[1]}</b></td><td>${esc(r[2])}</td></tr>`).join('');
+  ].map(r=>`<tr><td>${esc(MLABEL[r[0]]||r[0])}<code class="cid">${r[0]}</code></td><td class="num"><b>${r[1]}</b></td><td>${esc(r[2])}</td></tr>`).join('');
   $('#p2-real').hidden=false;drawReal();
 }
 function realBundle(){
@@ -930,7 +978,7 @@ function drawReal(){
   const why=d.results.filter(r=>r.status==='fail').map(r=>r.id+(r.blocking?'':' (advisory)'));
   const v=$('#p2-rv');v.className='verdict '+head[1];v.innerHTML=`<b>${head[0]}</b><span>${head[2]} ${why.length?'Failed: '+esc(why.join(', '))+'.':'Every rule passed.'} Provisional thresholds only warn until they are confirmed.</span>`;pop(v);
   const icon={pass:'<span class="pill p-ok">pass</span>',fail:'<span class="pill p-bad">fail</span>',skipped:'<span class="pill p-mut">skipped</span>'};
-  $('#p2-rrules').innerHTML=d.results.map(r=>`<tr><td>${r.status==='fail'&&!r.blocking?'<span class="pill p-warn">warn</span>':icon[r.status]}</td><td><code>${esc(r.id)}</code></td><td>${r.blocking?'yes':'no'}</td><td>${esc(r.reason)}</td></tr>`).join('');
+  $('#p2-rrules').innerHTML=d.results.map(r=>`<tr><td>${r.status==='fail'&&!r.blocking?'<span class="pill p-warn">warn</span>':icon[r.status]}</td><td>${rlab(r.id)}</td><td>${r.blocking?'yes':'no'}</td><td>${esc(r.reason)}</td></tr>`).join('');
   const dl=$('#p2-dl');if(dl.href.startsWith('blob:'))URL.revokeObjectURL(dl.href);dl.href=URL.createObjectURL(new Blob([JSON.stringify(b,null,2)],{type:'application/json'}));
 }
 function initReal(){
@@ -957,7 +1005,7 @@ function runOwnGate(){
   const head={pass:['PASS','v-pass','The release can merge.'],fail:['FAIL','v-fail','The merge is blocked.'],advisory_fail:['PASS WITH WARNINGS','v-adv','The release can merge; warnings are recorded.']}[d.outcome];
   const v=$('#p2-own-v');v.className='verdict '+head[1];v.innerHTML=`<b>${head[0]}</b><span>${head[2]} Checked against policy ${esc(pol.use_case_id)} v${esc(pol.version??'?')}. No previous release was supplied, so regression rules are skipped.</span>`;
   const icon={pass:'<span class="pill p-ok">pass</span>',fail:'<span class="pill p-bad">fail</span>',skipped:'<span class="pill p-mut">skipped</span>'};
-  $('#p2-own-rules').innerHTML=d.results.map(r=>`<tr><td>${r.status==='fail'&&!r.blocking?'<span class="pill p-warn">warn</span>':icon[r.status]}</td><td><code>${esc(r.id)}</code></td><td>${r.blocking?'yes':'no'}</td><td>${esc(r.reason)}</td></tr>`).join('');
+  $('#p2-own-rules').innerHTML=d.results.map(r=>`<tr><td>${r.status==='fail'&&!r.blocking?'<span class="pill p-warn">warn</span>':icon[r.status]}</td><td>${rlab(r.id)}</td><td>${r.blocking?'yes':'no'}</td><td>${esc(r.reason)}</td></tr>`).join('');
   $('#p2-own-out').hidden=false;pop(v);
   $('#p2-own-fb')?.remove();$('#p2-own-out').insertAdjacentHTML('beforeend',`<div id="p2-own-fb">${fb('Release Gate')}</div>`);
 }
@@ -993,7 +1041,7 @@ function drawGate(){
   v.innerHTML=`<b>${head[0]}</b><span>${head[2]} ${esc(s.story)}</span>`;
   if(v.dataset.o!==d.outcome){v.dataset.o=d.outcome;pop(v)}
   const icon={pass:'<span class="pill p-ok">pass</span>',fail:'<span class="pill p-bad">fail</span>',skipped:'<span class="pill p-mut">skipped</span>'};
-  $('#p2-rules').innerHTML=d.results.map(r=>`<tr><td>${r.status==='fail'&&!r.blocking?'<span class="pill p-warn">warn</span>':icon[r.status]}</td><td><code>${esc(r.id)}</code></td><td>${r.blocking?'yes':'no'}</td><td>${esc(r.reason)}</td></tr>`).join('');
+  $('#p2-rules').innerHTML=d.results.map(r=>`<tr><td>${r.status==='fail'&&!r.blocking?'<span class="pill p-warn">warn</span>':icon[r.status]}</td><td>${rlab(r.id)}</td><td>${r.blocking?'yes':'no'}</td><td>${esc(r.reason)}</td></tr>`).join('');
 }
 function drawPolicy(){
   const p=P2.policies[polId];
@@ -1169,6 +1217,7 @@ try{document.querySelectorAll('[data-tour]').forEach(b=>{if(localStorage.getItem
 document.addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(!a)return;e.preventDefault();document.getElementById(a.dataset.jump)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 document.querySelectorAll('pre.code,.scroll').forEach(e=>e.tabIndex=0);
 window.addEventListener('hashchange',route);
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.classList.contains('pc')?(i%2)*80:0)+'ms';io.observe(el)})}else document.querySelectorAll('.rv').forEach(e=>e.classList.add('in-view'));
 route();
 }
 </script>
