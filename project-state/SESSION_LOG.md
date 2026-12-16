@@ -147,3 +147,10 @@ Done: P3 now trains a baseline and a model on synthetic engines in the browser, 
 Evidence: `check_release_parity.py` 6/6 and `check_p2_parity.mjs` 6/6; both added to the CI python job. Playwright at 1280 and 400 px: train, plan, approve, own CSV, three gate candidates, risk-assessment toggle, tours: no console errors. Measured values describe synthetic data only (no METRICS entry).
 Problems: the first drift measure (PSI on wear features) flagged drift on every fleet because in-service engines have shorter histories than run-to-failure ones; moved to healthy-state sensor readings. In-sample intervals with depth-3 trees still covered ~93%, so the flawed candidate uses deep trees, which memorise training engines (coverage 33%).
 Next: P1-11 when a provider key exists.
+
+## 2026-12-16 · Portfolio v4 design and blog
+Goal: Vipin asked for a redesign that borrows one pattern each from Linear, Stripe, Vercel, Raycast, Framer, Notion, Resend, Clerk and Anthropic, plus a Blog section.
+Done: new home (one-line hero over an animated gate run that tilts flat on scroll, marquee, problem-then-what-you-get product rows with framed in-use shots, inline try-its using the real baseline mapper and the real `p1-mapping` policy, animated flow diagram, policy-as-code samples, latest posts), glass header, product-page heads restyled, `#blog` list and `#blog/<slug>` posts from `showcase/site/blog/posts.js` (3 seed posts on how P1, P2 and P3 were built). Original markup and CSS; no assets or code taken from the reference sites.
+Evidence: axe-core 4 (WCAG 2 A/AA) on home, blog, a post and all four product pages, light and dark, with and without reduced motion: 0 violations after fixing two (stamp text contrast, marquee scroll region). Playwright at 1440 and 390 px: no console errors. Screenshots in project files `screenshots/portfolio-v4/`.
+Problems: the reference sites were not studied live (the build environment's network allows only package and code hosts); patterns were applied from general knowledge of those sites.
+Next: Vipin reviews the post wording (published under his name), then merge after PR 31.
