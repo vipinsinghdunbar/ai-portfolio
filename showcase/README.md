@@ -22,7 +22,7 @@
 | `tools/check_p1_parity.mjs` | Checks the JS mapper equals the Python mapper on every dev CSV layout: `node showcase/tools/check_p1_parity.mjs /tmp/c.json` |
 | `tools/check_p2_parity.mjs` | Checks the page's JavaScript gate matches the Python gate: `node showcase/tools/check_p2_parity.mjs` |
 
-Every tool view has a guided tour (`data-tour`, steps in `TOURS`), a "Try it with your own data" panel (all processing stays in the visitor's browser), a collapsed case study, and a review ask after a run and at the end of the page that opens the GitHub issue form `.github/ISSUE_TEMPLATE/review.yml`. The overview's About section still has dashed placeholders (role, background, CV, email, LinkedIn) until the owner supplies them.
+Every tool view has a guided tour (`data-tour`, steps in `TOURS`), a "Try it with your own data" panel (all processing stays in the visitor's browser), a collapsed case study, and a review ask after a run and at the end of the page that opens the GitHub issue form `.github/ISSUE_TEMPLATE/review.yml`. The home page is a personal portfolio: hero, My products (problem and solution per card), Upcoming products, How I build, Previous work, About and Contact. Each product page opens with the problem, how it solves it and what it delivers, then Try it out, View the code and the tour. Dashed `.ph` placeholders (role, background, upcoming product names, previous roles, CV, email, LinkedIn) stay until the owner supplies them.
 
 ## Quality checks
 
