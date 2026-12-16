@@ -22,7 +22,7 @@
 | `tools/check_p1_parity.mjs` | Checks the JS mapper equals the Python mapper on every dev CSV layout: `node showcase/tools/check_p1_parity.mjs /tmp/c.json` |
 | `tools/check_p2_parity.mjs` | Checks the page's JavaScript gate matches the Python gate: `node showcase/tools/check_p2_parity.mjs` |
 
-Every tool view has a guided tour (`data-tour`, steps in `TOURS`), a "Try it with your own data" panel (all processing stays in the visitor's browser), a collapsed case study, and a review ask after a run and at the end of the page that opens the GitHub issue form `.github/ISSUE_TEMPLATE/review.yml`. The overview's About section still has dashed placeholders (role, background, CV, email, LinkedIn) until the owner supplies them.
+Every tool view has a guided tour (`data-tour`, steps in `TOURS`), a "Try it with your own data" panel (all processing stays in the visitor's browser), a collapsed case study, and a review ask after a run and at the end of the page that opens the GitHub issue form `.github/ISSUE_TEMPLATE/review.yml`. The home page is a personal portfolio: a short hero with a framed Release Gate result (`img/hero-gate-*.webp`, retake with the card recipe), four product cards with one hook line each, How I make AI safe to ship, About and Contact. Upcoming products and Previous work are in the markup with `hidden` and `data-fill` slots until the owner sends the content; email, LinkedIn and CV buttons are added then. Each product page opens with a two-column hero (promise, three outcomes, Try it now, View the code, tour, and the product's output on the right), then Why it exists / How it works. Sections fade in on scroll unless reduced motion is set.
 
 ## Quality checks
 
