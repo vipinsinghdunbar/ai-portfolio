@@ -14,7 +14,7 @@ Phase 0 (shared foundation) is planned here because P1 is the first product buil
 | **M6 Hardening and publication** | 36–40 | Security review, performance test, held-out evaluation, case study, demo video | Production-readiness checklist complete; held-out results reported once; external review of method |
 
 ## M0 Foundation — task-level instructions
-| ID | Task | Instructions for Claude | Est. (Claude h / Vipin h) |
+| ID | Task | Instructions | Est. (build h / review h) |
 |----|------|-------------------------|---------------------------|
 | F0-1 | Monorepo skeleton | Create uv workspace members with `pyproject.toml` each; `web/` with Vite React TS, pnpm, Tailwind, shadcn/ui init; root Makefile targets work (`make setup`, `make lint`, `make test`) | 3 / 0.5 |
 | F0-2 | `packages/core` | Settings (pydantic-settings), structlog config, ULID helper, problem+json error handlers, request ID middleware, health router factory. Tests. | 3 / 0 |
@@ -35,7 +35,7 @@ Phase 0 (shared foundation) is planned here because P1 is the first product buil
 Detailed items with acceptance criteria are in `07-backlog.md`. Sequence inside each milestone: domain + tests → service → API → UI → evaluation → docs.
 
 ## Effort and cost
-| Milestone | Claude effort (sessions of ~3 h) | Vipin hours | Running cost |
+| Milestone | Build effort (sessions of ~3 h) | Review hours | Running cost |
 |-----------|-----------------------------|-------------|--------------|
 | M0 | 20–25 | 20–30 | Staging VPS €10–15/month from week 3 |
 | M1 | 6–8 | 15–25 (gold labelling is the bulk) | — |

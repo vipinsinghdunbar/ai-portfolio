@@ -71,10 +71,10 @@ Wrong column; right column wrong transform; wrong level; code mapping error; inv
 | AI eval + policy | `eval-gate.yml` | Merge of AI-path changes |
 | E2E smoke | After staging deploy | Promotion to production |
 | k6 performance | Release check | Production tag |
-| Readiness checklist | `/release-check` | Production tag |
+| Readiness checklist | `docs/products/p1-onboarding-copilot/13-production-readiness-checklist.md` | Production tag |
 
 ## 5. Manual testing
 Exploratory session per milestone (60 min) with charter "break the mapping workbench"; findings become backlog items. Usability tests (M4): five tasks, think-aloud, SUS questionnaire, recorded as notes (no claims beyond what was observed).
 
 ## 6. Test data governance
-No real invoices. If a practitioner shares a real layout, Claude recreates it synthetically (column names and formats only), and the original is not stored.
+No real invoices. If a practitioner shares a real layout, it is recreated synthetically (column names and formats only), and the original is not stored.

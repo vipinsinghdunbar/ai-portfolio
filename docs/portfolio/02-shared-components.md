@@ -6,20 +6,18 @@ Build these in Phase 0 (and extend as needed). Products must use them rather tha
 
 ```
 ai-portfolio/
-├── CLAUDE.md                      # rules for Claude (read first)
 ├── README.md
-├── .claude/commands/              # /kickoff, /resume, /plan-next, /review-milestone, /release-check, /log-decision
 ├── docs/
 │   ├── portfolio/                 # roadmap, critical review, shared components, professional value
 │   ├── standards/                 # engineering, evaluation integrity, DoR/DoD, design system, governance baseline
 │   └── products/p1-…, p2-…, p3-…  # 13 documents per product
-├── project-state/                 # persistent context: progress, decisions, assumptions, risks, session log
+├── project-state/                 # persistent context: progress, decisions, assumptions, risks, metrics
 ├── packages/                      # shared Python packages (uv workspace members)
 │   ├── core/  auth/  audit/  evidence/  llm/  evalkit/
 ├── apps/
-│   ├── onboarding/   (P1)  api/ worker/ web/ CLAUDE.md
-│   ├── gate/         (P2)  api/ cli/ action/ web/ CLAUDE.md
-│   └── planner/      (P3)  api/ ml/ web/ CLAUDE.md
+│   ├── onboarding/   (P1)  api/ worker/ web/
+│   ├── gate/         (P2)  api/ cli/ action/ web/
+│   └── planner/      (P3)  api/ ml/ web/
 ├── web/ui/                        # shared React design system (pnpm workspace)
 ├── infra/                         # compose files, Caddyfile, litellm config, backup scripts, grafana dashboards
 ├── data/                          # versioned datasets (DVC); never real personal data

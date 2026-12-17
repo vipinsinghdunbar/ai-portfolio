@@ -13,7 +13,7 @@ The minimal gate is built in Phase 0–1 (F0-6, P1-21). The full product is Phas
 | **G6 Hardening** | 36–40 | Security review, performance, case study | Readiness checklist complete |
 
 ## Task-level instructions (G1–G5)
-| ID | Task | Instructions | Est. (Claude sessions / Vipin h) |
+| ID | Task | Instructions | Est. (build sessions / review h) |
 |----|------|--------------|-------------------------------|
 | P2-1 | DB schema + migrations | Tables in 03 §5; grants for append-only tables in migration; seed roles | 1.5 / 0 |
 | P2-2 | Use-case register API + lifecycle | State machine with tests for every allowed and forbidden transition | 2 / 0.5 |
@@ -33,10 +33,10 @@ The minimal gate is built in Phase 0–1 (F0-6, P1-21). The full product is Phas
 | P2-16 | Retention job | Configurable; deletion audit | 1 / 0 |
 | P2-17 | GitHub Action packaging | Composite action, container image, versioned release, example workflow | 1.5 / 0.5 |
 | P2-18 | External sample repository | Minimal repo with a toy LLM feature and policy to demonstrate the Action | 1 / 1 |
-| P2-19 | Register P1 and P3 use cases with human-written AI Act notes | Vipin writes the notes; Claude prepares fields and guidance | 0.5 / 3 |
+| P2-19 | Register P1 and P3 use cases with human-written AI Act notes | Vipin writes the notes; fields and guidance prepared in advance | 0.5 / 3 |
 
 ## Effort and cost
-Claude ≈ 35–40 sessions; Vipin 50–70 h (reviews, rating, AI Act notes, external repo test). Running cost increment ≈ €0–10/month (judge calls; shares the VPS).
+Build ≈ 35–40 sessions; review 50–70 h (reviews, rating, AI Act notes, external repo test). Running cost increment ≈ €0–10/month (judge calls; shares the VPS).
 
 ## Risks
 | Risk | Response |

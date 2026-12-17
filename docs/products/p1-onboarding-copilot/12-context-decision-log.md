@@ -1,6 +1,6 @@
 # P1 Onboarding Copilot — 12 Persistent project context and decision log
 
-The general framework is in `docs/standards/project-context-framework.md`. This file seeds P1's context so a new session starts with the right facts.
+This file records P1's fixed context and decisions.
 
 ## 1. Fixed context (changes only via decision log)
 - Target standard: Peppol BIS Billing 3.0 (UBL 2.1 Invoice and CreditNote), EN 16931 semantic model.

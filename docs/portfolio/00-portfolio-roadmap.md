@@ -37,7 +37,7 @@ Every document uses this distinction. No document, README, CV line or demo may c
 | 4. Hardening and publication | 36–40 | Security review, performance tests, case studies, demo videos, external reviews | Readiness checklists complete for all three |
 | 5. Pilot (optional) | After 40 | One real user organisation for one product | Signed scope, real baseline, measured outcome |
 
-Calendar time assumes Claude implements and Vipin specifies, reviews, labels evaluation data and runs interviews, at roughly 8–10 hours a week of Vipin's time. Claude's implementation time is not the constraint; human review, labelling and interviews are.
+Calendar time assumes roughly 8–10 hours a week of Vipin's time for specifying, reviewing, labelling evaluation data and running interviews. Implementation time is not the constraint; human review, labelling and interviews are.
 
 **Plug-and-play first (D-0012):** products are built ready to use with sample data; criteria that need real or human-labelled data move to a per-product data stage. See `04-plug-and-play.md`.
 
@@ -96,10 +96,9 @@ See `02-shared-components.md` for specifications. Summary:
 | 4 | 25–35 |
 | **Total** | **215–305** |
 
-Labelling ground truth is the largest human task and cannot be delegated to Claude (see `docs/standards/evaluation-integrity.md`).
+Labelling ground truth is the largest human task and cannot be automated (see `docs/standards/evaluation-integrity.md`).
 
 ## 8. How to start
 
 1. Read `docs/portfolio/01-critical-review.md` to understand what was changed and why.
-2. Open the repository in Claude Code and run the `/kickoff` command (`.claude/commands/kickoff.md`).
-3. After each session, Claude updates `project-state/`. Start the next session with `/resume`.
+2. Follow the build order in this roadmap; record progress and decisions in `project-state/`.

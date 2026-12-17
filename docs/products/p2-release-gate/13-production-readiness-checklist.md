@@ -30,4 +30,4 @@
 - [ ] Wording review: no compliance claims; measured/estimated/simulated labels everywhere.
 
 ## Approval
-- [ ] `/release-check p2` output attached; Vipin approved production and any publication (QUESTIONS.md IDs).
+- [ ] Release checklist completed; Vipin approved production and any publication (QUESTIONS.md IDs).

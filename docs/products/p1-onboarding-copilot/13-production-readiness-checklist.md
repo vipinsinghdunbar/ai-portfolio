@@ -46,4 +46,4 @@ Tick an item only with evidence (link to test, report, config or screenshot). "P
 - [ ] Case study draft reviewed for honesty (production-grade vs production use wording).
 
 ## Approval
-- [ ] `/release-check` output attached; Vipin approved production deployment (QUESTIONS.md ID).
+- [ ] Release checklist completed; Vipin approved production deployment (QUESTIONS.md ID).
