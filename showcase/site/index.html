@@ -885,6 +885,16 @@ body[data-view=home] .rail{display:flex}
 .mesh i{opacity:.32}
 @media(prefers-color-scheme:dark){.mesh i{opacity:.2}}:root[data-theme=dark] .mesh i{opacity:.2}:root[data-theme=light] .mesh i{opacity:.32}
 @media(prefers-color-scheme:dark){.mesh i:nth-child(3){opacity:.14}}:root[data-theme=dark] .mesh i:nth-child(3){opacity:.14}
+/* v10: Network Desk, how it's built */
+.nd-built h2{max-width:22ch}
+.nb-hook{margin-top:14px;max-width:60ch;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:var(--mut)}
+.nb-flow{margin-top:28px}
+.nb-out{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:8px 0 34px}
+.nb-out ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.nb-out li{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:14.5px;background:var(--alt)}
+.nb-out li:first-child{border-color:var(--ac);color:var(--ac)}
+.nb-note{margin-top:26px}
+#about .ab a{color:var(--pri);text-underline-offset:.15em}
 /* v9: how to test it */
 .howtest{margin-top:14px;max-width:760px;border-radius:14px;background:color-mix(in srgb,var(--ac,var(--pri)) 7%,var(--bg));padding:4px 16px}
 .howtest summary{cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center;color:var(--ink)}
@@ -1210,44 +1220,15 @@ main h1[tabindex="-1"]:focus{outline:none}
     <div class="bgrid" id="home-posts"></div>
   </div></div>
 
-  <!-- Upcoming products: shown once Vipin sends names. Remove `hidden` and fill the cards. -->
-  <div class="band alt" id="upcoming" hidden><div class="in">
-    <div class="sh rv"><h2>Coming next</h2></div>
-    <div class="ugrid">
-      <div class="uc rv"><p class="dom">In planning</p><h3 data-fill="upcoming-1-name">Product name</h3><p class="mut" data-fill="upcoming-1-line">One line on the problem it solves.</p></div>
-      <div class="uc rv"><p class="dom">In planning</p><h3 data-fill="upcoming-2-name">Product name</h3><p class="mut" data-fill="upcoming-2-line">One line on the problem it solves.</p></div>
-    </div>
-  </div></div>
-
-  <!-- Previous work: shown once Vipin sends his roles or CV. Remove `hidden` and fill the entries. -->
-  <div class="band" id="experience" hidden><div class="in">
-    <div class="sh rv"><h2>Previous work</h2></div>
-    <ol class="tline">
-      <li><p class="when" data-fill="exp-1-years">Years</p><div><h3 data-fill="exp-1-role">Role · Company</h3><p class="mut" data-fill="exp-1-line">What you owned and delivered.</p></div></li>
-      <li><p class="when" data-fill="exp-2-years">Years</p><div><h3 data-fill="exp-2-role">Role · Company</h3><p class="mut" data-fill="exp-2-line">What you owned and delivered.</p></div></li>
-      <li><p class="when" data-fill="edu-years">Years</p><div><h3 data-fill="edu">Degree · University</h3></div></li>
-    </ol>
-  </div></div>
-
-  <!-- Certifications: shown once Vipin sends them. Remove `hidden` and fill the entries. -->
-  <div class="band" id="certs" hidden><div class="in">
-    <div class="sh rv"><p class="kicker">Certifications</p><h2>Learning in the open.</h2></div>
-    <div class="ugrid">
-      <div class="uc rv"><p class="dom" data-fill="cert-1-org">Issuer</p><h3 data-fill="cert-1-name">Certification</h3><p class="mut" data-fill="cert-1-when">Year, or in progress</p></div>
-      <div class="uc rv"><p class="dom" data-fill="cert-2-org">Issuer</p><h3 data-fill="cert-2-name">Certification</h3><p class="mut" data-fill="cert-2-when">Year, or in progress</p></div>
-    </div>
-  </div></div>
-
   <div class="band calm" id="about"><div class="in rv">
     <p class="kicker">About</p>
-    <p class="ab" data-fill="about">I take AI products from the problem to tested, governed code: strategy, requirements, evaluation rules and the build. Every decision is in the open on GitHub.</p>
+    <p class="ab">AI product builder. My background and past work are <a href="https://www.linkedin.com/in/vipinsinghdunbar" rel="me noopener">on LinkedIn</a>.</p>
   </div></div>
 
   <div class="band contact" id="contact"><div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div><div class="in rv">
     <h2>See how I work.<br>Start with the code.</h2>
     <div class="links">
-      <!-- LinkedIn: set href and remove `hidden` once Vipin sends his profile URL. Email and CV buttons: add once he sends them. -->
-      <a class="li" id="li-link" href="#" hidden><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85zM4.84 13.4V6.17h-2.4v7.23zM3.64 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25S2.3 3.22 2.3 3.93c0 .7.52 1.25 1.32 1.25zm4.92 8.22V9.36c0-.21.02-.43.08-.58.17-.43.57-.88 1.23-.88.87 0 1.21.66 1.21 1.63v3.87h2.4V9.26c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.2v.02h-.02l.02-.02V6.17h-2.4c.03.68 0 7.23 0 7.23z"/></svg> LinkedIn</a>
+      <a class="li" id="li-link" href="https://www.linkedin.com/in/vipinsinghdunbar" rel="me noopener"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85zM4.84 13.4V6.17h-2.4v7.23zM3.64 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25S2.3 3.22 2.3 3.93c0 .7.52 1.25 1.32 1.25zm4.92 8.22V9.36c0-.21.02-.43.08-.58.17-.43.57-.88 1.23-.88.87 0 1.21.66 1.21 1.63v3.87h2.4V9.26c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.2v.02h-.02l.02-.02V6.17h-2.4c.03.68 0 7.23 0 7.23z"/></svg> LinkedIn</a>
       <a class="pri" href="https://github.com/vipinsinghdunbar"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> GitHub</a>
       <a href="#blog">Read the blog</a>
       <a href="https://github.com/vipinsinghdunbar/ai-portfolio/issues/new?template=review.yml&amp;tool=Portfolio&amp;title=Review:+Portfolio">Send feedback</a>
@@ -1573,6 +1554,19 @@ main h1[tabindex="-1"]:focus{outline:none}
       <span class="nd-go-b" aria-hidden="true">→</span>
     </a>
   </div></div>
+  <div class="band nd-built"><div class="in">
+    <p class="kicker">How it's built</p>
+    <h2>Two LinkedIn feeds. Each is blind in one eye.</h2>
+    <p class="nb-hook">The full snapshot knows who said what, but it is a day old. The live changelog is up to the minute, but never says who. A changelog thread id matches a snapshot conversation id, so joining them gives you both.</p>
+    <div class="flowx pflow nb-flow" data-flow="p4b"><svg class="fx-h" role="img" aria-label="How it's built"></svg><svg class="fx-v" aria-hidden="true"></svg></div>
+    <div class="nb-out"><span class="mut">Every conversation lands in one of four piles:</span><ul><li>Reply now</li><li>Follow-up you promised</li><li>Warm lead gone quiet</li><li>Never contacted</li></ul></div>
+    <div class="case nb-pts">
+      <div><h4>Private by design</h4><p>It runs on my laptop and sends nothing anywhere. The only outbound call is the fetch from LinkedIn's own member data API.</p></div>
+      <div><h4>No scraping</h4><p>"Find people here" opens LinkedIn's own search. Scraping breaks LinkedIn's terms and builds records on people in the EU.</p></div>
+      <div><h4>Honest about freshness</h4><p>A watermark shows the newest message it knows. A refresh takes about a minute and keeps the same link.</p></div>
+    </div>
+    <p class="mut small nb-note">This is the version I use daily on my own data. The preview above runs the same ideas on a fictional network.</p>
+  </div></div>
   <div class="band" style="padding-top:0"><div class="in">
     <details class="more"><summary>Key decisions and what is built</summary><div class="case"><div><h4>Key decisions</h4><ul><li>Runs entirely in the browser: your network never leaves it and you never give a LinkedIn password</li><li>Uses only official data routes: the LinkedIn data export, or the member data portability API for the EU, EEA and Switzerland</li><li>Rule-based and correctable: moving a title to another group becomes a rule and every count updates</li></ul></div><div><h4>Status</h4><p>A working single-page preview on fictional data that also reads a real Connections.csv. The live LinkedIn connection is simulated. <a href="https://github.com/vipinsinghdunbar/ai-portfolio/tree/main/showcase/site/network-desk">Source in the repository →</a></p></div></div></details>
   </div></div>
@@ -1599,7 +1593,7 @@ const eur=v=>'€'+Math.round(v).toLocaleString('en-GB');
 /* ---------- routing ---------- */
 document.documentElement.classList.add('js');
 const views=['home','onboarding','gate','planner','network','blog','post'];
-const HOMEPARTS=['products','try-here','approach','writing','upcoming','experience','certs','about','contact'];
+const HOMEPARTS=['products','try-here','approach','writing','about','contact'];
 const loaded={};
 const TITLES={home:'Vipin Singh Dunbar · AI products portfolio',onboarding:'Onboarding Copilot · Vipin Singh Dunbar',gate:'Release Gate · Vipin Singh Dunbar',planner:'Risk Planner · Vipin Singh Dunbar',network:'Network Desk · Vipin Singh Dunbar',blog:'Blog · Vipin Singh Dunbar',post:'Blog · Vipin Singh Dunbar'};
 const pop=el=>{if(!el)return;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')};
@@ -2123,6 +2117,7 @@ const PFLOWS={
   p1:{steps:[['Partner file','Any CSV or JSON','file'],['AI suggests','A field per column','ai'],['Rules check','4 official checks','rules'],['Person approves','Signs critical fields','person'],['Peppol invoice','Valid, ready to send','out']],loop:[2,1,'A failed check goes back to the mapping']},
   p2:{steps:[['Model release','A new candidate','ai'],['Scored','Vs the answer key','chart'],['Evidence','Hashed, bundled','hash'],['Policy decides','Rules as code, in CI','gate'],['Ship or block','Merge allowed or not','person']],loop:[3,0,'A fail blocks the release'],mode:'arrow'},
   p3:{steps:[['Sensor history','Every engine, daily','chart'],['Predict life','With an honest range','ai'],['Risk in €','Chance × cost','euro'],['Plan','Crews, windows, parts','cal'],['Engineer signs','Safety checks first','person']]},
+  p4b:{steps:[['Two feeds','Snapshot + changelog','net'],['Fetch','Deduped, dated','file'],['Join','Thread id = chat id','hash'],['Seven passes','Each reads the last','rules'],['Your desk','One file, your browser','person']]},
   p4:{steps:[['Your network','LinkedIn export','net'],['Sort people','Field and seniority','rules'],['Rank companies','By warmest way in','chart'],['This week','Who to message','person']]}};
 /* steps: [title, sub, icon, accent?]; loop: [from, to, label]. One light travels the flow: only the step it is at glows and moves. */
 function flowSVG(steps,vertical,loop,mode='dot'){
