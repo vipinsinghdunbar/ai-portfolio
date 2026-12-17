@@ -220,7 +220,7 @@ input[type=file]{font:inherit;font-size:15px;max-width:100%}
 #p3-status.ok{color:var(--ok);font-weight:600}
 /* mobile header */
 @media(max-width:1080px){header .in{flex-wrap:nowrap;padding-block:6px;gap:10px}.brand{white-space:nowrap;flex:none;margin-right:0}nav{flex:1;min-width:0}.brand span{display:none}nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap;flex:none;padding:8px 10px;font-size:14px}}
-@media(max-width:600px){#p3-tab td:has(.ivl),#p3-tab td:nth-child(2):not(:has(.pill)){display:none}.kpis{grid-template-columns:1fr 1fr}.kpis b{font-size:20px}}
+@media(max-width:600px){#p3-tab td:has(.ivl),#p3-tab td:nth-child(2):not(:has(.pill)){display:none}.kpis{grid-template-columns:1fr 1fr}.kpis b{font-size:20px}.kpis div:last-child:nth-child(odd){grid-column:1/-1}}
 .ndf{display:block;width:100%;height:min(860px,calc(100vh - 120px));min-height:560px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
 /* personal portfolio */
 @font-face{font-family:"Space Grotesk";font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/space-grotesk-var-latin.woff2) format("woff2")}
@@ -549,7 +549,7 @@ nav a:focus-visible{outline-color:var(--pri)}
 .brow h2{font:600 clamp(24px,2.6vw,32px)/1.15 var(--h);letter-spacing:-.025em;transition:color .2s}
 .brow:hover h2{color:var(--pri)}
 .brow p{color:var(--mut);margin-top:10px;max-width:60ch}
-.brow .tagp{justify-self:end;font-size:13px;font-weight:600;color:var(--ac);white-space:nowrap}
+.brow .tagp{display:block;margin-bottom:6px;font-size:13px;font-weight:600;color:var(--ac);white-space:nowrap}
 @media(max-width:760px){.brow{grid-template-columns:minmax(0,1fr)}.brow .tagp{justify-self:start;order:-1}}
 .post .in{max-width:760px}
 .back-l{display:inline-flex;align-items:center;min-height:44px;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px}.back-l:hover{color:var(--ink)}
@@ -701,12 +701,191 @@ main>section:not([hidden]){animation:viewin .55s cubic-bezier(.2,.8,.2,1)}
 .prod .fx-dot:not(.w){fill:var(--ac)}.prod .btn.pri{background:var(--ac);border-color:var(--ac);color:var(--bg)}.pbar .crumbs a.back{gap:6px}
 @media(max-width:640px){.tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}.tabs button{white-space:nowrap;flex:none;padding-inline:14px}}
 .contact .links a.li{background:#0a66c2;border-color:#0a66c2;color:#fff}
+/* ===== v6: horizontal product showcase, rail, stories, single-dot flows, typing code ===== */
+#products{padding-bottom:0!important}
+.hs{position:relative}
+.pp{border-radius:32px;padding:clamp(22px,3.4vw,52px);background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--g1) 16%,var(--bg)),transparent 60%),radial-gradient(120% 140% at 100% 100%,color-mix(in srgb,var(--g2) 14%,var(--bg)),transparent 60%),var(--bg);border:1px solid color-mix(in srgb,var(--ac) 22%,var(--line))}
+.pp-num{font:700 13px var(--m);letter-spacing:.08em;color:var(--ac);margin-top:14px}
+.pp .pp-shot{background:color-mix(in srgb,var(--bg) 60%,transparent)}
+.hs-ctr{display:none}
+.pp-list{padding-inline:max(5vw,16px);padding-bottom:clamp(64px,8vw,120px)}
+@media(max-width:899px){.pp-list{gap:28px}}
+.hs.on .hs-st{position:sticky;top:64px;height:calc(100vh - 64px);overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hs.on .pp-list{display:flex;gap:4vw;width:max-content;padding-inline:max(5vw,calc((100vw - 1240px)/2));padding-bottom:0;will-change:transform}
+.hs.on .pp{width:min(1180px,86vw);flex:none;min-height:min(620px,calc(100vh - 170px));grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important}
+.hs.on .pp .pp-t{order:0!important}
+.hs.on .pp:not(.cur){opacity:.45;transform:scale(.96)}
+.hs.on .pp{transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.hs.on .hs-ctr{display:flex;align-items:center;gap:12px;font:600 13px var(--m);color:var(--mut);padding-inline:max(5vw,calc((100vw - 1240px)/2));margin-bottom:18px}
+.hs-n{color:var(--ink)}.hs-bar{width:160px;height:3px;border-radius:3px;background:var(--line);overflow:hidden}.hs-bar i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(var(--hp,.25));background:linear-gradient(90deg,#5b8def,#8b5cf6,#14b8a6);transition:transform .2s}
+/* softer joins between home sections */
+#v-home>.band{border:0}
+.tryx{background:linear-gradient(180deg,var(--bg),var(--alt) 18%,var(--alt) 82%,var(--bg))}
+.codex{background:linear-gradient(180deg,var(--bg),var(--alt) 40%,var(--bg))}
+.tx-card.flat{border:0;box-shadow:none;background:none;padding:0}
+/* section rail */
+.rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:6;display:none;flex-direction:column;gap:6px}
+body[data-view=home] .rail{display:flex}
+@media(max-width:1180px){body[data-view=home] .rail{display:none}}
+.rail a{position:relative;display:flex;align-items:center;justify-content:flex-end;width:28px;height:24px;text-decoration:none}
+.rail a::after{content:"";width:8px;height:8px;border-radius:50%;background:color-mix(in srgb,var(--mut) 45%,transparent);transition:all .3s}
+.rail a span{position:absolute;right:26px;white-space:nowrap;font-size:13px;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:3px 10px;border-radius:999px;opacity:0;transform:translateX(6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.rail a:hover span,.rail a:focus-visible span,.rail a.on span{opacity:1;transform:none}
+.rail a.on::after{height:22px;border-radius:5px;background:linear-gradient(#5b8def,#8b5cf6)}
+/* product page: only this product in the bar */
+.pbar .crumbs a:not(.back):not([aria-current]):not(.pb-try){display:none!important}
+.pbar .crumbs .pb-try{margin-left:auto;color:var(--bg)!important;background:var(--ac)!important;font-weight:650}
+/* story: problem, cost, what it does, result */
+.story{position:relative;border-radius:22px;border:1px solid color-mix(in srgb,var(--ac) 25%,var(--line));background:radial-gradient(120% 120% at 100% 0%,color-mix(in srgb,var(--g1) 14%,var(--bg)),transparent 60%),var(--bg);box-shadow:0 50px 100px -40px rgba(20,30,60,.4);padding:16px;overflow:hidden}
+.st-bars{display:flex;gap:6px}
+.st-b{all:unset;cursor:pointer;flex:1;height:18px;display:flex;align-items:center}
+.st-b i{display:block;width:100%;height:4px;border-radius:3px;background:color-mix(in srgb,var(--line) 80%,transparent);overflow:hidden;position:relative}
+.st-b i::after{content:"";position:absolute;inset:0;background:var(--ac);transform-origin:0 50%;transform:scaleX(0)}
+.st-b.done i::after{transform:none}
+.st-b.on i::after{animation:stfill var(--sd,4.2s) linear forwards}
+.story.paused .st-b.on i::after{animation-play-state:paused}
+.st-b:focus-visible i{outline:2px solid var(--ac);outline-offset:3px}
+@keyframes stfill{to{transform:none}}
+.st-stage{position:relative;aspect-ratio:16/10;margin-top:10px;border-radius:14px;background:color-mix(in srgb,var(--alt) 70%,transparent);overflow:hidden}
+.st-sc{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s;display:grid;place-items:center;padding:4%}
+.st-sc.on{opacity:1;visibility:visible;transition:opacity .45s}
+.st-cap{margin-top:12px;min-height:4.4em}
+.st-t{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--ac)}
+.st-h{font:600 clamp(17px,1.6vw,21px)/1.3 var(--h);letter-spacing:-.01em;margin-top:4px;color:var(--ink)}
+@keyframes inup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes infly{from{opacity:0;transform:translate(var(--x,0),var(--y,-30px)) rotate(var(--r,0deg))}to{opacity:1;transform:none}}
+@keyframes inpop{0%{opacity:0;transform:scale(.5)}70%{transform:scale(1.08)}to{opacity:1;transform:none}}
+@keyframes stampin{from{opacity:0;transform:rotate(-8deg) scale(1.8)}to{opacity:1;transform:rotate(-8deg)}}
+@keyframes drawl{to{stroke-dashoffset:0}}
+@keyframes wob{50%{transform:translateY(-4px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.st-sc.on .a-up{animation:inup .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0)*.18s + .1s)}
+.st-sc.on .a-fly{animation:infly .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0)*.16s + .1s)}
+.st-sc.on .a-pop{animation:inpop .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0)*.25s + .2s)}
+.st-sc.on .a-stamp{animation:stampin .45s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--d,0)*.25s + .2s)}
+.st-sc.on .a-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:drawl .8s ease-out forwards;animation-delay:calc(var(--d,0)*.22s + .3s)}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.vf{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:12px var(--m);color:var(--mut);white-space:nowrap;overflow:hidden;box-shadow:0 8px 18px -12px rgba(0,0,0,.25)}
+.vf b{flex:none;font:700 10px var(--f);color:light-dark(#fff,#0b0d10);background:var(--ac);border-radius:4px;padding:2px 5px}
+.vf.bad{border-color:var(--bad)}
+.vtag{position:absolute;font:700 12px var(--f);color:var(--bad);border:2px solid currentColor;border-radius:6px;padding:2px 8px;background:var(--bg);transform:rotate(-8deg)}
+.vbig{font:700 clamp(30px,3.6vw,46px)/1 var(--h);letter-spacing:-.03em;color:var(--ink)}
+.vsub{font-size:14px;color:var(--mut);margin-top:6px}
+.vcol{display:grid;gap:8px;justify-items:center;text-align:center}
+.vmap{display:grid;grid-template-columns:1fr 70px 1fr;align-items:center;width:100%;row-gap:8px}
+.vmap .vf{justify-content:center}
+.vmap svg{grid-row:1/span 4;grid-column:2;width:100%;height:100%;overflow:visible}
+.vmap svg path{fill:none;stroke:var(--ac);stroke-width:2}
+.vfld{background:color-mix(in srgb,var(--ac) 14%,var(--bg));border:1px solid color-mix(in srgb,var(--ac) 40%,var(--line));border-radius:10px;padding:8px 10px;font-size:13px;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;gap:6px}
+.vfld em{font:500 11px var(--m);color:var(--ac);font-style:normal}
+.vdoc{position:relative;width:min(300px,80%);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 20px 40px -20px rgba(0,0,0,.35);display:grid;gap:8px}
+.vdoc>p{font:700 12px var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.vck{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600}
+.vck::before{content:"✓";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ok-soft);color:var(--ok);font-size:12px;font-weight:800}
+.vck.x::before{content:"✕";background:var(--bad-soft);color:var(--bad)}
+.vstamp{position:absolute;right:-14px;bottom:-16px;font:700 15px var(--h);color:var(--ok);border:2.5px solid currentColor;border-radius:8px;padding:4px 10px;background:var(--bg);transform:rotate(-8deg)}
+.vstamp.bad{color:var(--bad)}
+.vrow{display:flex;align-items:center;gap:10px;justify-content:center;width:100%}
+.vbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;text-align:center;min-width:84px}
+.vbox small{display:block;font-weight:500;color:var(--mut);font-size:11.5px}
+.varr{flex:none;width:44px;height:14px;overflow:visible}
+.varr path{fill:none;stroke:var(--ac);stroke-width:2.2;stroke-dasharray:5 5;animation:dash .8s linear infinite}
+.varr polygon{fill:var(--ac)}
+.vq{font:800 28px var(--h);color:var(--warn)}
+.vbubble{background:var(--bg);border:1px solid var(--line);border-radius:14px 14px 14px 2px;padding:10px 14px;font-size:14px;font-weight:600;box-shadow:0 10px 24px -14px rgba(0,0,0,.3)}
+.veng{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.veng>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;font:600 12px var(--m);color:var(--mut)}
+.veng svg{display:block;width:100%;height:26px}.veng polyline{fill:none;stroke:var(--ac);stroke-width:1.6}
+.veng .w{border-color:var(--warn)}.veng .w polyline{stroke:var(--warn)}
+.st-sc.on .veng .w{animation:blinkw 1.2s ease-in-out .8s 3}
+@keyframes blinkw{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--warn) 35%,transparent)}}
+.vrng{display:grid;gap:10px;width:100%}
+.vrng div{display:grid;grid-template-columns:5.5em 1fr 5.5em;gap:10px;align-items:center;font:600 12.5px var(--m);color:var(--mut)}
+.vrng i{display:block;height:10px;border-radius:6px;background:linear-gradient(90deg,#f97316,#facc15);margin-left:var(--l);width:var(--w);transform-origin:0 50%}
+.st-sc.on .vrng i{animation:barin .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d)*.2s + .2s)}
+.vrng b{color:var(--ink);text-align:right}
+.vcal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;width:100%}
+.vcal span{height:34px;border-radius:6px;background:color-mix(in srgb,var(--line) 45%,transparent);display:grid;place-items:center;font:700 11px var(--f);color:#fff}
+.vcal span.j{background:var(--bad)}.vcal span.j.m{background:var(--warn)}.vcal span.j.l{background:var(--pri)}
+.vcal span.x{background:repeating-linear-gradient(135deg,var(--alt) 0 5px,var(--bg) 5px 10px)}
+.vdots{position:relative;width:100%;height:100%}
+.vdots i{position:absolute;width:12px;height:12px;border-radius:50%;background:color-mix(in srgb,var(--mut) 55%,transparent);left:var(--x);top:var(--y);transition:left .9s cubic-bezier(.2,.8,.2,1),top .9s cubic-bezier(.2,.8,.2,1),background-color .5s}
+.st-sc.on .vdots i{animation:wob 3s ease-in-out infinite;animation-delay:calc(var(--d)*-.3s)}
+.vsort{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;height:100%;align-items:end}
+.vsort>div{display:flex;flex-direction:column-reverse;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--ink)}
+.vsort i{width:14px;height:14px;border-radius:50%;background:var(--ac)}
+.vsort>div:nth-child(2) i{background:color-mix(in srgb,var(--ac) 60%,var(--bg))}.vsort>div:nth-child(3) i{background:color-mix(in srgb,var(--mut) 50%,transparent)}
+.vact{display:grid;gap:8px;width:min(340px,92%)}
+.vact div{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--ac);border-radius:10px;padding:9px 12px;font-size:13.5px}
+.vact b{display:block;font-size:12px;color:var(--ac);text-transform:uppercase;letter-spacing:.06em}
+@media(max-width:520px){.st-sc{padding:3%}.vf{font-size:10.5px;padding:6px}.vbox{min-width:0;padding:8px;font-size:12px}.varr{width:24px}}
+/* single travelling dot */
+.fx-dotmode .fx-line{animation:none}
+.fx-dotmode .fx-card{animation:none!important}
+.fx-run{fill:var(--ac,var(--pri));filter:drop-shadow(0 0 6px color-mix(in srgb,var(--ac,var(--pri)) 70%,transparent))}
+#flowx .fx-run{fill:var(--pri)}
+.prod .fx-run{fill:var(--ac)}
+.fx-node .fx-card{transition:stroke .3s,stroke-width .3s,filter .3s}
+.fx-node.lit .fx-card{stroke:var(--ac);stroke-width:2.5;filter:drop-shadow(0 10px 22px color-mix(in srgb,var(--ac) 35%,transparent))}
+.fx-node .fx-ic{transition:transform .3s;transform-box:fill-box;transform-origin:center}
+.fx-node.lit .fx-ic{transform:scale(1.12)}
+.fx-arrow{fill:var(--ac,var(--mut))}
+/* code that types itself */
+.ln.h{visibility:hidden}
+.code-win pre.typing code::after{content:"";display:inline-block;width:8px;height:16px;background:#7aa7f0;vertical-align:-3px;animation:blink 1s steps(2) infinite}
+/* sample partner files */
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin-top:16px}@media(min-width:900px){.files{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fcard{all:unset;box-sizing:border-box;min-width:0;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);transition:transform .25s,border-color .25s,box-shadow .25s}
+.fcard:hover{transform:translateY(-3px);border-color:var(--ac)}
+.fcard:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.fcard[aria-pressed=true]{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac),0 16px 32px -18px color-mix(in srgb,var(--ac) 60%,transparent);transform:translateY(-3px)}
+.fcard .ft{display:flex;align-items:center;gap:8px;font-weight:650;font-size:15px}
+.fcard .ft b{flex:none;font:700 10.5px var(--f);color:light-dark(#fff,#0b0d10);background:var(--ac);border-radius:4px;padding:2px 6px}
+.fcard code{font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fcard small{font-size:12.5px;color:var(--mut)}
+.fcard.own .ft b{background:var(--mut)}
+@media(prefers-reduced-motion:no-preference){.files .fcard{animation:inup .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d)*70ms)}}
+/* risk planner training */
+.trainer{list-style:none;margin:16px 0 0;padding:14px 16px;border-radius:14px;background:var(--alt);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px 16px}
+.trainer li{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:var(--mut);transition:color .3s}
+.trainer li::before{content:"";flex:none;width:16px;height:16px;margin-top:2px;border-radius:50%;border:2px solid var(--line)}
+.trainer li.sum{grid-column:1/-1;font-weight:600}
+.trainer li.run{color:var(--ink)}.trainer li.run::before{border-color:var(--ac) transparent var(--ac) var(--ac);animation:spin .7s linear infinite}
+.trainer li.ok{color:var(--ink)}.trainer li.ok::before{border-color:var(--ok);background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' stroke='%23fff' stroke-width='2.6' fill='none'/%3E%3C/svg%3E") center/14px no-repeat}
+#p3-run>*{transition:opacity .6s,filter .6s,transform .6s}
+#p3-run>.pend{opacity:.18;filter:blur(3px);transform:translateY(8px);pointer-events:none}
+.evx{margin-top:10px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--ac) 9%,var(--bg));font-size:14.5px;min-height:3.2em}
+.evx b{font-weight:700}
+.kx{font-size:13px;color:var(--mut);margin-top:8px}
+.cal{position:relative}
+@media(prefers-reduced-motion:no-preference){.cal.grow::after{content:"";position:absolute;top:0;bottom:0;left:72px;width:3px;border-radius:2px;background:linear-gradient(var(--ac),transparent);box-shadow:0 0 14px var(--ac);animation:sweep 1.8s cubic-bezier(.4,0,.2,1) forwards}}
+@keyframes sweep{from{left:72px;opacity:1}90%{opacity:1}to{left:100%;opacity:0}}
+/* network desk: straight to the tool */
+.nd-go{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(20px,3vw,36px);border-radius:22px;text-decoration:none;color:var(--ink);background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--g1) 22%,var(--bg)),transparent 60%),var(--bg);border:1px solid color-mix(in srgb,var(--ac) 35%,var(--line));transition:transform .3s,box-shadow .3s}
+.nd-go:hover{transform:translateY(-3px);box-shadow:0 30px 60px -30px color-mix(in srgb,var(--ac) 60%,transparent)}
+.nd-go>span:first-child{display:grid;gap:6px}.nd-go b{font:700 clamp(26px,3vw,38px)/1.05 var(--h);letter-spacing:-.03em}
+.nd-go .kicker{margin:0}.nd-go .mut{max-width:60ch}
+.nd-go-b{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--ac);color:var(--bg);font-size:28px;transition:transform .3s}.nd-go:hover .nd-go-b{transform:translateX(6px)}
+/* blog art */
+.bart svg.art{width:100%;height:100%}
+.art .a1{fill:color-mix(in srgb,var(--ac) 18%,var(--bg));stroke:var(--ac);stroke-width:1.5}
+.art .a2{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.art .a3{fill:none;stroke:var(--ac);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.art .a4{fill:var(--ac)}
+.art text{font:700 11px var(--f);fill:var(--ac)}
+.bcard .bart{height:170px}
+.bcard:hover .art .mv{transform:translateX(6px)}.art .mv{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.brow{grid-template-columns:150px minmax(0,1fr) 200px}
+.brow .bthumb{justify-self:end;width:180px;height:110px;border-radius:14px;overflow:hidden;background:radial-gradient(100% 120% at 0% 0%,color-mix(in srgb,var(--g1) 30%,var(--bg)),transparent 65%),var(--alt)}
+@media(max-width:760px){.brow .bthumb{display:none}}
+.post-art{height:clamp(160px,22vw,260px);border-radius:22px;overflow:hidden;margin-bottom:clamp(24px,4vw,40px);background:radial-gradient(100% 120% at 0% 0%,color-mix(in srgb,var(--g1) 32%,var(--bg)),transparent 65%),radial-gradient(100% 120% at 100% 100%,color-mix(in srgb,var(--g2) 28%,var(--bg)),transparent 65%),var(--alt)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <div class="sprog" aria-hidden="true"></div>
+<nav class="rail" aria-label="Sections on this page"><a href="#products" data-s="products"><span>Products</span></a><a href="#try-here" data-s="try-here"><span>Try them</span></a><a href="#approach" data-s="approach"><span>How I build</span></a><a href="#writing" data-s="writing"><span>Blog</span></a><a href="#about" data-s="about"><span>About</span></a><a href="#contact" data-s="contact"><span>Contact</span></a></nav>
 <header><div class="in">
   <a class="brand" href="#home">Vipin Singh Dunbar <span>· AI products</span></a>
   <nav aria-label="Site"><span class="nav-ind" aria-hidden="true"></span>
@@ -761,10 +940,14 @@ main>section:not([hidden]){animation:viewin .55s cubic-bezier(.2,.8,.2,1)}
   <!-- Products: problem, then what you get -->
   <div class="band" id="products"><div class="in">
     <div class="sh rv"><p class="kicker">Products</p><h2>A problem. Then what you get.</h2></div>
+  </div>
+  <div class="hs" id="hs"><div class="hs-st">
+    <div class="hs-ctr" aria-hidden="true"><span class="hs-n">01</span><span class="hs-bar"><i></i></span><span>04</span></div>
     <div class="pp-list">
       <article class="pp rv" style="--ac:light-dark(#2563c9,#7aa7f0);--g1:#5b8def;--g2:#7ee0c3">
         <div class="pp-t">
           <p class="dom">E-invoicing</p>
+          <p class="pp-num">01 / 04</p>
           <h3>Onboarding Copilot</h3>
           <p class="prob"><span>The problem</span>Every partner's invoice export looks different. One wrong column and invoices bounce.</p>
           <p class="get"><span>What you get</span>Valid Peppol e&#8209;invoices from any export, without hand&#8209;mapping.</p>
@@ -779,6 +962,7 @@ main>section:not([hidden]){animation:viewin .55s cubic-bezier(.2,.8,.2,1)}
       <article class="pp rv" style="--ac:light-dark(#6d43c4,#b59cf0);--g1:#8b5cf6;--g2:#f472b6">
         <div class="pp-t">
           <p class="dom">AI governance</p>
+          <p class="pp-num">02 / 04</p>
           <h3>Release Gate</h3>
           <p class="prob"><span>The problem</span>Nobody can show why an AI change went live, or that it was safe.</p>
           <p class="get"><span>What you get</span>A pass or fail for every AI release, with the evidence attached.</p>
@@ -793,6 +977,7 @@ main>section:not([hidden]){animation:viewin .55s cubic-bezier(.2,.8,.2,1)}
       <article class="pp rv" style="--ac:light-dark(#b23c0a,#f29a6b);--g1:#f97316;--g2:#facc15">
         <div class="pp-t">
           <p class="dom">Predictive maintenance</p>
+          <p class="pp-num">03 / 04</p>
           <h3>Risk Planner</h3>
           <p class="prob"><span>The problem</span>A failure prediction alone doesn't say what to fix first.</p>
           <p class="get"><span>What you get</span>A day-by-day plan that fits your crews, ranked by risk in euros.</p>
@@ -807,6 +992,7 @@ main>section:not([hidden]){animation:viewin .55s cubic-bezier(.2,.8,.2,1)}
       <article class="pp rv" style="--ac:light-dark(#0b7562,#5fd1b8);--g1:#14b8a6;--g2:#60a5fa">
         <div class="pp-t">
           <p class="dom">Careers</p>
+          <p class="pp-num">04 / 04</p>
           <h3>Network Desk</h3>
           <p class="prob"><span>The problem</span>500 connections, and no idea who can actually get you hired.</p>
           <p class="get"><span>What you get</span>Companies ranked by your warmest way in, and what to do this week.</p>
@@ -820,6 +1006,8 @@ main>section:not([hidden]){animation:viewin .55s cubic-bezier(.2,.8,.2,1)}
       </article>
     </div>
   </div></div>
+  <div class="in">
+  </div></div>
 
   <!-- Try it inline -->
   <div class="band tryx" id="try-here"><div class="in">
@@ -830,7 +1018,7 @@ main>section:not([hidden]){animation:viewin .55s cubic-bezier(.2,.8,.2,1)}
       <button role="tab" id="tx-t3" aria-controls="tx-p3" aria-selected="false" tabindex="-1" style="--ac:light-dark(#b23c0a,#f29a6b)"><i class="tdot"></i>Risk Planner</button>
       <button role="tab" id="tx-t4" aria-controls="tx-p4" aria-selected="false" tabindex="-1" style="--ac:light-dark(#0b7562,#5fd1b8)"><i class="tdot"></i>Network Desk</button>
     </div>
-    <div class="tx-card rv">
+    <div class="tx-card flat rv">
       <div role="tabpanel" id="tx-p1" aria-labelledby="tx-t1" style="--ac:light-dark(#2563c9,#7aa7f0)" class="tx-grid">
         <div>
           <p class="tx-h">Which invoice field is this column?</p>
@@ -957,6 +1145,15 @@ main>section:not([hidden]){animation:viewin .55s cubic-bezier(.2,.8,.2,1)}
     </ol>
   </div></div>
 
+  <!-- Certifications: shown once Vipin sends them. Remove `hidden` and fill the entries. -->
+  <div class="band" id="certs" hidden><div class="in">
+    <div class="sh rv"><p class="kicker">Certifications</p><h2>Learning in the open.</h2></div>
+    <div class="ugrid">
+      <div class="uc rv"><p class="dom" data-fill="cert-1-org">Issuer</p><h3 data-fill="cert-1-name">Certification</h3><p class="mut" data-fill="cert-1-when">Year, or in progress</p></div>
+      <div class="uc rv"><p class="dom" data-fill="cert-2-org">Issuer</p><h3 data-fill="cert-2-name">Certification</h3><p class="mut" data-fill="cert-2-when">Year, or in progress</p></div>
+    </div>
+  </div></div>
+
   <div class="band calm" id="about"><div class="in rv">
     <p class="kicker">About</p>
     <p class="ab" data-fill="about">I take AI products from the problem to tested, governed code: strategy, requirements, evaluation rules and the build. Every decision is in the open on GitHub.</p>
@@ -1005,7 +1202,7 @@ main>section:not([hidden]){animation:viewin .55s cubic-bezier(.2,.8,.2,1)}
         <div class="hbtns"><a class="try" href="#p1-try" data-jump="p1-try">▶&nbsp; Try it now</a><a class="b2" href="https://github.com/vipinsinghdunbar/ai-portfolio/tree/main/apps/onboarding"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View the code</a><button class="tl" data-tour="p1">1-minute tour</button></div>
         <div class="honest"><span class="tag t-ok">Runs the real code</span><span>on synthetic sample files.</span><details class="how"><summary>How real is this?</summary><p class="pnote">Everything below was produced by the repository's own pipeline on synthetic files: reader and profiler, baseline mapper, conversion engine, UBL XSD, EN 16931 and Peppol Schematron, and amount reconciliation. The AI drafting step is built but not shown, because it waits for a model key; this page shows the non-AI baseline it must beat. Validator versions: <span id="p1-ver"></span>.</p></details></div>
       </div>
-      <a class="pshot" href="#p1-try" data-jump="p1-try" aria-label="Try Onboarding Copilot"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><picture><source srcset="img/card-p1-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/card-p1-light.webp" alt="" width="760" height="475"></picture></a>
+      <div class="story" data-story="p1" role="region" aria-label="The problem and how it is solved, in four steps"></div>
     </div>
     <div class="pfw rv"><p class="kicker">How it works</p><div class="flowx pflow" data-flow="p1"><svg class="fx-h" role="img" aria-label="How it works"></svg><svg class="fx-v" aria-hidden="true"></svg></div></div>
   </div></div>
@@ -1014,7 +1211,7 @@ main>section:not([hidden]){animation:viewin .55s cubic-bezier(.2,.8,.2,1)}
     <div>
       <div class="tryh" id="p1-try"><p class="kicker">Try it out</p></div><h2>Pick a sample partner</h2>
       <ol class="stepper"><li data-go="p1-layouts">Pick a partner file</li><li data-go="p1-map">See the suggested mapping</li><li data-go="p1-check">Check the invoice</li><li data-go="p1-own">Try your own CSV</li></ol>
-      <div class="seg" id="p1-layouts" role="group" aria-label="Sample partner file"></div>
+      <div class="files" id="p1-layouts" role="group" aria-label="Sample partner files"></div>
     </div>
     <div class="cols" id="p1-map">
       <div class="panel">
@@ -1084,7 +1281,7 @@ main>section:not([hidden]){animation:viewin .55s cubic-bezier(.2,.8,.2,1)}
         <div class="hbtns"><a class="try" href="#p2-try" data-jump="p2-try">▶&nbsp; Try it now</a><a class="b2" href="https://github.com/vipinsinghdunbar/ai-portfolio/tree/main/apps/gate"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View the code</a><button class="tl" data-tour="p2">1-minute tour</button></div>
         <div class="honest"><span class="tag t-ok">Real gate, real scoring in your browser</span><span>on synthetic sample data.</span><details class="how"><summary>How real is this?</summary><p class="pnote">The first section trains a remaining-life model on synthetic engines in your browser, scores it against the true answers, builds a results bundle with hashed evidence and runs the repository's real <code>p3-rul</code> policy on it. The page re-implements the gate's evaluation in JavaScript; for each sample release below it returns the same decision as the Python <code>aigate check</code>. The what-if scenarios further down use the real Onboarding Copilot policy with illustrative metric values, not measurements.</p></details></div>
       </div>
-      <a class="pshot" href="#p2-try" data-jump="p2-try" aria-label="Try Release Gate"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><picture><source srcset="img/hero-gate-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/hero-gate-light.webp" alt="" width="1100" height="726"></picture></a>
+      <div class="story" data-story="p2" role="region" aria-label="The problem and how it is solved, in four steps"></div>
     </div>
     <div class="pfw rv"><p class="kicker">How it works</p><div class="flowx pflow" data-flow="p2"><svg class="fx-h" role="img" aria-label="How it works"></svg><svg class="fx-v" aria-hidden="true"></svg></div></div>
   </div></div>
@@ -1181,7 +1378,7 @@ main>section:not([hidden]){animation:viewin .55s cubic-bezier(.2,.8,.2,1)}
         <div class="hbtns"><a class="try" href="#p3-try" data-jump="p3-try">▶&nbsp; Try it now</a><a class="b2" href="https://github.com/vipinsinghdunbar/ai-portfolio/tree/main/apps/planner"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View the code</a><button class="tl" data-tour="p3">1-minute tour</button></div>
         <div class="honest"><span class="tag t-mid">Trains and plans in your browser</span><span>on synthetic engine data.</span><details class="how"><summary>How real is this?</summary><p class="pnote">The engine sensor histories are synthetic, generated in your browser from a seed and shaped like the public turbofan run-to-failure benchmarks. Everything after that really runs here: a ridge-regression baseline and a gradient-boosted tree model are trained, intervals are calibrated on held-back engines (split conformal), both are scored against the true remaining life, and the plan is re-checked against every constraint. The built product will train on NASA's C-MAPSS data and plan with the OR-Tools CP-SAT solver; this page uses a greedy scheduler. Numbers here describe synthetic data, not real engines.</p></details></div>
       </div>
-      <a class="pshot" href="#p3-try" data-jump="p3-try" aria-label="Try Risk Planner"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><picture><source srcset="img/card-p3-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/card-p3-light.webp" alt="" width="760" height="475"></picture></a>
+      <div class="story" data-story="p3" role="region" aria-label="The problem and how it is solved, in four steps"></div>
     </div>
     <div class="pfw rv"><p class="kicker">How it works</p><div class="flowx pflow" data-flow="p3"><svg class="fx-h" role="img" aria-label="How it works"></svg><svg class="fx-v" aria-hidden="true"></svg></div></div>
   </div></div>
@@ -1192,6 +1389,7 @@ main>section:not([hidden]){animation:viewin .55s cubic-bezier(.2,.8,.2,1)}
       <ol class="stepper"><li data-go="p3-data">See the sensor data</li><li data-go="p3-eval">Check the predictions</li><li data-go="p3-ctl">Plan the fleet</li><li data-go="p3-plan">Approve the plan</li></ol>
       <div class="row" style="margin-top:14px"><label for="p3-seed">Sample fleet</label><select id="p3-seed"><option value="1">Fleet A, 24 engines</option><option value="2" selected>Fleet B, 24 engines</option><option value="3">Fleet C, 24 engines</option></select><button class="btn pri" id="p3-go">Load sample data and train</button></div>
     </div>
+    <ol class="trainer" id="p3-trainer" hidden aria-live="polite"></ol>
     <div id="p3-run" hidden class="stack-y">
     <div class="panel" id="p3-data">
       <div class="kh"><h3><span class="sn">1</span> The sample data</h3><span class="sim">Synthetic</span></div>
@@ -1203,11 +1401,12 @@ main>section:not([hidden]){animation:viewin .55s cubic-bezier(.2,.8,.2,1)}
     </div>
     <div class="panel" id="p3-eval">
       <div class="kh"><h3><span class="sn">2</span> Train, then check against the answer key</h3><span class="sim">Synthetic</span></div>
-      <p class="mut small" style="margin-top:6px">Test engines were stopped early, so their true life left is known.</p>
       <div class="kpis" id="p3-ekpis" style="margin-top:12px"></div>
+      <p class="kx" id="p3-kx"></p>
       <figure class="evc" id="p3-evc"></figure>
+      <p class="evx" id="p3-evx" aria-live="polite"></p>
       <div class="scroll" style="margin-top:12px;max-height:340px;overflow-y:auto"><table class="stack"><thead><tr><th>Test engine</th><th>True life left</th><th>Baseline</th><th>Model</th><th>90% interval</th><th>Inside?</th></tr></thead><tbody id="p3-items"></tbody></table></div>
-      <p class="mut small" style="margin-top:8px">Measured on synthetic test engines in your browser. Not a performance claim about real engines.</p>
+      <p class="mut small" style="margin-top:8px">Synthetic test engines, measured in your browser. Not a claim about real engines.</p>
     </div>
     <div class="panel" id="p3-ctl">
       <h3><span class="sn">3</span> Predict and plan the fleet in service</h3>
@@ -1262,10 +1461,10 @@ main>section:not([hidden]){animation:viewin .55s cubic-bezier(.2,.8,.2,1)}
         <h1 class="ph-h1"><svg class="ph-ic" viewBox="-24 -24 48 48" aria-hidden="true" data-icon="net"></svg>Network Desk</h1>
         <p class="promise">See who can hire you, who can refer you, and what to do this week.</p>
         <ul class="gets"><li>Your network sorted by field and seniority</li><li>Companies ranked by how warm your way in is</li><li>A 12-week action list</li></ul>
-        <div class="hbtns"><a class="try" href="#p4-try" data-jump="p4-try">▶&nbsp; Try it now</a><a class="b2" href="https://github.com/vipinsinghdunbar/ai-portfolio/tree/main/showcase/site/network-desk"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View the code</a><a class="tl" href="network-desk/" target="_blank" rel="noopener">Open full screen</a></div>
+        <div class="hbtns"><a class="try" href="network-desk/">▶&nbsp; Open Network Desk</a><a class="b2" href="https://github.com/vipinsinghdunbar/ai-portfolio/tree/main/showcase/site/network-desk"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View the code</a><a class="tl" href="network-desk/" target="_blank" rel="noopener">Open full screen</a></div>
         <div class="honest"><span class="tag t-pro">Interactive preview</span><span>with a fictional sample network.</span><details class="how"><summary>How real is this?</summary><p class="pnote">The whole tool runs in your browser. The sample network of 528 connections and the market of companies are fictional and generated in the page. You can load your own LinkedIn Connections.csv instead: it is read in the browser, never uploaded, and kept only in this browser&#39;s storage. The automatic LinkedIn connection step is simulated in this preview.</p></details></div>
       </div>
-      <a class="pshot" href="#p4-try" data-jump="p4-try" aria-label="Try Network Desk"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><picture><source srcset="img/card-p4-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/card-p4-light.webp" alt="" width="760" height="475"></picture></a>
+      <div class="story" data-story="p4" role="region" aria-label="The problem and how it is solved, in four steps"></div>
     </div>
     <div class="pfw rv"><p class="kicker">How it works</p><div class="flowx pflow" data-flow="p4"><svg class="fx-h" role="img" aria-label="How it works"></svg><svg class="fx-v" aria-hidden="true"></svg></div></div>
   </div></div>
@@ -1280,12 +1479,11 @@ main>section:not([hidden]){animation:viewin .55s cubic-bezier(.2,.8,.2,1)}
       <div class="tx-out" aria-live="polite" id="nd-net"></div>
     </div></div>
   </div></div>
-  <div class="band" style="padding-top:0"><div class="in stack-y">
-    <div>
-      <div class="tryh" id="p4-try"><p class="kicker">Try it out</p></div><h2>Build a desk on the sample network</h2>
-      <ol class="hints" style="margin-top:14px"><li>Pick the sample network</li><li>Answer 5 quick questions</li><li>Open Companies and This week</li></ol>
-    </div>
-    <iframe id="nd-frame" class="ndf" src="network-desk/" title="Network Desk, interactive" loading="lazy"></iframe>
+  <div class="band" style="padding-top:0"><div class="in">
+    <a class="nd-go" id="p4-try" href="network-desk/">
+      <span><span class="kicker">Try it out</span><b>Open Network Desk</b><span class="mut">Pick the sample network or your own LinkedIn export, answer 5 quick questions, get your list for this week.</span></span>
+      <span class="nd-go-b" aria-hidden="true">→</span>
+    </a>
   </div></div>
   <div class="band" style="padding-top:0"><div class="in">
     <details class="more"><summary>Key decisions and what is built</summary><div class="case"><div><h4>Key decisions</h4><ul><li>Runs entirely in the browser: your network never leaves it and you never give a LinkedIn password</li><li>Uses only official data routes: the LinkedIn data export, or the member data portability API for the EU, EEA and Switzerland</li><li>Rule-based and correctable: moving a title to another group becomes a rule and every count updates</li></ul></div><div><h4>Status</h4><p>A working single-page preview on fictional data that also reads a real Connections.csv. The live LinkedIn connection is simulated. <a href="https://github.com/vipinsinghdunbar/ai-portfolio/tree/main/showcase/site/network-desk">Source in the repository →</a></p></div></div></details>
@@ -1313,7 +1511,7 @@ const eur=v=>'€'+Math.round(v).toLocaleString('en-GB');
 /* ---------- routing ---------- */
 document.documentElement.classList.add('js');
 const views=['home','onboarding','gate','planner','network','blog','post'];
-const HOMEPARTS=['products','try-here','approach','writing','upcoming','experience','about','contact'];
+const HOMEPARTS=['products','try-here','approach','writing','upcoming','experience','certs','about','contact'];
 const loaded={};
 const TITLES={home:'Vipin Singh Dunbar · AI products portfolio',onboarding:'Onboarding Copilot · Vipin Singh Dunbar',gate:'Release Gate · Vipin Singh Dunbar',planner:'Risk Planner · Vipin Singh Dunbar',network:'Network Desk · Vipin Singh Dunbar',blog:'Blog · Vipin Singh Dunbar',post:'Blog · Vipin Singh Dunbar'};
 const pop=el=>{if(!el)return;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')};
@@ -1331,7 +1529,7 @@ function route(){
   navCur(about?SPYKEY[about]||about:r==='home'?'':r==='blog'||r==='post'?'blog':'products');
   if(!loaded[r]){loaded[r]=true;({onboarding:initP1,gate:initP2,planner:initP3}[r]||(()=>{}))()}
   if(about)document.getElementById(about).scrollIntoView({behavior:prevView==='home'&&!REDUCED.matches?'smooth':'auto'});else window.scrollTo({top:0,behavior:'instant'});
-  requestAnimationFrame(()=>{spy();stepTrack()});
+  requestAnimationFrame(()=>{spy();stepTrack();railSpy()});
 }
 async function getJSON(p){const r=await fetch(p);if(!r.ok)throw new Error(p+' '+r.status);return r.json()}
 
@@ -1342,8 +1540,12 @@ let P1,p1L=0,p1I=0,p1T=false;
 async function initP1(){
   try{P1=await getJSON('data/p1.json')}catch(e){$('#p1-preview').textContent='Could not load the sample data: '+e.message;return}
   $('#p1-ver').textContent=`Peppol BIS commit ${P1.validator_versions.peppol_bis_commit.slice(0,8)}, SchXslt ${P1.validator_versions.schxslt}, Saxon ${P1.validator_versions.saxonche}`;
-  $('#p1-layouts').innerHTML=P1.layouts.map((l,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${esc(LAYOUT_NAMES[l.id]||l.id)}</button>`).join('');
-  $('#p1-layouts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;p1L=+b.dataset.i;p1I=0;p1T=false;drawP1()});
+  const head=l=>(l.preview||'').split('\n').find(x=>x.trim()&&!x.startsWith('#'))||'';
+  $('#p1-layouts').innerHTML=P1.layouts.map((l,i)=>`<button class="fcard" style="--d:${i}" data-i="${i}" aria-pressed="${i===0}"><span class="ft"><b>${esc(l.format.toUpperCase())}</b>${esc(LAYOUT_NAMES[l.id]||l.id)}</span><code>${esc(l.format==="json"?l.columns.slice(0,6).map(c=>c.name||c).join(", "):head(l).slice(0,60))}</code><small>${l.columns.length} columns · ${l.invoices.length} invoices · full validation</small></button>`).join('')
+    +[['en-flat-comma','English export, comma CSV','p1-s1'],['sap-like-semicolon','SAP-style export, semicolon CSV','p1-s2']].map((x,j)=>`<button class="fcard own" style="--d:${P1.layouts.length+j}" data-own="${x[2]}" aria-pressed="false"><span class="ft"><b>CSV</b>${esc(x[1])}</span><code>samples/${x[0]}.csv</code><small>Column mapping only · opens below</small></button>`).join('');
+  $('#p1-layouts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.own){const d=$('#p1-own');d.open=true;$('#'+b.dataset.own).click();setTimeout(()=>d.scrollIntoView({behavior:REDUCED.matches?'auto':'smooth',block:'start'}),80);return}
+    p1L=+b.dataset.i;p1I=0;p1T=false;drawP1()});
   $('#p1-inv').addEventListener('change',e=>{p1I=+e.target.value;drawP1Inv()});
   $('#p1-tamper').addEventListener('click',()=>{p1T=!p1T;drawP1Inv()});
   $('#p1-copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('#p1-xml').textContent);e.target.textContent='Copied'}catch{e.target.textContent='Select the text to copy'}setTimeout(()=>e.target.textContent='Copy XML',1600)});
@@ -1378,7 +1580,7 @@ function drawOwn(r,res){
 }
 function drawP1(){
   const L=P1.layouts[p1L];
-  document.querySelectorAll('#p1-layouts button').forEach((b,i)=>b.setAttribute('aria-pressed',i===p1L));
+  document.querySelectorAll('#p1-layouts button[data-i]').forEach((b,i)=>b.setAttribute('aria-pressed',i===p1L));
   $('#p1-file').textContent=`${L.file_name} · ${L.format.toUpperCase()} · ${L.columns.length} columns · ${L.invoices.length} invoices`;
   $('#p1-preview').textContent=L.preview;
   const sug=L.columns.filter(c=>c.suggested).length, agree=L.columns.filter(c=>c.agrees_with_draft_gold).length;
@@ -1388,13 +1590,14 @@ function drawP1(){
     const s=c.suggested;
     const term=s?`<b>${esc(s.bt)}</b> ${esc(T[s.bt]?.name||'')}${T[s.bt]?.critical?' <span class="pill p-warn">critical</span>':''}`:'<span class="mut">no suggestion</span>';
     const mark=!s?'':c.agrees_with_draft_gold?' <span class="pill p-ok">matches key</span>':` <span class="pill p-bad">key says ${esc(c.gold_bt||'none')}</span>`;
-    return `<tr><td><code>${esc(c.name)}</code><div class="mut small">${[...new Set(c.examples)].slice(0,3).map(esc).join(' · ')}</div></td><td>${esc(c.kind)}</td><td>${term}${mark}</td><td class="num">${s?s.score.toFixed(2):''}${s?`<div class="bar"><i style="width:${s.score*100}%"></i></div>`:''}</td></tr>`}).join('');
+    return `<tr><td><code>${esc(c.name)}</code><div class="mut small">${[...new Set(c.examples)].slice(0,3).map(esc).join(' · ')}</div></td><td>${esc(c.kind)}</td><td>${term}${mark}</td><td class="num"><span class="cu">${s?s.score.toFixed(2):''}</span>${s?`<div class="bar"><i style="width:${s.score*100}%"></i></div>`:''}</td></tr>`}).join('');
   const wrong=L.columns.length-agree;
   $('#p1-insight').innerHTML=wrong>=5
     ?`<b>Why there is an AI step.</b> Cryptic names like <code>VBELN</code> or <code>FKDAT</code> defeat name matching on ${wrong} of ${L.columns.length} columns. The AI step must beat this baseline before it ships.`
     :`<b>Readable headers are the easy case.</b> A person still confirms amounts, VAT and dates.`;
   $('#p1-inv').innerHTML=L.invoices.map((v,i)=>`<option value="${i}">${esc(v.invoice_id)} (${v.type_code==='381'?'credit note':'invoice'})</option>`).join('');
   drawP1Inv();
+  document.querySelectorAll('#p1-cols .cu').forEach(x=>countUp(x,900,false));
 }
 function drawP1Inv(){
   const L=P1.layouts[p1L],inv=L.invoices[p1I];
@@ -1636,29 +1839,50 @@ function drawEval(){
   $('#p3-spark').innerHTML=spark(r.example,r.sensors);
   $('#p3-sets').innerHTML=[[`Training`,S.train,`Fit the baseline and the model (${S.rows.toLocaleString('en-GB')} snapshots)`],['Calibration',S.cal,`Held back; ${S.residuals} residuals set the interval width`],['Test',S.test,'Cut off at a random point; true life left is the answer key'],['In service',24,'Three sites; true life unknown, this is what gets planned']].map(x=>`<tr><td><b>${x[0]}</b></td><td class="num">${x[1]}</td><td>${x[2]}</td></tr>`).join('');
   $('#p3-ekpis').innerHTML=[
-    [m.rmse_baseline.toFixed(1),'baseline error (RMSE, cycles), ridge regression'],
-    [m.rmse_model.toFixed(1),'model error (RMSE, cycles), boosted trees'],
-    [pct(m.interval_coverage_90),'test engines inside their 90% interval'],
-    [`${Math.round(m.late_prediction_rate_critical*m.n_near)} of ${m.n_near}`,'engines near failure predicted more than 15 cycles late'],
+    [m.rmse_baseline.toFixed(1),'Simple baseline: typical miss, in cycles'],
+    [m.rmse_model.toFixed(1),'Model: typical miss, in cycles'],
+    [pct(m.interval_coverage_90),'True life inside the 90% range'],
+    [`${Math.round(m.late_prediction_rate_critical*m.n_near)} of ${m.n_near}`,'Near-failure engines predicted late'],
   ].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
-  cuIn(document.querySelectorAll('#p3-ekpis b'));evChart(r);
+  $('#p3-kx').textContent=`Typical miss = root mean square error over the ${S.test} test engines. The 90% range comes from how far the model missed on ${S.cal} held-back engines.`;
+  cuIn(document.querySelectorAll('#p3-ekpis b'));evChart(r);evExplain(r.items[0]);
   const rows=items3All?r.items:r.items.slice(0,10);
-  $('#p3-items').innerHTML=rows.map(it=>{const ok=it.truth>=it.lo&&it.truth<=it.hi;return `<tr><td>${esc(it.id)}</td><td class="num"><b>${it.truth}</b></td><td class="num">${Math.round(it.base)}</td><td class="num">${Math.round(it.pred)}</td><td class="num">${Math.round(it.lo)}–${Math.round(it.hi)}</td><td>${ok?'<span class="pill p-ok">yes</span>':'<span class="pill p-bad">no</span>'}</td></tr>`}).join('')+(items3All?'':`<tr><td colspan="6"><button class="btn" id="p3-items-all">Show all ${r.items.length} test engines</button></td></tr>`);
+  $('#p3-items').innerHTML=rows.map(it=>{const ok=it.truth>=it.lo&&it.truth<=it.hi;return `<tr data-e="${esc(it.id)}"><td>${esc(it.id)}</td><td class="num"><b>${it.truth}</b></td><td class="num">${Math.round(it.base)}</td><td class="num">${Math.round(it.pred)}</td><td class="num">${Math.round(it.lo)}–${Math.round(it.hi)}</td><td>${ok?'<span class="pill p-ok">yes</span>':'<span class="pill p-bad">no</span>'}</td></tr>`}).join('')+(items3All?'':`<tr><td colspan="6"><button class="btn" id="p3-items-all">Show all ${r.items.length} test engines</button></td></tr>`);
 }
-function train3(){
+const wait=ms=>new Promise(r=>setTimeout(r,REDUCED.matches?0:ms));
+let training=false;
+async function train3(){
+  if(training)return;training=true;
   const b=$('#p3-go');b.disabled=true;b.textContent='Training…';
-  return new Promise(done=>setTimeout(()=>{
-    run3=M3.run({fleet:+$('#p3-seed').value});modelAssets=M3.assetsOf(run3);
-    custom=false;fleet=modelAssets;srcLabels();growNext=true;
-    $('#p3-run').hidden=false;drawEval();drawP3();
-    b.disabled=false;b.textContent='Train again on this fleet';pop($('#p3-ekpis'));done();
-  },30));
+  const tr=$('#p3-trainer'),runEl=$('#p3-run'),parts=[...runEl.children];
+  tr.hidden=false;tr.innerHTML='<li class="run">Generating engine histories</li>';
+  parts.forEach(x=>x.classList.add('pend'));
+  await wait(60);
+  const t0=performance.now();
+  run3=M3.run({fleet:+$('#p3-seed').value});modelAssets=M3.assetsOf(run3);
+  const ms=performance.now()-t0,S=run3.sizes;
+  custom=false;fleet=modelAssets;srcLabels();
+  const steps=[`Generated ${S.train+S.cal+S.test} engines run to failure`,'Trained the simple baseline',`Trained boosted trees on ${S.rows.toLocaleString('en-GB')} snapshots`,`Calibrated ranges on ${S.cal} held-back engines`,`Scored ${S.test} test engines`,'Planned 24 engines in service'];
+  tr.innerHTML=steps.map(x=>`<li>${esc(x)}</li>`).join('');const lis=[...tr.children];
+  runEl.hidden=false;
+  for(let i=0;i<steps.length;i++){
+    lis[i].classList.add('run');await wait(420);lis[i].classList.replace('run','ok');
+    if(i===0){drawEval();$('#p3-data').classList.remove('pend')}
+    if(i===4){$('#p3-eval').classList.remove('pend');evChart(run3);document.querySelectorAll('#p3-ekpis b').forEach(x=>countUp(x,1200))}
+    if(i===5){growNext=true;drawP3();parts.forEach(x=>x.classList.remove('pend'))}
+  }
+  tr.insertAdjacentHTML('beforeend',`<li class="ok sum">All of it ran in your browser in ${(ms/1000).toFixed(1)} s</li>`);
+  b.disabled=false;b.textContent='Train again on this fleet';training=false;
+}
+function evExplain(e){
+  if(!e)return;const ok=e.truth>=e.lo&&e.truth<=e.hi,miss=Math.round(e.pred-e.truth);
+  $('#p3-evx').innerHTML=`<b>Engine ${esc(e.id)}</b> really had <b>${e.truth}</b> cycles left. The model said <b>${Math.round(e.pred)}</b> (${miss>=0?miss+' too many':(-miss)+' too few'}), the simple baseline ${Math.round(e.base)}. Its 90% range was ${Math.round(e.lo)}–${Math.round(e.hi)}, so the truth is ${ok?'<b>inside</b> ✓':'<b>outside</b> ✕'}. Hover the chart or click a row to read another engine.`;
 }
 function initP3(){
   ['#p3-h','#p3-c','#p3-r'].forEach(s=>$(s).addEventListener('input',()=>drawP3()));
   $('#p3-seed').addEventListener('change',train3);
   $('#p3-go').addEventListener('click',()=>{train3()});
-  $('#p3-items').addEventListener('click',e=>{if(e.target.id==='p3-items-all'){items3All=true;drawEval()}});
+  $('#p3-items').addEventListener('click',e=>{if(e.target.id==='p3-items-all'){items3All=true;drawEval();return}const tr=e.target.closest('tr[data-e]');if(tr)evExplain(run3.items.find(x=>x.id===tr.dataset.e))});
   const EX='asset_id,site,class,rul_p10,rul_p50,rul_p90,lead_days\nPUMP-01,North,A,9,18,35,0\nPUMP-02,North,B,4,9,20,2\nFAN-07,North,C,30,60,110,0\nPRESS-3,South,A,40,75,130,0\nPRESS-4,South,B,6,12,26,5\nCONV-11,South,B,15,28,50,0\nCONV-12,South,C,3,7,15,0\nCOMP-21,West,A,5,11,22,3\nCOMP-22,West,B,25,45,80,0';
   $('#p3-example').addEventListener('click',()=>{$('#p3-csv').value=EX});
   $('#p3-file').addEventListener('change',async e=>{const f=e.target.files[0];if(f)$('#p3-csv').value=await f.text()});
@@ -1769,14 +1993,21 @@ const POSTS=window.POSTS||[];
 const PSTYLE={'Onboarding Copilot':['light-dark(#2563c9,#7aa7f0)','#5b8def','#7ee0c3','ai'],'Release Gate':['light-dark(#6d43c4,#b59cf0)','#8b5cf6','#f472b6','gate'],'Risk Planner':['light-dark(#b23c0a,#f29a6b)','#f97316','#facc15','rules'],'Network Desk':['light-dark(#0b7562,#5fd1b8)','#14b8a6','#60a5fa','person']};
 const fdate=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
 const pstyle=p=>{const x=PSTYLE[p.product]||PSTYLE['Release Gate'];return `--ac:${x[0]};--g1:${x[1]};--g2:${x[2]}`};
+/* ---------- v6: blog art ---------- */
+const ART={
+ 'Onboarding Copilot':`<g class="mv"><rect class="a2" x="22" y="30" width="54" height="34" rx="6" transform="rotate(-8 49 47)"/><rect class="a2" x="26" y="62" width="54" height="34" rx="6" transform="rotate(6 53 79)"/><rect class="a2" x="20" y="96" width="54" height="34" rx="6" transform="rotate(-4 47 113)"/></g><path class="a3" d="M96 80 H140" stroke-dasharray="4 5"/><path class="a3" d="M134 74 l8 6 -8 6"/><rect class="a1" x="156" y="36" width="70" height="90" rx="8"/><path class="a3" d="M170 60 h40 M170 76 h40 M170 92 h28"/><circle class="a4" cx="222" cy="122" r="12"/><path d="M216 122 l4 4 8-8" stroke="#fff" stroke-width="2.4" fill="none"/>`,
+ 'Release Gate':`<path class="a1" d="M120 26 L156 40 V72 C156 98 140 116 120 126 C100 116 84 98 84 72 V40Z"/><path class="a3" d="M104 74 l11 11 21-23"/><g class="mv">${[0,1,2,3,4].map(i=>`<circle class="a4" cx="${36+i*0}" cy="${34+i*22}" r="5"/><path class="a3" d="M48 ${34+i*22} h22"/>`).join('')}</g><text x="176" y="80">PASS</text>`,
+ 'Risk Planner':`${[0,1,2,3,4].map(i=>`<rect class="a2" x="${30+i*36}" y="${110-[50,80,35,64,22][i]}" width="22" height="${[50,80,35,64,22][i]}" rx="4"/><path class="a3" d="M${41+i*36} ${110-[50,80,35,64,22][i]-14} v28"/>`).join('')}<g class="mv">${[0,1,2,3,4,5,6].map(i=>`<rect class="${[1,4].includes(i)?'a1':'a2'}" x="${30+i*28}" y="122" width="22" height="16" rx="3"/>`).join('')}</g>`,
+ 'Network Desk':`<circle class="a4" cx="40" cy="80" r="14"/>${[[110,36],[110,80],[110,124]].map(([x,y],i)=>`<path class="a3" style="opacity:${1-i*.3}" d="M54 80 C82 80 82 ${y} ${x-10} ${y} M${x+10} ${y} C178 ${y} 178 80 196 80"/><circle class="a2" cx="${x}" cy="${y}" r="10"/>`).join('')}<g class="mv"><circle class="a1" cx="210" cy="80" r="16"/></g>`};
+const artSVG=p=>`<svg class="art" viewBox="0 0 250 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${ART[p.product]||ART['Release Gate']}</svg>`;
 function postCard(p){const x=PSTYLE[p.product]||PSTYLE['Release Gate'];
-  return `<a class="bcard rv in-view" href="#blog/${p.slug}" style="${pstyle(p)}"><span class="bart" aria-hidden="true"><svg viewBox="-24 -24 48 48"><circle r="23" class="fx-ic"/>${ICON[x[3]]}</svg></span><span class="bb"><span class="meta">${esc(p.product)} · ${fdate(p.date)}</span><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p></span></a>`}
+  return `<a class="bcard rv in-view" href="#blog/${p.slug}" style="${pstyle(p)}"><span class="bart" aria-hidden="true">${artSVG(p)}</span><span class="bb"><span class="meta">${esc(p.product)} · ${fdate(p.date)}</span><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p></span></a>`}
 function drawBlogList(){
-  $('#blog-list').innerHTML=POSTS.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(p=>`<a class="brow" href="#blog/${p.slug}" style="${pstyle(p)}"><span class="meta">${fdate(p.date)}</span><span><h2>${esc(p.title)}</h2><p>${esc(p.summary)}</p></span><span class="tagp">${esc(p.product)}</span></a>`).join('');
+  $('#blog-list').innerHTML=POSTS.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(p=>`<a class="brow" href="#blog/${p.slug}" style="${pstyle(p)}"><span class="meta">${fdate(p.date)}</span><span><span class="tagp">${esc(p.product)}</span><h2>${esc(p.title)}</h2><p>${esc(p.summary)}</p></span><span class="bthumb" aria-hidden="true">${artSVG(p)}</span></a>`).join('');
 }
 function drawPost(p){
   const v=$('#v-post');v.setAttribute('style',pstyle(p));
-  $('#post-h').innerHTML=`<p class="kicker" style="color:var(--ac)">${esc(p.product)}</p><h1>${esc(p.title)}</h1><p class="meta">Vipin Singh Dunbar · ${fdate(p.date)} · ${esc(p.read)} read</p>`;
+  $('#post-h').innerHTML=`<div class="post-art" aria-hidden="true">${artSVG(p)}</div><p class="kicker" style="color:var(--ac)">${esc(p.product)}</p><h1>${esc(p.title)}</h1><p class="meta">Vipin Singh Dunbar · ${fdate(p.date)} · ${esc(p.read)} read</p>`;
   $('#post-body').innerHTML=p.body; // trusted, from blog/posts.js in this repository
   document.querySelectorAll('#post-body pre').forEach(e=>e.tabIndex=0);
   const others=POSTS.filter(o=>o!==p).slice(0,2);
@@ -1802,36 +2033,54 @@ const REDUCED=matchMedia('(prefers-reduced-motion: reduce)');
 const FLOW=[['AI proposes','Drafts through one gateway','ai','light-dark(#2563c9,#7aa7f0)'],['Rules check','Validators and reconciliation','rules','light-dark(#b23c0a,#f29a6b)'],['Gate decides','Policy as code, in CI','gate','light-dark(#6d43c4,#b59cf0)'],['Person approves','Signed off, audit logged','person','light-dark(#0b7562,#5fd1b8)']];
 const PFLOWS={
   p1:{steps:[['Partner file','Any CSV or JSON','file'],['AI suggests','A field per column','ai'],['Rules check','4 official checks','rules'],['Person approves','Signs critical fields','person'],['Peppol invoice','Valid, ready to send','out']],loop:[2,1,'A failed check goes back to the mapping']},
-  p2:{steps:[['Model release','A new candidate','ai'],['Scored','Vs the answer key','chart'],['Evidence','Hashed, bundled','hash'],['Policy decides','Rules as code, in CI','gate'],['Ship or block','Merge allowed or not','person']],loop:[3,0,'A fail blocks the release']},
+  p2:{steps:[['Model release','A new candidate','ai'],['Scored','Vs the answer key','chart'],['Evidence','Hashed, bundled','hash'],['Policy decides','Rules as code, in CI','gate'],['Ship or block','Merge allowed or not','person']],loop:[3,0,'A fail blocks the release'],mode:'arrow'},
   p3:{steps:[['Sensor history','Every engine, daily','chart'],['Predict life','With an honest range','ai'],['Risk in €','Chance × cost','euro'],['Plan','Crews, windows, parts','cal'],['Engineer signs','Safety checks first','person']]},
   p4:{steps:[['Your network','LinkedIn export','net'],['Sort people','Field and seniority','rules'],['Rank companies','By warmest way in','chart'],['This week','Who to message','person']]}};
 /* steps: [title, sub, icon, accent?]; loop: [from, to, label]. No arrowheads: moving dots show the direction. */
-function flowSVG(steps,vertical,loop){
+function flowSVG(steps,vertical,loop,mode='dot'){
   const n=steps.length,gap=1000/n,W=vertical?(loop?420:300):1000,H=vertical?n*190:(loop?325:240);
   const nodes=steps.map((f,i)=>vertical?{x:150,y:95+i*190,w:290,h:150}:{x:gap/2+i*gap,y:115,w:gap-(n>4?40:50),h:190});
-  let g='';
+  const arrow=mode==='arrow',mk=`fx-m${vertical?'v':'h'}${Math.random().toString(36).slice(2,7)}`,segs=[];
+  let g=arrow?`<defs><marker id="${mk}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fx-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>`:'';
   for(let i=0;i<n-1;i++){const a=nodes[i],b=nodes[i+1];
-    const d=vertical?`M${a.x},${a.y+a.h/2+4} L${b.x},${b.y-b.h/2-4}`:`M${a.x+a.w/2+4},${a.y} L${b.x-b.w/2-4},${b.y}`;
-    g+=`<path class="fx-line" d="${d}"/><circle class="fx-dot" r="5"><animateMotion dur="1.5s" begin="${i*0.5}s" repeatCount="indefinite" path="${d}"/></circle>`}
+    const sg=vertical?[a.x,a.y+a.h/2+4,b.x,b.y-b.h/2-4]:[a.x+a.w/2+4,a.y,b.x-b.w/2-4,b.y];segs.push(sg);
+    g+=`<path class="fx-line" d="M${sg[0]},${sg[1]} L${sg[2]},${sg[3]}"${arrow?` marker-end="url(#${mk})"`:''}/>`}
   if(loop){const G=nodes[loop[0]],A=nodes[loop[1]],deep=loop[0]-loop[1]>1?70:56;
     const d=vertical?`M${G.x+G.w/2},${G.y} C${G.x+G.w/2+80},${G.y} ${A.x+A.w/2+80},${A.y} ${A.x+A.w/2+6},${A.y}`:`M${G.x},${G.y+G.h/2} C${G.x},${G.y+G.h/2+deep} ${A.x},${A.y+A.h/2+deep} ${A.x},${A.y+A.h/2+6}`;
-    g+=`<path class="fx-line fx-loop" d="${d}"/><circle class="fx-dot w" r="4.5"><animateMotion dur="3.2s" begin="1s" repeatCount="indefinite" path="${d}"/></circle>`;
+    g+=`<path class="fx-line fx-loop" d="${d}"${arrow?` marker-end="url(#${mk})"`:''}/>`;
     const lx=vertical?G.x+G.w/2+86:(A.x+G.x)/2,ly=vertical?(A.y+G.y)/2:A.y+A.h/2+deep*.75+32;
     g+=vertical?`<text class="fx-lt" x="${lx}" y="${ly}" text-anchor="middle" transform="rotate(90 ${lx} ${ly})">${loop[2]}</text>`:`<text class="fx-lt" x="${lx}" y="${ly}" text-anchor="middle">${loop[2]}</text>`}
   const small=!vertical&&n>4;
   steps.forEach((f,i)=>{const nd=nodes[i];
     const ix=vertical?nd.x-nd.w/2+52:nd.x,iy=vertical?nd.y:nd.y-38,tx=vertical?nd.x-nd.w/2+96:nd.x,ty=vertical?nd.y-4:nd.y+30,anc=vertical?'start':'middle';
-    g+=`<g style="${f[3]?'--ac:'+f[3]+';':''}--i:${i}"><rect class="fx-card" style="animation-duration:${n*1.5}s" x="${nd.x-nd.w/2}" y="${nd.y-nd.h/2}" width="${nd.w}" height="${nd.h}" rx="20"/><g transform="translate(${ix} ${iy})"><circle r="27" class="fx-ic"/>${ICON[f[2]]}</g><text class="fx-t" x="${tx}" y="${ty}" text-anchor="${anc}"${small?' style="font-size:17px"':''}>${f[0]}</text><text class="fx-s" x="${tx}" y="${ty+24}" text-anchor="${anc}"${small?' style="font-size:13px"':''}>${f[1]}</text></g>`});
-  return {g,box:`0 0 ${W} ${H}`};
+    g+=`<g class="fx-node" style="${f[3]?'--ac:'+f[3]+';':''}--i:${i}"><rect class="fx-card" style="animation-duration:${n*1.5}s" x="${nd.x-nd.w/2}" y="${nd.y-nd.h/2}" width="${nd.w}" height="${nd.h}" rx="20"/><g transform="translate(${ix} ${iy})"><circle r="27" class="fx-ic"/>${ICON[f[2]]}</g><text class="fx-t" x="${tx}" y="${ty}" text-anchor="${anc}"${small?' style="font-size:17px"':''}>${f[0]}</text><text class="fx-s" x="${tx}" y="${ty+24}" text-anchor="${anc}"${small?' style="font-size:13px"':''}>${f[1]}</text></g>`});
+  if(!arrow)g+=`<circle class="fx-run" r="6" cx="${segs[0][0]}" cy="${segs[0][1]}" style="opacity:0"/>`;
+  return {g,box:`0 0 ${W} ${H}`,segs};
 }
-function mountFlow(root,steps,loop,label){
-  const h=root.querySelector('.fx-h'),v=root.querySelector('.fx-v'),fh=flowSVG(steps,false,loop),fv=flowSVG(steps,true,loop);
+/* one dot travels the whole flow; the step it is at lights up */
+const flowIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{e.target._vis=e.isIntersecting;if(e.isIntersecting&&!e.target._raf)e.target._raf=requestAnimationFrame(e.target._frame)})):null;
+function runFlow(svg,segs){
+  svg.classList.add('fx-dotmode');
+  const nodes=[...svg.querySelectorAll('.fx-node')],dot=svg.querySelector('.fx-run'),N=nodes.length,DW=1000,TR=900,CYC=N*DW+(N-1)*TR+500;
+  const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;let t0=null;
+  svg._frame=ts=>{
+    if(!svg._vis||REDUCED.matches){svg._raf=0;nodes.forEach(x=>x.classList.remove('lit'));dot.style.opacity=0;return}
+    if(t0==null)t0=ts;let t=(ts-t0)%CYC,lit=-1,pos=null;
+    for(let i=0;i<N;i++){if(t<DW){lit=i;break}t-=DW;if(i<N-1){if(t<TR){const s=segs[i],e=ease(t/TR);pos=[s[0]+(s[2]-s[0])*e,s[1]+(s[3]-s[1])*e];break}t-=TR}}
+    nodes.forEach((x,j)=>x.classList.toggle('lit',j===lit));
+    dot.style.opacity=pos?1:0;if(pos){dot.setAttribute('cx',pos[0]);dot.setAttribute('cy',pos[1])}
+    svg._raf=requestAnimationFrame(svg._frame)};
+  if(flowIO)flowIO.observe(svg);
+}
+function mountFlow(root,steps,loop,label,mode='dot'){
+  const h=root.querySelector('.fx-h'),v=root.querySelector('.fx-v'),fh=flowSVG(steps,false,loop,mode),fv=flowSVG(steps,true,loop,mode);
   h.setAttribute('viewBox',fh.box);v.setAttribute('viewBox',fv.box);
   h.insertAdjacentHTML('beforeend',fh.g);v.innerHTML=fv.g;
+  if(mode!=='arrow'){runFlow(h,fh.segs);runFlow(v,fv.segs)}
   if(label&&!h.querySelector('title'))h.setAttribute('aria-label',label);
 }
 mountFlow($('#flowx'),FLOW,[2,0,'A fail goes back to draft']);
-document.querySelectorAll('.pflow').forEach(el=>{const F=PFLOWS[el.dataset.flow];mountFlow(el,F.steps,F.loop,'How it works: '+F.steps.map(x=>x[0]).join(', then '))});
+document.querySelectorAll('.pflow').forEach(el=>{const F=PFLOWS[el.dataset.flow];mountFlow(el,F.steps,F.loop,'How it works: '+F.steps.map(x=>x[0]).join(', then '),F.mode)});
 document.querySelectorAll('svg[data-icon]').forEach(s=>s.innerHTML=`<circle r="23" class="fx-ic"/>${ICON[s.dataset.icon]}`);
 const fxMotion=()=>document.querySelectorAll('.flowx svg').forEach(s=>REDUCED.matches?s.pauseAnimations?.():s.unpauseAnimations?.());
 fxMotion();REDUCED.addEventListener?.('change',fxMotion);
@@ -1859,13 +2108,14 @@ function txMap(){
   const r=TXBL.mapColumns([{name,level:'unknown',examples:val?[val]:[]}]);
   const ranked=Object.entries(r.candidates).map(([bt,a])=>({bt,...a[0]})).sort((a,b)=>b.score-a.score);
   const m=r.mapped[0],T=TXBL.terms;
-  const meter=(l,v)=>`<div class="meter"><span>${l}</span><span class="bar"><i style="width:${Math.round(v*100)}%"></i></span><span>${v.toFixed(2)}</span></div>`;
+  const meter=(l,v)=>`<div class="meter"><span>${l}</span><span class="bar"><i style="width:${Math.round(v*100)}%"></i></span><span class="cu">${v.toFixed(2)}</span></div>`;
   if(!m){out.innerHTML=`<p class="lbl">Suggested term</p><div class="mt"><b>No confident match</b></div><p class="alts">Best guesses: ${ranked.slice(0,3).map(c=>`${esc(c.bt)} ${esc(T[c.bt].name)} (${c.score.toFixed(2)})`).join(', ')}. In the product, a person maps this one, or the AI drafting step proposes it.</p>`;return}
   const second=ranked.find(c=>c.bt!==m.bt),close=second&&m.score-second.score<0.05;
   out.innerHTML=`<p class="lbl">Suggested term</p><div class="mt"><b>${esc(T[m.bt].name)}</b><code>${esc(m.bt)}</code>${T[m.bt].critical?'<span class="pill p-warn">critical</span>':''}</div>
     ${meter('Score',m.score)}${meter('Name',m.name)}${meter('Type',m.type)}${meter('Values',m.pattern)}
     <p class="alts">${close?`Close call with ${esc(second.bt)} ${esc(T[second.bt].name)}. That's why a person confirms critical terms.`:second?`Runner-up: ${esc(second.bt)} ${esc(T[second.bt].name)} (${second.score.toFixed(2)}).`:''}</p>
     <p class="alts">The real baseline mapper, running in your browser. <a href="#onboarding">Map a whole file →</a></p>`;
+  out.querySelectorAll('.cu').forEach(x=>countUp(x,900,false));
 }
 ['#tx-col','#tx-val'].forEach(s=>$(s).addEventListener('input',()=>{txStart();txMap()}));
 $('.tx-ex').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#tx-col').value=b.dataset.c;$('#tx-val').value=b.dataset.v;txStart();txMap()});
@@ -1945,7 +2195,7 @@ function evChart(r){
   $('#p3-evc').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="For each test engine: predicted life, its 90% range and the true life left. The table below lists the same values.">${g}</svg><figcaption><span class="k"><svg width="12" height="16" aria-hidden="true"><line x1="6" x2="6" y1="2" y2="14" stroke="light-dark(#b9cdf0,#34507e)" stroke-width="6" stroke-linecap="round"/></svg>90% range</span><span class="k"><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="var(--ac)"/></svg>Model prediction</span><span class="k"><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="var(--ink)" stroke-width="2"/></svg>True life left</span><span class="k"><svg width="12" height="16" aria-hidden="true"><line x1="6" x2="6" y1="2" y2="14" stroke="light-dark(#f1c4bf,#5a2b27)" stroke-width="6" stroke-linecap="round"/></svg>Missed the range</span></figcaption>`;
 }
 {let tip=null;const evc=$('#p3-evc');
- evc.addEventListener('pointermove',e=>{const g=e.target.closest('g.e');if(!g){tip?.remove();tip=null;return}if(!tip){tip=document.createElement('div');tip.className='evtip';document.body.append(tip)}tip.textContent=g.dataset.t;tip.style.left=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8)+'px';tip.style.top=(e.clientY-36)+'px'});
+ evc.addEventListener('pointermove',e=>{const g=e.target.closest('g.e');if(!g){tip?.remove();tip=null;return}if(!tip){tip=document.createElement('div');tip.className='evtip';document.body.append(tip)}tip.textContent=g.dataset.t;const it=run3?.items.find(x=>x.id===g.dataset.t.split(':')[0]);if(it&&it!==evc._last){evc._last=it;evExplain(it)}tip.style.left=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8)+'px';tip.style.top=(e.clientY-36)+'px'});
  evc.addEventListener('pointerleave',()=>{tip?.remove();tip=null})}
 
 /* ---------- v5: product-page steppers (click to jump, light up as you scroll) ---------- */
@@ -2043,6 +2293,100 @@ function txNet(root,out,i){
   txNet(root,out,0)});
 txPlan(0);
 document.getElementById('try-here').addEventListener('tabshow',e=>{const id=e.target.closest('[role=tablist]')?document.querySelector('#try-here [role=tab][aria-selected=true]').id:'';if(id==='tx-t3')txPlan(+(document.querySelector('#tx-eng [aria-pressed=true]')?.dataset.i||0));if(id==='tx-t4')txNet($('#tx-co'),$('#tx-net'),+(document.querySelector('#tx-co [aria-pressed=true]')?.dataset.i||0))});
+
+/* ---------- v6: horizontal product showcase (desktop), vertical on small screens ---------- */
+{
+  const HS=$('#hs'),list=HS.querySelector('.pp-list'),pps=[...list.children],ctrN=HS.querySelector('.hs-n'),bar=HS.querySelector('.hs-bar');
+  let dist=0;
+  const on=()=>innerWidth>=900&&!REDUCED.matches;
+  function layout(){
+    if(!on()){HS.classList.remove('on');HS.style.height='';list.style.transform='';pps.forEach(x=>x.classList.remove('cur'));return}
+    HS.classList.add('on');pps.forEach(x=>x.classList.add('in-view'));
+    dist=Math.max(0,list.scrollWidth-innerWidth);HS.style.height=(innerHeight-64+dist)+'px';move();
+  }
+  function move(){
+    if(!HS.classList.contains('on')||document.body.dataset.view!=='home')return;
+    const p=dist?Math.min(1,Math.max(0,(64-HS.getBoundingClientRect().top)/dist)):0;
+    list.style.transform=`translate3d(${-p*dist}px,0,0)`;
+    const k=Math.round(p*(pps.length-1));pps.forEach((x,j)=>x.classList.toggle('cur',j===k));
+    ctrN.textContent='0'+(k+1);bar.style.setProperty('--hp',(k+1)/pps.length);
+  }
+  addEventListener('resize',layout);REDUCED.addEventListener?.('change',layout);
+  addEventListener('scroll',()=>requestAnimationFrame(move),{passive:true});
+  addEventListener('hashchange',()=>requestAnimationFrame(layout));
+  if(document.fonts)document.fonts.ready.then(layout);
+  layout();
+}
+
+/* ---------- v6: section rail ---------- */
+function railSpy(){
+  if(document.body.dataset.view!=='home')return;
+  let cur='';for(const a of document.querySelectorAll('.rail a')){const el=document.getElementById(a.dataset.s);if(el&&!el.hidden&&el.getBoundingClientRect().top<innerHeight*.45)cur=a.dataset.s}
+  const h=document.documentElement;if(h.scrollTop+innerHeight>=h.scrollHeight-4)cur='contact';
+  document.querySelectorAll('.rail a').forEach(a=>{a.classList.toggle('on',a.dataset.s===cur);a.toggleAttribute('aria-current',a.dataset.s===cur)});
+}
+addEventListener('scroll',()=>requestAnimationFrame(railSpy),{passive:true});
+
+/* ---------- v6: product bar keeps one product plus a Try button ---------- */
+document.querySelectorAll('.prod').forEach(sec=>{const t=sec.querySelector('.phead .hbtns .try'),c=sec.querySelector('.pbar .crumbs');if(t&&c){const a=document.createElement('a');a.className='pb-try';a.href=t.getAttribute('href');if(t.dataset.jump)a.dataset.jump=t.dataset.jump;a.textContent='Try it';c.append(a)}});
+
+/* ---------- v6: code that types itself out ---------- */
+function typeOut(pre){
+  if(!pre||pre._typed||REDUCED.matches)return;pre._typed=true;
+  const w=document.createTreeWalker(pre,NodeFilter.SHOW_TEXT),nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  const full=nodes.map(n=>n.nodeValue);nodes.forEach(n=>{n.nodeValue='';n.parentElement.closest('.ln')?.classList.add('h')});
+  pre.classList.add('typing');let i=0,c=0;
+  const tick=()=>{let k=2;while(k-->0&&i<nodes.length){if(c<full[i].length){if(c===0)nodes[i].parentElement.closest('.ln')?.classList.remove('h');nodes[i].nodeValue=full[i].slice(0,++c)}else{i++;c=0;k++}}
+    if(i<nodes.length)setTimeout(tick,22);else pre.classList.remove('typing')};
+  tick();
+}
+{const cw=$('.code-win');
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){typeOut(cw.querySelector('pre:not([hidden])'));io.disconnect()}},{threshold:.35});io.observe(cw)}
+ cw.addEventListener('tabshow',()=>typeOut(cw.querySelector('pre:not([hidden])')));}
+
+/* ---------- v6: stories (the problem, what it costs, what it does, the result) ---------- */
+const DOC='<svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1h7l3 3v9H1z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+const ARR='<svg class="varr" viewBox="0 0 44 14" aria-hidden="true"><path d="M2 7 H34"/><polygon points="34,2 43,7 34,12"/></svg>';
+const sline=(pts,cls='')=>`<svg viewBox="0 0 100 26" preserveAspectRatio="none"><polyline class="${cls}" points="${pts}"/></svg>`;
+const STORIES={
+ p1:[
+  {t:'The problem',h:'Every customer sends invoices in its own format.',v:`<div class="vgrid">${[['CSV','Fakturanr;Beløb;Moms %','-60px','-40px'],['CSV','VBELN,FKDAT,NETWR','60px','-40px'],['TXT','Invoice No|Total|VAT','-60px','0'],['JSON','{"inv_id":…,"amt":…}','60px','0'],['CSV','Rechnungsnr;Betrag','-60px','40px'],['XLSX','Bill #, Amount, Tax','60px','40px']].map((x,i)=>`<div class="vf a-fly" style="--d:${i};--x:${x[2]};--y:${x[3]}"><b>${x[0]}</b>${x[1]}</div>`).join('')}</div>`},
+  {t:'What it costs',h:'Mapping each format by hand takes days. One wrong column and invoices bounce.',v:`<div class="vgrid" style="position:relative">${['Fakturanr;Beløb;Moms %','VBELN,FKDAT,NETWR','Invoice No|Total|VAT','{"inv_id":…,"amt":…}'].map((x,i)=>`<div class="vf ${i%2?'bad':''}"><b>${DOC}</b>${x}</div>`).join('')}<span class="vtag a-stamp" style="--d:1;left:52%;top:8%">REJECTED</span><span class="vtag a-stamp" style="--d:2;left:52%;top:58%">REJECTED</span></div>`},
+  {t:'What the AI does',h:'AI suggests which column is which invoice field. Official rules check every invoice.',v:`<div class="vmap">${['Fakturanr','Beløb','Moms %','Forfald'].map((x,i)=>`<div class="vf a-up" style="--d:${i};grid-column:1;grid-row:${i+1}"><b>CSV</b>${x}</div>`).join('')}<svg viewBox="0 0 70 160" preserveAspectRatio="none" aria-hidden="true">${[0,1,2,3].map(i=>`<path pathLength="1" class="a-draw" style="--d:${i}" d="M0,${20+i*40} C35,${20+i*40} 35,${20+i*40} 70,${20+i*40}"/>`).join('')}</svg>${[['Invoice number','0.92'],['Line amount','0.88'],['VAT rate','0.95'],['Due date','0.81']].map((x,i)=>`<div class="vfld a-up" style="--d:${i+2};grid-column:3;grid-row:${i+1}">${x[0]}<em>${x[1]}</em></div>`).join('')}</div>`},
+  {t:'The result',h:'Valid Peppol e-invoices. A person approves the mapping once per customer.',v:`<div class="vdoc"><p>Invoice INV-0042</p>${['UBL schema','EN 16931 rules','Peppol rules','Totals reconcile'].map((x,i)=>`<span class="vck a-up" style="--d:${i}">${x}</span>`).join('')}<span class="vstamp a-stamp" style="--d:4">Approved · ready to send</span></div>`}],
+ p2:[
+  {t:'The problem',h:'AI models change every week. Nobody can prove a change was safe.',v:`<div class="vrow">${['v1.3','v1.4','v1.5'].map((x,i)=>`<div class="vbox a-fly" style="--d:${i};--x:80px;--y:0">Model ${x}<small>shipped</small><span class="vq">?</span></div>`).join('')}</div>`},
+  {t:'What it costs',h:'An unsafe model reaches customers, and the audit finds no evidence of what was checked.',v:`<div class="vcol"><div class="vbubble a-up" style="--d:0">“Who approved this release, and on what evidence?”</div><div class="vbox a-pop" style="--d:2">Evidence folder<small>empty</small></div></div>`},
+  {t:'What it does',h:'Every release is scored against the answer key and checked by rules written as code.',v:`<div class="vrow"><div class="vbox a-up" style="--d:0">Release<small>model v1.5</small></div>${ARR}<div class="vbox a-up" style="--d:1">Scored<small>vs answer key</small></div>${ARR}<div class="vdoc a-up" style="--d:2;width:auto;padding:10px 12px;gap:4px">${['Error cut','Range coverage','Drift'].map((x,i)=>`<span class="vck a-up" style="--d:${i+3};font-size:12.5px">${x}</span>`).join('')}</div></div>`},
+  {t:'The result',h:'A PASS or FAIL in CI, with the evidence sealed for auditors.',v:`<div class="vdoc"><p>Release v1.5</p>${['evaluation report · 3f9a…','model card · 81c2…','risk assessment · d07e…'].map((x,i)=>`<span class="vck a-up" style="--d:${i};font:500 12.5px var(--m)">${x}</span>`).join('')}<span class="vstamp a-stamp" style="--d:3;font-size:22px">PASS</span></div>`}],
+ p3:[
+  {t:'The problem',h:'Sensors flag engines that are wearing out, but not which one to fix first.',v:`<div class="veng">${[0,1,2,3,4,5].map(i=>`<div class="${[1,4].includes(i)?'w':''} a-up" style="--d:${i}">ENG-0${i+3}${sline(i===1||i===4?'0,20 30,19 55,16 75,10 100,3':'0,15 25,14 50,16 75,13 100,14')}</div>`).join('')}</div>`},
+  {t:'What it costs',h:'Fix too late and it breaks down. Fix too early and crews and parts are wasted.',v:`<div class="vrow"><div class="vbox a-up" style="--d:0;border-color:var(--bad)">Too late<small>unplanned breakdown</small></div><div class="vbox a-up" style="--d:1;border-color:var(--warn)">Too early<small>wasted crew time</small></div></div>`},
+  {t:'What it does',h:'It predicts life left with an honest range, then turns that into risk in euros.',v:`<div class="vrng">${[['ENG-07','2%','22%','€182k'],['ENG-12','12%','40%','€41k'],['ENG-19','40%','58%','€2k']].map((x,i)=>`<div><span>${x[0]}</span><span><i style="--d:${i};--l:${x[1]};--w:${x[2]}"></i></span><b class="a-up" style="--d:${i+1}">${x[3]}</b></div>`).join('')}<p class="vsub" style="text-align:center">Sample engines, illustrative values</p></div>`},
+  {t:'The result',h:'A day-by-day plan that fits crews, closed windows and parts. An engineer signs.',v:`<div class="vcol" style="width:100%"><div class="vcal">${['j','','x','j m','','j l',''].map((c,i)=>`<span class="${c} ${c.includes('j')?'a-pop':''}" style="--d:${i}">${c.includes('j')?'JOB':''}</span>`).join('')}</div><div class="vcal">${['','j m','','x','j','',''].map((c,i)=>`<span class="${c} ${c.includes('j')?'a-pop':''}" style="--d:${i+2}">${c.includes('j')?'JOB':''}</span>`).join('')}</div><span class="vck a-up" style="--d:5">Engineer approved the plan</span></div>`}],
+ p4:[
+  {t:'The problem',h:'Hundreds of connections, and no idea who can actually help you get hired.',v:`<div class="vdots">${Array.from({length:28},(_,i)=>`<i style="--d:${i};--x:${(i*37)%92+2}%;--y:${(i*53)%84+6}%"></i>`).join('')}</div>`},
+  {t:'What it costs',h:'Cold applications get ignored while a warm introduction sits one message away.',v:`<div class="vcol"><div class="vbox a-up" style="--d:0">40 applications sent<small>2 replies</small></div><div class="vbubble a-up" style="--d:2">“I know the hiring manager there. Why didn't you ask?”</div><p class="vsub">Illustrative</p></div>`},
+  {t:'What it does',h:'It sorts people by field and seniority, and ranks companies by your warmest way in.',v:`<div class="vsort">${[['Can hire',4],['Can refer',7],['Peers',10]].map((x,i)=>`<div>${x[0]}${Array.from({length:x[1]},(_,j)=>`<i class="a-pop" style="--d:${(j+i)*.4}"></i>`).join('')}</div>`).join('')}</div>`},
+  {t:'The result',h:'A short list of who to message this week, and why.',v:`<div class="vact">${[['Novaro','Message Anna, a former colleague'],['Lumen Health','Ask Mikkel to introduce you to the AI lead'],['Kestrel Energy','Congratulate Laura, then ask who owns maintenance']].map((x,i)=>`<div class="a-up" style="--d:${i}"><b>${x[0]}</b>${x[1]}</div>`).join('')}<p class="vsub" style="text-align:center">Fictional sample network</p></div>`}]};
+function mountStory(el){
+  const sc=STORIES[el.dataset.story],D=4600;let i=0,timer=0,vis=false;
+  el.style.setProperty('--sd',D/1000+'s');
+  el.innerHTML=`<div class="st-bars">${sc.map((x,j)=>`<button class="st-b" aria-label="Step ${j+1} of ${sc.length}: ${esc(x.t)}"><i></i></button>`).join('')}</div><div class="st-stage" aria-hidden="true">${sc.map((x,j)=>`<div class="st-sc" data-i="${j}">${x.v}</div>`).join('')}</div><div class="st-cap" aria-live="polite"><span class="st-t"></span><p class="st-h"></p></div>`;
+  const bars=[...el.querySelectorAll('.st-b')],scenes=[...el.querySelectorAll('.st-sc')];
+  const show=k=>{i=k;scenes.forEach((s,j)=>s.classList.toggle('on',j===k));bars.forEach((b,j)=>{b.classList.toggle('done',j<k);b.classList.remove('on');void b.offsetWidth;if(j===k)b.classList.add('on')});
+    el.querySelector('.st-t').textContent=`${k+1} of ${sc.length} · ${sc[k].t}`;el.querySelector('.st-h').textContent=sc[k].h;
+    if(k===2&&el.dataset.story==='p4'){const d=scenes[0].querySelectorAll('i')}
+    clearTimeout(timer);if(vis&&!REDUCED.matches&&!el.classList.contains('paused'))timer=setTimeout(()=>show((k+1)%sc.length),D)};
+  bars.forEach((b,j)=>b.addEventListener('click',()=>show(j)));
+  el.addEventListener('pointerenter',()=>{el.classList.add('paused');clearTimeout(timer)});
+  el.addEventListener('pointerleave',()=>{el.classList.remove('paused');show(i)});
+  el.addEventListener('focusin',()=>{el.classList.add('paused');clearTimeout(timer)});
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v===vis)return;vis=v;if(v)show(i);else clearTimeout(timer)},{threshold:.3}).observe(el);
+  show(0);
+}
+document.querySelectorAll('.story').forEach(mountStory);
+
 window.addEventListener('hashchange',route);
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.classList.contains('pc')?(i%2)*80:0)+'ms';io.observe(el)})}else document.querySelectorAll('.rv').forEach(e=>e.classList.add('in-view'));
 route();
