@@ -1807,7 +1807,7 @@ const PFLOWS={
   p4:{steps:[['Your network','LinkedIn export','net'],['Sort people','Field and seniority','rules'],['Rank companies','By warmest way in','chart'],['This week','Who to message','person']]}};
 /* steps: [title, sub, icon, accent?]; loop: [from, to, label]. No arrowheads: moving dots show the direction. */
 function flowSVG(steps,vertical,loop){
-  const n=steps.length,gap=1000/n,W=vertical?(loop?420:300):1000,H=vertical?n*190:(loop?340:240);
+  const n=steps.length,gap=1000/n,W=vertical?(loop?420:300):1000,H=vertical?n*190:(loop?325:240);
   const nodes=steps.map((f,i)=>vertical?{x:150,y:95+i*190,w:290,h:150}:{x:gap/2+i*gap,y:115,w:gap-(n>4?40:50),h:190});
   let g='';
   for(let i=0;i<n-1;i++){const a=nodes[i],b=nodes[i+1];
@@ -1816,7 +1816,7 @@ function flowSVG(steps,vertical,loop){
   if(loop){const G=nodes[loop[0]],A=nodes[loop[1]],deep=loop[0]-loop[1]>1?70:56;
     const d=vertical?`M${G.x+G.w/2},${G.y} C${G.x+G.w/2+80},${G.y} ${A.x+A.w/2+80},${A.y} ${A.x+A.w/2+6},${A.y}`:`M${G.x},${G.y+G.h/2} C${G.x},${G.y+G.h/2+deep} ${A.x},${A.y+A.h/2+deep} ${A.x},${A.y+A.h/2+6}`;
     g+=`<path class="fx-line fx-loop" d="${d}"/><circle class="fx-dot w" r="4.5"><animateMotion dur="3.2s" begin="1s" repeatCount="indefinite" path="${d}"/></circle>`;
-    const lx=vertical?G.x+G.w/2+86:(A.x+G.x)/2,ly=vertical?(A.y+G.y)/2:A.y+A.h/2+deep+40;
+    const lx=vertical?G.x+G.w/2+86:(A.x+G.x)/2,ly=vertical?(A.y+G.y)/2:A.y+A.h/2+deep*.75+32;
     g+=vertical?`<text class="fx-lt" x="${lx}" y="${ly}" text-anchor="middle" transform="rotate(90 ${lx} ${ly})">${loop[2]}</text>`:`<text class="fx-lt" x="${lx}" y="${ly}" text-anchor="middle">${loop[2]}</text>`}
   const small=!vertical&&n>4;
   steps.forEach((f,i)=>{const nd=nodes[i];
