@@ -180,3 +180,8 @@ Goal: Vipin liked v7 and asked for different colour schemes to compare, and said
 Done: brand gradients, mesh and base colours moved to variables; four schemes (Indigo current, Ember, Forest, Graphite) selectable with `?scheme=`, with a preview picker under `?schemes`. The sideways scroll-jacked showcase is replaced by sticky stacking cards on native scroll. v6/v7 merged earlier today (main 90b4770, 93f4cff); the first Pages run failed on artifact fetch, a rerun made duplicate artifacts, a fresh dispatch deployed.
 Evidence: axe-core 4 on home and four product pages, light and dark, motion on and off: 0 violations (two Risk Planner findings during training were pre-existing on main and are fixed). Headless frame timing during a scripted scroll: no frames over 25 ms for old or new, so the gain is the feel of native scroll, not a measured frame-rate change. Screenshots and videos in project files `screenshots/portfolio-v8/`.
 Then: Vipin picked Graphite; it is now the only scheme and the picker is gone. Dark hero mesh dimmed for contrast (axe flagged 2.96:1 behind the headline).
+
+## 2026-12-17 · Faster story films and test walkthroughs
+Goal: Vipin asked for a walkthrough of how to test each product, and said the story films are too slow.
+Done: each story scene now lasts 2.2 to 3.6 s depending on caption length (was a flat 4.6 s); scene entrances and transitions about 40% shorter. Each product page has a collapsed "How to test it, in 4 steps" box at its Try section. Full walkthroughs for Vipin in a Claude Doc.
+Evidence: measured scene changes on the Release Gate film: 2.95 s, 2.95 s, 2.62 s (was 4.6 s each). axe-core 4 on home and four product pages, light and dark: 0 violations. Playwright: no page errors.

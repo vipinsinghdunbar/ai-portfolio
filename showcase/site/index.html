@@ -759,11 +759,11 @@ body[data-view=home] .rail{display:flex}
 @keyframes drawl{to{stroke-dashoffset:0}}
 @keyframes wob{50%{transform:translateY(-4px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-.st-sc.on .a-up{animation:inup .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0)*.18s + .1s)}
-.st-sc.on .a-fly{animation:infly .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0)*.16s + .1s)}
-.st-sc.on .a-pop{animation:inpop .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0)*.25s + .2s)}
-.st-sc.on .a-stamp{animation:stampin .45s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--d,0)*.25s + .2s)}
-.st-sc.on .a-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:drawl .8s ease-out forwards;animation-delay:calc(var(--d,0)*.22s + .3s)}
+.st-sc.on .a-up{animation:inup .4s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0)*.09s + .05s)}
+.st-sc.on .a-fly{animation:infly .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0)*.07s + .05s)}
+.st-sc.on .a-pop{animation:inpop .35s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0)*.12s + .1s)}
+.st-sc.on .a-stamp{animation:stampin .35s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--d,0)*.12s + .1s)}
+.st-sc.on .a-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:drawl .5s ease-out forwards;animation-delay:calc(var(--d,0)*.1s + .15s)}
 .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
 .vf{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:12px var(--m);color:var(--mut);white-space:nowrap;overflow:hidden;box-shadow:0 8px 18px -12px rgba(0,0,0,.25)}
 .vf b{flex:none;font:700 10px var(--f);color:light-dark(#fff,#0b0d10);background:var(--ac);border-radius:4px;padding:2px 5px}
@@ -797,12 +797,12 @@ body[data-view=home] .rail{display:flex}
 .veng>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;font:600 12px var(--m);color:var(--mut)}
 .veng svg{display:block;width:100%;height:26px}.veng polyline{fill:none;stroke:var(--ac);stroke-width:1.6}
 .veng .w{border-color:var(--warn)}.veng .w polyline{stroke:var(--warn)}
-.st-sc.on .veng .w{animation:blinkw 1.2s ease-in-out .8s 3}
+.st-sc.on .veng .w{animation:blinkw .8s ease-in-out .4s 2}
 @keyframes blinkw{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--warn) 35%,transparent)}}
 .vrng{display:grid;gap:10px;width:100%}
 .vrng div{display:grid;grid-template-columns:5.5em 1fr 5.5em;gap:10px;align-items:center;font:600 12.5px var(--m);color:var(--mut)}
 .vrng i{display:block;height:10px;border-radius:6px;background:linear-gradient(90deg,#f97316,#facc15);margin-left:var(--l);width:var(--w);transform-origin:0 50%}
-.st-sc.on .vrng i{animation:barin .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d)*.2s + .2s)}
+.st-sc.on .vrng i{animation:barin .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d)*.1s + .1s)}
 .vrng b{color:var(--ink);text-align:right}
 .vcal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;width:100%}
 .vcal span{height:34px;border-radius:6px;background:color-mix(in srgb,var(--line) 45%,transparent);display:grid;place-items:center;font:700 11px var(--f);color:#fff}
@@ -885,6 +885,21 @@ body[data-view=home] .rail{display:flex}
 .mesh i{opacity:.32}
 @media(prefers-color-scheme:dark){.mesh i{opacity:.2}}:root[data-theme=dark] .mesh i{opacity:.2}:root[data-theme=light] .mesh i{opacity:.32}
 @media(prefers-color-scheme:dark){.mesh i:nth-child(3){opacity:.14}}:root[data-theme=dark] .mesh i:nth-child(3){opacity:.14}
+/* v10: Network Desk, how it's built */
+.nd-built h2{max-width:22ch}
+.nb-hook{margin-top:14px;max-width:60ch;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:var(--mut)}
+.nb-flow{margin-top:28px}
+.nb-out{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:8px 0 34px}
+.nb-out ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.nb-out li{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:14.5px;background:var(--alt)}
+.nb-out li:first-child{border-color:var(--ac);color:var(--ac)}
+.nb-note{margin-top:26px}
+#about .ab a{color:var(--pri);text-underline-offset:.15em}
+/* v9: how to test it */
+.howtest{margin-top:14px;max-width:760px;border-radius:14px;background:color-mix(in srgb,var(--ac,var(--pri)) 7%,var(--bg));padding:4px 16px}
+.howtest summary{cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center;color:var(--ink)}
+.howtest ol{margin:0 0 12px;padding-left:1.3em;display:grid;gap:6px;font-size:15.5px;color:var(--ink)}
+.nd-go+.howtest,.howtest+.nd-go{margin-top:16px}
 /* v8: products stack on scroll */
 .hs.stack .pp-list{display:flex;flex-direction:column;gap:56px;max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px);padding-bottom:clamp(80px,10vw,140px)}
 .hs.stack .pp{position:sticky;top:var(--st,88px);min-height:min(600px,calc(100vh - 150px));transform-origin:50% 0;transform:scale(calc(1 - var(--p,0)*.06));will-change:transform;box-shadow:0 -24px 60px -40px rgba(20,30,60,.35);opacity:1!important}
@@ -926,10 +941,10 @@ html[data-vt=sideback]::view-transition-old(root){animation-name:vt-out-r}html[d
 .st-pp:hover{background:color-mix(in srgb,var(--ac) 22%,transparent)}.st-pp:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .st-pp svg{width:12px;height:12px;fill:currentColor}.st-pp .i-pl{display:none}.story.held .st-pp .i-pl{display:block}.story.held .st-pp .i-pa{display:none}
 .story.held .st-b.on i::after{animation-play-state:paused}
-.st-sc{translate:0 0;transition:opacity .5s,visibility 0s .5s,translate .5s cubic-bezier(.4,0,.2,1),filter .5s}
+.st-sc{translate:0 0;transition:opacity .32s,visibility 0s .32s,translate .32s cubic-bezier(.4,0,.2,1),filter .32s}
 .st-sc.out{translate:-4% 0;filter:blur(4px)}
 .st-sc:not(.on):not(.out){translate:4% 0}
-.st-sc.on{translate:0 0;filter:none;transition:opacity .5s .08s,translate .6s cubic-bezier(.2,.8,.2,1) .08s,filter .5s}
+.st-sc.on{translate:0 0;filter:none;transition:opacity .32s .04s,translate .4s cubic-bezier(.2,.8,.2,1) .04s,filter .32s}
 .st-in{width:100%;height:100%;display:grid;place-items:center}
 @media(prefers-reduced-motion:no-preference){.story.vis:not(.held):not(.paused) .st-sc.on .st-in{animation:kb var(--sd,4.6s) linear both}}
 @keyframes kb{from{scale:1}to{scale:1.06}}
@@ -1205,44 +1220,15 @@ main h1[tabindex="-1"]:focus{outline:none}
     <div class="bgrid" id="home-posts"></div>
   </div></div>
 
-  <!-- Upcoming products: shown once Vipin sends names. Remove `hidden` and fill the cards. -->
-  <div class="band alt" id="upcoming" hidden><div class="in">
-    <div class="sh rv"><h2>Coming next</h2></div>
-    <div class="ugrid">
-      <div class="uc rv"><p class="dom">In planning</p><h3 data-fill="upcoming-1-name">Product name</h3><p class="mut" data-fill="upcoming-1-line">One line on the problem it solves.</p></div>
-      <div class="uc rv"><p class="dom">In planning</p><h3 data-fill="upcoming-2-name">Product name</h3><p class="mut" data-fill="upcoming-2-line">One line on the problem it solves.</p></div>
-    </div>
-  </div></div>
-
-  <!-- Previous work: shown once Vipin sends his roles or CV. Remove `hidden` and fill the entries. -->
-  <div class="band" id="experience" hidden><div class="in">
-    <div class="sh rv"><h2>Previous work</h2></div>
-    <ol class="tline">
-      <li><p class="when" data-fill="exp-1-years">Years</p><div><h3 data-fill="exp-1-role">Role · Company</h3><p class="mut" data-fill="exp-1-line">What you owned and delivered.</p></div></li>
-      <li><p class="when" data-fill="exp-2-years">Years</p><div><h3 data-fill="exp-2-role">Role · Company</h3><p class="mut" data-fill="exp-2-line">What you owned and delivered.</p></div></li>
-      <li><p class="when" data-fill="edu-years">Years</p><div><h3 data-fill="edu">Degree · University</h3></div></li>
-    </ol>
-  </div></div>
-
-  <!-- Certifications: shown once Vipin sends them. Remove `hidden` and fill the entries. -->
-  <div class="band" id="certs" hidden><div class="in">
-    <div class="sh rv"><p class="kicker">Certifications</p><h2>Learning in the open.</h2></div>
-    <div class="ugrid">
-      <div class="uc rv"><p class="dom" data-fill="cert-1-org">Issuer</p><h3 data-fill="cert-1-name">Certification</h3><p class="mut" data-fill="cert-1-when">Year, or in progress</p></div>
-      <div class="uc rv"><p class="dom" data-fill="cert-2-org">Issuer</p><h3 data-fill="cert-2-name">Certification</h3><p class="mut" data-fill="cert-2-when">Year, or in progress</p></div>
-    </div>
-  </div></div>
-
   <div class="band calm" id="about"><div class="in rv">
     <p class="kicker">About</p>
-    <p class="ab" data-fill="about">I take AI products from the problem to tested, governed code: strategy, requirements, evaluation rules and the build. Every decision is in the open on GitHub.</p>
+    <p class="ab">AI product builder. My background and past work are <a href="https://www.linkedin.com/in/vipinsinghdunbar" rel="me noopener">on LinkedIn</a>.</p>
   </div></div>
 
   <div class="band contact" id="contact"><div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div><div class="in rv">
     <h2>See how I work.<br>Start with the code.</h2>
     <div class="links">
-      <!-- LinkedIn: set href and remove `hidden` once Vipin sends his profile URL. Email and CV buttons: add once he sends them. -->
-      <a class="li" id="li-link" href="#" hidden><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85zM4.84 13.4V6.17h-2.4v7.23zM3.64 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25S2.3 3.22 2.3 3.93c0 .7.52 1.25 1.32 1.25zm4.92 8.22V9.36c0-.21.02-.43.08-.58.17-.43.57-.88 1.23-.88.87 0 1.21.66 1.21 1.63v3.87h2.4V9.26c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.2v.02h-.02l.02-.02V6.17h-2.4c.03.68 0 7.23 0 7.23z"/></svg> LinkedIn</a>
+      <a class="li" id="li-link" href="https://www.linkedin.com/in/vipinsinghdunbar" rel="me noopener"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85zM4.84 13.4V6.17h-2.4v7.23zM3.64 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25S2.3 3.22 2.3 3.93c0 .7.52 1.25 1.32 1.25zm4.92 8.22V9.36c0-.21.02-.43.08-.58.17-.43.57-.88 1.23-.88.87 0 1.21.66 1.21 1.63v3.87h2.4V9.26c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.2v.02h-.02l.02-.02V6.17h-2.4c.03.68 0 7.23 0 7.23z"/></svg> LinkedIn</a>
       <a class="pri" href="https://github.com/vipinsinghdunbar"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> GitHub</a>
       <a href="#blog">Read the blog</a>
       <a href="https://github.com/vipinsinghdunbar/ai-portfolio/issues/new?template=review.yml&amp;tool=Portfolio&amp;title=Review:+Portfolio">Send feedback</a>
@@ -1289,6 +1275,7 @@ main h1[tabindex="-1"]:focus{outline:none}
   <div class="band"><div class="in stack-y">
     <div>
       <div class="tryh" id="p1-try"><p class="kicker">Try it out</p></div><h2>Pick a sample partner</h2>
+      <details class="howtest"><summary>How to test it, in 4 steps</summary><ol><li>Pick a sample partner file below.</li><li>Check the invoice field suggested for each column, and its score.</li><li>Pick an invoice and press <b>Tamper with the total</b>. The checks fail and say why.</li><li>Open <b>Use your own data</b> to load a sample CSV or paste your own export.</li></ol></details>
       <ol class="stepper"><li data-go="p1-layouts">Pick a partner file</li><li data-go="p1-map">See the suggested mapping</li><li data-go="p1-check">Check the invoice</li><li data-go="p1-own">Try your own CSV</li></ol>
       <div class="files" id="p1-layouts" role="group" aria-label="Sample partner files"></div>
     </div>
@@ -1368,6 +1355,7 @@ main h1[tabindex="-1"]:focus{outline:none}
   <div class="band"><div class="in stack-y">
     <div>
       <div class="tryh" id="p2-try"><p class="kicker">Try it out</p></div><h2>Check a model release on sample data</h2>
+      <details class="howtest"><summary>How to test it, in 4 steps</summary><ol><li>Pick one of the three model releases.</li><li>Read its scores against the answer key.</li><li>Untick <b>Attach the risk assessment</b> and watch the decision turn to fail.</li><li>Open <b>What if?</b> and move the values, or paste your own bundle under <b>Use your own data</b>.</li></ol></details>
       <ol class="stepper"><li data-go="p2-cands">Pick a model release</li><li data-go="p2-scores">See its scores</li><li data-go="p2-evid">Check the evidence</li><li data-go="p2-decision">Read the decision</li></ol>
       <div class="seg" id="p2-cands" role="group" aria-label="Release candidate">
         <button data-c="ok" aria-pressed="true">Boosted trees, calibrated intervals</button>
@@ -1465,6 +1453,7 @@ main h1[tabindex="-1"]:focus{outline:none}
   <div class="band"><div class="in stack-y">
     <div>
       <div class="tryh" id="p3-try"><p class="kicker">Try it out</p></div><h2>Run it on a sample fleet</h2>
+      <details class="howtest"><summary>How to test it, in 4 steps</summary><ol><li>Pick a sample fleet and press <b>Load sample data and train</b>.</li><li>Watch the training steps, then click a point on the predicted vs true chart.</li><li>Read the plan calendar and the engines ranked by risk in euros.</li><li>Press <b>Approve plan</b>, or plan your own fleet from a CSV.</li></ol></details>
       <ol class="stepper"><li data-go="p3-data">See the sensor data</li><li data-go="p3-eval">Check the predictions</li><li data-go="p3-ctl">Plan the fleet</li><li data-go="p3-plan">Approve the plan</li></ol>
       <div class="row" style="margin-top:14px"><label for="p3-seed">Sample fleet</label><select id="p3-seed"><option value="1">Fleet A, 24 engines</option><option value="2" selected>Fleet B, 24 engines</option><option value="3">Fleet C, 24 engines</option></select><button class="btn pri" id="p3-go">Load sample data and train</button></div>
     </div>
@@ -1559,10 +1548,24 @@ main h1[tabindex="-1"]:focus{outline:none}
     </div></div>
   </div></div>
   <div class="band" style="padding-top:0"><div class="in">
+<details class="howtest"><summary>How to test it, in 4 steps</summary><ol><li>Press <b>Open Network Desk</b> and choose the sample network.</li><li>Answer the short setup: your field, the role you want next, and where.</li><li>Press <b>Build my desk</b>, then open <b>Companies</b> to see your warmest way in.</li><li>Open <b>This week</b> to see who to message, and mark what you did.</li></ol></details>
     <a class="nd-go" id="p4-try" href="network-desk/">
       <span><span class="kicker">Try it out</span><b>Open Network Desk</b><span class="mut">Pick the sample network or your own LinkedIn export, answer 5 quick questions, get your list for this week.</span></span>
       <span class="nd-go-b" aria-hidden="true">→</span>
     </a>
+  </div></div>
+  <div class="band nd-built"><div class="in">
+    <p class="kicker">How it's built</p>
+    <h2>Two LinkedIn feeds. Each is blind in one eye.</h2>
+    <p class="nb-hook">The full snapshot knows who said what, but it is a day old. The live changelog is up to the minute, but never says who. A changelog thread id matches a snapshot conversation id, so joining them gives you both.</p>
+    <div class="flowx pflow nb-flow" data-flow="p4b"><svg class="fx-h" role="img" aria-label="How it's built"></svg><svg class="fx-v" aria-hidden="true"></svg></div>
+    <div class="nb-out"><span class="mut">Every conversation lands in one of four piles:</span><ul><li>Reply now</li><li>Follow-up you promised</li><li>Warm lead gone quiet</li><li>Never contacted</li></ul></div>
+    <div class="case nb-pts">
+      <div><h4>Private by design</h4><p>It runs on my laptop and sends nothing anywhere. The only outbound call is the fetch from LinkedIn's own member data API.</p></div>
+      <div><h4>No scraping</h4><p>"Find people here" opens LinkedIn's own search. Scraping breaks LinkedIn's terms and builds records on people in the EU.</p></div>
+      <div><h4>Honest about freshness</h4><p>A watermark shows the newest message it knows. A refresh takes about a minute and keeps the same link.</p></div>
+    </div>
+    <p class="mut small nb-note">This is the version I use daily on my own data. The preview above runs the same ideas on a fictional network.</p>
   </div></div>
   <div class="band" style="padding-top:0"><div class="in">
     <details class="more"><summary>Key decisions and what is built</summary><div class="case"><div><h4>Key decisions</h4><ul><li>Runs entirely in the browser: your network never leaves it and you never give a LinkedIn password</li><li>Uses only official data routes: the LinkedIn data export, or the member data portability API for the EU, EEA and Switzerland</li><li>Rule-based and correctable: moving a title to another group becomes a rule and every count updates</li></ul></div><div><h4>Status</h4><p>A working single-page preview on fictional data that also reads a real Connections.csv. The live LinkedIn connection is simulated. <a href="https://github.com/vipinsinghdunbar/ai-portfolio/tree/main/showcase/site/network-desk">Source in the repository →</a></p></div></div></details>
@@ -1590,7 +1593,7 @@ const eur=v=>'€'+Math.round(v).toLocaleString('en-GB');
 /* ---------- routing ---------- */
 document.documentElement.classList.add('js');
 const views=['home','onboarding','gate','planner','network','blog','post'];
-const HOMEPARTS=['products','try-here','approach','writing','upcoming','experience','certs','about','contact'];
+const HOMEPARTS=['products','try-here','approach','writing','about','contact'];
 const loaded={};
 const TITLES={home:'Vipin Singh Dunbar · AI products portfolio',onboarding:'Onboarding Copilot · Vipin Singh Dunbar',gate:'Release Gate · Vipin Singh Dunbar',planner:'Risk Planner · Vipin Singh Dunbar',network:'Network Desk · Vipin Singh Dunbar',blog:'Blog · Vipin Singh Dunbar',post:'Blog · Vipin Singh Dunbar'};
 const pop=el=>{if(!el)return;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')};
@@ -2114,6 +2117,7 @@ const PFLOWS={
   p1:{steps:[['Partner file','Any CSV or JSON','file'],['AI suggests','A field per column','ai'],['Rules check','4 official checks','rules'],['Person approves','Signs critical fields','person'],['Peppol invoice','Valid, ready to send','out']],loop:[2,1,'A failed check goes back to the mapping']},
   p2:{steps:[['Model release','A new candidate','ai'],['Scored','Vs the answer key','chart'],['Evidence','Hashed, bundled','hash'],['Policy decides','Rules as code, in CI','gate'],['Ship or block','Merge allowed or not','person']],loop:[3,0,'A fail blocks the release'],mode:'arrow'},
   p3:{steps:[['Sensor history','Every engine, daily','chart'],['Predict life','With an honest range','ai'],['Risk in €','Chance × cost','euro'],['Plan','Crews, windows, parts','cal'],['Engineer signs','Safety checks first','person']]},
+  p4b:{steps:[['Two feeds','Snapshot + changelog','net'],['Fetch','Deduped, dated','file'],['Join','Thread id = chat id','hash'],['Seven passes','Each reads the last','rules'],['Your desk','One file, your browser','person']]},
   p4:{steps:[['Your network','LinkedIn export','net'],['Sort people','Field and seniority','rules'],['Rank companies','By warmest way in','chart'],['This week','Who to message','person']]}};
 /* steps: [title, sub, icon, accent?]; loop: [from, to, label]. One light travels the flow: only the step it is at glows and moves. */
 function flowSVG(steps,vertical,loop,mode='dot'){
@@ -2468,14 +2472,15 @@ const STORIES={
   {t:'What it does',h:'It sorts people by field and seniority, and ranks companies by your warmest way in.',v:`<div class="vsort">${[['Can hire',4],['Can refer',7],['Peers',10]].map((x,i)=>`<div>${x[0]}${Array.from({length:x[1]},(_,j)=>`<i class="a-pop" style="--d:${(j+i)*.4}"></i>`).join('')}</div>`).join('')}</div>`},
   {t:'The result',h:'A short list of who to message this week, and why.',v:`<div class="vact">${[['Novaro','Message Anna, a former colleague'],['Lumen Health','Ask Mikkel to introduce you to the AI lead'],['Kestrel Energy','Congratulate Laura, then ask who owns maintenance']].map((x,i)=>`<div class="a-up" style="--d:${i}"><b>${x[0]}</b>${x[1]}</div>`).join('')}<p class="vsub" style="text-align:center">Fictional sample network</p></div>`}]};
 function mountStory(el){
-  const sc=STORIES[el.dataset.story],D=4600;let i=0,timer=0,vis=false,held=false;
+  const sc=STORIES[el.dataset.story],D=2800;let i=0,timer=0,vis=false,held=false;
   el.style.setProperty('--sd',D/1000+'s');
   el.innerHTML=`<div class="st-top"><div class="st-bars">${sc.map((x,j)=>`<button class="st-b" aria-label="Scene ${j+1} of ${sc.length}: ${esc(x.t)}"><i></i></button>`).join('')}</div><button class="st-pp" aria-label="Pause the story"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pa" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-pl" d="M4 2.5v11l9.5-5.5z"/></svg></button></div><div class="st-stage" aria-hidden="true">${sc.map((x,j)=>`<div class="st-sc" data-i="${j}"><div class="st-in">${x.v}</div></div>`).join('')}</div><div class="st-cap" aria-live="polite"><span class="st-t"></span><p class="st-h"></p></div>`;
   const bars=[...el.querySelectorAll('.st-b')],scenes=[...el.querySelectorAll('.st-sc')],pp=el.querySelector('.st-pp');
   const run=()=>vis&&!REDUCED.matches&&!held&&!el.classList.contains('paused');
   const show=k=>{const was=i;i=k;scenes.forEach((s,j)=>{s.classList.toggle('on',j===k);s.classList.toggle('out',j===was&&j!==k)});bars.forEach((b,j)=>{b.classList.toggle('done',j<k);b.classList.remove('on');void b.offsetWidth;if(j===k)b.classList.add('on')});
     el.querySelector('.st-t').textContent=`${k+1} of ${sc.length} · ${sc[k].t}`;el.querySelector('.st-h').textContent=sc[k].h;
-    clearTimeout(timer);if(run())timer=setTimeout(()=>show((k+1)%sc.length),D)};
+    const d=Math.max(2200,Math.min(3600,1300+sc[k].h.split(' ').length*110));el.style.setProperty('--sd',d/1000+'s');
+    clearTimeout(timer);if(run())timer=setTimeout(()=>show((k+1)%sc.length),d)};
   const setHeld=v=>{held=v;el.classList.toggle('held',v);pp.setAttribute('aria-label',v?'Play the story':'Pause the story');if(v){clearTimeout(timer)}else show(i)};
   pp.addEventListener('click',()=>setHeld(!held));
   const cap=el.querySelector('.st-cap');cap.setAttribute('aria-live','off');
