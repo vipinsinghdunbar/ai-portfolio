@@ -879,6 +879,81 @@ body[data-view=home] .rail{display:flex}
 .brow .bthumb{justify-self:end;width:180px;height:110px;border-radius:14px;overflow:hidden;background:radial-gradient(100% 120% at 0% 0%,color-mix(in srgb,var(--g1) 30%,var(--bg)),transparent 65%),var(--alt)}
 @media(max-width:760px){.brow .bthumb{display:none}}
 .post-art{height:clamp(160px,22vw,260px);border-radius:22px;overflow:hidden;margin-bottom:clamp(24px,4vw,40px);background:radial-gradient(100% 120% at 0% 0%,color-mix(in srgb,var(--g1) 32%,var(--bg)),transparent 65%),radial-gradient(100% 120% at 100% 100%,color-mix(in srgb,var(--g2) 28%,var(--bg)),transparent 65%),var(--alt)}
+/* v7: page-to-page moves as one transition */
+header{view-transition-name:site-head}
+html.vt-on main>section{animation:none!important}
+::view-transition-group(*){animation-duration:.62s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(root){animation:vt-out .42s cubic-bezier(.4,0,.2,1) both}
+::view-transition-new(root){animation:vt-in .62s cubic-bezier(.2,.8,.2,1) .06s both}
+html[data-vt=back]::view-transition-old(root){animation-name:vt-out-b}html[data-vt=back]::view-transition-new(root){animation-name:vt-in-b}
+html[data-vt=side]::view-transition-old(root){animation-name:vt-out-l}html[data-vt=side]::view-transition-new(root){animation-name:vt-in-r}
+html[data-vt=sideback]::view-transition-old(root){animation-name:vt-out-r}html[data-vt=sideback]::view-transition-new(root){animation-name:vt-in-l}
+::view-transition-old(vt-title),::view-transition-new(vt-title){height:100%;object-fit:contain;object-position:left center}
+::view-transition-old(vt-vis),::view-transition-new(vt-vis){height:100%;object-fit:cover}
+@keyframes vt-out{to{opacity:0;transform:translateY(-3vh) scale(.985)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(5vh)}}
+@keyframes vt-out-b{to{opacity:0;transform:translateY(3vh) scale(.985)}}
+@keyframes vt-in-b{from{opacity:0;transform:translateY(-4vh)}}
+@keyframes vt-out-l{to{opacity:0;transform:translateX(-8vw)}}
+@keyframes vt-in-r{from{opacity:0;transform:translateX(10vw)}}
+@keyframes vt-out-r{to{opacity:0;transform:translateX(8vw)}}
+@keyframes vt-in-l{from{opacity:0;transform:translateX(-10vw)}}
+/* v7: next product hand-off */
+.pnext-b{padding-top:clamp(24px,4vw,48px)!important}
+.pnext{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:center;padding:clamp(28px,4.5vw,56px);border-radius:28px;text-decoration:none;color:var(--ink);overflow:hidden;background:radial-gradient(120% 160% at 0% 0%,color-mix(in srgb,var(--g1) 26%,var(--bg)),transparent 60%),radial-gradient(120% 160% at 100% 100%,color-mix(in srgb,var(--g2) 22%,var(--bg)),transparent 60%),var(--bg);border:1px solid color-mix(in srgb,var(--ac) 30%,var(--line))}
+.pn-k{grid-column:1;font:700 13px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}
+.pnext b{grid-column:1;font:700 clamp(36px,5.4vw,76px)/1 var(--h);letter-spacing:-.045em}
+.pn-g{grid-column:1;font-size:clamp(16px,1.6vw,20px);color:var(--mut);margin-top:6px}
+.pn-go{grid-column:2;grid-row:1/4;display:grid;place-items:center;width:clamp(56px,7vw,88px);height:clamp(56px,7vw,88px);border-radius:50%;background:var(--ac);color:var(--bg);font-size:clamp(24px,3vw,36px);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pnext:hover .pn-go{transform:translateX(8px)}
+.pnext:focus-visible{outline:3px solid var(--ac);outline-offset:4px}
+/* v7: stories play like a short film */
+.st-top{display:flex;align-items:center;gap:10px}.st-top .st-bars{flex:1}
+.st-pp{all:unset;cursor:pointer;flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:var(--ink);background:color-mix(in srgb,var(--ac) 12%,transparent);transition:background-color .2s}
+.st-pp:hover{background:color-mix(in srgb,var(--ac) 22%,transparent)}.st-pp:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.st-pp svg{width:12px;height:12px;fill:currentColor}.st-pp .i-pl{display:none}.story.held .st-pp .i-pl{display:block}.story.held .st-pp .i-pa{display:none}
+.story.held .st-b.on i::after{animation-play-state:paused}
+.st-sc{translate:0 0;transition:opacity .5s,visibility 0s .5s,translate .5s cubic-bezier(.4,0,.2,1),filter .5s}
+.st-sc.out{translate:-4% 0;filter:blur(4px)}
+.st-sc:not(.on):not(.out){translate:4% 0}
+.st-sc.on{translate:0 0;filter:none;transition:opacity .5s .08s,translate .6s cubic-bezier(.2,.8,.2,1) .08s,filter .5s}
+.st-in{width:100%;height:100%;display:grid;place-items:center}
+@media(prefers-reduced-motion:no-preference){.story.vis:not(.held):not(.paused) .st-sc.on .st-in{animation:kb var(--sd,4.6s) linear both}}
+@keyframes kb{from{scale:1}to{scale:1.06}}
+#hs .pp .story{box-shadow:0 40px 80px -40px rgba(20,30,60,.35)}
+main h1[tabindex="-1"]:focus{outline:none}
+/* v7: home says where you landed */
+.hx-me{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);padding:6px 16px 6px 6px;border-radius:999px;background:color-mix(in srgb,var(--bg) 70%,transparent);box-shadow:inset 0 0 0 1px var(--line);text-align:left;backdrop-filter:blur(8px)}
+.hx-me .av{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font:700 14px var(--h);color:#fff;background:linear-gradient(135deg,#2563c9,#7c3aed 60%,#0e9f86)}
+.hx-me b{display:block;font-size:15px}.hx-me small{display:block;font-size:13px;color:var(--mut)}
+.hx-map{margin:clamp(44px,6vw,72px) auto 0;max-width:1080px}
+.hx-map-h{text-align:left;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.hx-map ol{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;text-align:left}
+.hx-map li+li{border-left:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
+.hx-map ol a{display:flex;gap:12px;align-items:flex-start;padding:10px 18px;text-decoration:none;color:var(--ink);border-radius:14px;transition:background-color .25s}
+.hx-map ol a:hover{background:color-mix(in srgb,var(--ac) 8%,transparent)}
+.hx-map svg{flex:none;width:40px;height:40px;transition:transform .3s}.hx-map a:hover svg{transform:scale(1.1) rotate(-4deg)}
+.hx-map b{display:block;font-size:15.5px}.hx-map small{display:block;font-size:13.5px;color:var(--mut);margin-top:2px;line-height:1.35}
+.hx-also{text-align:left;margin-top:16px;font-size:14px;color:var(--mut)}.hx-also a{display:inline;padding:0;min-height:0;background:none;color:var(--ink);font-weight:600;margin-left:14px;text-decoration:none;border-bottom:1px solid var(--line);border-radius:0}.hx-also a:hover{border-color:var(--ink)}
+@media(max-width:900px){.hx-map ol{grid-template-columns:1fr 1fr;row-gap:6px}.hx-map li:nth-child(3){border-left:0}}
+@media(max-width:520px){.hx-map ol{grid-template-columns:1fr}.hx-map li+li{border-left:0;border-top:1px solid var(--line)}.hx-also a{display:inline-block;margin:6px 8px 0 0}}
+.hx h1{margin-top:22px}
+/* v7: bars move with their numbers */
+.bar i.sy{animation:none!important;transition:none!important}
+/* ===== v7: one travelling light in flows ===== */
+.fx-line{animation:none!important}.fx-card{animation:none!important}
+.fx-node.lit .fx-card{stroke:var(--line);stroke-width:1.5;filter:none}
+.fx-lite{fill:color-mix(in srgb,var(--ac,var(--pri)) 7%,transparent);stroke:var(--ac,var(--pri));stroke-width:2.5;opacity:var(--g,0);filter:drop-shadow(0 12px 26px color-mix(in srgb,var(--ac,var(--pri)) 40%,transparent))}
+.fx-orbit{fill:none;stroke:var(--ac,var(--pri));stroke-width:4;stroke-linecap:round;stroke-dasharray:10 90;opacity:0}
+.fx-node.lit .fx-orbit{opacity:var(--g,0);animation:orbit 2.2s linear infinite}
+@keyframes orbit{to{stroke-dashoffset:-100}}
+.fx-ring{fill:none;stroke:var(--ac,var(--pri));stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+.fx-node.lit .fx-ring{animation:ringp 1.5s ease-out infinite}
+@keyframes ringp{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}
+.fx-node .fx-ic{transition:none;transform:scale(calc(1 + var(--g,0)*.12))}
+.fx-trail{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-dasharray:.35 2;opacity:0;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--ac,var(--pri)) 70%,transparent))}
+.fx-dotmode{color:var(--ac,var(--pri))}.fx-halo{pointer-events:none}
+#flowx .fx-dotmode{color:var(--pri)}.fx-dotmode .fx-run,#flowx .fx-run{fill:currentColor;filter:drop-shadow(0 0 6px currentColor)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -903,9 +978,20 @@ body[data-view=home] .rail{display:flex}
   <div class="hx">
     <div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="in hx-t">
+      <a class="hx-me rv" href="#about"><span class="av" aria-hidden="true">VS</span><span><b>Vipin Singh Dunbar</b><small>AI product builder · this is my portfolio</small></span></a>
       <h1 class="rv hx-h1"><span class="w">AI</span> <span class="w">products</span> <span class="w">that</span> <span class="w">ship</span> <em class="w">with proof.</em></h1>
-      <p class="hx-sub rv">Four working products. Run any of them, right here.</p>
-      <div class="hbtns rv"><a class="b1" href="#products" data-jump="products">Try a product</a><a class="b2" href="#blog">Read how they're built</a></div>
+      <p class="hx-sub rv">I build AI products end to end. Here are four of them, and each one runs in your browser.</p>
+      <div class="hbtns rv"><a class="b1" href="#products" data-jump="products">See the products</a><a class="b2" href="#about">About me</a></div>
+      <div class="hx-map rv" role="navigation" aria-label="What is on this site">
+        <p class="hx-map-h">On this site</p>
+        <ol>
+          <li style="--ac:light-dark(#2563c9,#7aa7f0)"><a href="#onboarding"><svg viewBox="-24 -24 48 48" aria-hidden="true" data-icon="ai"></svg><span><b>Onboarding Copilot</b><small>Any invoice export in, valid e&#8209;invoices out</small></span></a></li>
+          <li style="--ac:light-dark(#6d43c4,#b59cf0)"><a href="#gate"><svg viewBox="-24 -24 48 48" aria-hidden="true" data-icon="gate"></svg><span><b>Release Gate</b><small>A pass or fail for every AI release</small></span></a></li>
+          <li style="--ac:light-dark(#b23c0a,#f29a6b)"><a href="#planner"><svg viewBox="-24 -24 48 48" aria-hidden="true" data-icon="cal"></svg><span><b>Risk Planner</b><small>Which engine to fix first, and when</small></span></a></li>
+          <li style="--ac:light-dark(#0b7562,#5fd1b8)"><a href="#network"><svg viewBox="-24 -24 48 48" aria-hidden="true" data-icon="net"></svg><span><b>Network Desk</b><small>Who in your network can get you hired</small></span></a></li>
+        </ol>
+        <p class="hx-also">Also here: <a href="#approach" data-jump="approach">How I build</a><a href="#blog">Blog</a><a href="#about" data-jump="about">About</a><a href="#contact" data-jump="contact">Contact</a></p>
+      </div>
     </div>
     <div class="in hx-stage" id="hx-stage">
       <p class="hx-cap rv"><span class="hx-cap-n">Live example</span> Release Gate checks an AI model before it ships. Each line is one safety rule. All pass, so the release is allowed.</p>
@@ -949,60 +1035,40 @@ body[data-view=home] .rail{display:flex}
           <p class="dom">E-invoicing</p>
           <p class="pp-num">01 / 04</p>
           <h3>Onboarding Copilot</h3>
-          <p class="prob"><span>The problem</span>Every partner's invoice export looks different. One wrong column and invoices bounce.</p>
           <p class="get"><span>What you get</span>Valid Peppol e&#8209;invoices from any export, without hand&#8209;mapping.</p>
           <a class="go" href="#onboarding">Try Onboarding Copilot <i aria-hidden="true">→</i></a>
         </div>
-        <a class="pp-shot" href="#onboarding" tabindex="-1" aria-hidden="true">
-          <span class="win"><span class="win-bar"><i></i><i></i><i></i><span>Onboarding Copilot</span></span><picture><source srcset="img/card-p1-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/card-p1-light.webp" alt="" width="760" height="475" loading="lazy"></picture></span>
-          <span class="toast"><span class="dotg"></span>Every finding explained, row by row</span>
-          <span class="cursor"></span>
-        </a>
+        <div class="story" data-story="p1" role="region" aria-label="Onboarding Copilot in four scenes: the problem, what it costs, what it does, the result"></div>
       </article>
       <article class="pp rv" style="--ac:light-dark(#6d43c4,#b59cf0);--g1:#8b5cf6;--g2:#f472b6">
         <div class="pp-t">
           <p class="dom">AI governance</p>
           <p class="pp-num">02 / 04</p>
           <h3>Release Gate</h3>
-          <p class="prob"><span>The problem</span>Nobody can show why an AI change went live, or that it was safe.</p>
           <p class="get"><span>What you get</span>A pass or fail for every AI release, with the evidence attached.</p>
           <a class="go" href="#gate">Try Release Gate <i aria-hidden="true">→</i></a>
         </div>
-        <a class="pp-shot" href="#gate" tabindex="-1" aria-hidden="true">
-          <span class="win"><span class="win-bar"><i></i><i></i><i></i><span>Release Gate</span></span><picture><source srcset="img/hero-gate-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/hero-gate-light.webp" alt="" width="1100" height="726" loading="lazy"></picture></span>
-          <span class="toast"><span class="dotg"></span>Merge allowed · evidence sealed</span>
-          <span class="cursor"></span>
-        </a>
+        <div class="story" data-story="p2" role="region" aria-label="Release Gate in four scenes: the problem, what it costs, what it does, the result"></div>
       </article>
       <article class="pp rv" style="--ac:light-dark(#b23c0a,#f29a6b);--g1:#f97316;--g2:#facc15">
         <div class="pp-t">
           <p class="dom">Predictive maintenance</p>
           <p class="pp-num">03 / 04</p>
           <h3>Risk Planner</h3>
-          <p class="prob"><span>The problem</span>A failure prediction alone doesn't say what to fix first.</p>
           <p class="get"><span>What you get</span>A day-by-day plan that fits your crews, ranked by risk in euros.</p>
           <a class="go" href="#planner">Try Risk Planner <i aria-hidden="true">→</i></a>
         </div>
-        <a class="pp-shot" href="#planner" tabindex="-1" aria-hidden="true">
-          <span class="win"><span class="win-bar"><i></i><i></i><i></i><span>Risk Planner</span></span><picture><source srcset="img/card-p3-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/card-p3-light.webp" alt="" width="760" height="475" loading="lazy"></picture></span>
-          <span class="toast"><span class="dotg"></span>Plan checked · 0 rule breaks</span>
-          <span class="cursor"></span>
-        </a>
+        <div class="story" data-story="p3" role="region" aria-label="Risk Planner in four scenes: the problem, what it costs, what it does, the result"></div>
       </article>
       <article class="pp rv" style="--ac:light-dark(#0b7562,#5fd1b8);--g1:#14b8a6;--g2:#60a5fa">
         <div class="pp-t">
           <p class="dom">Careers</p>
           <p class="pp-num">04 / 04</p>
           <h3>Network Desk</h3>
-          <p class="prob"><span>The problem</span>500 connections, and no idea who can actually get you hired.</p>
           <p class="get"><span>What you get</span>Companies ranked by your warmest way in, and what to do this week.</p>
           <a class="go" href="#network">Try Network Desk <i aria-hidden="true">→</i></a>
         </div>
-        <a class="pp-shot" href="#network" tabindex="-1" aria-hidden="true">
-          <span class="win"><span class="win-bar"><i></i><i></i><i></i><span>Network Desk</span></span><picture><source srcset="img/card-p4-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/card-p4-light.webp" alt="" width="760" height="475" loading="lazy"></picture></span>
-          <span class="toast"><span class="dotg"></span>A way in, per company</span>
-          <span class="cursor"></span>
-        </a>
+        <div class="story" data-story="p4" role="region" aria-label="Network Desk in four scenes: the problem, what it costs, what it does, the result"></div>
       </article>
     </div>
   </div></div>
@@ -2036,39 +2102,45 @@ const PFLOWS={
   p2:{steps:[['Model release','A new candidate','ai'],['Scored','Vs the answer key','chart'],['Evidence','Hashed, bundled','hash'],['Policy decides','Rules as code, in CI','gate'],['Ship or block','Merge allowed or not','person']],loop:[3,0,'A fail blocks the release'],mode:'arrow'},
   p3:{steps:[['Sensor history','Every engine, daily','chart'],['Predict life','With an honest range','ai'],['Risk in €','Chance × cost','euro'],['Plan','Crews, windows, parts','cal'],['Engineer signs','Safety checks first','person']]},
   p4:{steps:[['Your network','LinkedIn export','net'],['Sort people','Field and seniority','rules'],['Rank companies','By warmest way in','chart'],['This week','Who to message','person']]}};
-/* steps: [title, sub, icon, accent?]; loop: [from, to, label]. No arrowheads: moving dots show the direction. */
+/* steps: [title, sub, icon, accent?]; loop: [from, to, label]. One light travels the flow: only the step it is at glows and moves. */
 function flowSVG(steps,vertical,loop,mode='dot'){
   const n=steps.length,gap=1000/n,W=vertical?(loop?420:300):1000,H=vertical?n*190:(loop?325:240);
   const nodes=steps.map((f,i)=>vertical?{x:150,y:95+i*190,w:290,h:150}:{x:gap/2+i*gap,y:115,w:gap-(n>4?40:50),h:190});
-  const arrow=mode==='arrow',mk=`fx-m${vertical?'v':'h'}${Math.random().toString(36).slice(2,7)}`,segs=[];
-  let g=arrow?`<defs><marker id="${mk}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fx-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>`:'';
+  const arrow=mode==='arrow',uid=Math.random().toString(36).slice(2,7),mk=`fx-m${vertical?'v':'h'}${uid}`,segs=[];
+  let g=`<defs><radialGradient id="fx-hg${uid}"><stop offset="0" stop-color="currentColor" stop-opacity=".55"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>${arrow?`<marker id="${mk}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fx-arrow" d="M0,0 L10,5 L0,10 z"/></marker>`:''}</defs>`;
   for(let i=0;i<n-1;i++){const a=nodes[i],b=nodes[i+1];
     const sg=vertical?[a.x,a.y+a.h/2+4,b.x,b.y-b.h/2-4]:[a.x+a.w/2+4,a.y,b.x-b.w/2-4,b.y];segs.push(sg);
-    g+=`<path class="fx-line" d="M${sg[0]},${sg[1]} L${sg[2]},${sg[3]}"${arrow?` marker-end="url(#${mk})"`:''}/>`}
+    const d=`M${sg[0]},${sg[1]} L${sg[2]},${sg[3]}`;
+    g+=`<path class="fx-line" d="${d}"${arrow?` marker-end="url(#${mk})"`:''}/><path class="fx-trail" pathLength="1" d="${d}"/>`}
   if(loop){const G=nodes[loop[0]],A=nodes[loop[1]],deep=loop[0]-loop[1]>1?70:56;
     const d=vertical?`M${G.x+G.w/2},${G.y} C${G.x+G.w/2+80},${G.y} ${A.x+A.w/2+80},${A.y} ${A.x+A.w/2+6},${A.y}`:`M${G.x},${G.y+G.h/2} C${G.x},${G.y+G.h/2+deep} ${A.x},${A.y+A.h/2+deep} ${A.x},${A.y+A.h/2+6}`;
     g+=`<path class="fx-line fx-loop" d="${d}"${arrow?` marker-end="url(#${mk})"`:''}/>`;
     const lx=vertical?G.x+G.w/2+86:(A.x+G.x)/2,ly=vertical?(A.y+G.y)/2:A.y+A.h/2+deep*.75+32;
     g+=vertical?`<text class="fx-lt" x="${lx}" y="${ly}" text-anchor="middle" transform="rotate(90 ${lx} ${ly})">${loop[2]}</text>`:`<text class="fx-lt" x="${lx}" y="${ly}" text-anchor="middle">${loop[2]}</text>`}
   const small=!vertical&&n>4;
-  steps.forEach((f,i)=>{const nd=nodes[i];
+  steps.forEach((f,i)=>{const nd=nodes[i],rx=`x="${nd.x-nd.w/2}" y="${nd.y-nd.h/2}" width="${nd.w}" height="${nd.h}" rx="20"`;
     const ix=vertical?nd.x-nd.w/2+52:nd.x,iy=vertical?nd.y:nd.y-38,tx=vertical?nd.x-nd.w/2+96:nd.x,ty=vertical?nd.y-4:nd.y+30,anc=vertical?'start':'middle';
-    g+=`<g class="fx-node" style="${f[3]?'--ac:'+f[3]+';':''}--i:${i}"><rect class="fx-card" style="animation-duration:${n*1.5}s" x="${nd.x-nd.w/2}" y="${nd.y-nd.h/2}" width="${nd.w}" height="${nd.h}" rx="20"/><g transform="translate(${ix} ${iy})"><circle r="27" class="fx-ic"/>${ICON[f[2]]}</g><text class="fx-t" x="${tx}" y="${ty}" text-anchor="${anc}"${small?' style="font-size:17px"':''}>${f[0]}</text><text class="fx-s" x="${tx}" y="${ty+24}" text-anchor="${anc}"${small?' style="font-size:13px"':''}>${f[1]}</text></g>`});
-  if(!arrow)g+=`<circle class="fx-run" r="6" cx="${segs[0][0]}" cy="${segs[0][1]}" style="opacity:0"/>`;
+    g+=`<g class="fx-node" style="${f[3]?'--ac:'+f[3]+';':''}--i:${i}"><rect class="fx-card" ${rx}/><rect class="fx-lite" ${rx}/><rect class="fx-orbit" pathLength="100" ${rx}/><g transform="translate(${ix} ${iy})"><circle r="27" class="fx-ic"/><circle r="27" class="fx-ring"/>${ICON[f[2]]}</g><text class="fx-t" x="${tx}" y="${ty}" text-anchor="${anc}"${small?' style="font-size:17px"':''}>${f[0]}</text><text class="fx-s" x="${tx}" y="${ty+24}" text-anchor="${anc}"${small?' style="font-size:13px"':''}>${f[1]}</text></g>`});
+  g+=`<circle class="fx-halo" r="34" fill="url(#fx-hg${uid})" cx="${segs[0][0]}" cy="${segs[0][1]}" style="opacity:0"/><circle class="fx-run" r="6" cx="${segs[0][0]}" cy="${segs[0][1]}" style="opacity:0"/>`;
   return {g,box:`0 0 ${W} ${H}`,segs};
 }
-/* one dot travels the whole flow; the step it is at lights up */
+/* One light travels the whole flow. The step it is at glows; as it leaves, that glow fades and the next one brightens, so the light moves with it. */
 const flowIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{e.target._vis=e.isIntersecting;if(e.isIntersecting&&!e.target._raf)e.target._raf=requestAnimationFrame(e.target._frame)})):null;
 function runFlow(svg,segs){
   svg.classList.add('fx-dotmode');
-  const nodes=[...svg.querySelectorAll('.fx-node')],dot=svg.querySelector('.fx-run'),N=nodes.length,DW=1000,TR=900,CYC=N*DW+(N-1)*TR+500;
+  const nodes=[...svg.querySelectorAll('.fx-node')],trails=[...svg.querySelectorAll('.fx-trail')],dot=svg.querySelector('.fx-run'),halo=svg.querySelector('.fx-halo'),N=nodes.length,DW=1500,TR=900,CYC=N*DW+(N-1)*TR+600;
   const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;let t0=null;
+  const off=()=>{nodes.forEach(x=>{x.classList.remove('lit');x.style.setProperty('--g',0)});trails.forEach(x=>x.style.opacity=0);dot.style.opacity=0;halo.style.opacity=0};
   svg._frame=ts=>{
-    if(!svg._vis||REDUCED.matches){svg._raf=0;nodes.forEach(x=>x.classList.remove('lit'));dot.style.opacity=0;return}
-    if(t0==null)t0=ts;let t=(ts-t0)%CYC,lit=-1,pos=null;
-    for(let i=0;i<N;i++){if(t<DW){lit=i;break}t-=DW;if(i<N-1){if(t<TR){const s=segs[i],e=ease(t/TR);pos=[s[0]+(s[2]-s[0])*e,s[1]+(s[3]-s[1])*e];break}t-=TR}}
-    nodes.forEach((x,j)=>x.classList.toggle('lit',j===lit));
-    dot.style.opacity=pos?1:0;if(pos){dot.setAttribute('cx',pos[0]);dot.setAttribute('cy',pos[1])}
+    if(!svg._vis||REDUCED.matches){svg._raf=0;off();return}
+    if(t0==null)t0=ts;let t=(ts-t0)%CYC,gl=new Array(N).fill(0),pos=null,seg=-1,e=0;
+    let done=false;for(let i=0;i<N;i++){if(t<DW){gl[i]=i?1:Math.min(1,t/300);done=true;break}t-=DW;if(i<N-1){if(t<TR){const s=segs[i];e=ease(t/TR);seg=i;pos=[s[0]+(s[2]-s[0])*e,s[1]+(s[3]-s[1])*e];gl[i]=Math.max(0,1-e*1.6);gl[i+1]=Math.max(0,Math.min(1,e*1.6-.6));done=true;break}t-=TR}}
+    if(!done)gl[N-1]=Math.max(0,1-t/400);
+    nodes.forEach((x,j)=>{x.style.setProperty('--g',gl[j].toFixed(3));x.classList.toggle('lit',gl[j]>.5)});
+    const tc=seg>=0?nodes[seg+1].style.getPropertyValue('--ac'):'';if(tc!==svg._tc){svg._tc=tc;svg.style.color=tc}
+    trails.forEach((x,j)=>{if(j===seg){x.style.opacity=1;x.style.strokeDashoffset=(.35-e).toFixed(4)}else x.style.opacity=0});
+    const show=pos?1:0;dot.style.opacity=show;halo.style.opacity=show;
+    if(pos){dot.setAttribute('cx',pos[0]);dot.setAttribute('cy',pos[1]);halo.setAttribute('cx',pos[0]);halo.setAttribute('cy',pos[1])}
     svg._raf=requestAnimationFrame(svg._frame)};
   if(flowIO)flowIO.observe(svg);
 }
@@ -2076,7 +2148,7 @@ function mountFlow(root,steps,loop,label,mode='dot'){
   const h=root.querySelector('.fx-h'),v=root.querySelector('.fx-v'),fh=flowSVG(steps,false,loop,mode),fv=flowSVG(steps,true,loop,mode);
   h.setAttribute('viewBox',fh.box);v.setAttribute('viewBox',fv.box);
   h.insertAdjacentHTML('beforeend',fh.g);v.innerHTML=fv.g;
-  if(mode!=='arrow'){runFlow(h,fh.segs);runFlow(v,fv.segs)}
+  runFlow(h,fh.segs);runFlow(v,fv.segs);
   if(label&&!h.querySelector('title'))h.setAttribute('aria-label',label);
 }
 mountFlow($('#flowx'),FLOW,[2,0,'A fail goes back to draft']);
@@ -2143,6 +2215,8 @@ function txGate(){
   out.dataset.o=d.outcome;if(prevO&&prevO!==d.outcome)pop(out.querySelector('.vchip'));
 }
 if('IntersectionObserver' in window){const tio=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){txStart();tio.disconnect()}},{rootMargin:'300px'});tio.observe($('#try-here'))}else txStart();
+/* v7: play the score count when the result is actually on screen */
+if('IntersectionObserver' in window){const mio=new IntersectionObserver(es=>{if(es[0].isIntersecting&&TXBL){mio.disconnect();txMap()}},{threshold:.6});mio.observe($('#tx-map'))}
 document.getElementById('try-here').addEventListener('tabshow',txStart);
 
 /* ---------- v4: scroll-linked hero tilt and progress bar ---------- */
@@ -2173,8 +2247,12 @@ function countUp(el,dur=1200,scramble=true){
   const fin=el.textContent,parts=fin.split(/(\d[\d,]*(?:\.\d+)?)/);
   const nums=parts.map((p,i)=>i%2&&!/\bof\s*$/.test(parts[i-1])?{v:parseFloat(p.replace(/,/g,'')),dec:(p.split('.')[1]||'').length,grp:p.includes(',')}:null);
   if(!nums.some(Boolean))return;
+  /* a bar next to the number grows on the same clock and curve, so both arrive together */
+  const bar=el.closest('.meter,td')?.querySelector('.bar i'),bw=bar?parseFloat(bar.style.width)||0:0;
+  if(bar){scramble=false;bar.classList.add('sy');bar.style.width='0%'}
   const t0=performance.now();
   const step=now=>{const t=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-t,3);
+    if(bar)bar.style.width=(bw*e).toFixed(2)+'%';
     if(t>=1){el.textContent=fin;el._cu=0;return}
     el.textContent=parts.map((p,i)=>{const n=nums[i];if(!n)return p;let x=n.v*e;if(scramble&&t<.4)x+=(Math.random()-.3)*Math.max(n.v,1)*(1-t/.4);return fmtN(Math.max(0,x),n.dec,n.grp)}).join('');
     el._cu=requestAnimationFrame(step)};
@@ -2311,6 +2389,7 @@ document.getElementById('try-here').addEventListener('tabshow',e=>{const id=e.ta
     const k=Math.round(p*(pps.length-1));pps.forEach((x,j)=>x.classList.toggle('cur',j===k));
     ctrN.textContent='0'+(k+1);bar.style.setProperty('--hp',(k+1)/pps.length);
   }
+  window.hsGo=k=>{layout();if(!HS.classList.contains('on'))return false;scrollTo({top:HS.getBoundingClientRect().top+scrollY-64+dist*k/(pps.length-1),behavior:'instant'});move();return true};
   addEventListener('resize',layout);REDUCED.addEventListener?.('change',layout);
   addEventListener('scroll',()=>requestAnimationFrame(move),{passive:true});
   addEventListener('hashchange',()=>requestAnimationFrame(layout));
@@ -2370,24 +2449,73 @@ const STORIES={
   {t:'What it does',h:'It sorts people by field and seniority, and ranks companies by your warmest way in.',v:`<div class="vsort">${[['Can hire',4],['Can refer',7],['Peers',10]].map((x,i)=>`<div>${x[0]}${Array.from({length:x[1]},(_,j)=>`<i class="a-pop" style="--d:${(j+i)*.4}"></i>`).join('')}</div>`).join('')}</div>`},
   {t:'The result',h:'A short list of who to message this week, and why.',v:`<div class="vact">${[['Novaro','Message Anna, a former colleague'],['Lumen Health','Ask Mikkel to introduce you to the AI lead'],['Kestrel Energy','Congratulate Laura, then ask who owns maintenance']].map((x,i)=>`<div class="a-up" style="--d:${i}"><b>${x[0]}</b>${x[1]}</div>`).join('')}<p class="vsub" style="text-align:center">Fictional sample network</p></div>`}]};
 function mountStory(el){
-  const sc=STORIES[el.dataset.story],D=4600;let i=0,timer=0,vis=false;
+  const sc=STORIES[el.dataset.story],D=4600;let i=0,timer=0,vis=false,held=false;
   el.style.setProperty('--sd',D/1000+'s');
-  el.innerHTML=`<div class="st-bars">${sc.map((x,j)=>`<button class="st-b" aria-label="Step ${j+1} of ${sc.length}: ${esc(x.t)}"><i></i></button>`).join('')}</div><div class="st-stage" aria-hidden="true">${sc.map((x,j)=>`<div class="st-sc" data-i="${j}">${x.v}</div>`).join('')}</div><div class="st-cap" aria-live="polite"><span class="st-t"></span><p class="st-h"></p></div>`;
-  const bars=[...el.querySelectorAll('.st-b')],scenes=[...el.querySelectorAll('.st-sc')];
-  const show=k=>{i=k;scenes.forEach((s,j)=>s.classList.toggle('on',j===k));bars.forEach((b,j)=>{b.classList.toggle('done',j<k);b.classList.remove('on');void b.offsetWidth;if(j===k)b.classList.add('on')});
+  el.innerHTML=`<div class="st-top"><div class="st-bars">${sc.map((x,j)=>`<button class="st-b" aria-label="Scene ${j+1} of ${sc.length}: ${esc(x.t)}"><i></i></button>`).join('')}</div><button class="st-pp" aria-label="Pause the story"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pa" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-pl" d="M4 2.5v11l9.5-5.5z"/></svg></button></div><div class="st-stage" aria-hidden="true">${sc.map((x,j)=>`<div class="st-sc" data-i="${j}"><div class="st-in">${x.v}</div></div>`).join('')}</div><div class="st-cap" aria-live="polite"><span class="st-t"></span><p class="st-h"></p></div>`;
+  const bars=[...el.querySelectorAll('.st-b')],scenes=[...el.querySelectorAll('.st-sc')],pp=el.querySelector('.st-pp');
+  const run=()=>vis&&!REDUCED.matches&&!held&&!el.classList.contains('paused');
+  const show=k=>{const was=i;i=k;scenes.forEach((s,j)=>{s.classList.toggle('on',j===k);s.classList.toggle('out',j===was&&j!==k)});bars.forEach((b,j)=>{b.classList.toggle('done',j<k);b.classList.remove('on');void b.offsetWidth;if(j===k)b.classList.add('on')});
     el.querySelector('.st-t').textContent=`${k+1} of ${sc.length} · ${sc[k].t}`;el.querySelector('.st-h').textContent=sc[k].h;
-    if(k===2&&el.dataset.story==='p4'){const d=scenes[0].querySelectorAll('i')}
-    clearTimeout(timer);if(vis&&!REDUCED.matches&&!el.classList.contains('paused'))timer=setTimeout(()=>show((k+1)%sc.length),D)};
-  bars.forEach((b,j)=>b.addEventListener('click',()=>show(j)));
-  el.addEventListener('pointerenter',()=>{el.classList.add('paused');clearTimeout(timer)});
-  el.addEventListener('pointerleave',()=>{el.classList.remove('paused');show(i)});
+    clearTimeout(timer);if(run())timer=setTimeout(()=>show((k+1)%sc.length),D)};
+  const setHeld=v=>{held=v;el.classList.toggle('held',v);pp.setAttribute('aria-label',v?'Play the story':'Pause the story');if(v){clearTimeout(timer)}else show(i)};
+  pp.addEventListener('click',()=>setHeld(!held));
+  const cap=el.querySelector('.st-cap');cap.setAttribute('aria-live','off');
+  bars.forEach((b,j)=>b.addEventListener('click',()=>{cap.setAttribute('aria-live','polite');show(j)}));
+  el.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;el.classList.add('paused');clearTimeout(timer)});
+  el.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;el.classList.remove('paused');show(i)});
   el.addEventListener('focusin',()=>{el.classList.add('paused');clearTimeout(timer)});
-  if('IntersectionObserver' in window)new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v===vis)return;vis=v;if(v)show(i);else clearTimeout(timer)},{threshold:.3}).observe(el);
+  el.addEventListener('focusout',e=>{if(!el.contains(e.relatedTarget)){el.classList.remove('paused');show(i)}});
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v===vis)return;vis=v;el.classList.toggle('vis',v);if(v)show(0);else clearTimeout(timer)},{threshold:.45}).observe(el);
   show(0);
 }
 document.querySelectorAll('.story').forEach(mountStory);
 
-window.addEventListener('hashchange',route);
+
+/* ---------- v7: one continuous move between pages (View Transitions API) ----------
+   The product you click keeps its title and its story film: they glide into place on the next page,
+   while the rest of the page slides. Browsers without the API, or with reduced motion, switch instantly. */
+const PKEYS=['onboarding','gate','planner','network'];
+function viewOf(h){if(h.startsWith('blog/')&&(window.POSTS||[]).some(p=>p.slug===h.slice(5)))return 'post';return views.includes(h)&&h!=='post'?h:'home'}
+const inView=el=>{if(!el)return false;const r=el.getBoundingClientRect();return r.width>0&&r.bottom>60&&r.top<innerHeight&&r.right>0&&r.left<innerWidth};
+function vtEls(view,key){
+  if(PKEYS.includes(view)){const sec=document.getElementById('v-'+view);return [sec.querySelector('.ph-h1'),sec.querySelector('.story')]}
+  if(view==='home'&&key){const pp=document.querySelectorAll('#hs .pp')[PKEYS.indexOf(key)];return pp?[pp.querySelector('h3'),pp.querySelector('.story')]:[]}
+  return [];
+}
+const vtName=(els,on)=>els.forEach((el,i)=>{if(el)el.style.viewTransitionName=on?['vt-title','vt-vis'][i]:''});
+let vtClick=null;
+document.addEventListener('click',e=>{vtClick=e.target.closest('a[href^="#"]')},true);
+function navTo(){
+  const h=decodeURIComponent(location.hash.slice(1)),next=viewOf(h),cur=document.body.dataset.view;
+  if(!document.startViewTransition||REDUCED.matches||next===cur){route();return}
+  const pi=PKEYS.indexOf(next),ci=PKEYS.indexOf(cur),key=pi>=0?next:ci>=0?cur:null;
+  /* old side: the element the visitor clicked, or the product card in view */
+  let oldEls=vtEls(cur,key);
+  if(cur==='home'&&pi>=0&&vtClick){const pp=vtClick.closest('.pp'),hm=vtClick.closest('.hx-map li');if(pp)oldEls=[pp.querySelector('h3'),pp.querySelector('.story')];else if(hm)oldEls=[hm.querySelector('b'),null]}
+  if(ci>=0&&pi>=0&&vtClick?.closest('.pnext'))oldEls=[vtClick.querySelector('b'),null];
+  oldEls=oldEls.map(el=>inView(el)?el:null);
+  const dir=ci>=0&&pi>=0?(pi>ci||vtClick?.closest('.pnext')?'side':'sideback'):pi>=0||next==='post'?'fwd':'back';
+  const root=document.documentElement;root.dataset.vt=dir;root.classList.add('vt-on');
+  vtName(oldEls,true);
+  const t=document.startViewTransition(()=>{
+    vtName(oldEls,false);
+    route();
+    if(next==='home'&&ci>=0&&(h===''||h==='products'))window.hsGo?.(ci);
+    const nu=vtEls(next,key).map((el,i)=>oldEls[i]&&inView(el)?el:null);vtName(nu,true);root._vtNew=nu;
+  });
+  t.updateCallbackDone.then(()=>{if(pi>=0||next==='post'||next==='blog'){const hd=document.getElementById(next==='post'?'v-post':'v-'+next)?.querySelector('h1');if(hd){hd.tabIndex=-1;hd.focus({preventScroll:true})}}}).catch(()=>{});
+  t.finished.finally(()=>{vtName(root._vtNew||[],false);root._vtNew=null;delete root.dataset.vt;root.classList.remove('vt-on');vtClick=null});
+}
+
+/* ---------- v7: a clear hand-off to the next product ---------- */
+{
+  const cards=[...document.querySelectorAll('#hs .pp')];
+  PKEYS.forEach((k,i)=>{const sec=document.getElementById('v-'+k),nx=cards[(i+1)%cards.length];if(!sec||!nx)return;
+    const a=document.createElement('a');a.className='pnext';a.href='#'+PKEYS[(i+1)%PKEYS.length];a.setAttribute('style',nx.getAttribute('style'));
+    a.innerHTML=`<span class="pn-k">Next product · ${nx.querySelector('.pp-num').textContent}</span><b>${nx.querySelector('h3').textContent}</b><span class="pn-g">${nx.querySelector('.get').lastChild.textContent.trim()}</span><span class="pn-go" aria-hidden="true">→</span>`;
+    const band=document.createElement('div');band.className='band pnext-b';band.innerHTML='<div class="in"></div>';band.firstChild.append(a);sec.append(band)});
+}
+window.addEventListener('hashchange',navTo);
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.classList.contains('pc')?(i%2)*80:0)+'ms';io.observe(el)})}else document.querySelectorAll('.rv').forEach(e=>e.classList.add('in-view'));
 route();
 }
