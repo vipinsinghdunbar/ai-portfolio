@@ -2,7 +2,7 @@
 
 Three AI products built to production-grade engineering standards, where **the AI proposes, rules check, and a person approves**.
 
-**Try the tools, no sign-up:** https://vipinsinghdunbar.github.io/ai-portfolio/ (sample data or your own file; everything runs in your browser)
+**Try the tools, no sign-up:** https://vipinsinghdunbar.github.io/ (sample data or your own file; everything runs in your browser)
 
 ![Portfolio overview](docs/images/overview.png)
 
@@ -37,7 +37,7 @@ Change the horizon, crew capacity and failure cost, and see how the plan, expect
 Fleet, predictions and costs are simulated in the browser and the plan comes from a greedy heuristic. The product will use a model with conformal intervals trained on NASA C-MAPSS and the OR-Tools CP-SAT solver.
 
 ## Reviews
-Tried a tool? [Write a review](https://github.com/vipinsinghdunbar/ai-portfolio/issues/new?template=review.yml): a short public form with a rating and what you would change.
+Tried a tool? [Write a review](https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/issues/new?template=review.yml): a short public form with a rating and what you would change.
 
 ## How it is built
 - **Backend:** Python 3.12 (uv workspace), FastAPI, SQLAlchemy + Alembic, Postgres 16 with pgvector, procrastinate job queue.
