@@ -83,6 +83,7 @@
 - F0-S3 download needs a host the build environment cannot reach (data.nasa.gov). The UBL XSD now comes from Maven Central (A-0107).
 
 ## Debt
+- showcase/site/index.html still carries the v6 story-film CSS (.st-*, .v* scene classes) although the films were replaced by playable stories in v11; remove once the new stories are approved.
 - The demo's P1 snapshot and baseline data are generated files: regenerate with `showcase/tools` scripts when the pipeline, catalogue or synonyms change (parity checks catch drift only when run).
 - Web UI strings are inline English; the UX spec asks for i18n keys (`react-i18next`) from day one. Not set up yet (P1-16 and the gold-label screens); add before P1-17 grows the string count.
 - Playwright tests use a fake API in the browser; a full-stack browser run against the real API and Postgres is not in CI yet.
