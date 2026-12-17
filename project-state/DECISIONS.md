@@ -1,6 +1,6 @@
 # Decision log
 
-Append-only. Format: `docs/standards/project-context-framework.md`.
+Append-only. Each entry: ID, date, product, title, status, context, decision, consequences.
 
 ## D-0001 · 2026-12-11 · Portfolio · Three products, one monorepo
 Status: accepted
@@ -67,7 +67,7 @@ Escalated: yes, hosting size and tracing choice (QUESTIONS.md Q-004).
 Status: accepted
 Context: Q-001. Vipin delegated the decision on 2026-12-11.
 Decision: Hetzner Cloud in an EU region for staging and production, Docker Compose + Caddy as planned. Server sizes chosen at F0-10 to fit the Q-004 stack (≈ 3.2 GiB for gateway + tracing before apps), with current prices checked then.
-Consequences: Vipin creates the Hetzner account, pays, and registers the domain; Claude does not sign up or spend.
+Consequences: Vipin creates the Hetzner account, pays, and registers the domain; no account is created and nothing is spent without him.
 Reversibility: moderate.
 Escalated: yes (Q-001, delegated by Vipin).
 
@@ -122,7 +122,7 @@ Escalated: no (security hardening within the standards).
 ## D-0015 · 2026-12-14 · Portfolio · Shareable static demo, public repository
 Status: accepted
 Context: Vipin wants to share the products with recruiters and hiring managers by link, without setup or cost for the viewer.
-Decision: One static demo page (`demos/site`) with a view per product, published to GitHub Pages and as a private Claude artifact Vipin can share. P1 shows real pipeline output precomputed on synthetic dev files; P2 runs the real policy with a JavaScript port of the gate checked for parity against Python; P3 is a clearly labelled prototype with simulated numbers. No AI calls and no paid services in the public demo. Vipin approved making the repository public after a secrets scan (decision card, 2026-12-14).
+Decision: One static demo page (`demos/site`) with a view per product, published to GitHub Pages and as a private shareable page. P1 shows real pipeline output precomputed on synthetic dev files; P2 runs the real policy with a JavaScript port of the gate checked for parity against Python; P3 is a clearly labelled prototype with simulated numbers. No AI calls and no paid services in the public demo. Vipin approved making the repository public after a secrets scan (decision card, 2026-12-14).
 Consequences: Snapshots must be regenerated when the pipeline or policies change. Every number on the page is either produced by repository code, labelled illustrative, or labelled simulated (`docs/standards/evaluation-integrity.md`).
 Reversibility: the page is easy to change; making the repository public is hard to undo (clones and caches).
 Escalated: yes, Vipin chose it.

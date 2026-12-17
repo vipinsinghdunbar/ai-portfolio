@@ -1,10 +1,10 @@
 # Evaluation integrity standard
 
-The value of this portfolio rests on honest measurement. These rules are mandatory for Claude and for any human contributor.
+The value of this portfolio rests on honest measurement. These rules are mandatory for every contributor and every automated step.
 
 ## Rules
 1. **Never fabricate.** No invented test results, metrics, benchmark numbers, user feedback, interviews or business outcomes — in code, docs, READMEs, commit messages or reports. If a number does not exist yet, write `TBD (not yet measured)`.
-2. **Gold labels are human-approved.** Ground-truth mappings, labels and acceptance thresholds count only when a human (Vipin or a named reviewer) has approved them (`labels_status: approved`, `labeller`, `labelled_at`). Claude may produce `draft` labels to speed up labelling; drafts are excluded from headline metrics by `evalkit`.
+2. **Gold labels are human-approved.** Ground-truth mappings, labels and acceptance thresholds count only when a human (Vipin or a named reviewer) has approved them (`labels_status: approved`, `labeller`, `labelled_at`). The system may produce `draft` labels to speed up labelling; drafts are excluded from headline metrics by `evalkit`.
 3. **Held-out means held-out.** The `heldout` split is not used for prompt tuning, rule tuning, feature selection or model selection. Access is logged. If it is used for tuning by mistake, the split is retired and a new one created; the incident is logged.
 4. **Always a baseline.** Every headline AI metric is reported next to a non-AI or simpler baseline on the same items.
 5. **Report variance.** LLM-based results: at least three runs with different seeds or sampling, mean and 95% bootstrap interval. ML results: cross-validation by unit plus the held-out test.

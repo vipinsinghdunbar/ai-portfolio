@@ -13,7 +13,7 @@ Phase 3, weeks 25–35, after P2's gate and incident API exist.
 | **R6 Hardening** | 36–40 | Security, performance, case study, external review | Readiness checklist complete |
 
 ## Task-level instructions
-| ID | Task | Instructions | Est. (Claude sessions / Vipin h) |
+| ID | Task | Instructions | Est. (build sessions / review h) |
 |----|------|--------------|-------------------------------|
 | P3-1 | DataAdapter + C-MAPSS adapter | Protocol class; readers for FD001/FD003; schema validation; data card generator | 1.5 / 0.5 |
 | P3-2 | Fleet config + clock | YAML schema; mapping units → assets; seedable clock; DB ingestion | 2 / 1 |
@@ -39,7 +39,7 @@ Phase 3, weeks 25–35, after P2's gate and incident API exist.
 | P3-21 | Practitioner conversations (Vipin) | 3 conversations with maintenance/reliability practitioners using the demo; notes logged | 0 / 4 |
 
 ## Effort and cost
-Claude ≈ 45–50 sessions; Vipin 50–70 h. Running cost: no LLM by default; MLflow shares the VPS; ≈ €0–5/month incremental.
+Build ≈ 45–50 sessions; review 50–70 h. Running cost: no LLM by default; MLflow shares the VPS; ≈ €0–5/month incremental.
 
 ## Risks
 | Risk | Response |

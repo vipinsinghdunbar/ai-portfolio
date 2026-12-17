@@ -89,4 +89,4 @@ DataTable rows are focusable; edit controls have labels like "Source for BT-2 In
 ≥ 1280 px: table + evidence panel side by side. 768–1279: evidence panel becomes a drawer. < 768: mapping editing shows "best on a larger screen"; approval (S6) and validation summary fully usable.
 
 ## 8. Prototype check
-Before building S4 and S5, Claude produces a clickable prototype from these specs (React with seeded data) and Vipin reviews it with at least two practitioners from the interview group. Findings logged as decisions.
+Before building S4 and S5, a clickable prototype is produced from these specs (React with seeded data) and Vipin reviews it with at least two practitioners from the interview group. Findings logged as decisions.

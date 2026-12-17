@@ -1,6 +1,6 @@
 # P1 Onboarding Copilot — 07 Prioritised backlog
 
-Order within a milestone is the build order. Priority: M must, S should, C could. Estimates in Claude sessions (~3 h each). Story acceptance criteria are in `02-prd.md`; technical acceptance criteria are listed here.
+Order within a milestone is the build order. Priority: M must, S should, C could. Estimates in build sessions (~3 h each). Story acceptance criteria are in `02-prd.md`; technical acceptance criteria are listed here.
 
 ## M0 Foundation
 | ID | Item | Pri | Depends | Est | Technical acceptance |

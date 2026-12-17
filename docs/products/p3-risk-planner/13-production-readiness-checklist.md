@@ -33,4 +33,4 @@
 - [ ] README, runbooks, ADRs, method write-up; honesty review of wording.
 
 ## Approval
-- [ ] `/release-check p3` output attached; Vipin approved production deployment.
+- [ ] Release checklist completed; Vipin approved production deployment.

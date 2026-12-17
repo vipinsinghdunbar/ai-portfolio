@@ -15,7 +15,6 @@
 | `standards/engineering-standards.md` | Code, architecture, Git, CI, testing minimums |
 | `standards/definition-of-ready-and-done.md` | DoR, DoD, phase exit |
 | `standards/evaluation-integrity.md` | Rules against fabricated or inflated results |
-| `standards/project-context-framework.md` | State files, decision log, session protocol, escalation criteria |
 | `standards/ai-governance-baseline.md` | Where AI may be used, mandatory controls, GDPR, EU AI Act orientation, security |
 | `standards/design-system.md` | Shared UI tokens, components, states, accessibility |
 
@@ -32,7 +31,6 @@
 | 8 | Testing and evaluation | `…/08-testing-evaluation.md` | same | same |
 | 9 | AI governance and security | `…/09-ai-governance-security.md` | same | same |
 | 10 | Deployment and operations | `…/10-deployment-operations.md` | same | same |
-| 11 | Claude master prompt | `…/11-master-prompt.md` | same | same |
 | 12 | Context and decision log | `…/12-context-decision-log.md` | same | same |
 | 13 | Production-readiness checklist | `…/13-production-readiness-checklist.md` | same | same |
 

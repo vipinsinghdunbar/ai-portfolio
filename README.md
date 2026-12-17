@@ -49,7 +49,7 @@ Tried a tool? [Write a review](https://github.com/vipinsinghdunbar/vipinsinghdun
 ## How it is delivered
 I run this as product owner with an AI-assisted engineering workflow, and the process is part of the work on show:
 - **Specs first:** strategy, PRD, technical design, UX spec, risk register and a decision log per product (`docs/`).
-- **Standing rules for the AI agents:** `CLAUDE.md` and `.claude/commands/` hold the engineering standards, evaluation-integrity rules and the definition of done that every change must meet.
+- **Standing rules:** `docs/standards/` holds the engineering standards, evaluation-integrity rules and the definition of done that every change must meet.
 - **Small, reviewed increments:** each backlog item lands as a pull request with tests and CI; progress, assumptions and decisions are logged in `project-state/`.
 - **Humans decide:** model output never counts as evidence until a person approves the labels, and production, cost and publishing decisions are mine.
 
