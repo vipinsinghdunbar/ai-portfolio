@@ -2,7 +2,7 @@
 
 **Phase:** 0 — Foundation (all buildable items merged; F0-10 staging blocked on Q-001) · P1 M1 in progress
 **Active product:** P1 Onboarding Copilot
-**Last updated:** 2026-12-15
+**Last updated:** 2026-12-17
 
 **Mode:** plug-and-play first, data later (D-0012, `docs/portfolio/04-plug-and-play.md`).
 
