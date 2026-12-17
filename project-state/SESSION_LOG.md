@@ -174,3 +174,9 @@ Done: flowSVG/runFlow rewritten (one light, glow hand-over, orbit and ring only 
 Evidence: axe-core 4 on home and four product pages, light and dark: 0 violations. Playwright 1440 px and iPhone 13: no page errors; bar width vs number sampled at 5 points during the count (0.218/0.22, 0.485/0.49, 0.669/0.67, 0.784/0.78, 0.800/0.80). `check_p2_parity.mjs` ok. Walkthrough video and screenshots in project files `screenshots/portfolio-v7/`. Lighthouse not re-run.
 Problems: `check_p1_parity.mjs` needs VALIDATION_ROOT and `check_release_parity.py` needs the uv env here; both left to CI (index.html release logic unchanged).
 Next: Vipin reviews; LinkedIn URL, about-me text and certifications still outstanding.
+
+## 2026-12-17 · Portfolio v8: colour schemes and stacked products
+Goal: Vipin liked v7 and asked for different colour schemes to compare, and said the products do not move smoothly on the home page.
+Done: brand gradients, mesh and base colours moved to variables; four schemes (Indigo current, Ember, Forest, Graphite) selectable with `?scheme=`, with a preview picker under `?schemes`. The sideways scroll-jacked showcase is replaced by sticky stacking cards on native scroll. v6/v7 merged earlier today (main 90b4770, 93f4cff); the first Pages run failed on artifact fetch, a rerun made duplicate artifacts, a fresh dispatch deployed.
+Evidence: axe-core 4 on home and four product pages, light and dark, motion on and off: 0 violations (two Risk Planner findings during training were pre-existing on main and are fixed). Headless frame timing during a scripted scroll: no frames over 25 ms for old or new, so the gain is the feel of native scroll, not a measured frame-rate change. Screenshots and videos in project files `screenshots/portfolio-v8/`.
+Then: Vipin picked Graphite; it is now the only scheme and the picker is gone. Dark hero mesh dimmed for contrast (axe flagged 2.96:1 behind the headline).
