@@ -1763,6 +1763,11 @@ html.snapy{scroll-snap-type:y proximity}
 <script src="p1-baseline.js"></script>
 <script src="p3-model.js"></script>
 <script src="blog/posts.js"></script>
+<script src="blog/scheduled.js"></script>
+<script>/* publish scheduled posts on their due date (visitor's local date), newest first */
+{const d=new Date(),t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ const due=(window.SCHEDULED||[]).filter(p=>p.due<=t).sort((a,b)=>a.due<b.due?1:-1);
+ window.POSTS=[...due,...(window.POSTS||[])];window.TODAY=t}</script>
 <script src="vendor/js-yaml.min.js"></script><!-- js-yaml 4.1.0, MIT, see vendor/js-yaml.LICENSE -->
 <script>
 {
@@ -2317,7 +2322,7 @@ const ICON={
   net:'<circle class="fx-g" cx="0" cy="-8" r="4"/><circle class="fx-g" cx="-9" cy="8" r="4"/><circle class="fx-g" cx="9" cy="8" r="4"/><path class="fx-g" d="M-2,-4.5 L-7,4.5 M2,-4.5 L7,4.5 M-5,8 H5"/>'};
 document.getElementById('home-posts').innerHTML=POSTS.slice(0,3).map(postCard).join('');
 /* v14: show only the next upcoming post, as a teaser */
-{const today=new Date().toISOString().slice(0,10),nx=(window.UPCOMING||[]).find(u=>u.due>today);
+{const today=window.TODAY,nx=(window.UPCOMING||[]).find(u=>u.due>today);
  if(nx){const html=`<div class="blog-next"><span class="bn-k" aria-hidden="true">✎</span><div><small>Up next on the blog</small><b>${esc(nx.title)}</b></div><p>${esc(nx.teaser)}</p></div>`;
   document.getElementById('home-posts').insertAdjacentHTML('afterend',html);document.getElementById('blog-list')?.insertAdjacentHTML('beforebegin',html)}}
 

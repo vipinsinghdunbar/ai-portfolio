@@ -1,5 +1,5 @@
 /* Blog posts for the portfolio site. Plain HTML bodies, newest first. No dates are shown on the site.
-   Posts publish under Vipin's name: he reviews the wording before a post goes live.
+   Posts publish under Vipin's name. Scheduled posts live in scheduled.js and appear on their due date.
    Any fact about the products comes from the repository (project-state/, docs/). No invented numbers. */
 window.POSTS = [
 {
