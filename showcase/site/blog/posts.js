@@ -40,7 +40,7 @@ window.POSTS = [
   read: "3 min",
   summary: "AI agents can now do the whole job, start to finish. The interesting question is where we still want a person to click.",
   body: `
-<p class="lede">The pitch for AI agents goes like this: give it the task, go get a coffee, come back to a finished job. I like coffee. I'm less sure about the finished job.</p>
+<p class="lede">The promise of AI agents goes like this: give it the task, go get a coffee, come back to a finished job. I like coffee. I'm less sure about the finished job.</p>
 
 <h2>A wrong invoice is not a typo</h2>
 <p>Take e&#8209;invoices. When a new customer joins, someone has to work out which column in their file is the invoice number, which is the VAT rate, which is the amount. Every company exports this differently. It's slow, dull work, which makes it a perfect job for AI.</p>

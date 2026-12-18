@@ -931,7 +931,7 @@ body[data-view=home] .rail{display:flex}
 .hs.side .pp .pp-t{order:0!important}
 .hs.side.cssx .pp-list{animation:hsx linear both;animation-timeline:--hs;animation-range:contain 0% contain 100%}
 @keyframes hsx{from{transform:none}to{transform:translateX(var(--hx,0px))}}
-/* v11: the pitch (problem, why now, how, what changes) */
+/* v11: problem, why now, how, what changes */
 .pitch{margin-top:clamp(56px,7vw,96px);padding-top:clamp(36px,4vw,56px);border-top:1px solid var(--line)}
 .phead p.pi-prob{font:600 clamp(26px,3.1vw,42px)/1.18 var(--h);letter-spacing:-.025em;max-width:28ch;margin-top:10px;color:var(--ink)}
 .pi-cols{list-style:none;margin:clamp(28px,3vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px 36px;counter-reset:pi}
@@ -1040,6 +1040,110 @@ main h1[tabindex="-1"]:focus{outline:none}
 .fx-dotmode{color:var(--ac,var(--pri))}.fx-halo{pointer-events:none}
 #flowx .fx-dotmode{color:var(--pri)}.fx-dotmode .fx-run,#flowx .fx-run{fill:currentColor;filter:drop-shadow(0 0 6px currentColor)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ================= v12 ================= */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:root{--ac0:var(--pri)}.prod{--ac0:var(--ac)}
+.hx{padding-bottom:clamp(48px,6vw,88px)}
+/* curtain between home sections */
+.curtain{position:fixed;inset:0;z-index:60;pointer-events:none;display:grid;place-items:center;background:linear-gradient(120deg,var(--b1),var(--b2) 55%,var(--b3));clip-path:inset(100% 0 0 0);visibility:hidden}
+.curtain span{font:700 clamp(44px,9vw,128px)/1 var(--h);letter-spacing:-.05em;color:#fff;opacity:0;transform:translateY(40px)}
+.curtain.in{visibility:visible;animation:cur-in .56s cubic-bezier(.7,0,.2,1) forwards}
+.curtain.in span{animation:cur-t .5s .12s cubic-bezier(.2,.8,.2,1) forwards}
+.curtain.out{visibility:visible;clip-path:inset(0);animation:cur-out .7s cubic-bezier(.7,0,.2,1) forwards}
+.curtain.out span{opacity:1;transform:none;animation:cur-t2 .5s cubic-bezier(.6,0,.4,1) forwards}
+@keyframes cur-in{from{clip-path:inset(100% 0 0 0 round 40% 40% 0 0)}to{clip-path:inset(0 0 0 0 round 0)}}
+@keyframes cur-out{from{clip-path:inset(0 0 0 0 round 0)}to{clip-path:inset(0 0 100% 0 round 0 0 40% 40%)}}
+@keyframes cur-t{to{opacity:1;transform:none}}
+@keyframes cur-t2{to{opacity:0;transform:translateY(-60px)}}
+.arrive>.in>*{animation:arrive .8s cubic-bezier(.2,.8,.2,1) both}.arrive>.in>*:nth-child(2){animation-delay:.06s}.arrive>.in>*:nth-child(3){animation-delay:.12s}
+@keyframes arrive{from{opacity:0;transform:translateY(48px) scale(.98)}to{opacity:1;transform:none}}
+/* whole product card is the link */
+#hs .pp.clk{cursor:pointer;transition:box-shadow .35s,translate .35s}
+#hs .pp.clk:hover{box-shadow:0 30px 70px -40px color-mix(in srgb,var(--ac) 55%,transparent),inset 0 0 0 1.5px color-mix(in srgb,var(--ac) 45%,transparent)}
+#hs .pp.clk:hover .go i{transform:translateX(4px)}
+/* looping story film: problem, how it is solved, the value */
+.pl-acts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:1}
+.pl-acts li{display:grid;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);transition:color .3s}
+.pl-acts li.on{color:var(--ac)}
+.pl-acts li>i{display:block;height:3px;border-radius:3px;background:color-mix(in srgb,var(--ac) 18%,var(--line));overflow:hidden}
+.pl-acts li>i>i{display:block;height:100%;width:0;background:var(--ac);border-radius:inherit}
+.pl-acts li.past>i>i{width:100%}
+.pl-acts li:nth-child(1).on>i>i{animation:plbar 3.6s linear forwards}.pl-acts li:nth-child(2).on>i>i{animation:plbar 4.2s linear forwards}.pl-acts li:nth-child(3).on>i>i{animation:plbar 4s linear forwards}
+@keyframes plbar{from{width:0}to{width:100%}}
+.story.still .pl-acts li>i>i{width:100%;animation:none}
+.pl-top{align-items:flex-start;gap:18px}.pl-note{white-space:nowrap;padding-top:1px}
+.story .pl-stamp{transition-delay:0s}
+.story.done .pl-stamp{opacity:0;transform:rotate(-6deg) scale(1.3)}
+.story.val .pl-stamp{opacity:1;transform:rotate(-6deg)}
+.story.val .pl-tok,.story.val .pl-ar,.story.val .pl-to{opacity:.22;transition:opacity .5s}
+.story.val .pl-to.mute{opacity:.12}
+.pl-big{position:absolute;left:50%;top:44%;translate:-50% -50%;display:grid;justify-items:center;gap:4px;text-align:center;padding:.8em 1.4em;border-radius:18px;background:color-mix(in srgb,var(--bg) 88%,transparent);box-shadow:0 30px 60px -30px color-mix(in srgb,var(--ac) 60%,transparent),inset 0 0 0 1.5px color-mix(in srgb,var(--ac) 40%,transparent);opacity:0;scale:.85;transition:opacity .45s,scale .55s cubic-bezier(.2,.8,.2,1);max-width:86%}
+.pl-big b{white-space:nowrap;font:700 clamp(20px,6cqi,42px)/1.05 var(--h);letter-spacing:-.04em;color:var(--ac)}
+.pl-big span{font-size:clamp(11px,2.6cqi,15px);color:var(--mut)}
+.story.val .pl-big{opacity:1;scale:1;transition-delay:.25s}
+.story.fade .pl-stage{opacity:0;transition:opacity .4s}
+.pl-stage{transition:opacity .4s}
+.pl-h{opacity:0;transform:translateY(8px)}.pl-h.in{animation:plh .5s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes plh{to{opacity:1;transform:none}}
+.pl-cap{min-height:4.2em}
+@media (prefers-reduced-motion:reduce){.pl-h{opacity:1;transform:none}.pl-big{transition:none}}
+/* CEO-short problem block, more on request */
+.pitch .pi-l,.pitch .pi-ctx{display:none}
+.pitch.open .pi-l,.pitch.open .pi-ctx{display:block;animation:fadein .4s both}
+.phead .pi-cols p.pi-s{font:600 clamp(17px,1.5vw,20px)/1.35 var(--h);letter-spacing:-.01em}
+.phead .pi-cols p.pi-l{font-size:16px;color:var(--mut)}
+.phead p.pi-ctx{margin-top:22px;max-width:70ch;font-size:16px;color:var(--mut)}
+.pi-more{all:unset;cursor:pointer;margin-top:22px;display:inline-flex;align-items:center;gap:8px;font-weight:650;color:var(--ac);min-height:44px}
+.pi-more::after{content:"▾";transition:transform .2s}.pitch.open .pi-more::after{transform:rotate(180deg)}
+.pi-more:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:6px}
+/* system maps */
+.sysmap h2{max-width:24ch;margin-top:6px}
+.sysmap .nb-hook{margin-bottom:6px}
+/* key decisions always visible */
+.kd .case{margin-top:0}
+/* stat tiles fill every row */
+.kpis{grid-template-columns:repeat(var(--n,4),minmax(0,1fr))!important}
+.kpis div:last-child{grid-column:auto!important}
+@media(max-width:1000px){.kpis[data-n="4"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}.kpis[data-n="5"]{grid-template-columns:repeat(6,minmax(0,1fr))!important}.kpis[data-n="5"]>div{grid-column:span 2!important}.kpis[data-n="5"]>div:nth-child(-n+2){grid-column:span 3!important}}
+@media(max-width:560px){.kpis[data-n="3"]{grid-template-columns:1fr!important}.kpis[data-n="5"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}.kpis[data-n="5"]>div{grid-column:span 1!important}.kpis[data-n="5"]>div:first-child{grid-column:span 2!important}.kpis[data-n="5"]>div:nth-child(2){grid-column:span 2!important}.kpis[data-n="5"]>div:last-child{grid-column:span 2!important}}
+.kpis b{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .3em}
+.kpis b s.was{text-decoration:none;color:var(--mut);font-size:.72em;font-weight:700}
+.kpis b .arr{color:var(--mut);font-size:.7em}
+.kpis .up{color:var(--ok)}.kpis .down{color:var(--bad)}
+.kpis .kt.up{background:color-mix(in srgb,var(--ok) 7%,var(--bg))}.kpis .kt.down{background:color-mix(in srgb,var(--bad) 7%,var(--bg))}
+.chip-d{display:inline-block;margin:6px 0 4px;padding:2px 8px;border-radius:999px;font:700 12.5px var(--f);font-style:normal;background:var(--alt);color:var(--mut)}
+.chip-d.up{background:color-mix(in srgb,var(--ok) 16%,var(--bg));color:var(--ok)}.chip-d.down{background:color-mix(in srgb,var(--bad) 14%,var(--bg));color:var(--bad)}
+.kpis .kt>span{display:block}
+.dec{margin-top:12px;padding:14px 16px;border-radius:12px;font-size:16px;line-height:1.5;border-left:4px solid var(--line);background:var(--alt)}
+.dec:empty{display:none}
+.dec b{display:block;font:700 17px/1.3 var(--h)}
+.dec.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,var(--bg))}.dec.ok b{color:var(--ok)}
+.dec.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--bg))}.dec.bad b{color:var(--bad)}
+.dec.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 9%,var(--bg))}.dec.warn b{color:var(--warn)}
+/* problem -> solved strip (Onboarding Copilot) */
+.ps{display:flex;flex-wrap:wrap;gap:8px}
+.ps>span{display:inline-flex;align-items:baseline;gap:8px;padding:6px 12px;border-radius:10px;font-size:14px;color:var(--ink)}
+.ps b{flex:none;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.ps-p{background:color-mix(in srgb,var(--bad) 9%,var(--bg))}.ps-p b{color:var(--bad)}
+.ps-s{background:color-mix(in srgb,var(--ok) 11%,var(--bg))}.ps-s b{color:var(--ok)}
+/* sticky step bar and panel headings: the heading stays, the content scrolls under it */
+.prod .stepper{position:sticky;top:var(--hdr,120px);z-index:3;margin:6px 0 0;padding:8px 0;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.prod .stepper li.on{transform:none}
+.prod .sthd{position:sticky;top:calc(var(--hdr,120px) + var(--stp,0px));z-index:2;background:var(--bg);margin:-18px -18px 0;padding:16px 18px 10px;border-radius:12px 12px 0 0;box-shadow:0 1px 0 var(--line)}
+.prod .panel>.sthd+*{margin-top:10px}
+@media(max-width:760px){.prod .stepper{display:flex;overflow-x:auto;scrollbar-width:none;gap:6px;padding:6px 0}.prod .stepper::-webkit-scrollbar{display:none}.prod .stepper li{flex:none;padding:8px 12px;font-size:14px}.prod .stepper li::before{width:22px;height:22px;font-size:12px}}
+/* a clear way back */
+.pback-b{padding-top:clamp(24px,4vw,48px)!important}
+.pback{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.pback-a{display:inline-flex;align-items:center;gap:18px;text-decoration:none;color:var(--ink);padding:18px 28px 18px 18px;border-radius:999px;background:color-mix(in srgb,var(--ac) 10%,var(--bg));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ac) 35%,transparent);transition:background-color .3s}
+.pback-a:hover{background:color-mix(in srgb,var(--ac) 18%,var(--bg))}
+.pb-ar{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--ac);color:var(--bg);font-size:24px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.pback-a:hover .pb-ar{transform:translateX(-6px)}
+.pback-a small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}
+.pback-a b{display:block;font:700 clamp(20px,2.4vw,28px)/1.1 var(--h);letter-spacing:-.02em}
+.pback-h{font-weight:650;color:var(--mut);min-height:44px;display:inline-flex;align-items:center}
+.pback-h:hover{color:var(--ink)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1063,40 +1167,9 @@ main h1[tabindex="-1"]:focus{outline:none}
   <div class="hx">
     <div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="in hx-t">
-      <a class="hx-me rv" href="#about"><span class="av" aria-hidden="true">VS</span><span><b>Vipin Singh Dunbar</b><small>AI product builder · this is my portfolio</small></span></a>
       <h1 class="rv hx-h1"><span class="w">AI</span> <span class="w">products</span> <span class="w">that</span> <span class="w">ship</span> <em class="w">with proof.</em></h1>
       <p class="hx-sub rv">I build AI products end to end. Here are four of them, and each one runs in your browser.</p>
       <div class="hbtns rv"><a class="b1" href="#products" data-jump="products">See the products</a><a class="b2" href="#about">About me</a></div>
-      <div class="hx-map rv" role="navigation" aria-label="What is on this site">
-        <p class="hx-map-h">On this site</p>
-        <ol>
-          <li style="--ac:light-dark(#2563c9,#7aa7f0)"><a href="#onboarding"><svg viewBox="-24 -24 48 48" aria-hidden="true" data-icon="ai"></svg><span><b>Onboarding Copilot</b><small>Any invoice export in, valid e&#8209;invoices out</small></span></a></li>
-          <li style="--ac:light-dark(#6d43c4,#b59cf0)"><a href="#gate"><svg viewBox="-24 -24 48 48" aria-hidden="true" data-icon="gate"></svg><span><b>Release Gate</b><small>A pass or fail for every AI release</small></span></a></li>
-          <li style="--ac:light-dark(#b23c0a,#f29a6b)"><a href="#planner"><svg viewBox="-24 -24 48 48" aria-hidden="true" data-icon="cal"></svg><span><b>Risk Planner</b><small>Which engine to fix first, and when</small></span></a></li>
-          <li style="--ac:light-dark(#0b7562,#5fd1b8)"><a href="#network"><svg viewBox="-24 -24 48 48" aria-hidden="true" data-icon="net"></svg><span><b>Network Desk</b><small>Who in your network can get you hired</small></span></a></li>
-        </ol>
-        <p class="hx-also">Also here: <a href="#approach" data-jump="approach">How I build</a><a href="#blog">Blog</a><a href="#about" data-jump="about">About</a><a href="#contact" data-jump="contact">Contact</a></p>
-      </div>
-    </div>
-    <div class="in hx-stage" id="hx-stage">
-      <p class="hx-cap rv"><span class="hx-cap-n">Live example</span> Release Gate checks an AI model before it ships. Each line is one safety rule. All pass, so the release is allowed.</p>
-      <div class="win hx-win" id="hx-win" role="img" aria-label="Release Gate checking an AI model release rule by rule: every rule passes, so the release is allowed">
-        <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>Release Gate · is this model safe to ship?</span></div>
-        <div class="win-body">
-          <div class="term" aria-hidden="true"><span class="pr">$</span> aigate check --use-case p3-rul --policy policies/p3-rul.yaml</div>
-          <ol class="gate-rows" aria-hidden="true">
-            <li style="--i:0"><span class="ck"></span><span>Evidence attached, hashed</span><code>5 / 5</code></li>
-            <li style="--i:1"><span class="ck"></span><span>Error cut vs the simple baseline</span><code>≥ 0.0</code></li>
-            <li style="--i:2"><span class="ck"></span><span>True life inside the 90% range</span><code>≥ 0.85</code></li>
-            <li style="--i:3"><span class="ck"></span><span>Critical engines predicted late</span><code>≤ 0.05</code></li>
-            <li style="--i:4"><span class="ck"></span><span>Plan rule breaks</span><code>== 0</code></li>
-            <li style="--i:5"><span class="ck"></span><span>Biggest sensor drift</span><code>≤ 0.25</code></li>
-          </ol>
-          <div class="stamp" aria-hidden="true">PASS <small>safe to ship · evidence saved</small></div>
-        </div>
-      </div>
-      <div class="float f1" aria-hidden="true"><b data-cu>369 of 369</b><span>official e-invoice tests passed</span></div>
-      <div class="float f2" aria-hidden="true"><span class="dotg"></span>Runs in your browser</div>
     </div>
   </div>
 
@@ -1123,7 +1196,7 @@ main h1[tabindex="-1"]:focus{outline:none}
           <p class="get"><span>What you get</span>Valid Peppol e&#8209;invoices from any export, without hand&#8209;mapping.</p>
           <a class="go" href="#onboarding">Try Onboarding Copilot <i aria-hidden="true">→</i></a>
         </div>
-        <div class="story" data-story="p1" role="region" aria-label="Onboarding Copilot: see the problem, then press the button"></div>
+        <div class="story" data-story="p1" role="region" aria-label="Onboarding Copilot: the problem, how it is solved, and the value"></div>
       </article>
       <article class="pp rv" style="--ac:light-dark(#6d43c4,#b59cf0);--g1:#8b5cf6;--g2:#f472b6">
         <div class="pp-t">
@@ -1133,17 +1206,17 @@ main h1[tabindex="-1"]:focus{outline:none}
           <p class="get"><span>What you get</span>A pass or fail for every AI release, with the evidence attached.</p>
           <a class="go" href="#gate">Try Release Gate <i aria-hidden="true">→</i></a>
         </div>
-        <div class="story" data-story="p2" role="region" aria-label="Release Gate: see the problem, then press the button"></div>
+        <div class="story" data-story="p2" role="region" aria-label="Release Gate: the problem, how it is solved, and the value"></div>
       </article>
       <article class="pp rv" style="--ac:light-dark(#b23c0a,#f29a6b);--g1:#f97316;--g2:#facc15">
         <div class="pp-t">
           <p class="dom">Predictive maintenance</p>
           <p class="pp-num">03 / 04</p>
           <h3>Risk Planner</h3>
-          <p class="get"><span>What you get</span>A day-by-day plan that fits your crews, ranked by risk in euros.</p>
+          <p class="get"><span>What you get</span>Predictive maintenance: which engine fails first, and a plan to fix it in time.</p>
           <a class="go" href="#planner">Try Risk Planner <i aria-hidden="true">→</i></a>
         </div>
-        <div class="story" data-story="p3" role="region" aria-label="Risk Planner: see the problem, then press the button"></div>
+        <div class="story" data-story="p3" role="region" aria-label="Risk Planner: the problem, how it is solved, and the value"></div>
       </article>
       <article class="pp rv" style="--ac:light-dark(#0b7562,#5fd1b8);--g1:#14b8a6;--g2:#60a5fa">
         <div class="pp-t">
@@ -1153,7 +1226,7 @@ main h1[tabindex="-1"]:focus{outline:none}
           <p class="get"><span>What you get</span>Companies ranked by your warmest way in, and what to do this week.</p>
           <a class="go" href="#network">Try Network Desk <i aria-hidden="true">→</i></a>
         </div>
-        <div class="story" data-story="p4" role="region" aria-label="Network Desk: see the problem, then press the button"></div>
+        <div class="story" data-story="p4" role="region" aria-label="Network Desk: the problem, how it is solved, and the value"></div>
       </article>
     </div>
   </div></div>
@@ -1325,39 +1398,38 @@ main h1[tabindex="-1"]:focus{outline:none}
         <div class="hbtns"><a class="try" href="#p1-try" data-jump="p1-try">▶&nbsp; Try it now</a><a class="b2" href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/tree/main/apps/onboarding"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View the code</a><button class="tl" data-tour="p1">1-minute tour</button></div>
         <div class="honest"><span class="tag t-ok">Runs the real code</span><span>on synthetic sample files.</span><details class="how"><summary>How real is this?</summary><p class="pnote">Everything below was produced by the repository's own pipeline on synthetic files: reader and profiler, baseline mapper, conversion engine, UBL XSD, EN 16931 and Peppol Schematron, and amount reconciliation. The AI drafting step is built but not shown, because it waits for a model key; this page shows the non-AI baseline it must beat. Validator versions: <span id="p1-ver"></span>.</p></details></div>
       </div>
-      <div class="story" data-story="p1" role="region" aria-label="See the problem, then press the button"></div>
+      <div class="story" data-story="p1" role="region" aria-label="The problem, how it is solved, and the value"></div>
     </div>
-    <div class="pitch rv"><p class="kicker">The pitch</p><p class="pi-prob">Every new customer sends invoices in their own format. Someone maps each column by hand, for days, and one wrong column gets invoices rejected.</p><ol class="pi-cols"><li><span>Why it matters now</span><p>From July 2030, invoices between businesses in different EU countries must be electronic and structured. Every company that sends invoices has to be connected. Mapping by hand doesn't scale to that.</p></li><li><span>How I solve it</span><p>AI drafts the mapping. The official rules check every invoice. A person approves once per customer. The AI never writes an invoice itself.</p></li><li><span>What changes</span><p>Onboarding a customer becomes a review, not a project. And no invoice leaves without passing the rules.</p></li></ol></div>
-    <div class="pfw rv"><p class="kicker">How it works</p><div class="flowx pflow" data-flow="p1"><svg class="fx-h" role="img" aria-label="How it works"></svg><svg class="fx-v" aria-hidden="true"></svg></div></div>
+    <div class="pitch rv"><p class="kicker">The problem</p><p class="pi-prob">Every customer's invoice file is different. Mapping each one by hand takes days.</p><ol class="pi-cols"><li><span>Why now</span><p class="pi-s">EU cross-border e-invoicing is mandatory from July 2030.</p><p class="pi-l">From July 2030, invoices between businesses in different EU countries must be electronic and structured. Every company that sends invoices has to be connected. Mapping by hand doesn't scale to that.</p></li><li><span>How it’s solved</span><p class="pi-s">AI drafts the mapping. Official rules check it. A person approves.</p><p class="pi-l">AI drafts the mapping. The official rules check every invoice. A person approves once per customer. The AI never writes an invoice itself.</p></li><li><span>The value</span><p class="pi-s">Onboarding a customer becomes a review, not a project.</p><p class="pi-l">Onboarding a customer becomes a review, not a project. And no invoice leaves without passing the rules.</p></li></ol><p class="pi-ctx">Every new customer sends invoices in their own format. Someone maps each column by hand, for days, and one wrong column gets invoices rejected.</p><button class="pi-more" type="button" aria-expanded="false">Read more</button></div>
+    <div class="pfw sysmap rv"><p class="kicker">How the whole system works</p><h2>AI drafts, the rules decide.</h2><p class="nb-hook">The model only suggests which field each column is. A deterministic engine writes the invoice and four official checks decide if it can leave.</p><div class="flowx pflow" data-flow="p1"><svg class="fx-h" role="img" aria-label="How the whole system works"></svg><svg class="fx-v" aria-hidden="true"></svg></div></div>
   </div></div>
 
   <div class="band"><div class="in stack-y">
     <div>
       <div class="tryh" id="p1-try"><p class="kicker">Try it out</p></div><h2>Pick a sample partner</h2>
-      <details class="howtest"><summary>How to test it, in 4 steps</summary><ol><li>Pick a sample partner file below.</li><li>Check the invoice field suggested for each column, and its score.</li><li>Pick an invoice and press <b>Tamper with the total</b>. The checks fail and say why.</li><li>Open <b>Use your own data</b> to load a sample CSV or paste your own export.</li></ol></details>
       <ol class="stepper"><li data-go="p1-layouts">Pick a partner file</li><li data-go="p1-map">See the suggested mapping</li><li data-go="p1-check">Check the invoice</li><li data-go="p1-own">Try your own CSV</li></ol>
       <div class="files" id="p1-layouts" role="group" aria-label="Sample partner files"></div>
     </div>
     <div class="cols" id="p1-map">
       <div class="panel">
-        <h3>The partner's file</h3>
+        <h3>The customer's file</h3>
         <p class="mut small" id="p1-file" style="margin:4px 0 10px"></p>
         <pre class="code" id="p1-preview"></pre>
       </div>
       <div class="panel">
-        <h3>What the baseline mapper suggests</h3>
+        <h3>Matched automatically</h3>
         <p class="mut small" id="p1-agree" style="margin:4px 0 10px"></p>
-        <div class="scroll" style="max-height:400px;overflow-y:auto"><table class="stack grow"><thead><tr><th>Column</th><th>Inferred type</th><th>Suggested term</th><th>Score</th></tr></thead><tbody id="p1-cols"></tbody></table></div>
+        <div class="scroll" style="max-height:400px;overflow-y:auto"><table class="stack grow"><thead><tr><th>Their column</th><th>Type</th><th>EU invoice field</th><th>Confidence</th></tr></thead><tbody id="p1-cols"></tbody></table></div>
       </div>
     </div>
     <div class="callout" id="p1-insight" hidden></div>
     <div class="panel" id="p1-check">
       <div class="row" style="justify-content:space-between">
-        <h3>Converted invoice and validation</h3>
-        <div class="row"><label for="p1-inv">Invoice</label><select id="p1-inv"></select>
+        <h3>Is the invoice valid?</h3>
+        <div class="row"><label for="p1-inv">Pick an invoice</label><select id="p1-inv"></select>
         <button class="btn" id="p1-tamper" aria-pressed="false">Tamper with the total</button></div>
       </div>
-      <p class="mut small" style="margin-top:6px">Converted with the approved mapping, then run through four official checks.</p>
+      <p class="mut small" style="margin-top:6px">Four official checks run on every invoice. Try breaking the total.</p>
       
       <div class="layers" id="p1-layers"></div>
       <div class="callout" id="p1-why" style="margin-top:12px" aria-live="polite"></div>
@@ -1388,7 +1460,7 @@ main h1[tabindex="-1"]:focus{outline:none}
     </details>
   </div></div>
   <div class="band" style="padding-top:0"><div class="in">
-    <details class="more"><summary>Key decisions and what is built</summary><div class="case"><div><h4>Key decisions</h4><ul><li>AI proposes, a deterministic engine decides (<a href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/blob/main/project-state/DECISIONS.md">D-0002</a>)</li><li>Declarative mapping spec instead of generated code (<a href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/blob/main/docs/products/p1-onboarding-copilot/adr/0001-declarative-mapping-spec.md">ADR 0001</a>)</li><li>Official Schematron run in-process, matching 369/369 Peppol tests (<a href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/blob/main/project-state/DECISIONS.md">D-0006</a>)</li></ul></div><div><h4>Status</h4><p>Reader, profiler, baseline mapper, converter, validators, reconciliation, conversion jobs and the AI drafting step are built and tested. Next: run the AI step against the baseline on the evaluation set, then the mapping workbench. <a href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/tree/main/docs/products/p1-onboarding-copilot">All product documents →</a></p></div></div></details>
+    <div class="kd rv"><div class="case"><div><h4>Key decisions</h4><ul><li>AI proposes, a deterministic engine decides (<a href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/blob/main/project-state/DECISIONS.md">D-0002</a>)</li><li>Declarative mapping spec instead of generated code (<a href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/blob/main/docs/products/p1-onboarding-copilot/adr/0001-declarative-mapping-spec.md">ADR 0001</a>)</li><li>Official Schematron run in-process, matching 369/369 Peppol tests (<a href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/blob/main/project-state/DECISIONS.md">D-0006</a>)</li></ul></div><div><h4>Status</h4><p>Reader, profiler, baseline mapper, converter, validators, reconciliation, conversion jobs and the AI drafting step are built and tested. Next: run the AI step against the baseline on the evaluation set, then the mapping workbench. <a href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/tree/main/docs/products/p1-onboarding-copilot">All product documents →</a></p></div></div></div>
   </div></div>
   <div class="band rev"><div class="in"><div><h3>Tried it? Tell me what to fix.</h3><p class="mut small" style="margin-top:4px">One minute, on GitHub.</p></div><a class="btn pri" style="text-decoration:none;display:inline-flex;align-items:center" href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/issues/new?template=review.yml&amp;tool=Onboarding+Copilot&amp;title=Review:+Onboarding+Copilot">Write a review</a></div></div>
 </section>
@@ -1406,16 +1478,15 @@ main h1[tabindex="-1"]:focus{outline:none}
         <div class="hbtns"><a class="try" href="#p2-try" data-jump="p2-try">▶&nbsp; Try it now</a><a class="b2" href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/tree/main/apps/gate"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View the code</a><button class="tl" data-tour="p2">1-minute tour</button></div>
         <div class="honest"><span class="tag t-ok">Real gate, real scoring in your browser</span><span>on synthetic sample data.</span><details class="how"><summary>How real is this?</summary><p class="pnote">The first section trains a remaining-life model on synthetic engines in your browser, scores it against the true answers, builds a results bundle with hashed evidence and runs the repository's real <code>p3-rul</code> policy on it. The page re-implements the gate's evaluation in JavaScript; for each sample release below it returns the same decision as the Python <code>aigate check</code>. The what-if scenarios further down use the real Onboarding Copilot policy with illustrative metric values, not measurements.</p></details></div>
       </div>
-      <div class="story" data-story="p2" role="region" aria-label="See the problem, then press the button"></div>
+      <div class="story" data-story="p2" role="region" aria-label="The problem, how it is solved, and the value"></div>
     </div>
-    <div class="pitch rv"><p class="kicker">The pitch</p><p class="pi-prob">Teams change AI models every week. When someone asks “why did this go live, and what did you check?”, the answer is usually a chat thread.</p><ol class="pi-cols"><li><span>Why it matters now</span><p>Customers and auditors now ask for proof. The EU AI Act's rules for high-risk AI apply from December 2027. “It looked fine to me” won't pass.</p></li><li><span>How I solve it</span><p>Every release is scored against an answer key and checked by rules written as code, in CI. A fail doesn't merge. A pass seals the evidence.</p></li><li><span>What changes</span><p>Shipping AI stops being a leap of faith. You can answer the auditor in one link.</p></li></ol></div>
-    <div class="pfw rv"><p class="kicker">How it works</p><div class="flowx pflow" data-flow="p2"><svg class="fx-h" role="img" aria-label="How it works"></svg><svg class="fx-v" aria-hidden="true"></svg></div></div>
+    <div class="pitch rv"><p class="kicker">The problem</p><p class="pi-prob">Teams ship AI models every week, with no proof of what was checked.</p><ol class="pi-cols"><li><span>Why now</span><p class="pi-s">The EU AI Act's high-risk rules apply from December 2027.</p><p class="pi-l">Customers and auditors now ask for proof. The EU AI Act's rules for high-risk AI apply from December 2027. “It looked fine to me” won't pass.</p></li><li><span>How it’s solved</span><p class="pi-s">Each release is scored and checked by rules in CI. A fail can't merge.</p><p class="pi-l">Every release is scored against an answer key and checked by rules written as code, in CI. A fail doesn't merge. A pass seals the evidence.</p></li><li><span>The value</span><p class="pi-s">Answer the auditor in one link.</p><p class="pi-l">Shipping AI stops being a leap of faith. You can answer the auditor in one link.</p></li></ol><p class="pi-ctx">Teams change AI models every week. When someone asks “why did this go live, and what did you check?”, the answer is usually a chat thread.</p><button class="pi-more" type="button" aria-expanded="false">Read more</button></div>
+    <div class="pfw sysmap rv"><p class="kicker">How the whole system works</p><h2>Every release passes the same gate.</h2><p class="nb-hook">Scores, evidence and the policy meet in CI. The policy is read from the main branch, so a pull request can't loosen its own rules.</p><div class="flowx pflow" data-flow="p2"><svg class="fx-h" role="img" aria-label="How the whole system works"></svg><svg class="fx-v" aria-hidden="true"></svg></div></div>
   </div></div>
 
   <div class="band"><div class="in stack-y">
     <div>
       <div class="tryh" id="p2-try"><p class="kicker">Try it out</p></div><h2>Check a model release on sample data</h2>
-      <details class="howtest"><summary>How to test it, in 4 steps</summary><ol><li>Pick one of the three model releases.</li><li>Read its scores against the answer key.</li><li>Untick <b>Attach the risk assessment</b> and watch the decision turn to fail.</li><li>Open <b>What if?</b> and move the values, or paste your own bundle under <b>Use your own data</b>.</li></ol></details>
       <ol class="stepper"><li data-go="p2-cands">Pick a model release</li><li data-go="p2-scores">See its scores</li><li data-go="p2-evid">Check the evidence</li><li data-go="p2-decision">Read the decision</li></ol>
       <div class="seg" id="p2-cands" role="group" aria-label="Release candidate">
         <button data-c="ok" aria-pressed="true">Boosted trees, calibrated intervals</button>
@@ -1487,7 +1558,7 @@ main h1[tabindex="-1"]:focus{outline:none}
     </details>
   </div></div>
   <div class="band" style="padding-top:0"><div class="in">
-    <details class="more"><summary>Key decisions and what is built</summary><div class="case"><div><h4>Key decisions</h4><ul><li>Own small YAML evaluator, offline-first command line (<a href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/blob/main/docs/products/p2-release-gate/adr/0002-offline-first-cli.md">ADR 0002</a>)</li><li>Policy is read from the base branch, so a pull request cannot approve its own threshold change (<a href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/blob/main/docs/products/p2-release-gate/12-context-decision-log.md">D-P2-06</a>)</li><li>Unconfirmed thresholds run as advisory and never block (<a href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/blob/main/docs/products/p2-release-gate/12-context-decision-log.md">decision log</a>)</li></ul></div><div><h4>Status</h4><p>The gate engine and its CI job are built. The job starts blocking merges once each product registers its evaluator. The review console is in design. <a href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/tree/main/docs/products/p2-release-gate">All product documents →</a></p></div></div></details>
+    <div class="kd rv"><div class="case"><div><h4>Key decisions</h4><ul><li>Own small YAML evaluator, offline-first command line (<a href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/blob/main/docs/products/p2-release-gate/adr/0002-offline-first-cli.md">ADR 0002</a>)</li><li>Policy is read from the base branch, so a pull request cannot approve its own threshold change (<a href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/blob/main/docs/products/p2-release-gate/12-context-decision-log.md">D-P2-06</a>)</li><li>Unconfirmed thresholds run as advisory and never block (<a href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/blob/main/docs/products/p2-release-gate/12-context-decision-log.md">decision log</a>)</li></ul></div><div><h4>Status</h4><p>The gate engine and its CI job are built. The job starts blocking merges once each product registers its evaluator. The review console is in design. <a href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/tree/main/docs/products/p2-release-gate">All product documents →</a></p></div></div></div>
   </div></div>
   <div class="band rev"><div class="in"><div><h3>Tried it? Tell me what to fix.</h3><p class="mut small" style="margin-top:4px">One minute, on GitHub.</p></div><a class="btn pri" style="text-decoration:none;display:inline-flex;align-items:center" href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/issues/new?template=review.yml&amp;tool=Release+Gate&amp;title=Review:+Release+Gate">Write a review</a></div></div>
 </section>
@@ -1500,21 +1571,20 @@ main h1[tabindex="-1"]:focus{outline:none}
       <div>
         <p class="dom">Predictive maintenance <span>for maintenance planners</span></p>
         <h1 class="ph-h1"><svg class="ph-ic" viewBox="-24 -24 48 48" aria-hidden="true" data-icon="chart"></svg>Risk Planner</h1>
-        <p class="promise">From predicted failures to a plan your crews can actually run.</p>
-        <ul class="gets"><li>The fleet ranked by risk in euros</li><li>A day-by-day plan that fits crews and parts</li><li>Sign-off for safety-critical assets</li></ul>
+        <p class="promise">Predictive maintenance that ends in a plan: know which engine will fail, and fix it first.</p>
+        <ul class="gets"><li>Life left predicted for every engine, from its sensors</li><li>The fleet ranked by risk in euros</li><li>A day-by-day plan that fits crews and parts</li></ul>
         <div class="hbtns"><a class="try" href="#p3-try" data-jump="p3-try">▶&nbsp; Try it now</a><a class="b2" href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/tree/main/apps/planner"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View the code</a><button class="tl" data-tour="p3">1-minute tour</button></div>
         <div class="honest"><span class="tag t-mid">Trains and plans in your browser</span><span>on synthetic engine data.</span><details class="how"><summary>How real is this?</summary><p class="pnote">The engine sensor histories are synthetic, generated in your browser from a seed and shaped like the public turbofan run-to-failure benchmarks. Everything after that really runs here: a ridge-regression baseline and a gradient-boosted tree model are trained, intervals are calibrated on held-back engines (split conformal), both are scored against the true remaining life, and the plan is re-checked against every constraint. The built product will train on NASA's C-MAPSS data and plan with the OR-Tools CP-SAT solver; this page uses a greedy scheduler. Numbers here describe synthetic data, not real engines.</p></details></div>
       </div>
-      <div class="story" data-story="p3" role="region" aria-label="See the problem, then press the button"></div>
+      <div class="story" data-story="p3" role="region" aria-label="The problem, how it is solved, and the value"></div>
     </div>
-    <div class="pitch rv"><p class="kicker">The pitch</p><p class="pi-prob">Models can already predict when a machine will wear out. Planners still can't act on it: a number with no certainty, no cost and no crew attached is just a dashboard.</p><ol class="pi-cols"><li><span>Why it matters now</span><p>Fix too late and it breaks in service. Fix too early and you waste parts and crew time. So maintenance stays on a fixed calendar, or waits for a breakdown.</p></li><li><span>How I solve it</span><p>Predict life left with an honest range, turn it into risk in euros, then build a plan that fits real crews, windows and parts. An engineer signs.</p></li><li><span>What changes</span><p>Predictions turn into a plan someone can actually run on Monday.</p></li></ol></div>
-    <div class="pfw rv"><p class="kicker">How it works</p><div class="flowx pflow" data-flow="p3"><svg class="fx-h" role="img" aria-label="How it works"></svg><svg class="fx-v" aria-hidden="true"></svg></div></div>
+    <div class="pitch rv"><p class="kicker">The problem</p><p class="pi-prob">Predictive maintenance can say when an engine will wear out. Nobody turns that into a plan.</p><ol class="pi-cols"><li><span>Why now</span><p class="pi-s">Too late and it breaks in service. Too early wastes parts and crews.</p><p class="pi-l">Fix too late and it breaks in service. Fix too early and you waste parts and crew time. So maintenance stays on a fixed calendar, or waits for a breakdown.</p></li><li><span>How it’s solved</span><p class="pi-s">Predict life left with a range, price the risk in euros, plan to real crews.</p><p class="pi-l">Predict life left with an honest range, turn it into risk in euros, then build a plan that fits real crews, windows and parts. An engineer signs.</p></li><li><span>The value</span><p class="pi-s">Fewer breakdowns, lower cost, and a plan ready for Monday.</p><p class="pi-l">Predictions turn into a plan someone can actually run on Monday.</p></li></ol><p class="pi-ctx">Models can already predict when a machine will wear out. Planners still can't act on it: a number with no certainty, no cost and no crew attached is just a dashboard.</p><button class="pi-more" type="button" aria-expanded="false">Read more</button></div>
+    <div class="pfw sysmap rv"><p class="kicker">How the whole system works</p><h2>From sensor data to a signed plan.</h2><p class="nb-hook">Predictive maintenance end to end: the model predicts life left with an honest range, the planner turns risk into jobs that fit real crews, and an engineer signs.</p><div class="flowx pflow" data-flow="p3"><svg class="fx-h" role="img" aria-label="How the whole system works"></svg><svg class="fx-v" aria-hidden="true"></svg></div></div>
   </div></div>
 
   <div class="band"><div class="in stack-y">
     <div>
       <div class="tryh" id="p3-try"><p class="kicker">Try it out</p></div><h2>Run it on a sample fleet</h2>
-      <details class="howtest"><summary>How to test it, in 4 steps</summary><ol><li>Pick a sample fleet and press <b>Load sample data and train</b>.</li><li>Watch the training steps, then click a point on the predicted vs true chart.</li><li>Read the plan calendar and the engines ranked by risk in euros.</li><li>Press <b>Approve plan</b>, or plan your own fleet from a CSV.</li></ol></details>
       <ol class="stepper"><li data-go="p3-data">See the sensor data</li><li data-go="p3-eval">Check the predictions</li><li data-go="p3-ctl">Plan the fleet</li><li data-go="p3-plan">Approve the plan</li></ol>
       <div class="row" style="margin-top:14px"><label for="p3-seed">Sample fleet</label><select id="p3-seed"><option value="1">Fleet A, 24 engines</option><option value="2" selected>Fleet B, 24 engines</option><option value="3">Fleet C, 24 engines</option></select><button class="btn pri" id="p3-go">Load sample data and train</button></div>
     </div>
@@ -1531,7 +1601,7 @@ main h1[tabindex="-1"]:focus{outline:none}
     <div class="panel" id="p3-eval">
       <div class="kh"><h3><span class="sn">2</span> Train, then check against the answer key</h3><span class="sim">Synthetic</span></div>
       <div class="kpis" id="p3-ekpis" style="margin-top:12px"></div>
-      <p class="kx" id="p3-kx"></p>
+      <div class="dec" id="p3-edec" aria-live="polite"></div><p class="kx" id="p3-kx"></p>
       <figure class="evc" id="p3-evc"></figure>
       <p class="evx" id="p3-evx" aria-live="polite"></p>
       <div class="scroll" style="margin-top:12px;max-height:340px;overflow-y:auto"><table class="stack"><thead><tr><th>Test engine</th><th>True life left</th><th>Baseline</th><th>Model</th><th>90% interval</th><th>Inside?</th></tr></thead><tbody id="p3-items"></tbody></table></div>
@@ -1545,7 +1615,7 @@ main h1[tabindex="-1"]:focus{outline:none}
         <div class="f"><label for="p3-r">Failure costs <b id="p3-rv"></b> × a planned job</label><input type="range" id="p3-r" min="3" max="30" step="1" value="10"></div>
       </div>
     </div>
-    <div><div class="kh"><h3>Expected outcome of this plan</h3><span class="sim" id="p3-src1">Synthetic</span></div><div class="kpis" id="p3-kpis"></div></div>
+    <div><div class="kh"><h3>What this plan changes</h3><span class="sim" id="p3-src1">Synthetic</span></div><div class="kpis" id="p3-kpis"></div><div class="dec" id="p3-pdec" aria-live="polite"></div></div>
     <div class="panel" id="p3-plan">
       <div class="row" style="justify-content:space-between"><h3><span class="sn">4</span> Plan</h3>
         <div class="row"><span class="mut small" id="p3-status"></span><button class="btn pri" id="p3-approve">Approve plan</button></div></div>
@@ -1570,7 +1640,7 @@ main h1[tabindex="-1"]:focus{outline:none}
       <div id="p3-own-err" class="err" role="alert"></div>
   </details></div></div>
   <div class="band" style="padding-top:0"><div class="in">
-    <details class="more"><summary>Key decisions and what is built</summary><div class="case"><div><h4>Key decisions</h4><ul><li>No LLM in the risk or planning path (<a href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/blob/main/docs/products/p3-risk-planner/adr/0001-no-llm-in-critical-path.md">ADR 0001</a>)</li><li>Conformal intervals as the basis for failure probability (<a href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/blob/main/docs/products/p3-risk-planner/12-context-decision-log.md">D-P3-02</a>)</li><li>Ridge regression as the baseline the model must beat (<a href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/blob/main/docs/products/p3-risk-planner/12-context-decision-log.md">D-P3-06</a>)</li></ul></div><div><h4>Status</h4><p>Designed; the service is not built yet. This page trains the baseline and model and calibrates the intervals in your browser on synthetic engines, and uses a greedy scheduler in place of the solver. <a href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/tree/main/docs/products/p3-risk-planner">All product documents →</a></p></div></div></details>
+    <div class="kd rv"><div class="case"><div><h4>Key decisions</h4><ul><li>No LLM in the risk or planning path (<a href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/blob/main/docs/products/p3-risk-planner/adr/0001-no-llm-in-critical-path.md">ADR 0001</a>)</li><li>Conformal intervals as the basis for failure probability (<a href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/blob/main/docs/products/p3-risk-planner/12-context-decision-log.md">D-P3-02</a>)</li><li>Ridge regression as the baseline the model must beat (<a href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/blob/main/docs/products/p3-risk-planner/12-context-decision-log.md">D-P3-06</a>)</li></ul></div><div><h4>Status</h4><p>Designed; the service is not built yet. This page trains the baseline and model and calibrates the intervals in your browser on synthetic engines, and uses a greedy scheduler in place of the solver. <a href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/tree/main/docs/products/p3-risk-planner">All product documents →</a></p></div></div></div>
   </div></div>
   <div class="band rev"><div class="in"><div><h3>Tried it? Tell me what to fix.</h3><p class="mut small" style="margin-top:4px">One minute, on GitHub.</p></div><a class="btn pri" style="text-decoration:none;display:inline-flex;align-items:center" href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/issues/new?template=review.yml&amp;tool=Risk+Planner&amp;title=Review:+Risk+Planner">Write a review</a></div></div>
   <dialog id="p3-dlg" aria-labelledby="p3-dlg-h">
@@ -1593,10 +1663,10 @@ main h1[tabindex="-1"]:focus{outline:none}
         <div class="hbtns"><a class="try" href="network-desk/">▶&nbsp; Open Network Desk</a><a class="b2" href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/tree/main/showcase/site/network-desk"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View the code</a><a class="tl" href="network-desk/" target="_blank" rel="noopener">Open full screen</a></div>
         <div class="honest"><span class="tag t-pro">Interactive preview</span><span>with a fictional sample network.</span><details class="how"><summary>How real is this?</summary><p class="pnote">The whole tool runs in your browser. The sample network of 528 connections and the market of companies are fictional and generated in the page. You can load your own LinkedIn Connections.csv instead: it is read in the browser, never uploaded, and kept only in this browser&#39;s storage. The automatic LinkedIn connection step is simulated in this preview.</p></details></div>
       </div>
-      <div class="story" data-story="p4" role="region" aria-label="See the problem, then press the button"></div>
+      <div class="story" data-story="p4" role="region" aria-label="The problem, how it is solved, and the value"></div>
     </div>
-    <div class="pitch rv"><p class="kicker">The pitch</p><p class="pi-prob">Most people job-hunt with cold applications, while someone who could refer them is already in their network.</p><ol class="pi-cols"><li><span>Why it matters now</span><p>AI made applying almost free, so every opening gets flooded and filtered by more AI. A warm introduction skips that queue, but LinkedIn shows your network as a feed, not a plan.</p></li><li><span>How I solve it</span><p>Sort your connections into who can hire, who can refer and who's a peer. Rank companies by your warmest way in. Get a short list for this week. All in your browser.</p></li><li><span>What changes</span><p>You know who to message this week, and why.</p></li></ol></div>
-    <div class="pfw rv"><p class="kicker">How it works</p><div class="flowx pflow" data-flow="p4"><svg class="fx-h" role="img" aria-label="How it works"></svg><svg class="fx-v" aria-hidden="true"></svg></div></div>
+    <div class="pitch rv"><p class="kicker">The problem</p><p class="pi-prob">People job-hunt with cold applications, while someone who could refer them is already in their network.</p><ol class="pi-cols"><li><span>Why now</span><p class="pi-s">AI made applying free, so every opening is flooded.</p><p class="pi-l">AI made applying almost free, so every opening gets flooded and filtered by more AI. A warm introduction skips that queue, but LinkedIn shows your network as a feed, not a plan.</p></li><li><span>How it’s solved</span><p class="pi-s">Reads your LinkedIn data, asks your goal, and finds who can hire or refer you.</p><p class="pi-l">Sort your connections into who can hire, who can refer and who's a peer. Rank companies by your warmest way in. Get a short list for this week. All in your browser.</p></li><li><span>The value</span><p class="pi-s">You know who to message this week, and you follow up.</p><p class="pi-l">You know who to message this week, and why.</p></li></ol><p class="pi-ctx">Most people job-hunt with cold applications, while someone who could refer them is already in their network.</p><button class="pi-more" type="button" aria-expanded="false">Read more</button></div>
+    <div class="pfw sysmap rv"><p class="kicker">How it works for you</p><h2>From your LinkedIn data to the right conversations.</h2><p class="nb-hook">Bring your LinkedIn data. It reads your profile and asks what you want: a new job, a step up, or a stronger network. Then it finds the people who can help, inside your network and outside it, drafts each request and reminds you to follow up.</p><div class="flowx pflow" data-flow="p4"><svg class="fx-h" role="img" aria-label="How it works for you"></svg><svg class="fx-v" aria-hidden="true"></svg></div></div>
   </div></div>
   <div class="band"><div class="in">
     <p class="kicker">See it work</p><h2>One company, your warmest way in.</h2>
@@ -1617,7 +1687,7 @@ main h1[tabindex="-1"]:focus{outline:none}
     </a>
   </div></div>
   <div class="band nd-built"><div class="in">
-    <p class="kicker">How it's built</p>
+    <p class="kicker">How the whole system works</p>
     <h2>Two LinkedIn feeds. Each is blind in one eye.</h2>
     <p class="nb-hook">The full snapshot knows who said what, but it is a day old. The live changelog is up to the minute, but never says who. A changelog thread id matches a snapshot conversation id, so joining them gives you both.</p>
     <div class="flowx pflow nb-flow" data-flow="p4b"><svg class="fx-h" role="img" aria-label="How it's built"></svg><svg class="fx-v" aria-hidden="true"></svg></div>
@@ -1630,7 +1700,7 @@ main h1[tabindex="-1"]:focus{outline:none}
     <p class="mut small nb-note">This is the version I use daily on my own data. The preview above runs the same ideas on a fictional network.</p>
   </div></div>
   <div class="band" style="padding-top:0"><div class="in">
-    <details class="more"><summary>Key decisions and what is built</summary><div class="case"><div><h4>Key decisions</h4><ul><li>Runs entirely in the browser: your network never leaves it and you never give a LinkedIn password</li><li>Uses only official data routes: the LinkedIn data export, or the member data portability API for the EU, EEA and Switzerland</li><li>Rule-based and correctable: moving a title to another group becomes a rule and every count updates</li></ul></div><div><h4>Status</h4><p>A working single-page preview on fictional data that also reads a real Connections.csv. The live LinkedIn connection is simulated. <a href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/tree/main/showcase/site/network-desk">Source in the repository →</a></p></div></div></details>
+    <div class="kd rv"><div class="case"><div><h4>Key decisions</h4><ul><li>Runs entirely in the browser: your network never leaves it and you never give a LinkedIn password</li><li>Uses only official data routes: the LinkedIn data export, or the member data portability API for the EU, EEA and Switzerland</li><li>Rule-based and correctable: moving a title to another group becomes a rule and every count updates</li></ul></div><div><h4>Status</h4><p>A working single-page preview on fictional data that also reads a real Connections.csv. The live LinkedIn connection is simulated. <a href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/tree/main/showcase/site/network-desk">Source in the repository →</a></p></div></div></div>
   </div></div>
   <div class="band rev"><div class="in"><div><h3>Tried it? Tell me what to fix.</h3><p class="mut small" style="margin-top:4px">One minute, on GitHub.</p></div><a class="btn pri" style="text-decoration:none;display:inline-flex;align-items:center" href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io/issues/new?template=review.yml&amp;tool=Network+Desk&amp;title=Review:+Network+Desk">Write a review</a></div></div>
 </section>
@@ -1651,6 +1721,9 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=(v,d=0)=>(v*100).toFixed(d)+'%';
 const eur=v=>'€'+Math.round(v).toLocaleString('en-GB');
+function kt(v,label,tone,chip,to){
+  const val=to!=null?`<s class="was cuv">${v}</s><span class="arr" aria-label="to">→</span><span class="cuv now ${tone||''}">${to}</span>`:`<span class="cuv ${to==null&&tone?tone:''}">${v}</span>`;
+  return `<div class="kt ${tone||''}"><b>${val}</b>${chip?`<em class="chip-d ${tone||''}">${chip}</em>`:''}<span>${label}</span></div>`}
 
 /* ---------- routing ---------- */
 document.documentElement.classList.add('js');
@@ -1672,7 +1745,7 @@ function route(){
   document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==r);
   navCur(about?SPYKEY[about]||about:r==='home'?'':r==='blog'||r==='post'?'blog':'products');
   if(!loaded[r]){loaded[r]=true;({onboarding:initP1,gate:initP2,planner:initP3}[r]||(()=>{}))()}
-  if(about)document.getElementById(about).scrollIntoView({behavior:prevView==='home'&&!REDUCED.matches?'smooth':'auto'});else window.scrollTo({top:0,behavior:'instant'});
+  if(about){if(prevView==='home')curtainTo(about);else document.getElementById(about).scrollIntoView({behavior:'auto'})}else window.scrollTo({top:0,behavior:'instant'});
   requestAnimationFrame(()=>{spy();stepTrack();railSpy()});
 }
 async function getJSON(p){const r=await fetch(p);if(!r.ok)throw new Error(p+' '+r.status);return r.json()}
@@ -1728,7 +1801,7 @@ function drawP1(){
   $('#p1-file').textContent=`${L.file_name} · ${L.format.toUpperCase()} · ${L.columns.length} columns · ${L.invoices.length} invoices`;
   $('#p1-preview').textContent=L.preview;
   const sug=L.columns.filter(c=>c.suggested).length, agree=L.columns.filter(c=>c.agrees_with_draft_gold).length;
-  $('#p1-agree').textContent=`${sug} of ${L.columns.length} columns matched · ${agree} agree with the answer key (one sample file).`;
+  $('#p1-agree').innerHTML=`<span class="ps"><span class="ps-p"><b>Problem</b>${L.columns.length} columns, named their own way</span><span class="ps-s"><b>Solved</b>${sug} matched to EU invoice fields · ${agree} confirmed correct</span></span>`;
   const T=L.terms;
   $('#p1-cols').innerHTML=L.columns.map(c=>{
     const s=c.suggested;
@@ -1982,14 +2055,20 @@ function drawEval(){
   $('#p3-data-sum').textContent=`Generated in your browser from seed ${r.seed}: ${S.train+S.cal+S.test} engines run until they fail, with 8 sensors each, plus 24 engines still in service. One cycle is one day of running.`;
   $('#p3-spark').innerHTML=spark(r.example,r.sensors);
   $('#p3-sets').innerHTML=[[`Training`,S.train,`Fit the baseline and the model (${S.rows.toLocaleString('en-GB')} snapshots)`],['Calibration',S.cal,`Held back; ${S.residuals} residuals set the interval width`],['Test',S.test,'Cut off at a random point; true life left is the answer key'],['In service',24,'Three sites; true life unknown, this is what gets planned']].map(x=>`<tr><td><b>${x[0]}</b></td><td class="num">${x[1]}</td><td>${x[2]}</td></tr>`).join('');
+  const cut=1-m.rmse_model/m.rmse_baseline,late=Math.round(m.late_prediction_rate_critical*m.n_near),covOK=m.interval_coverage_90>=0.85,lateOK=m.late_prediction_rate_critical<=0.05,cutOK=cut>=0;
   $('#p3-ekpis').innerHTML=[
-    [m.rmse_baseline.toFixed(1),'Simple baseline: typical miss, in cycles'],
-    [m.rmse_model.toFixed(1),'Model: typical miss, in cycles'],
-    [pct(m.interval_coverage_90),'True life inside the 90% range'],
-    [`${Math.round(m.late_prediction_rate_critical*m.n_near)} of ${m.n_near}`,'Near-failure engines predicted late'],
-  ].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+    kt(m.rmse_baseline.toFixed(1),'Simple baseline: typical miss, in cycles','',null),
+    kt(m.rmse_model.toFixed(1),'Model: typical miss, in cycles',cutOK?'up':'down',(cut>=0?'−':'+')+Math.abs(Math.round(cut*100))+'% vs baseline'),
+    kt(pct(m.interval_coverage_90),'True life inside the 90% range',covOK?'up':'down','target ≥ 85%'),
+    kt(`${late} of ${m.n_near}`,'Near-failure engines predicted late',lateOK?'up':'down','target ≤ 5%'),
+  ].join('');
+  const okAll=cutOK&&covOK&&lateOK;
+  $('#p3-edec').className='dec '+(okAll?'ok':'bad');
+  $('#p3-edec').innerHTML=okAll
+    ?`<b>✓ Decision: plan with the model.</b> It misses ${Math.round(cut*100)}% less than the simple baseline, its range holds ${pct(m.interval_coverage_90)} of the time, and ${late?late+' near-failure engine'+(late>1?'s are':' is')+' predicted late':'no near-failure engine is predicted late'}.`
+    :`<b>✕ Decision: don't plan with this model yet.</b> ${[!cutOK&&'It misses more than the simple baseline',!covOK&&'its range holds only '+pct(m.interval_coverage_90)+' of the time (target 85%)',!lateOK&&late+' near-failure engines are predicted late'].filter(Boolean).join('; ')}.`;
   $('#p3-kx').textContent=`Typical miss = root mean square error over the ${S.test} test engines. The 90% range comes from how far the model missed on ${S.cal} held-back engines.`;
-  cuIn(document.querySelectorAll('#p3-ekpis b'));evChart(r);evExplain(r.items[0]);
+  cuIn(document.querySelectorAll('#p3-ekpis .cuv'));evChart(r);evExplain(r.items[0]);
   const rows=items3All?r.items:r.items.slice(0,10);
   $('#p3-items').innerHTML=rows.map(it=>{const ok=it.truth>=it.lo&&it.truth<=it.hi;return `<tr data-e="${esc(it.id)}"><td>${esc(it.id)}</td><td class="num"><b>${it.truth}</b></td><td class="num">${Math.round(it.base)}</td><td class="num">${Math.round(it.pred)}</td><td class="num">${Math.round(it.lo)}–${Math.round(it.hi)}</td><td>${ok?'<span class="pill p-ok">yes</span>':'<span class="pill p-bad">no</span>'}</td></tr>`}).join('')+(items3All?'':`<tr><td colspan="6"><button class="btn" id="p3-items-all">Show all ${r.items.length} test engines</button></td></tr>`);
 }
@@ -2012,7 +2091,7 @@ async function train3(){
   for(let i=0;i<steps.length;i++){
     lis[i].classList.add('run');await wait(420);lis[i].classList.replace('run','ok');
     if(i===0){drawEval();$('#p3-data').classList.remove('pend');$('#p3-data').inert=false;$('#p3-data').removeAttribute('aria-hidden')}
-    if(i===4){$('#p3-eval').classList.remove('pend');$('#p3-eval').inert=false;$('#p3-eval').removeAttribute('aria-hidden');evChart(run3);document.querySelectorAll('#p3-ekpis b').forEach(x=>countUp(x,1200))}
+    if(i===4){$('#p3-eval').classList.remove('pend');$('#p3-eval').inert=false;$('#p3-eval').removeAttribute('aria-hidden');evChart(run3);document.querySelectorAll('#p3-ekpis .cuv').forEach(x=>countUp(x,1200))}
     if(i===5){growNext=true;drawP3();parts.forEach(x=>{x.classList.remove('pend');x.inert=false;x.removeAttribute('aria-hidden')})}
   }
   tr.insertAdjacentHTML('beforeend',`<li class="ok sum">All of it ran in your browser in ${(ms/1000).toFixed(1)} s</li>`);
@@ -2051,15 +2130,21 @@ function drawP3(keep){
   $('#p3-status').classList.toggle('ok',approved);
   $('#p3-approve').textContent=approved?'Approved':'Approve plan';$('#p3-approve').disabled=approved;
   if(approved)pop($('#p3-status'));
+  const fCut=plan.expNo>0?1-plan.expWith/plan.expNo:0,cCut=plan.costNo>0?1-plan.costWith/plan.costNo:0,left=plan.unsched.filter(x=>band(x)!=='lo').length;
   $('#p3-kpis').innerHTML=[
-    [plan.tasks.length,'jobs scheduled'],
-    [plan.expNo.toFixed(1)+' → '+plan.expWith.toFixed(1),'expected failures in horizon, without → with plan'],
-    [eur(plan.costNo)+' → '+eur(plan.costWith),'expected cost, without → with plan'],
-    [pct(plan.util),'crew utilisation'],
-    [plan.unsched.filter(x=>band(x)!=='lo').length,'medium or high risk engines left unplanned']
-  ].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+    kt(plan.expNo.toFixed(1),'expected failures in the horizon, without → with the plan',fCut>0?'up':'',fCut>0?'−'+Math.round(fCut*100)+'%':null,plan.expWith.toFixed(1)),
+    kt(eur(plan.costNo),'expected cost of failures, without → with the plan',cCut>0?'up':'',cCut>0?'−'+Math.round(cCut*100)+'%':null,eur(plan.costWith)),
+    kt(left,'medium or high risk engines left unplanned',left?'down':'up',null),
+    kt(plan.tasks.length,'jobs scheduled','',null),
+    kt(pct(plan.util),'crew utilisation','',null)
+  ].join('');
+  const pd=$('#p3-pdec'),good=!viol.length&&!left&&cCut>0;
+  pd.className='dec '+(viol.length?'bad':good?'ok':'warn');
+  pd.innerHTML=viol.length?`<b>✕ Decision: don't approve.</b> The plan breaks ${viol.length} constraint${viol.length>1?'s':''}.`
+    :good?`<b>✓ Decision: approve this plan.</b> It cuts expected failures by ${Math.round(fCut*100)}% and their cost by ${Math.round(cCut*100)}% (${eur(plan.costNo-plan.costWith)} less), and no risky engine is left out.`
+    :`<b>! Decision: review before approving.</b> ${left} risky engine${left>1?'s don\u2019t':' doesn\u2019t'} fit this horizon. Add a crew or plan further ahead${cCut>0?`; the plan still cuts expected cost by ${Math.round(cCut*100)}%`:''}.`;
   const gr=growNext;growNext=false;
-  document.querySelectorAll('#p3-kpis b').forEach(b=>gr?cuIn([b]):countUp(b,450,false));
+  document.querySelectorAll('#p3-kpis .cuv').forEach(b=>gr?cuIn([b]):countUp(b,450,false));
   ['#p3-cal','#p3-tab'].forEach(x=>{const e=$(x);e.classList.toggle('grow',gr);if(gr)setTimeout(()=>e.classList.remove('grow'),2200)});
   const cal=$('#p3-cal');cal.style.gridTemplateColumns=`72px repeat(${H},minmax(64px,1fr))`;
   let h='<div></div>';for(let d=1;d<=H;d++)h+=`<div class="h">Day ${d}</div>`;
@@ -2131,7 +2216,16 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tour)endTour()});
 try{document.querySelectorAll('[data-tour]').forEach(b=>{if(localStorage.getItem('tour-'+b.dataset.tour))b.textContent='Replay the 1-minute tour'})}catch{}
 
-document.addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(!a)return;e.preventDefault();document.getElementById(a.dataset.jump)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(!a)return;e.preventDefault();if(document.body.dataset.view==='home'&&HOMEPARTS.includes(a.dataset.jump)){if(location.hash!=='#'+a.dataset.jump)history.pushState(null,'','#'+a.dataset.jump);curtainTo(a.dataset.jump);return}document.getElementById(a.dataset.jump)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+/* ---------- v12: a curtain carries you to the section, named as it passes ---------- */
+const CURL={products:'Products','try-here':'Try them',approach:'How I build',writing:'Blog',about:'About me',contact:'Contact'};
+let curT=0;
+function curtainTo(id){const el=document.getElementById(id);if(!el)return;
+  if(REDUCED.matches){el.scrollIntoView({behavior:'auto'});return}
+  let c=document.querySelector('.curtain');if(!c){c=document.createElement('div');c.className='curtain';c.setAttribute('aria-hidden','true');c.innerHTML='<span></span>';document.body.append(c)}
+  clearTimeout(curT);c.querySelector('span').textContent=CURL[id]||'';c.className='curtain in';
+  curT=setTimeout(()=>{el.scrollIntoView({behavior:'instant',block:'start'});c.className='curtain out';el.classList.remove('arrive');void el.offsetWidth;el.classList.add('arrive');
+    curT=setTimeout(()=>{c.className='curtain';el.classList.remove('arrive')},900)},560)}
 /* ---------- v4: blog ---------- */
 const POSTS=window.POSTS||[];
 const PSTYLE={'Onboarding Copilot':['light-dark(#2563c9,#7aa7f0)','#5b8def','#7ee0c3','ai'],'Release Gate':['light-dark(#6d43c4,#b59cf0)','#8b5cf6','#f472b6','gate'],'Risk Planner':['light-dark(#b23c0a,#f29a6b)','#f97316','#facc15','rules'],'Network Desk':['light-dark(#0b7562,#5fd1b8)','#14b8a6','#60a5fa','person']};
@@ -2168,6 +2262,9 @@ const ICON={
   hash:'<path class="fx-g" d="M-3,-12 L-7,12 M6,-12 L2,12 M-11,-4 H11 M-12,4 H10"/>',
   euro:'<path class="fx-g" d="M9,-9 A11,11 0 1 0 9,9 M-13,-3 H5 M-13,3 H5"/>',
   cal:'<rect class="fx-g" x="-12" y="-10" width="24" height="22" rx="3"/><path class="fx-g" d="M-12,-3 H12 M-6,-13 V-7 M6,-13 V-7 M-5,4 l3,3 l6,-6"/>',
+  target:'<circle class="fx-g" r="12"/><circle class="fx-g" r="6.5"/><circle class="fx-g" r="1.5"/>',
+  send:'<path class="fx-g" d="M-12,-1 L12,-11 L6,12 L-1,3Z M-1,3 L12,-11"/>',
+  repeat:'<path class="fx-g" d="M-10,-2 A10,10 0 0 1 8,-6 M8,-12 V-6 H2 M10,2 A10,10 0 0 1 -8,6 M-8,12 V6 H-2"/>',
   net:'<circle class="fx-g" cx="0" cy="-8" r="4"/><circle class="fx-g" cx="-9" cy="8" r="4"/><circle class="fx-g" cx="9" cy="8" r="4"/><path class="fx-g" d="M-2,-4.5 L-7,4.5 M2,-4.5 L7,4.5 M-5,8 H5"/>'};
 document.getElementById('home-posts').innerHTML=POSTS.slice(0,3).map(postCard).join('');
 
@@ -2175,14 +2272,14 @@ document.getElementById('home-posts').innerHTML=POSTS.slice(0,3).map(postCard).j
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)');
 const FLOW=[['AI proposes','Drafts through one gateway','ai','light-dark(#2563c9,#7aa7f0)'],['Rules check','Validators and reconciliation','rules','light-dark(#b23c0a,#f29a6b)'],['Gate decides','Policy as code, in CI','gate','light-dark(#6d43c4,#b59cf0)'],['Person approves','Signed off, audit logged','person','light-dark(#0b7562,#5fd1b8)']];
 const PFLOWS={
-  p1:{steps:[['Partner file','Any CSV or JSON','file'],['AI suggests','A field per column','ai'],['Rules check','4 official checks','rules'],['Person approves','Signs critical fields','person'],['Peppol invoice','Valid, ready to send','out']],loop:[2,1,'A failed check goes back to the mapping']},
-  p2:{steps:[['Model release','A new candidate','ai'],['Scored','Vs the answer key','chart'],['Evidence','Hashed, bundled','hash'],['Policy decides','Rules as code, in CI','gate'],['Ship or block','Merge allowed or not','person']],loop:[3,0,'A fail blocks the release'],mode:'arrow'},
-  p3:{steps:[['Sensor history','Every engine, daily','chart'],['Predict life','With an honest range','ai'],['Risk in €','Chance × cost','euro'],['Plan','Crews, windows, parts','cal'],['Engineer signs','Safety checks first','person']]},
-  p4b:{steps:[['Two feeds','Snapshot + changelog','net'],['Fetch','Deduped, dated','file'],['Join','Thread id = chat id','hash'],['Seven passes','Each reads the last','rules'],['Your desk','One file, your browser','person']],mode:'arrow'},
-  p4:{steps:[['Your network','LinkedIn export','net'],['Sort people','Field and seniority','rules'],['Rank companies','By warmest way in','chart'],['This week','Who to message','person']]}};
+  p1:{steps:[['Partner file','CSV, JSON or ERP export','file'],['Profile it','Types, formats, samples','rules'],['AI drafts','A field per column','ai'],['Engine converts','A spec, not code','hash'],['4 official checks','XSD, EN 16931, Peppol','gate'],['Person approves','Once per partner','person']],loop:[4,2,'A failed check goes back to the draft']},
+  p2:{steps:[['Model release','A pull request','ai'],['Score it','Against the answer key','chart'],['Seal evidence','Hashed bundle','hash'],['Policy as code','Read from main','rules'],['CI gate','Pass or fail','gate'],['Audit trail','One link per release','person']],loop:[4,0,'A fail blocks the merge']},
+  p3:{steps:[['Sensors','Every engine, daily','chart'],['Predict life left','Boosted trees','ai'],['Honest range','Calibrated 90%','rules'],['Risk in €','Chance × cost','euro'],['Plan','Crews, windows, parts','cal'],['Engineer signs','Safety first','person']],loop:[5,0,'New sensor data, new plan']},
+  p4b:{steps:[['Two feeds','Snapshot + changelog','net'],['Fetch','Deduped, dated','file'],['Join','Thread id = chat id','hash'],['Seven passes','Each reads the last','rules'],['Your desk','One file, your browser','person']]},
+  p4:{steps:[['LinkedIn data','Export or official API','net'],['Reads your profile','Field, level, history','rules'],['Asks your goal','Job, step up, network','target'],['Finds people','Your network and beyond','chart'],['Send requests','A note for each','send'],['Follow up','Tracks every reply','repeat']],loop:[5,3,'Replies change who to reach next']}};
 /* steps: [title, sub, icon, accent?]; loop: [from, to, label]. One light travels the flow: only the step it is at glows and moves. */
 function flowSVG(steps,vertical,loop,mode='dot'){
-  const n=steps.length,gap=1000/n,W=vertical?(loop?420:300):1000,H=vertical?n*190:(loop?325:240);
+  const n=steps.length,HW=n>5?1240:1000,gap=HW/n,W=vertical?(loop?420:300):HW,H=vertical?n*190:(loop?325:240);
   const nodes=steps.map((f,i)=>vertical?{x:150,y:95+i*190,w:290,h:150}:{x:gap/2+i*gap,y:115,w:gap-(n>4?40:50),h:190});
   const arrow=mode==='arrow',uid=Math.random().toString(36).slice(2,7),mk=`fx-m${vertical?'v':'h'}${uid}`,segs=[];
   let g=`<defs><radialGradient id="fx-hg${uid}"><stop offset="0" stop-color="currentColor" stop-opacity=".55"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>${arrow?`<marker id="${mk}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fx-arrow" d="M0,0 L10,5 L0,10 z"/></marker>`:''}</defs>`;
@@ -2198,7 +2295,8 @@ function flowSVG(steps,vertical,loop,mode='dot'){
   const small=!vertical&&n>4;
   steps.forEach((f,i)=>{const nd=nodes[i],rx=`x="${nd.x-nd.w/2}" y="${nd.y-nd.h/2}" width="${nd.w}" height="${nd.h}" rx="20"`;
     const ix=vertical?nd.x-nd.w/2+52:nd.x,iy=vertical?nd.y:nd.y-38,tx=vertical?nd.x-nd.w/2+96:nd.x,ty=vertical?nd.y-4:nd.y+30,anc=vertical?'start':'middle';
-    g+=`<g class="fx-node" style="${f[3]?'--ac:'+f[3]+';':''}--i:${i}"><rect class="fx-card" ${rx}/><rect class="fx-lite" ${rx}/><rect class="fx-orbit" pathLength="100" ${rx}/><g transform="translate(${ix} ${iy})"><circle r="27" class="fx-ic"/><circle r="27" class="fx-ring"/>${ICON[f[2]]}</g><text class="fx-t" x="${tx}" y="${ty}" text-anchor="${anc}"${small?' style="font-size:17px"':''}>${f[0]}</text><text class="fx-s" x="${tx}" y="${ty+24}" text-anchor="${anc}"${small?' style="font-size:13px"':''}>${f[1]}</text></g>`});
+    const ramp=f[3]?'--ac:'+f[3]+';':`--ac:color-mix(in oklab,var(--ac0),var(--g2,var(--ac0)) ${Math.round(i/(Math.max(1,n-1))*55)}%);`;
+    g+=`<g class="fx-node" style="${ramp}--i:${i}"><rect class="fx-card" ${rx}/><rect class="fx-lite" ${rx}/><rect class="fx-orbit" pathLength="100" ${rx}/><g transform="translate(${ix} ${iy})"><circle r="27" class="fx-ic"/><circle r="27" class="fx-ring"/>${ICON[f[2]]}</g><text class="fx-t" x="${tx}" y="${ty}" text-anchor="${anc}"${small?' style="font-size:17px"':''}>${f[0]}</text><text class="fx-s" x="${tx}" y="${ty+24}" text-anchor="${anc}"${small?' style="font-size:13px"':''}>${f[1]}</text></g>`});
   g+=`<circle class="fx-halo" r="34" fill="url(#fx-hg${uid})" cx="${segs[0][0]}" cy="${segs[0][1]}" style="opacity:0"/><circle class="fx-run" r="6" cx="${segs[0][0]}" cy="${segs[0][1]}" style="opacity:0"/>`;
   return {g,box:`0 0 ${W} ${H}`,segs};
 }
@@ -2230,7 +2328,7 @@ function mountFlow(root,steps,loop,label,mode='dot'){
   if(label&&!h.querySelector('title'))h.setAttribute('aria-label',label);
 }
 mountFlow($('#flowx'),FLOW,[2,0,'A fail goes back to draft']);
-document.querySelectorAll('.pflow').forEach(el=>{const F=PFLOWS[el.dataset.flow];mountFlow(el,F.steps,F.loop,'How it works: '+F.steps.map(x=>x[0]).join(', then '),F.mode)});
+document.querySelectorAll('.pflow').forEach(el=>{const F=PFLOWS[el.dataset.flow];mountFlow(el,F.steps,F.loop,'How it works: '+F.steps.map(x=>x[0]).join(', then '))});
 document.querySelectorAll('svg[data-icon]').forEach(s=>s.innerHTML=`<circle r="23" class="fx-ic"/>${ICON[s.dataset.icon]}`);
 const fxMotion=()=>document.querySelectorAll('.flowx svg').forEach(s=>REDUCED.matches?s.pauseAnimations?.():s.unpauseAnimations?.());
 fxMotion();REDUCED.addEventListener?.('change',fxMotion);
@@ -2303,6 +2401,7 @@ document.getElementById('try-here').addEventListener('tabshow',txStart);
   const upd=()=>{tick=false;
     const h=document.documentElement,max=h.scrollHeight-h.clientHeight;
     bar.style.setProperty('--sp',max>0?(h.scrollTop/max).toFixed(4):0);
+    if(!win)return;
     if(REDUCED.matches||document.body.dataset.view!=='home'){win.style.setProperty('--tilt',0);return}
     const r=stage.getBoundingClientRect(),vh=innerHeight;
     const t=Math.min(1,Math.max(0,(r.top-vh*0.25)/(vh*0.6)));
@@ -2312,7 +2411,7 @@ document.getElementById('try-here').addEventListener('tabshow',txStart);
   addEventListener('resize',upd);addEventListener('hashchange',()=>requestAnimationFrame(upd));
   requestAnimationFrame(upd);
   // replay the gate animation each time the home view opens
-  let lastV=null;const replay=()=>{const v=document.body.dataset.view,was=lastV;lastV=v;if(v!=='home'||was==='home')return;win.classList.remove('hx-run');void win.offsetWidth;win.classList.add('hx-run')};
+  let lastV=null;const replay=()=>{if(!win)return;const v=document.body.dataset.view,was=lastV;lastV=v;if(v!=='home'||was==='home')return;win.classList.remove('hx-run');void win.offsetWidth;win.classList.add('hx-run')};
   addEventListener('hashchange',replay);requestAnimationFrame(replay);
 }
 document.querySelectorAll('pre.code,.scroll').forEach(e=>e.tabIndex=0);
@@ -2390,7 +2489,7 @@ function spy(){
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey)return;
   const id=a.getAttribute('href').slice(1);
-  if(document.body.dataset.view==='home'&&HOMEPARTS.includes(id)){e.preventDefault();if(location.hash!=='#'+id)history.pushState(null,'','#'+id);document.getElementById(id).scrollIntoView({behavior:REDUCED.matches?'auto':'smooth'});navCur(SPYKEY[id]||'')}
+  if(document.body.dataset.view==='home'&&HOMEPARTS.includes(id)){e.preventDefault();if(location.hash!=='#'+id)history.pushState(null,'','#'+id);curtainTo(id);navCur(SPYKEY[id]||'')}
   else if(id==='home'&&document.body.dataset.view==='home'){e.preventDefault();history.pushState(null,'','#home');scrollTo({top:0,behavior:REDUCED.matches?'auto':'smooth'})}
 });
 
@@ -2424,16 +2523,22 @@ const TXCO=[
   {co:'Kestrel Energy',what:'Energy, Odense',known:9,hiring:2,people:[['Laura Friis','Former manager','VP Operations',88],['Emil Vang','Same bootcamp','ML Engineer',58],['Nora Bech','Alumni group','HR Business Partner',37]],act:'Congratulate Laura on her new role, then ask who owns predictive maintenance.'},
   {co:'Fjordline Logistics',what:'Logistics, Copenhagen',known:3,hiring:0,people:[['Oskar Lund','Met once at a conference','Data Analyst',34],['Freja Holt','2nd degree, via Oskar','Head of IT',26],['Malte Krog','Same city meetup','Developer',22]],act:'Warm up first: comment on Oskar\u2019s posts for two weeks, then ask about the team.'}];
 function netGraph(c){
-  const W=520,H=230,me={x:44,y:115},co={x:470,y:115},ys=[44,115,186],P=c.people;
+  /* v12: the route is drawn fresh every time: other contacts, positions and curves change, the warmest path stays first */
+  const W=520,H=230,R=(a,b)=>a+Math.random()*(b-a),me={x:44,y:R(90,140)},co={x:470,y:R(90,140)},P=c.people;
+  const slots=[R(30,58),R(100,130),R(172,200)].sort(()=>Math.random()-.5);
   let g='';
-  const ghosts=[[120,28],[130,205],[165,62],[160,172],[190,22],[195,212]];
-  ghosts.forEach(([x,y])=>g+=`<path class="ed" d="M${me.x},${me.y} Q${(me.x+x)/2},${y} ${x},${y}"/><circle class="nd" cx="${x}" cy="${y}" r="6"/>`);
-  P.forEach((p,i)=>{const x=250,y=ys[i],hot=i===0,dl=i*.25;
-    g+=`<path pathLength="1" class="ed hot" style="--dl:${dl}s;stroke-width:${1.5+p[3]/30};opacity:${.35+p[3]/150}" d="M${me.x},${me.y} C${(me.x+x)/2},${me.y} ${(me.x+x)/2},${y} ${x},${y}"/><path pathLength="1" class="ed hot" style="--dl:${dl+.4}s;stroke-width:${1.5+p[3]/30};opacity:${.35+p[3]/150}" d="M${x},${y} C${(x+co.x)/2},${y} ${(x+co.x)/2},${co.y} ${co.x},${co.y}"/>`;
-    g+=`<g class="pn" style="--dl:${dl+.2}s"><circle class="nd${hot?' hot':''}" cx="${x}" cy="${y}" r="${hot?13:10}"/><text class="${hot?'b':''}" x="${x}" y="${y-(hot?20:16)}" text-anchor="middle">${esc(p[0])}</text></g>`});
-  g+=`<circle class="nd me" cx="${me.x}" cy="${me.y}" r="22"/><text class="me" x="${me.x}" y="${me.y+4}" text-anchor="middle">You</text>`;
-  g+=`<g class="pn" style="--dl:.8s"><circle class="nd co" cx="${co.x}" cy="${co.y}" r="26"/><text class="b" x="${co.x}" y="${co.y+46}" text-anchor="middle">${esc(c.co)}</text></g>`;
-  return `<svg class="ng" viewBox="0 0 ${W} ${H+24}" role="img" aria-label="Your network: three people who link you to ${esc(c.co)}, the warmest first">${g}</svg>`;
+  const nG=4+Math.floor(Math.random()*4);
+  for(let k=0;k<nG;k++){const x=R(105,205),y=Math.random()<.5?R(16,70):R(160,214);
+    g+=`<path class="ed" d="M${me.x},${me.y.toFixed(1)} Q${((me.x+x)/2).toFixed(1)},${(y+R(-25,25)).toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)}"/><circle class="nd" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${R(4,7).toFixed(1)}"/>`}
+  for(let k=0;k<3;k++){const x=R(330,420),y=R(20,210);g+=`<circle class="nd" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${R(3,6).toFixed(1)}"/>`}
+  P.forEach((p,i)=>{const x=R(225,290),y=slots[i],hot=i===0,dl=i*.25,b1=R(.35,.65),b2=R(.35,.65);
+    const d1=`M${me.x},${me.y.toFixed(1)} C${(me.x+(x-me.x)*b1).toFixed(1)},${(me.y+R(-30,30)).toFixed(1)} ${(me.x+(x-me.x)*b2).toFixed(1)},${(y+R(-30,30)).toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)}`;
+    const d2=`M${x.toFixed(1)},${y.toFixed(1)} C${(x+(co.x-x)*b1).toFixed(1)},${(y+R(-30,30)).toFixed(1)} ${(x+(co.x-x)*b2).toFixed(1)},${(co.y+R(-30,30)).toFixed(1)} ${co.x},${co.y.toFixed(1)}`;
+    g+=`<path pathLength="1" class="ed hot" style="--dl:${dl}s;stroke-width:${1.5+p[3]/30};opacity:${.35+p[3]/150}" d="${d1}"/><path pathLength="1" class="ed hot" style="--dl:${dl+.4}s;stroke-width:${1.5+p[3]/30};opacity:${.35+p[3]/150}" d="${d2}"/>`;
+    g+=`<g class="pn" style="--dl:${dl+.2}s"><circle class="nd${hot?' hot':''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${hot?13:10}"/><text class="${hot?'b':''}" x="${x.toFixed(1)}" y="${(y-(hot?20:16)).toFixed(1)}" text-anchor="middle">${esc(p[0])}</text></g>`});
+  g+=`<circle class="nd me" cx="${me.x}" cy="${me.y.toFixed(1)}" r="22"/><text class="me" x="${me.x}" y="${(me.y+4).toFixed(1)}" text-anchor="middle">You</text>`;
+  g+=`<g class="pn" style="--dl:.8s"><circle class="nd co" cx="${co.x}" cy="${co.y.toFixed(1)}" r="26"/><text class="b" x="${co.x}" y="${(co.y+46).toFixed(1)}" text-anchor="middle">${esc(c.co)}</text></g>`;
+  return `<svg class="ng" viewBox="0 0 ${W} ${H+40}" role="img" aria-label="Your network: three people who link you to ${esc(c.co)}, the warmest first">${g}</svg>`;
 }
 function txNet(root,out,i){
   const c=TXCO[i];root.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
@@ -2518,37 +2623,38 @@ function typeOut(pre){
    Before: the problem, as scattered pieces. Press: each piece flies to its place and gets its answer. After: the result, and "your turn". */
 const PLAYS={
  p1:{k:'onboarding',go:'Map it',prob:'A new customer’s invoice file. Five columns, five names nobody agreed on.',res:'Each column matched to the EU invoice standard. Every invoice checked by the official rules.',
-  items:[['Fakturanr','Invoice number','ok'],['Kunde','Buyer name','ok'],['Beløb','Line amount','ok'],['Moms %','VAT rate','ok'],['Forfald','Due date','ok']],stamp:['Valid Peppol invoice','ok'],note:'Sample file'},
+  items:[['Fakturanr','Invoice number','ok'],['Kunde','Buyer name','ok'],['Beløb','Line amount','ok'],['Moms %','VAT rate','ok'],['Forfald','Due date','ok']],stamp:['Valid Peppol invoice','ok'],note:'Sample file',big:['Days → 1 review','to onboard a new customer'],val:'Onboarding a customer stops being a project. And no invoice leaves without passing the rules.'},
  p2:{k:'gate',go:'Check release',prob:'A new model release. Some numbers went up, some went down. Is it safe to ship?',res:'Every number checked against a written rule. Drift is too high, so the release is blocked and the evidence is kept.',
-  items:[['Error −12%','Must not rise','ok'],['Coverage 83%','Should be ≥ 85%','warn'],['Drift 0.31','Must be ≤ 0.25','bad'],['Cost +4%','Within budget','ok']],stamp:['Blocked · evidence sealed','bad'],note:'Illustrative values'},
- p3:{k:'planner',go:'Plan the week',prob:'Five engines wearing out. One crew this week. Which one first?',res:'Ranked by risk in euros, then placed where crews and parts allow. An engineer signs the plan.',
-  items:[['ENG-07','€182k risk · fix Tuesday','bad'],['ENG-12','€41k risk · fix Thursday','warn'],['ENG-03','€18k risk · next week','warn'],['ENG-19','€2k risk · keep watching','ok'],['ENG-21','€1k risk · keep watching','ok']],stamp:['Plan fits crews and parts','ok'],note:'Illustrative values'},
- p4:{k:'network',go:'Find my way in',prob:'Hundreds of connections. Who could actually help you this week?',res:'Sorted by who can hire and who can refer. Four messages worth sending this week.',
-  items:[['Anna','Reply now · she wrote to you','ok'],['Mikkel','Ask for an intro to the AI lead','ok'],['Laura','Congratulate her on the new role','ok'],['Jonas','Follow up · you promised','warn'],['Sara','Not this week','mute']],stamp:['This week: 4 messages','ok'],note:'Fictional sample network'}};
+  items:[['Error −12%','Must not rise','ok'],['Coverage 83%','Should be ≥ 85%','warn'],['Drift 0.31','Must be ≤ 0.25','bad'],['Cost +4%','Within budget','ok']],stamp:['Blocked · evidence sealed','bad'],note:'Illustrative values',big:['1 link','answers the auditor'],val:'Unsafe releases stop before customers see them, and every decision comes with proof.'},
+ p3:{k:'planner',go:'Plan the week',prob:'Five engines wearing out. One crew this week. Which one fails first?',res:'Sensor data predicts each engine’s life left. Ranked by risk in euros, then planned where crews and parts allow.',
+  items:[['ENG-07','€182k risk · fix Tuesday','bad'],['ENG-12','€41k risk · fix Thursday','warn'],['ENG-03','€18k risk · next week','warn'],['ENG-19','€2k risk · keep watching','ok'],['ENG-21','€1k risk · keep watching','ok']],stamp:['Plan fits crews and parts','ok'],note:'Illustrative values',big:['−70%','expected cost of failures'],val:'Predictive maintenance: fix the engine before it fails, not after a breakdown or on a fixed calendar.'},
+ p4:{k:'network',go:'Find my way in',prob:'Hundreds of connections. Who could actually help you this week?',res:'It reads your LinkedIn data, asks your goal, and finds who can hire or refer you.',
+  items:[['Anna','Reply now · she wrote to you','ok'],['Mikkel','Ask for an intro to the AI lead','ok'],['Laura','Congratulate her on the new role','ok'],['Jonas','Follow up · you promised','warn'],['Sara','Not this week','mute']],stamp:['This week: 4 messages','ok'],note:'Fictional sample network',big:['Warm, not cold','introductions instead of applications'],val:'You know who to message this week, and why. Then it reminds you to follow up.'}};
 const SCAT=[[8,10,-9],[58,6,7],[30,30,-4],[70,34,10],[10,52,6],[48,56,-8]];
 const MARK={ok:'✓',warn:'!',bad:'✕',mute:'–'};
-const playIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>e.target._seen?.(e.isIntersecting)),{threshold:.5}):null;
+const playIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>e.target._seen?.(e.isIntersecting)),{threshold:.35}):null;
+/* v12: each story is a short looping film in three acts: the problem, how it is solved, the value. No buttons. */
+const ACTS=[['The problem',3600],['How it’s solved',4200],['The value',4000]];
 function mountPlay(el){
-  const P=PLAYS[el.dataset.story],n=P.items.length,onPage=!!el.closest('.prod'),gap=n>4?15:18,y0=n>4?9:15;
+  const P=PLAYS[el.dataset.story],n=P.items.length,gap=n>4?15:18,y0=n>4?9:15;
   const toks=P.items.map((x,i)=>`<span class="pl-tok" style="--bx:${SCAT[i][0]}%;--by:${SCAT[i][1]}%;--br:${SCAT[i][2]}deg;--ay:${y0+i*gap}%;--i:${i}">${esc(x[0])}</span><i class="pl-ar" style="--ay:${y0+i*gap}%;--i:${i}"></i><span class="pl-to ${x[2]}" style="--ay:${y0+i*gap}%;--i:${i}"><b>${MARK[x[2]]}</b>${esc(x[1])}</span>`).join('');
-  const href=onPage?`#${['p1','p2','p3'].includes(el.dataset.story)?el.dataset.story+'-try':'p4-try'}`:'#'+P.k;
-  el.innerHTML=`<div class="pl-top"><span class="pl-k">The problem</span><span class="pl-note">${esc(P.note)}</span></div>
-<div class="pl-wrap"><div class="pl-stage" aria-hidden="true">${toks}<span class="pl-stamp ${P.stamp[1]}">${esc(P.stamp[0])}</span><svg class="pl-cur" viewBox="0 0 24 24"><path d="M4 2 L4 19 L8.6 14.8 L11.6 21.4 L14.6 20 L11.7 13.6 L18 13.4 Z"/></svg></div>
-<button class="pl-go" type="button"><span aria-hidden="true">▶</span> ${esc(P.go)}</button></div>
-<div class="pl-cap" aria-live="off"><p class="pl-h">${esc(P.prob)}</p><div class="pl-next"><a class="pl-try" href="${href}"${onPage?` data-jump="${href.slice(1)}"`:''}>Your turn: try it →</a><button class="pl-re" type="button">↺ Replay</button></div></div>`;
-  const go=el.querySelector('.pl-go'),cap=el.querySelector('.pl-cap'),h=el.querySelector('.pl-h'),k=el.querySelector('.pl-k');
-  let ghost=0,touched=false;
-  const play=user=>{clearTimeout(ghost);el.classList.remove('ghost');if(user){touched=true;cap.setAttribute('aria-live','polite')}
-    el.classList.add('done');k.textContent='The result';h.textContent=P.res;
-    if(user&&document.activeElement===go)setTimeout(()=>el.querySelector('.pl-re').focus({preventScroll:true}),50)};
-  const reset=()=>{el.classList.remove('done','ghost');k.textContent='The problem';h.textContent=P.prob};
-  go.addEventListener('click',()=>play(true));
-  el.querySelector('.pl-re').addEventListener('click',()=>{touched=true;reset();go.focus({preventScroll:true})});
-  go.addEventListener('pointerenter',()=>{clearTimeout(ghost);el.classList.remove('ghost')});
-  el._seen=v=>{if(!v){clearTimeout(ghost);if(!touched)reset();return}
-    if(REDUCED.matches||touched||el.classList.contains('done'))return;
-    clearTimeout(ghost);ghost=setTimeout(()=>{el.classList.add('ghost');ghost=setTimeout(()=>play(false),1500)},1400)};
-  playIO?.observe(el);
+  el.innerHTML=`<div class="pl-top"><ol class="pl-acts" aria-hidden="true">${ACTS.map(a=>`<li><span>${a[0]}</span><i><i></i></i></li>`).join('')}</ol><span class="pl-note">${esc(P.note)}</span></div>
+<div class="pl-wrap"><div class="pl-stage" aria-hidden="true">${toks}<span class="pl-stamp ${P.stamp[1]}">${esc(P.stamp[0])}</span><div class="pl-big"><b>${esc(P.big[0])}</b><span>${esc(P.big[1])}</span></div></div></div>
+<div class="pl-cap"><p class="pl-h"></p></div>
+<p class="vh">${esc(P.prob)} ${esc(P.res)} ${esc(P.val)}</p>`;
+  const h=el.querySelector('.pl-h'),lis=[...el.querySelectorAll('.pl-acts>li')],txt=[P.prob,P.res,P.val];
+  let act=-1,tm=0,vis=false;
+  const show=i=>{act=i;el.classList.toggle('done',i>=1);el.classList.toggle('val',i===2);
+    lis.forEach((li,j)=>{li.classList.toggle('on',j===i);li.classList.toggle('past',j<i)});
+    h.classList.remove('in');void h.offsetWidth;h.textContent=txt[i];h.classList.add('in')};
+  const tick=()=>{clearTimeout(tm);if(!vis)return;
+    if(act===2){el.classList.add('fade');tm=setTimeout(()=>{el.classList.remove('fade');show(0);tm=setTimeout(tick,ACTS[0][1])},450);return}
+    show(act+1);tm=setTimeout(tick,ACTS[act][1])};
+  el._seen=v=>{vis=v;clearTimeout(tm);
+    if(REDUCED.matches){show(2);el.classList.add('still');return}
+    if(v){show(0);tm=setTimeout(tick,ACTS[0][1])}};
+  show(0);
+  playIO?playIO.observe(el):show(2);
 }
 document.querySelectorAll('.story').forEach(mountPlay);
 
@@ -2589,13 +2695,38 @@ function navTo(){
   t.finished.finally(()=>{vtName(root._vtNew||[],false);root._vtNew=null;delete root.dataset.vt;root.classList.remove('vt-on');vtClick=null});
 }
 
-/* ---------- v7: a clear hand-off to the next product ---------- */
+/* ---------- v12: a clear way back instead of "next product" ---------- */
+PKEYS.forEach(k=>{const sec=document.getElementById('v-'+k);if(!sec)return;
+  const band=document.createElement('div');band.className='band pback-b';
+  band.innerHTML=`<div class="in pback"><a class="pback-a" href="#products"><span class="pb-ar" aria-hidden="true">←</span><span><small>Back</small><b>All products</b></span></a><a class="pback-h" href="#home">Home</a></div>`;
+  sec.append(band)});
+document.querySelectorAll('.pbar .crumbs a.back span').forEach(x=>x.textContent=' Back to products');
+
+/* ---------- v12: a whole product card opens the product ---------- */
+document.querySelectorAll('#hs .pp').forEach(pp=>{const go=pp.querySelector('.go');if(!go)return;pp.classList.add('clk');
+  pp.addEventListener('click',e=>{if(e.target.closest('a,button,input,select,textarea')||String(getSelection()))return;vtClick=go;location.hash=go.getAttribute('href')})});
+
+/* ---------- v12: short first, more on request ---------- */
+document.querySelectorAll('.pi-more').forEach(b=>b.addEventListener('click',()=>{const p=b.closest('.pitch'),o=!p.classList.contains('open');p.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?'Show less':'Read more'}));
+
+/* ---------- v12: stat grids always fill their rows ---------- */
+{const setN=k=>{k.style.setProperty('--n',k.children.length);k.dataset.n=k.children.length};
+ document.querySelectorAll('.kpis').forEach(k=>{setN(k);new MutationObserver(()=>setN(k)).observe(k,{childList:true})})}
+
+/* ---------- v12: headings stay put while their content scrolls ---------- */
 {
-  const cards=[...document.querySelectorAll('#hs .pp')];
-  PKEYS.forEach((k,i)=>{const sec=document.getElementById('v-'+k),nx=cards[(i+1)%cards.length];if(!sec||!nx)return;
-    const a=document.createElement('a');a.className='pnext';a.href='#'+PKEYS[(i+1)%PKEYS.length];a.setAttribute('style',nx.getAttribute('style'));
-    a.innerHTML=`<span class="pn-k">Next product · ${nx.querySelector('.pp-num').textContent}</span><b>${nx.querySelector('h3').textContent}</b><span class="pn-g">${nx.querySelector('.get').lastChild.textContent.trim()}</span><span class="pn-go" aria-hidden="true">→</span>`;
-    const band=document.createElement('div');band.className='band pnext-b';band.innerHTML='<div class="in"></div>';band.firstChild.append(a);sec.append(band)});
+  document.querySelectorAll('.prod .stepper').forEach(sp=>{const box=sp.closest('.stack-y');const host=sp.parentElement;if(box&&host!==box)host.after(sp)});
+  document.querySelectorAll('.prod .panel').forEach(p=>{const f=p.firstElementChild;if(f&&!f.matches('table,pre,.scroll'))f.classList.add('sthd')});
+  const top=()=>{const h=document.querySelector('header')?.offsetHeight||64,sec=document.querySelector('main>section.prod:not([hidden])'),pb=sec?.querySelector('.pbar')?.offsetHeight||0,sp=sec?.querySelector('.stepper')?.offsetHeight||0;
+    const r=document.documentElement.style;r.setProperty('--hdr',(h+pb)+'px');r.setProperty('--stp',(sp?sp+10:0)+'px')};
+  addEventListener('resize',top);addEventListener('hashchange',()=>requestAnimationFrame(top));requestAnimationFrame(top);setTimeout(top,400);
+}
+
+/* ---------- v12: Network Desk, a new route each time ---------- */
+{
+  const ngIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>e.target._vis=e.isIntersecting)):null;
+  [['#tx-co','#tx-net'],['#nd-co','#nd-net']].forEach(([a,b])=>{const root=$(a),out=$(b);if(!root||!out)return;ngIO?.observe(out);
+    setInterval(()=>{if(REDUCED.matches||!out._vis||document.hidden)return;const i=+(root.querySelector('[aria-pressed=true]')?.dataset.i||0),old=out.querySelector('svg.ng');if(old)old.outerHTML=netGraph(TXCO[i])},7000)});
 }
 
 window.addEventListener('hashchange',navTo);
