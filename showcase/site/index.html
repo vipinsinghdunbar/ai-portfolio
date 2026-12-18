@@ -1183,39 +1183,17 @@ a.blue{text-decoration:underline;text-underline-offset:3px}
 .ab-go a.fb{color:var(--mut);font-size:15px;min-height:44px;display:inline-flex;align-items:center;padding:0 6px}
 @media(max-width:860px){.abx .in{grid-template-columns:1fr}.chat{grid-column:1;grid-row:auto}.ab-go{grid-column:1}}
 
-/* v13 About previews */
-.abv{grid-column:2;grid-row:1/3}
-@media(max-width:860px){.abv{grid-column:1;grid-row:auto}}
-.mcard{border-radius:20px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line),0 40px 80px -50px rgba(20,30,60,.4);overflow:hidden}
-.mc-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding:18px 22px;background:linear-gradient(120deg,var(--b1),var(--b2) 60%,var(--b3));color:#fff}
-.mc-k{font:700 11.5px var(--m);letter-spacing:.1em;text-transform:uppercase;opacity:.8}.mc-top b{font:700 22px var(--m)}.mc-v{font:13px var(--m);opacity:.8;margin-left:auto}
-.mcard dl{margin:0;padding:6px 22px 18px;display:grid;grid-template-columns:minmax(120px,.35fr) 1fr;gap:0 18px}
-.mcard dt,.mcard dd{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
-.mcard dt{font:700 12.5px var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
-.mcard dd{font-size:16px;line-height:1.5}.mcard dl>*:nth-last-child(-n+2){border-bottom:0}
-@media(max-width:560px){.mcard dl{grid-template-columns:1fr}.mcard dt{border:0;padding-bottom:0}}
-.selfgate,.term4{border-radius:20px;background:#0b0f17;color:#e6edf3;box-shadow:0 40px 80px -40px rgba(10,15,30,.6);overflow:hidden}
-.sg-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:#111826;border-bottom:1px solid #1e2633}.sg-bar i{width:11px;height:11px;border-radius:50%;background:#2a3446}.sg-bar span{margin-left:10px;font:13px var(--m);color:#8a97aa}
-.selfgate ol{list-style:none;margin:0;padding:16px 18px;display:grid;gap:8px}
-.selfgate li{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;background:#111826;font-size:15.5px}
-.selfgate li span{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:#1f6f45;color:#fff}
-.selfgate li.warn span{background:#9a5b00}
-.selfgate li code{margin-left:auto;font:13px var(--m);color:#8a97aa}
-.sg-stamp{margin:4px 18px 20px;display:inline-block;padding:10px 18px;border:2.5px solid #5cc48f;border-radius:10px;color:#5cc48f;font:800 26px var(--h);transform:rotate(-3deg)}
-.sg-stamp small{display:block;font:600 13px var(--f);color:#a9b6c8}.sg-stamp a.blue{color:#5ea8f2}
-@media(prefers-reduced-motion:no-preference){.abv .selfgate li{animation:msgin .45s both}.abv .selfgate li:nth-child(2){animation-delay:.25s}.abv .selfgate li:nth-child(3){animation-delay:.5s}.abv .selfgate li:nth-child(4){animation-delay:.75s}.abv .selfgate li:nth-child(5){animation-delay:1s}.abv .sg-stamp{animation:stampin .5s 1.4s both}}
-@keyframes stampin{from{opacity:0;transform:rotate(-3deg) scale(1.6)}to{opacity:1;transform:rotate(-3deg)}}
-.relnotes{list-style:none;margin:0;padding:0;display:grid;gap:0;border-left:2px solid var(--line)}
-.relnotes li{position:relative;padding:14px 0 14px 26px;font-size:16.5px;line-height:1.5}
-.relnotes li::before{content:"";position:absolute;left:-7px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px var(--pri)}
-.relnotes b{display:inline-block;min-width:110px;font:700 15px var(--m)}
-.tg{display:inline-block;margin-right:10px;padding:2px 9px;border-radius:999px;font:700 12px var(--f);background:var(--alt);color:var(--mut)}
-.tg.new{background:var(--ok-soft);color:var(--ok)}.tg.imp{background:color-mix(in srgb,var(--pri) 14%,var(--bg));color:var(--pri)}.tg.brk{background:color-mix(in srgb,var(--bad) 12%,var(--bg));color:var(--bad)}.tg.warn{background:var(--warn-soft);color:var(--warn)}
-.rn-foot{margin-top:16px;font-size:16px}
-.term4 pre{margin:0;padding:18px 20px 22px;font:14.5px/1.6 var(--m);white-space:pre-wrap;color:#e6edf3}
-.term4 .pr{color:#5cc48f}.term4 a.blue{color:#5ea8f2}
-.cur4{display:inline-block;width:9px;height:1.1em;vertical-align:text-bottom;background:#e6edf3;margin-left:4px;animation:blink 1s steps(2) infinite}
-@keyframes blink{50%{opacity:0}}
+
+/* v13 home scroll options */
+.chat.js .msg{display:none}.chat.js .msg.on,.chat.js .msg.typing{display:flex}
+.chat.js .msg.on{animation:msgin .3s cubic-bezier(.2,.8,.2,1) both}
+.hs.m-grid .pp-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:1240px;margin:0 auto;padding-bottom:clamp(64px,8vw,120px)}
+.hs.m-grid .pp{grid-template-columns:1fr!important;gap:18px;padding:clamp(20px,2.4vw,32px);align-content:start}
+.hs.m-grid .pp .pp-t{order:0!important}.hs.m-grid .pp h3{font-size:clamp(26px,2.4vw,34px)}.hs.m-grid .pp .go{margin-top:12px}
+@media(max-width:900px){.hs.m-grid .pp-list{grid-template-columns:1fr}}
+html.snapy{scroll-snap-type:y proximity}
+.hs.m-snap .pp{scroll-snap-align:center;min-height:calc(100vh - 140px)}
+.hs.m-plain .pp-list,.hs.m-snap .pp-list{max-width:1240px;margin:0 auto}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1359,38 +1337,7 @@ a.blue{text-decoration:underline;text-underline-offset:3px}
     <div class="bgrid" id="home-posts"></div>
   </div></div>
 
-<template id="ab-v1" data-h="I wrote my own model card." data-s="The format AI teams use to say what a model is for, and what it gets wrong."><div class="mcard"><div class="mc-top"><span class="mc-k">Model card</span><b>vipin-singh-dunbar</b><span class="mc-v">v2026 · Copenhagen</span></div>
-<dl><dt>Intended use</dt><dd>Owning B2B platforms, integrations and AI products, from first user interview to a release that passes its checks.</dd>
-<dt>Training data</dt><dd>A decade across insurance, lending, video devices, precision manufacturing and healthcare. Started as a full-stack engineer.</dd>
-<dt>Evaluation</dt><dd>Watches what people do, not just what they ask for. Once dropped a client's feature request after finding nobody used the one they had.</dd>
-<dt>Known limitations</dt><dd>Danish: limited working proficiency, improving weekly. Will say your backlog is really a negotiation.</dd>
-<dt>Contact the maintainer</dt><dd><a class="blue" href="https://www.linkedin.com/in/vipinsinghdunbar" target="_blank" rel="me noopener">LinkedIn</a> · <a class="blue" href="mailto:vipinsinghdunbar@gmail.com" target="_blank" rel="noopener">Email</a> · <a class="blue" href="https://github.com/vipinsinghdunbar/vipinsinghdunbar.github.io" target="_blank" rel="noopener">Source</a></dd></dl></div></template><template id="ab-v2" data-h="I ran my own release gate on myself." data-s="Same rules as the product. No special treatment."><div class="selfgate"><div class="sg-bar"><i></i><i></i><i></i><span>aigate check --candidate vipin</span></div><ol>
-<li class="ok"><span>✓</span>Shipped B2B products for a decade<code>≥ 5 yrs</code></li>
-<li class="ok"><span>✓</span>Talks to users before writing a backlog<code>always</code></li>
-<li class="ok"><span>✓</span>Can read the code he asks for<code>ex full-stack</code></li>
-<li class="ok"><span>✓</span>AI products that show their homework<code>on this site</code></li>
-<li class="warn"><span>!</span>Danish fluency<code>advisory</code></li></ol>
-<div class="sg-stamp">PASS <small>safe to hire · evidence on <a class="blue" href="https://www.linkedin.com/in/vipinsinghdunbar" target="_blank" rel="me noopener">LinkedIn</a></small></div></div></template><template id="ab-v3" data-h="Release notes: me." data-s="Every product needs a changelog. So do people."><ol class="relnotes">
-<li><b>v2026</b><span class="tg new">New</span>Builds AI products end to end, with a gate before anything ships.</li>
-<li><b>v2022</b><span class="tg imp">Improved</span>MSc in Computer Science, Kristianstad University, and Product Owner roles in Sweden and Denmark.</li>
-<li><b>v2018</b><span class="tg brk">Breaking change</span>Moved from writing the code to owning the product. Still reads the code.</li>
-<li><b>v2015</b><span class="tg">Initial release</span>Full-stack engineer: CRM and telephony systems.</li>
-<li><b>Known issue</b><span class="tg warn">Open</span>Danish is in beta. Patches ship weekly.</li></ol>
-<p class="rn-foot">Feature requests go to <a class="blue" href="mailto:vipinsinghdunbar@gmail.com" target="_blank" rel="noopener">email</a>. Bug reports to <a class="blue" href="https://www.linkedin.com/in/vipinsinghdunbar" target="_blank" rel="me noopener">LinkedIn</a>.</p></template><template id="ab-v4" data-h="$ whoami" data-s="For the engineers in the room."><div class="term4"><div class="sg-bar"><i></i><i></i><i></i><span>vipin@copenhagen: ~</span></div><pre>
-<span class="pr">$</span> whoami
-Vipin Singh Dunbar. Product Owner, B2B platforms, integrations and AI.
 
-<span class="pr">$</span> cat experience.txt
-2015  full-stack engineer
-2018  product owner
-2026  builds AI that shows its homework
-
-<span class="pr">$</span> grep -i "how he works" summary.md
-Watches what people do, not just what they ask for.
-
-<span class="pr">$</span> sudo hire vipin
-[sudo] password: ********
-Nice try. Start with <a class="blue" href="mailto:vipinsinghdunbar@gmail.com" target="_blank" rel="noopener">email</a> or <a class="blue" href="https://www.linkedin.com/in/vipinsinghdunbar" target="_blank" rel="me noopener">LinkedIn</a>.<span class="cur4"></span></pre></div></template>
   <div class="band abx" id="about"><span id="contact" class="anchor" aria-hidden="true"></span><div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div><div class="in">
     <div class="ab-h rv"><p class="kicker">About and contact</p><h2>I asked an AI to write my bio.</h2><p class="mut">It wanted 2,000 words. I gave it four questions.</p></div>
     <div class="chat rv" id="ab-chat" aria-label="A short chat about Vipin">
@@ -2614,7 +2561,8 @@ document.getElementById('try-here').addEventListener('tabshow',e=>{const id=e.ta
   function sideMove(){if(!HS.classList.contains('side')||CSSX)return;const r=HS.getBoundingClientRect(),run=HS.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/Math.max(1,run)));list.style.transform=`translateX(${p*parseFloat(HS.style.getPropertyValue('--hx'))}px)`}
   function layout(){
     HS.classList.remove('on');list.style.transform='';
-    HS.classList.toggle('stack',fits()&&!SIDE);HS.classList.toggle('side',fits()&&SIDE);
+    const MODE=new URLSearchParams(location.search).get('scroll'),ALT=['plain','grid','snap'].includes(MODE);
+    HS.classList.toggle('stack',fits()&&!SIDE&&!ALT);HS.classList.toggle('side',fits()&&SIDE);['plain','grid','snap'].forEach(m=>HS.classList.toggle('m-'+m,MODE===m));document.documentElement.classList.toggle('snapy',MODE==='snap');
     if(SIDE){const L=pps[pps.length-1],F=pps[0],w=L.offsetLeft-F.offsetLeft;HS.style.setProperty('--hx',-Math.max(0,w)+'px');HS.style.setProperty('--hh',(innerHeight+Math.max(0,w))+'px');sideMove();return}
     pps.forEach((x,j)=>{x.style.setProperty('--st',(TOP+j*STEP)+'px');x.style.removeProperty('--p')});
     /* natural tops, measured with sticking switched off for a moment */
@@ -2740,16 +2688,18 @@ function navTo(){
 }
 
 
-
-/* ---------- v13 preview: other About formats, ?about=1..4 ---------- */
-{const v=new URLSearchParams(location.search).get('about'),t=v&&document.getElementById('ab-v'+v);
- if(t){const box=$('#ab-chat');box.className='abv rv in-view';box.innerHTML=t.innerHTML;$('#about .ab-h h2').textContent=t.dataset.h;$('#about .ab-h .mut').textContent=t.dataset.s}}
-/* ---------- v13: the About chat plays once, one message at a time ---------- */
+/* ---------- v13: the About chat plays once: you ask, it "thinks", then types the answer ---------- */
 {const chat=$('#ab-chat');if(chat){const ms=[...chat.querySelectorAll('.msg')];
-  const play=()=>{if(REDUCED.matches){ms.forEach(m=>m.classList.add('on'));return}
-    let t=0;ms.forEach(m=>{const ai=m.classList.contains('ai');if(ai){setTimeout(()=>m.classList.add('typing'),t);t+=900}setTimeout(()=>{m.classList.remove('typing');m.classList.add('on')},t);t+=ai?700:500})};
+  const texts=m=>{const w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT),a=[];let n;while(n=w.nextNode())a.push([n,n.textContent]);return a};
+  const typeIn=(m,speed)=>new Promise(res=>{const t=texts(m);t.forEach(([n])=>n.textContent='');m.classList.add('on');let i=0,k=0;
+    const step=()=>{if(i>=t.length){res();return}const [n,full]=t[i];k+=2;n.textContent=full.slice(0,k);if(k>=full.length){i++;k=0}
+      chat.scrollTop=chat.scrollHeight;setTimeout(step,speed)};step()});
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const play=async()=>{if(REDUCED.matches){ms.forEach(m=>m.classList.add('on'));return}
+    for(const m of ms){if(m.classList.contains('ai')){m.classList.add('typing');await wait(800);m.classList.remove('typing');await typeIn(m,18)}else{await typeIn(m,28)}await wait(350)}};
   chat.classList.add('js');
   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();play()}},{threshold:.3});io.observe(chat)}else play()}}
+
 /* ---------- v12: a clear way back instead of "next product" ---------- */
 PKEYS.forEach(k=>{const sec=document.getElementById('v-'+k);if(!sec)return;
   const band=document.createElement('div');band.className='band pback-b';
