@@ -2561,7 +2561,7 @@ document.getElementById('try-here').addEventListener('tabshow',e=>{const id=e.ta
   function sideMove(){if(!HS.classList.contains('side')||CSSX)return;const r=HS.getBoundingClientRect(),run=HS.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/Math.max(1,run)));list.style.transform=`translateX(${p*parseFloat(HS.style.getPropertyValue('--hx'))}px)`}
   function layout(){
     HS.classList.remove('on');list.style.transform='';
-    const MODE=new URLSearchParams(location.search).get('scroll'),ALT=['plain','grid','snap'].includes(MODE);
+    const MODE=new URLSearchParams(location.search).get('scroll')||'grid',ALT=['plain','grid','snap'].includes(MODE);
     HS.classList.toggle('stack',fits()&&!SIDE&&!ALT);HS.classList.toggle('side',fits()&&SIDE);['plain','grid','snap'].forEach(m=>HS.classList.toggle('m-'+m,MODE===m));document.documentElement.classList.toggle('snapy',MODE==='snap');
     if(SIDE){const L=pps[pps.length-1],F=pps[0],w=L.offsetLeft-F.offsetLeft;HS.style.setProperty('--hx',-Math.max(0,w)+'px');HS.style.setProperty('--hh',(innerHeight+Math.max(0,w))+'px');sideMove();return}
     pps.forEach((x,j)=>{x.style.setProperty('--st',(TOP+j*STEP)+'px');x.style.removeProperty('--p')});
