@@ -1194,6 +1194,14 @@ a.blue{text-decoration:underline;text-underline-offset:3px}
 html.snapy{scroll-snap-type:y proximity}
 .hs.m-snap .pp{scroll-snap-align:center;min-height:calc(100vh - 140px)}
 .hs.m-plain .pp-list,.hs.m-snap .pp-list{max-width:1240px;margin:0 auto}
+
+#hx-type{min-height:4.6em}
+#hx-type.typing::after,#hx-type.typing .a::after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-.12em;background:var(--b2);animation:blink 1s steps(2) infinite}
+#hx-type.hx-chat.typing::after{display:none}
+@keyframes blink{50%{opacity:0}}
+.hx-chat{display:grid;gap:10px;justify-items:center;min-height:7em!important}
+.hx-chat .q{padding:9px 15px;border-radius:18px 18px 6px 18px;background:var(--ink);color:var(--bg);font-size:.8em;justify-self:end;animation:msgin .4s both}
+.hx-chat .a{display:block;padding:12px 16px;border-radius:18px 18px 18px 6px;background:color-mix(in srgb,var(--bg) 80%,transparent);box-shadow:inset 0 0 0 1px var(--line);text-align:left;justify-self:start;min-height:1.4em}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1217,7 +1225,7 @@ html.snapy{scroll-snap-type:y proximity}
     <div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="in hx-t">
       <h1 class="rv hx-h1"><span class="w">AI</span> <span class="w">products</span> <span class="w">that</span> <span class="w">ship</span> <em class="w">with proof.</em></h1>
-      <p class="hx-sub rv">A decade of building B2B products, now with AI that shows its homework. Try them right here: no sign-up, no “as an AI language model”.</p>
+      <p class="hx-sub" id="hx-type">A decade of building B2B products, now with AI that shows its homework. Try them right here: no sign-up, no “as an AI language model”.</p>
       <div class="hbtns rv"><a class="b1" href="#products" data-jump="products">See the products</a><a class="b2" href="#about">Say hi</a></div>
     </div>
   </div>
@@ -2561,7 +2569,7 @@ document.getElementById('try-here').addEventListener('tabshow',e=>{const id=e.ta
   function sideMove(){if(!HS.classList.contains('side')||CSSX)return;const r=HS.getBoundingClientRect(),run=HS.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/Math.max(1,run)));list.style.transform=`translateX(${p*parseFloat(HS.style.getPropertyValue('--hx'))}px)`}
   function layout(){
     HS.classList.remove('on');list.style.transform='';
-    const MODE=new URLSearchParams(location.search).get('scroll')||'grid',ALT=['plain','grid','snap'].includes(MODE);
+    const MODE=new URLSearchParams(location.search).get('scroll'),ALT=['plain','grid','snap'].includes(MODE);
     HS.classList.toggle('stack',fits()&&!SIDE&&!ALT);HS.classList.toggle('side',fits()&&SIDE);['plain','grid','snap'].forEach(m=>HS.classList.toggle('m-'+m,MODE===m));document.documentElement.classList.toggle('snapy',MODE==='snap');
     if(SIDE){const L=pps[pps.length-1],F=pps[0],w=L.offsetLeft-F.offsetLeft;HS.style.setProperty('--hx',-Math.max(0,w)+'px');HS.style.setProperty('--hh',(innerHeight+Math.max(0,w))+'px');sideMove();return}
     pps.forEach((x,j)=>{x.style.setProperty('--st',(TOP+j*STEP)+'px');x.style.removeProperty('--p')});
@@ -2700,6 +2708,13 @@ function navTo(){
   chat.classList.add('js');
   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();play()}},{threshold:.3});io.observe(chat)}else play()}}
 
+
+/* ---------- v13: the hero line types itself out (?hero=chat shows it as a chat reply) ---------- */
+{const el=$('#hx-type');if(el&&!REDUCED.matches){const full=el.textContent,chat=new URLSearchParams(location.search).get('hero')==='chat';
+  if(chat){el.classList.add('hx-chat');el.innerHTML='<span class="q">So, what do you do?</span><span class="a"></span>'}
+  const out=chat?el.querySelector('.a'):el;out.textContent='';el.classList.add('typing');
+  let i=0;const step=()=>{i+=1;out.textContent=full.slice(0,i);if(i<full.length)setTimeout(step,full[i-1]===' '?40:22);else el.classList.remove('typing')};
+  setTimeout(step,chat?1300:700)}}
 /* ---------- v12: a clear way back instead of "next product" ---------- */
 PKEYS.forEach(k=>{const sec=document.getElementById('v-'+k);if(!sec)return;
   const band=document.createElement('div');band.className='band pback-b';
