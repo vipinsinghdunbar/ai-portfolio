@@ -896,7 +896,7 @@ body[data-view=home] .rail{display:flex}
 .pl-tok::after{content:"?";position:absolute;right:-8px;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--bad);color:#fff;font:800 11px/18px var(--f);text-align:center;transition:opacity .3s}
 @keyframes plfloat{50%{translate:0 -5px}}
 .pl-ar{position:absolute;left:37%;top:calc(var(--ay) + 1.15em);width:9%;height:2px;background:var(--ac);transform-origin:0 50%;transform:scaleX(0);transition:transform .35s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.6s + var(--i)*110ms)}
-.pl-ar::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--ac);border-right:0}
+.pl-ar::after{content:none}
 .pl-to{position:absolute;left:49%;top:var(--ay);right:4%;display:flex;align-items:center;gap:.55em;padding:.55em .8em;border-radius:10px;background:color-mix(in srgb,var(--ac) 10%,var(--bg));border:1px solid color-mix(in srgb,var(--ac) 30%,var(--line));font:600 clamp(11.5px,3cqi,16px)/1.15 var(--f);color:var(--ink);opacity:0;transform:translateX(-12px);transition:opacity .35s,transform .35s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.75s + var(--i)*110ms);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pl-to b{flex:none;width:1.45em;height:1.45em;border-radius:50%;display:grid;place-items:center;font-size:.8em;color:#fff;background:var(--ok)}
 .pl-to.warn b{background:var(--warn)}.pl-to.bad b{background:var(--bad)}.pl-to.mute b{background:var(--mut)}.pl-to.mute{opacity:0;color:var(--mut)}
@@ -1242,6 +1242,14 @@ html.snapy{scroll-snap-type:y proximity}
 .qtry{margin:14px 0 8px;padding:18px;border-radius:16px;background:color-mix(in srgb,var(--ac) 7%,var(--bg));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ac) 30%,var(--line));display:grid;gap:12px;justify-items:start;max-width:760px}
 .qtry .tx-prob{margin:0}
 .qbtn{min-height:52px;font-size:17px;padding:12px 22px}
+
+/* v14 */
+.fx-loop{transition:stroke .3s,stroke-width .3s}.fx-loop.on{stroke:var(--warn);stroke-width:3;stroke-dasharray:none}
+.blog-next{margin-top:20px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center;padding:18px 22px;border-radius:18px;border:1.5px dashed color-mix(in srgb,var(--pri) 40%,var(--line));background:color-mix(in srgb,var(--pri) 5%,var(--bg))}
+.blog-next .bn-k{grid-row:1/3;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--pri);color:var(--bg);font-size:20px}
+.blog-next small{font:700 11.5px var(--f);letter-spacing:.09em;text-transform:uppercase;color:var(--pri)}
+.blog-next b{display:block;font:700 clamp(18px,1.8vw,22px)/1.25 var(--h);letter-spacing:-.01em}
+.blog-next p{grid-column:2;margin:0;color:var(--mut);font-size:15.5px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1249,7 +1257,7 @@ html.snapy{scroll-snap-type:y proximity}
 <div class="sprog" aria-hidden="true"></div>
 <nav class="rail" aria-label="Sections on this page"><a href="#products" data-s="products"><span>Products</span></a><a href="#try-here" data-s="try-here"><span>Try them</span></a><a href="#writing" data-s="writing"><span>Blog</span></a><a href="#about" data-s="about"><span>About and contact</span></a></nav>
 <header><div class="in">
-  <a class="brand" href="#home">Vipin Singh Dunbar <span>· AI products</span></a>
+  <a class="brand" href="#home">Vipin Singh Dunbar</a>
   <nav aria-label="Site"><span class="nav-ind" aria-hidden="true"></span>
     <a href="#products" data-r="products">Products</a>
     <a href="#blog" data-r="blog">Blog</a>
@@ -1264,8 +1272,8 @@ html.snapy{scroll-snap-type:y proximity}
   <div class="hx">
     <div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="in hx-t">
-      <h1 class="rv hx-h1"><span class="w">AI</span> <span class="w">products</span> <span class="w">that</span> <span class="w">ship</span> <em class="w">with proof.</em></h1>
-      <p class="hx-sub" id="hx-type">Real problems that AI actually solved, each one ready to try. New ones keep arriving, like a podcast, but useful.</p>
+      <h1 class="rv hx-h1"><span class="w">Less</span> <span class="w">hype.</span> <em class="w">More AI that works.</em></h1>
+      <p class="hx-sub" id="hx-type">Real problems that AI actually solved, each one ready to try. Like a podcast, but useful.</p>
       <div class="hbtns rv"><a class="b1" href="#products" data-jump="products">See the products</a><a class="b2" href="#about">Say hi</a></div>
     </div>
   </div>
@@ -2308,6 +2316,10 @@ const ICON={
   repeat:'<path class="fx-g" d="M-10,-2 A10,10 0 0 1 8,-6 M8,-12 V-6 H2 M10,2 A10,10 0 0 1 -8,6 M-8,12 V6 H-2"/>',
   net:'<circle class="fx-g" cx="0" cy="-8" r="4"/><circle class="fx-g" cx="-9" cy="8" r="4"/><circle class="fx-g" cx="9" cy="8" r="4"/><path class="fx-g" d="M-2,-4.5 L-7,4.5 M2,-4.5 L7,4.5 M-5,8 H5"/>'};
 document.getElementById('home-posts').innerHTML=POSTS.slice(0,3).map(postCard).join('');
+/* v14: show only the next upcoming post, as a teaser */
+{const today=new Date().toISOString().slice(0,10),nx=(window.UPCOMING||[]).find(u=>u.due>today);
+ if(nx){const html=`<div class="blog-next"><span class="bn-k" aria-hidden="true">✎</span><div><small>Up next on the blog</small><b>${esc(nx.title)}</b></div><p>${esc(nx.teaser)}</p></div>`;
+  document.getElementById('home-posts').insertAdjacentHTML('afterend',html);document.getElementById('blog-list')?.insertAdjacentHTML('beforebegin',html)}}
 
 /* ---------- v4: flow diagram (moving dashes and dots) ---------- */
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)');
@@ -2343,18 +2355,30 @@ function flowSVG(steps,vertical,loop,mode='dot'){
 }
 /* One light travels the whole flow. The step it is at glows; as it leaves, that glow fades and the next one brightens, so the light moves with it. */
 const flowIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{e.target._vis=e.isIntersecting;if(e.isIntersecting&&!e.target._raf)e.target._raf=requestAnimationFrame(e.target._frame)})):null;
-function runFlow(svg,segs){
+function runFlow(svg,segs,loop){
+  /* v14: one dot travels the flow. Where the flow has a way back (a failed check, a blocked release), the dot takes it
+     every other run: it rides the loop back to the earlier step and carries on from there. Only the step it is at glows. */
   svg.classList.add('fx-dotmode');
-  const nodes=[...svg.querySelectorAll('.fx-node')],trails=[...svg.querySelectorAll('.fx-trail')],dot=svg.querySelector('.fx-run'),halo=svg.querySelector('.fx-halo'),N=nodes.length,DW=1500,TR=900,CYC=N*DW+(N-1)*TR+600;
+  const nodes=[...svg.querySelectorAll('.fx-node')],trails=[...svg.querySelectorAll('.fx-trail')],dot=svg.querySelector('.fx-run'),halo=svg.querySelector('.fx-halo'),lp=svg.querySelector('.fx-loop'),N=nodes.length,DW=1500,TR=900,LT=1700;
+  const fwd=[...Array(N).keys()],routes=[fwd];
+  if(loop&&lp){const [f,t]=loop;routes.push([...fwd.slice(0,f+1),...fwd.slice(t)])}
+  const plan=routes.map(r=>{let T=0;const st=[];r.forEach((n,k)=>{st.push({k:'dw',n,t0:T,d:DW});T+=DW;if(k<r.length-1){const m=r[k+1],back=m!==n+1,d=back?LT:TR;st.push({k:'tr',n,m,back,t0:T,d});T+=d}});return {st,T:T+600}});
+  const LEN=lp?lp.getTotalLength():0;
   const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;let t0=null;
-  const off=()=>{nodes.forEach(x=>{x.classList.remove('lit');x.style.setProperty('--g',0)});trails.forEach(x=>x.style.opacity=0);dot.style.opacity=0;halo.style.opacity=0};
+  const off=()=>{nodes.forEach(x=>{x.classList.remove('lit');x.style.setProperty('--g',0)});trails.forEach(x=>x.style.opacity=0);dot.style.opacity=0;halo.style.opacity=0;lp?.classList.remove('on')};
   svg._frame=ts=>{
     if(!svg._vis||REDUCED.matches){svg._raf=0;off();return}
-    if(t0==null)t0=ts;let t=(ts-t0)%CYC,gl=new Array(N).fill(0),pos=null,seg=-1,e=0;
-    let done=false;for(let i=0;i<N;i++){if(t<DW){gl[i]=i?1:Math.min(1,t/300);done=true;break}t-=DW;if(i<N-1){if(t<TR){const s=segs[i];e=ease(t/TR);seg=i;pos=[s[0]+(s[2]-s[0])*e,s[1]+(s[3]-s[1])*e];gl[i]=Math.max(0,1-e*1.6);gl[i+1]=Math.max(0,Math.min(1,e*1.6-.6));done=true;break}t-=TR}}
-    if(!done)gl[N-1]=Math.max(0,1-t/400);
+    if(t0==null)t0=ts;
+    const full=plan.reduce((a,p)=>a+p.T,0);let t=(ts-t0)%full,P=plan[0];for(const p of plan){if(t<p.T){P=p;break}t-=p.T}
+    const gl=new Array(N).fill(0);let pos=null,seg=-1,e=0,onLoop=false;
+    const s=P.st.find(x=>t>=x.t0&&t<x.t0+x.d);
+    if(!s){gl[N-1]=Math.max(0,1-(t-P.st[P.st.length-1].t0-DW)/400)}
+    else if(s.k==='dw'){gl[s.n]=s.t0===0?Math.min(1,(t-s.t0)/300):1}
+    else{e=ease((t-s.t0)/s.d);gl[s.n]=Math.max(0,1-e*1.6);gl[s.m]=Math.max(0,Math.min(1,e*1.6-.6));
+      if(s.back){onLoop=true;const q=lp.getPointAtLength(e*LEN);pos=[q.x,q.y]}else{seg=s.n;const g=segs[s.n];pos=[g[0]+(g[2]-g[0])*e,g[1]+(g[3]-g[1])*e]}}
     nodes.forEach((x,j)=>{x.style.setProperty('--g',gl[j].toFixed(3));x.classList.toggle('lit',gl[j]>.5)});
-    const tc=seg>=0?nodes[seg+1].style.getPropertyValue('--ac'):'';if(tc!==svg._tc){svg._tc=tc;svg.style.color=tc}
+    const tc=s&&s.k==='tr'?nodes[s.m].style.getPropertyValue('--ac'):'';if(tc!==svg._tc){svg._tc=tc;svg.style.color=tc}
+    lp?.classList.toggle('on',onLoop);
     trails.forEach((x,j)=>{if(j===seg){x.style.opacity=1;x.style.strokeDashoffset=(.35-e).toFixed(4)}else x.style.opacity=0});
     const show=pos?1:0;dot.style.opacity=show;halo.style.opacity=show;
     if(pos){dot.setAttribute('cx',pos[0]);dot.setAttribute('cy',pos[1]);halo.setAttribute('cx',pos[0]);halo.setAttribute('cy',pos[1])}
@@ -2365,7 +2389,7 @@ function mountFlow(root,steps,loop,label,mode='dot'){
   const h=root.querySelector('.fx-h'),v=root.querySelector('.fx-v'),fh=flowSVG(steps,false,loop,mode),fv=flowSVG(steps,true,loop,mode);
   h.setAttribute('viewBox',fh.box);v.setAttribute('viewBox',fv.box);
   h.insertAdjacentHTML('beforeend',fh.g);v.innerHTML=fv.g;
-  runFlow(h,fh.segs);runFlow(v,fv.segs);
+  runFlow(h,fh.segs,loop);runFlow(v,fv.segs,loop);
   if(label&&!h.querySelector('title'))h.setAttribute('aria-label',label);
 }
 if($('#flowx'))mountFlow($('#flowx'),FLOW,[2,0,'A fail goes back to draft']);
@@ -2753,7 +2777,7 @@ function navTo(){
 
 
 /* ---------- v13 previews: ?hero=flip (problems turn into solutions) and ?hero=shelf (a shelf that keeps growing) ---------- */
-{const mode=new URLSearchParams(location.search).get('hero')||'flip',el=$('#hx-type');
+{const mode=new URLSearchParams(location.search).get('hero'),el=$('#hx-type');
  const PS=[['Mapping invoice columns by hand, for days','Valid e-invoices after one review','light-dark(#2563c9,#7aa7f0)','#onboarding'],
   ['Shipping AI models on gut feeling','A pass or fail, with the evidence attached','light-dark(#6d43c4,#b59cf0)','#gate'],
   ['Engines fixed after they break','Fixed before they fail, on a plan crews can run','light-dark(#b23c0a,#f29a6b)','#planner'],
@@ -2766,7 +2790,7 @@ function navTo(){
  if(el&&mode==='shelf'){el.id='';el.className='hx-sub hx-shelf';
   el.innerHTML=`<span class="sh-l">A growing shelf of real problems, solved with AI. Take one down and try it.</span><span class="sh-row">${PS.map((x,k)=>`<a class="sh-it" href="${x[3]}" style="--ac:${x[2]};--k:${k}"><s>${x[0]}</s><b>${x[1]}</b></a>`).join('')}<span class="sh-it sh-next" style="--k:${PS.length}"><s>Next real problem</s><b>Loading<span class="dots"></span></b></span></span>`}}
 /* ---------- v13: the hero line types itself out (?hero=chat shows it as a chat reply) ---------- */
-{const el=$('#hx-type');if(el&&!REDUCED.matches){const full=el.textContent,chat=new URLSearchParams(location.search).get('hero')==='chat';
+{const el=$('#hx-type');if(el&&!REDUCED.matches&&new URLSearchParams(location.search).get('hero')){const full=el.textContent,chat=new URLSearchParams(location.search).get('hero')==='chat';
   if(chat){el.classList.add('hx-chat');el.innerHTML='<span class="q">So, what’s on this site?</span><span class="a"></span>'}
   const out=chat?el.querySelector('.a'):el;out.textContent='';el.classList.add('typing');
   let i=0;const step=()=>{i+=1;out.textContent=full.slice(0,i);if(i<full.length)setTimeout(step,full[i-1]===' '?40:22);else el.classList.remove('typing')};

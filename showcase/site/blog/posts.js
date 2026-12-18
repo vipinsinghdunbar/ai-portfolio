@@ -122,3 +122,18 @@ window.POSTS = [
 `
 }
 ];
+
+/* Upcoming posts, one every two weeks. Only the next one is shown on the site, as a teaser.
+   A post moves into POSTS above when it is written and approved. */
+window.UPCOMING = [
+  {due:"2027-01-01",title:"My AI is 95% accurate. Which 5% is your invoice?",teaser:"Accuracy is an average. Your customer is not. On why the errors matter more than the score."},
+  {due:"2027-01-15",title:"The prompt changed on Friday. Nobody told the tests.",teaser:"Prompts are code now. So why do they skip code review? A short plea for versioning the words."},
+  {due:"2027-02-01",title:"Predictive maintenance: the model was right, the plan was wrong",teaser:"A good prediction that nobody can schedule is just an expensive warning. What turns a forecast into Monday's job list."},
+  {due:"2027-02-15",title:"Do you need AI for that? A five-question test",teaser:"Sometimes the smartest AI decision is a spreadsheet rule. A quick way to tell before you spend the budget."},
+  {due:"2027-03-01",title:"Your network is a database you never query",teaser:"Hundreds of connections, one search box, and a feed. What changes when you ask your network a real question."},
+  {due:"2027-03-15",title:"“Human in the loop” is not a checkbox",teaser:"If the human just clicks Approve, the loop is decoration. Where people actually add judgement, and where they don't."},
+  {due:"2027-04-01",title:"The EU AI Act, explained to someone who just wants to ship",teaser:"No legalese. What changes for teams building AI in Europe, and what you can already do this sprint."},
+  {due:"2027-04-15",title:"Synthetic data: useful lie or dangerous shortcut?",teaser:"Fake data built every demo on this site. When that is honest engineering, and when it hides the real problem."},
+  {due:"2027-05-01",title:"Users don't want an AI feature. They want Tuesday back.",teaser:"Nobody asks for a model. They ask for less busywork. Product lessons from watching what people actually do."},
+  {due:"2027-05-15",title:"How I'd evaluate an AI agent before it books my flights",teaser:"Agents act, not just answer. A practical checklist for testing something that can spend your money."}
+];
