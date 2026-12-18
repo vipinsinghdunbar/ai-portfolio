@@ -1225,7 +1225,7 @@ html.snapy{scroll-snap-type:y proximity}
     <div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="in hx-t">
       <h1 class="rv hx-h1"><span class="w">AI</span> <span class="w">products</span> <span class="w">that</span> <span class="w">ship</span> <em class="w">with proof.</em></h1>
-      <p class="hx-sub" id="hx-type">I build AI that checks its own work before it ships. Like a good colleague, minus the coffee breaks.</p>
+      <p class="hx-sub" id="hx-type">Most AI ships on vibes. This AI ships with receipts: scores, rules and a human sign-off. Press a button and check.</p>
       <div class="hbtns rv"><a class="b1" href="#products" data-jump="products">See the products</a><a class="b2" href="#about">Say hi</a></div>
     </div>
   </div>
@@ -2711,7 +2711,7 @@ function navTo(){
 
 /* ---------- v13: the hero line types itself out (?hero=chat shows it as a chat reply) ---------- */
 {const el=$('#hx-type');if(el&&!REDUCED.matches){const full=el.textContent,chat=new URLSearchParams(location.search).get('hero')==='chat';
-  if(chat){el.classList.add('hx-chat');el.innerHTML='<span class="q">So, what do you do?</span><span class="a"></span>'}
+  if(chat){el.classList.add('hx-chat');el.innerHTML='<span class="q">So, what’s different here?</span><span class="a"></span>'}
   const out=chat?el.querySelector('.a'):el;out.textContent='';el.classList.add('typing');
   let i=0;const step=()=>{i+=1;out.textContent=full.slice(0,i);if(i<full.length)setTimeout(step,full[i-1]===' '?40:22);else el.classList.remove('typing')};
   setTimeout(step,chat?1300:700)}}
