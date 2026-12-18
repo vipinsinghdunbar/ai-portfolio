@@ -1229,6 +1229,19 @@ html.snapy{scroll-snap-type:y proximity}
 .sh-next s{text-decoration:none}.sh-next b{color:var(--mut)}
 .dots::after{content:"";animation:ell 1.4s steps(4) infinite}
 @keyframes ell{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+
+/* v13 simpler try-its */
+.tx-prob{display:flex;gap:10px;align-items:baseline;margin:0 0 14px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--bad) 8%,var(--bg));font-size:16px;line-height:1.4;color:var(--ink)}
+.tx-prob b{flex:none;font:700 11.5px var(--f);letter-spacing:.09em;text-transform:uppercase;color:var(--bad)}
+.tx-hide{display:none}
+.chips.big button,.seg.big button{min-height:48px;font-size:15.5px;padding:10px 16px}
+.tx-scn{display:flex;flex-wrap:wrap;gap:8px}
+.tx-fine{margin:14px 0 6px}.tx-fine summary{cursor:pointer;color:var(--mut);font-size:14.5px;min-height:40px;display:flex;align-items:center}
+.tx-out.solved{position:relative;padding-top:38px!important}
+.tx-out.solved::before{content:"Solved";position:absolute;top:12px;left:16px;font:700 11.5px var(--f);letter-spacing:.09em;text-transform:uppercase;color:var(--ok)}
+.qtry{margin:14px 0 8px;padding:18px;border-radius:16px;background:color-mix(in srgb,var(--ac) 7%,var(--bg));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ac) 30%,var(--line));display:grid;gap:12px;justify-items:start;max-width:760px}
+.qtry .tx-prob{margin:0}
+.qbtn{min-height:52px;font-size:17px;padding:12px 22px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1315,7 +1328,7 @@ html.snapy{scroll-snap-type:y proximity}
 
   <!-- Try it inline -->
   <div class="band tryx" id="try-here"><div class="in">
-    <div class="sh rv"><p class="kicker">Take one for a spin</p><h2>Press the buttons. Nothing breaks.</h2><p class="mut">No sign-up, no sales call. Pick a product and play.</p></div>
+    <div class="sh rv"><p class="kicker">Take one for a spin</p><h2>Press the buttons. Nothing breaks.</h2><p class="mut">Pick a product, tap one button, see the problem solved.</p></div>
     <div class="tabs rv" role="tablist" aria-label="Try a product here">
       <button role="tab" id="tx-t1" aria-controls="tx-p1" aria-selected="true" style="--ac:light-dark(#2563c9,#7aa7f0)"><i class="tdot"></i>Onboarding Copilot</button>
       <button role="tab" id="tx-t2" aria-controls="tx-p2" aria-selected="false" tabindex="-1" style="--ac:light-dark(#6d43c4,#b59cf0)"><i class="tdot"></i>Release Gate</button>
@@ -1325,42 +1338,44 @@ html.snapy{scroll-snap-type:y proximity}
     <div class="tx-card flat rv">
       <div role="tabpanel" id="tx-p1" aria-labelledby="tx-t1" style="--ac:light-dark(#2563c9,#7aa7f0)" class="tx-grid">
         <div>
-          <p class="tx-h">Which invoice field is this column?</p>
-          <ol class="hints"><li>Type a column header, or tap an example</li><li>See the field it maps to</li></ol>
-          <div class="tx-f"><label for="tx-col">Column header</label><input id="tx-col" type="text" value="Fakturanr" autocomplete="off" spellcheck="false"></div>
-          <div class="tx-f"><label for="tx-val">An example value</label><input id="tx-val" type="text" value="INV-2026-0042" autocomplete="off" spellcheck="false"></div>
-          <div class="chips tx-ex" aria-label="Examples"><button data-c="Linjebeløb" data-v="1.250,00">Linjebeløb</button><button data-c="Moms %" data-v="25">Moms %</button><button data-c="Due Date" data-v="2026-03-31">Due Date</button><button data-c="Customer VAT" data-v="DK12345678">Customer VAT</button></div>
+          <p class="tx-prob"><b>Problem</b>Every customer names invoice columns their own way.</p>
+          <p class="tx-h">Tap a column name, or type your own</p>
+          <div class="chips tx-ex big" aria-label="Examples"><button data-c="Linjebeløb" data-v="1.250,00">Linjebeløb</button><button data-c="Moms %" data-v="25">Moms %</button><button data-c="Due Date" data-v="2026-03-31">Due Date</button><button data-c="Customer VAT" data-v="DK12345678">Customer VAT</button></div>
+          <div class="tx-f"><label for="tx-col" class="vh">Column name</label><input id="tx-col" type="text" value="Fakturanr" autocomplete="off" spellcheck="false"></div>
+          <div class="tx-f tx-hide"><label for="tx-val">An example value</label><input id="tx-val" type="text" value="INV-2026-0042" autocomplete="off" spellcheck="false"></div>
         </div>
-        <div class="tx-out" aria-live="polite" id="tx-map"><p class="mut">Loading the mapper…</p></div>
+        <div class="tx-out solved" aria-live="polite" id="tx-map"><p class="mut">Loading the mapper…</p></div>
       </div>
       <div role="tabpanel" id="tx-p2" aria-labelledby="tx-t2" style="--ac:light-dark(#6d43c4,#b59cf0)" class="tx-grid" hidden>
         <div>
-          <p class="tx-h">Is this AI release safe to ship?</p>
-          <ol class="hints"><li>Drag a slider down</li><li>Watch PASS turn to FAIL</li></ol>
+          <p class="tx-prob"><b>Problem</b>A new AI model is ready. Is it safe to ship?</p>
+          <p class="tx-h">Tap a release</p>
+          <div class="seg tx-scn big" id="tx-scn" role="group" aria-label="Sample release"><button data-a="0.97" data-r="1" data-k="1" aria-pressed="true">Good release</button><button data-a="0.86" data-r="1" data-k="1" aria-pressed="false">Accuracy dropped</button><button data-a="0.97" data-r="1" data-k="0" aria-pressed="false">Paperwork missing</button></div>
+          <details class="tx-fine"><summary>Fine-tune the numbers</summary>
           <div class="tx-f"><label for="tx-acc">AI field-mapping accuracy: <b id="tx-acc-o"></b></label><input id="tx-acc" type="range" min="0.7" max="1" step="0.005"></div>
           <div class="tx-f"><label for="tx-rec">Invoices whose totals reconcile: <b id="tx-rec-o"></b></label><input id="tx-rec" type="range" min="0.9" max="1" step="0.005"></div>
-          <label class="chk"><input type="checkbox" id="tx-risk" checked> Risk assessment attached</label>
+          <label class="chk"><input type="checkbox" id="tx-risk" checked> Risk assessment attached</label></details>
           <p class="mut small">Real policy, illustrative values.</p>
         </div>
-        <div class="tx-out" aria-live="polite" id="tx-gate"><p class="mut">Loading the policy…</p></div>
+        <div class="tx-out solved" aria-live="polite" id="tx-gate"><p class="mut">Loading the policy…</p></div>
       </div>
       <div role="tabpanel" id="tx-p3" aria-labelledby="tx-t3" style="--ac:light-dark(#b23c0a,#f29a6b)" class="tx-grid" hidden>
         <div>
-          <p class="tx-h">Which engine needs work first?</p>
-          <ol class="hints"><li>Pick an engine</li><li>See its life left, its risk and its day in the plan</li></ol>
+          <p class="tx-prob"><b>Problem</b>Engines wear out. Which one fails first, and when do you fix it?</p>
+          <p class="tx-h">Tap an engine</p>
           <div class="seg tx-eng" id="tx-eng" role="group" aria-label="Sample engine"></div>
           <p class="mut small" style="margin-top:12px">Sample engines, illustrative values.</p>
         </div>
-        <div class="tx-out" aria-live="polite" id="tx-plan"></div>
+        <div class="tx-out solved" aria-live="polite" id="tx-plan"></div>
       </div>
       <div role="tabpanel" id="tx-p4" aria-labelledby="tx-t4" style="--ac:light-dark(#0b7562,#5fd1b8)" class="tx-grid" hidden>
         <div>
-          <p class="tx-h">Who can get you into this company?</p>
-          <ol class="hints"><li>Pick a company</li><li>See your warmest way in and what to send this week</li></ol>
+          <p class="tx-prob"><b>Problem</b>Cold applications get ignored. Who could introduce you?</p>
+          <p class="tx-h">Tap a company</p>
           <div class="seg tx-co" id="tx-co" role="group" aria-label="Sample company"></div>
           <p class="mut small" style="margin-top:12px">Fictional sample network.</p>
         </div>
-        <div class="tx-out" aria-live="polite" id="tx-net"></div>
+        <div class="tx-out solved" aria-live="polite" id="tx-net"></div>
       </div>
     </div>
   </div></div>
@@ -1432,7 +1447,7 @@ html.snapy{scroll-snap-type:y proximity}
 
   <div class="band"><div class="in stack-y">
     <div>
-      <div class="tryh" id="p1-try"><p class="kicker">Try it out</p></div><h2>Pick a sample partner</h2>
+      <div class="tryh" id="p1-try"><p class="kicker">Try it out</p></div><div class="qtry"><p class="tx-prob"><b>Problem</b>Every customer names invoice columns their own way.</p><button class="btn pri qbtn" data-k="p1" data-t="p1-map">▶ Map a sample file</button><p class="mut small">A sample customer file, matched to EU invoice fields and checked by the official rules. Everything below shows each step, if you want the detail.</p></div><h2>Pick a sample partner</h2>
       <ol class="stepper"><li data-go="p1-layouts">Pick a partner file</li><li data-go="p1-map">See the suggested mapping</li><li data-go="p1-check">Check the invoice</li><li data-go="p1-own">Try your own CSV</li></ol>
       <div class="files" id="p1-layouts" role="group" aria-label="Sample partner files"></div>
     </div>
@@ -1512,7 +1527,7 @@ html.snapy{scroll-snap-type:y proximity}
 
   <div class="band"><div class="in stack-y">
     <div>
-      <div class="tryh" id="p2-try"><p class="kicker">Try it out</p></div><h2>Check a model release on sample data</h2>
+      <div class="tryh" id="p2-try"><p class="kicker">Try it out</p></div><div class="qtry"><p class="tx-prob"><b>Problem</b>A new AI model is ready. Is it safe to ship?</p><button class="btn pri qbtn" data-k="p2" data-t="p2-decision">▶ Check a sample release</button><p class="mut small">A real policy scores the release and decides: ship or block, with reasons. Everything below shows each step, if you want the detail.</p></div><h2>Check a model release on sample data</h2>
       <ol class="stepper"><li data-go="p2-cands">Pick a model release</li><li data-go="p2-scores">See its scores</li><li data-go="p2-evid">Check the evidence</li><li data-go="p2-decision">Read the decision</li></ol>
       <div class="seg" id="p2-cands" role="group" aria-label="Release candidate">
         <button data-c="ok" aria-pressed="true">Boosted trees, calibrated intervals</button>
@@ -1610,7 +1625,7 @@ html.snapy{scroll-snap-type:y proximity}
 
   <div class="band"><div class="in stack-y">
     <div>
-      <div class="tryh" id="p3-try"><p class="kicker">Try it out</p></div><h2>Run it on a sample fleet</h2>
+      <div class="tryh" id="p3-try"><p class="kicker">Try it out</p></div><div class="qtry"><p class="tx-prob"><b>Problem</b>Engines wear out. Which one fails first?</p><button class="btn pri qbtn" data-k="p3" data-t="p3-kpis">▶ Predict and plan a sample fleet</button><p class="mut small">Trains on sample sensor data, predicts each engine’s life, and builds a plan. About 10 seconds. Everything below shows each step, if you want the detail.</p></div><h2>Run it on a sample fleet</h2>
       <ol class="stepper"><li data-go="p3-data">See the sensor data</li><li data-go="p3-eval">Check the predictions</li><li data-go="p3-ctl">Plan the fleet</li><li data-go="p3-plan">Approve the plan</li></ol>
       <div class="row" style="margin-top:14px"><label for="p3-seed">Sample fleet</label><select id="p3-seed"><option value="1">Fleet A, 24 engines</option><option value="2" selected>Fleet B, 24 engines</option><option value="3">Fleet C, 24 engines</option></select><button class="btn pri" id="p3-go">Load sample data and train</button></div>
     </div>
@@ -2744,7 +2759,7 @@ function navTo(){
   ['Engines fixed after they break','Fixed before they fail, on a plan crews can run','light-dark(#b23c0a,#f29a6b)','#planner'],
   ['Cold job applications into the void','Warm introductions from your own network','light-dark(#0b7562,#5fd1b8)','#network']];
  if(el&&mode==='flip'){el.id='';el.className='hx-sub hx-flip';
-  el.innerHTML=`<span class="fl-l">Real problems in, solved out. More on the way.</span><span class="fl-row"><span class="fl-p"><small>Problem</small><s></s></span><span class="fl-ar" aria-hidden="true"><i></i></span><span class="fl-s"><small>Solved</small><b></b></span></span>`;
+  el.innerHTML=`<span class="fl-l">Real problems that AI actually solved, each one ready to try. New ones keep arriving, like a podcast, but useful.</span><span class="fl-row"><span class="fl-p"><small>Problem</small><s></s></span><span class="fl-ar" aria-hidden="true"><i></i></span><span class="fl-s"><small>Solved</small><b></b></span></span>`;
   const p=el.querySelector('.fl-p s'),sv=el.querySelector('.fl-s b'),row=el.querySelector('.fl-row');let i=0;
   const show=()=>{const x=PS[i%PS.length];row.style.setProperty('--ac',x[2]);row.classList.remove('go');p.textContent=x[0];sv.textContent=x[1];void row.offsetWidth;row.classList.add('go');i++};
   show();if(!REDUCED.matches)setInterval(show,4200)}
@@ -2756,6 +2771,14 @@ function navTo(){
   const out=chat?el.querySelector('.a'):el;out.textContent='';el.classList.add('typing');
   let i=0;const step=()=>{i+=1;out.textContent=full.slice(0,i);if(i<full.length)setTimeout(step,full[i-1]===' '?40:22);else el.classList.remove('typing')};
   setTimeout(step,chat?1300:700)}}
+
+/* ---------- v13: simpler try-its ---------- */
+{const sc=$('#tx-scn');if(sc)sc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sc.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('#tx-acc').value=b.dataset.a;$('#tx-rec').value=b.dataset.r;$('#tx-risk').checked=b.dataset.k==='1';$('#tx-acc').dispatchEvent(new Event('input'))});
+ document.querySelectorAll('.qbtn').forEach(b=>b.addEventListener('click',async()=>{const k=b.dataset.k,go=()=>{const t=document.getElementById(b.dataset.t);if(t)window.scrollTo({top:t.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr'))||120)-90,behavior:REDUCED.matches?'auto':'smooth'})};
+  if(k==='p1'){document.querySelector('#p1-layouts button[data-i]')?.click();setTimeout(go,150)}
+  if(k==='p2'){$('#p2-go')?.click();setTimeout(go,700)}
+  if(k==='p3'){if($('#p3-run').hidden){$('#p3-go').click();$('#p3-trainer').scrollIntoView({block:'center',behavior:'smooth'});const w=setInterval(()=>{if(!$('#p3-run').hidden&&$('#p3-kpis').children.length&&!training){clearInterval(w);setTimeout(go,600)}},400)}else go()}}))}
 /* ---------- v12: a clear way back instead of "next product" ---------- */
 PKEYS.forEach(k=>{const sec=document.getElementById('v-'+k);if(!sec)return;
   const band=document.createElement('div');band.className='band pback-b';
